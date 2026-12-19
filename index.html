@@ -36,7 +36,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17.5px/1.7 "SheikhText","Amiri","IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;cursor:pointer}
-.ay{font-family:"QBrk","BaqQuran","Amiri Quran","Amiri",serif;font-size:clamp(22px,5.4vw,27px);line-height:2.05;color:var(--ink)}
+.ay{font-family:"QBrk","KhadimHafs","BaqQuran","Amiri Quran","Amiri",serif;font-size:clamp(22px,5.4vw,27px);line-height:2.05;color:var(--ink)}
 .hl{color:inherit;font-weight:700;background:var(--hlbg);border-radius:6px;padding:0 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .fc{color:var(--fc);font-weight:700}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -57,6 +57,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* قواعد الشيخ مصطفى فتحي صقر في التنسيق (ديسمبر 2026)، وهي نفس قواعد كتبه:
    ١. الكتابة غير القرآنية بخط Traditional Arabic لو موجود على الجهاز، وإلا Amiri، وبمقاس كبير وواضح.
    ٢. الأقواس القرآنية ﴿ ﴾ بالشكل المزخرف الغامق، لازقة في الكلمة (خط صغير فيه القوسين بس، من Amiri Bold). */
+@font-face{font-family:"KhadimHafs";src:url(fonts/kfgqpc-hafs-v2.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"QBrk";src:url(data:font/woff2;base64,d09GMgABAAAAAAWwAA0AAAAACawAAAVhAAEAgwAAAAAAAAAAAAAAAAAAAAAAAAAAGyAcMAZgACwRCAqKfIgPATYCJAMKCwgABCAFgz4HIBtUB2iOwra1cwwICEeYB0npCKL92M/eE/BEckmizRqEYp4I2ROUhjfLhASlkQhZ/5/Czdq0DpxvsshARQ1SNfDTmhj/HkEqduTMoK+uVk2noxKXidB0GakxKumbo8vgeBVeGFoRBomQGF2rqg6HRTiEVmB5WvNEnIpTst8eEajWTAZbyCtRAg85/P9vMSVCwyI5fw5u95yqAbLDU30dQCYt2J7Hy+k+UJAunbQAWLzx2ACxMcqFQSev82eXCvPA5v+Zf1l53f8LQMWM8y2AcORenKAQ7TzUmUCtvBLI5QJNHUnuL/NUpUdhgADpwIuybH6JeuINSNWY/x6QlMrcpUYmOSSW1EuEhyUSvus+FzXflddox2lITUEljWs4kdmHPosDGlJn4KaQItRQZfZfoSBFwddV4GzwmVDiDbXNEWiTsJiGYQjlrhiziG2hDDoftINYnOarWBapGcQibi/oTc35kLPBrx01sohlEUlRkOKtEAxDyO0JNI6/rnrjDTVjeFPz2mtKSPFuxCtYFrF8I07TeLYtkMGUUyIz38ghDpsWW3gr/rtKGqdF5QxDMIhFQWWUCVIQXZkOqKXpSLS1upS1IhYhDgmCaMeLDW+oz4WdD3ldddoeIAalcEFjDPeyNdHpEBqe8adMEJgC1VA1hZv9b8S/plyBZ0K1AvSmhmFGj+fxTA2hpAjG1xbKYxBizyPrBrIGqMh603h26mj42mvKNzWIRXtJJGUiOuc0TtMGMAV3/cldJsp2JK4QxBvq13XTgTbeitAETgLo03yjhLWqZBiHGFvgzEKUBESlFVqRronX3S0UGseZGS8P/BFfhfWxeFq+9H5S+yT4tseD4yYAZn7Vt1qrkG5vTX15+hKm119i/mR+Mj+tIwezDdeKsBhF9OPT4ZdqlrFMVc57gLEkP1x1Lr9gC6RZrV/OIT0puY49ePzDdoO+431udfUrgC2TvkpfUpvv5u7QnFckP8RY3lPlRNbeUS3DouXyV2Z+iB9NGBPsP16tj7tXf1AORRFnRo1hufJ1XEdgdf47xy3puUozqg7FXaNT743XxxsF+4y5bfEfuMZWutVcRq++KhRomHDR9RJhZuRgko9U2vh+Nle9x5cyZe+nJYnhQfvsP5++0C+1rRQIbI7F59M0/PKdbwjfb/xn1h4jldWDD3pCd+vuKKure5axJD9UadU43N3ySe1hpa+exMDXzXlbxe936A3tH0atn8B2JHryHKl1AlcFG/bkhxkLBl6r67JAzUX4pWm7PEaB6f9Kw6COfGvpQ+6DDmxkBFw6/WXhbflbAp3CJ4c0AMzRA1fQdYrAdfL1sNxRY8QZEYyOKby36cv9+8YSWnM+cLldLnetwdwqY10/GBtLMO7jGz+7N0XhgodGcKPG45ZFJcqMFAlffRUJM5h8gfDV5r5BuDvHa2jkzZ72hryktO/LbPv4e9Vc9veNUilUPJ9Kukl97ML3B76Zu3EQSvLTni/j+AIRAgtFe+752/CJ+04cSP/dI3P+CuCzJKEagNveG2Lg80+Vdpx+F0pJz/w35dI7XxKkZT2WIEUb8MnmL4MeGDIfwE27d7ar0gFnkXsCboFXJFS7jSSVHiOZQY5IrsFHkUKj3yKlhtj/jHoT4QuydeoyrEezRk36eIsVLUa0iMqNXTUQSq5QzxXaNctv8lahR6cW9Wr1pei/oQms6tHLWzCL2prYpVeqqGKjZpn7+tWIVKtTuyintGnWoM+wLvWQ7Wc4RKRXkDr1berEiBSNDml8XqJQ3t3OMhGynaDo7avVY9TSkU4dvO31tdGbBHWiLHVooE996KkWQm9KkfRZI2dLsn/ACA==) format("woff2");unicode-range:U+FD3E-FD3F;font-display:swap}
 @font-face{font-family:"SheikhText";src:local("Traditional Arabic"),local("TraditionalArabic");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF;font-display:swap}
 </style>
@@ -69,7 +70,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .orn{position:absolute;color:var(--gold);font-size:15px;line-height:1}
 .o1{top:6px;right:8px}.o2{top:6px;left:8px}.o3{bottom:6px;right:8px}.o4{bottom:6px;left:8px}
 .head{text-align:center}
-.basm{font-family:"QBrk","BaqQuran","Amiri Quran","Amiri",serif;color:var(--green);font-size:20px}
+.basm{font-family:"QBrk","KhadimHafs","BaqQuran","Amiri Quran","Amiri",serif;color:var(--green);font-size:20px}
 .cart{margin:6px auto 4px;display:inline-block;padding:2px 22px;white-space:nowrap;border:1px solid var(--gold);border-radius:40px;background:var(--soft)}
 h1{font-family:"SheikhText",Amiri,serif;font-weight:700;font-size:clamp(28px,7.2vw,44px);line-height:1.15;color:var(--green);margin:0;text-wrap:balance}
 .sub{font-family:"SheikhText",Amiri,serif;font-size:17px;color:var(--mute);margin-top:6px;text-wrap:balance}
@@ -86,7 +87,7 @@ h1{font-family:"SheikhText",Amiri,serif;font-weight:700;font-size:clamp(28px,7.2
 .ins li{counter-increment:i;display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;font-family:"SheikhText",Amiri,serif;font-size:18.5px;line-height:1.7;color:var(--ink)}
 .ins li::before{content:counter(i,arabic-indic);width:28px;height:28px;margin-top:3px;border-radius:50%;border:1.5px solid var(--gold);color:var(--green);display:grid;place-items:center;font:600 14px/1 "SheikhText","Amiri","IBM Plex Sans Arabic",sans-serif;background:var(--soft)}
 .gold{margin:12px 0 0;padding:10px 12px;border-radius:8px;border:1.5px dashed var(--gold);background:color-mix(in srgb,var(--gold) 9%,var(--paper));text-align:center;font-family:"SheikhText",Amiri,serif;font-weight:700;font-size:19px;line-height:1.75;color:var(--green)}
-.qa{font-family:"QBrk","BaqQuran","Amiri Quran","Amiri",serif;font-size:1.12em;font-weight:400}
+.qa{font-family:"QBrk","KhadimHafs","BaqQuran","Amiri Quran","Amiri",serif;font-size:1.12em;font-weight:400}
 .gold{margin-bottom:10px}
 .gold em{font-style:normal;color:var(--red)}
 .ring{margin:12px 0 4px}
