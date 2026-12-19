@@ -28,8 +28,10 @@
    PICTURE: الآية بخط المصحف داخل إطار، والكلمة الفارقة بالأحمر بعد الإجابة
    COLOUR and TYPE: كريمي، أخضر المصحف، ذهبي الإطار، أحمر للتنبيه · Amiri Quran للآيات، Amiri للعناوين، IBM Plex Sans Arabic للواجهة
    LAYOUT: عمود واحد ضيق للموبايل، بطاقات أقسام، ثم شاشة سؤال واحدة */
-/* الألوان (2026-12-19): نهاري فاتح بأخضر ملكي للعناوين والأزرار، وليلي أسود تقريباً بأخضر. القيمة الأولى للنهاري والثانية لليلي. */
-:root{color-scheme:light;--bg:light-dark(#f7f9f7,#0a0c0b);--paper:light-dark(#ffffff,#141917);--ink:light-dark(#16201b,#ecefe9);--mute:light-dark(#5d6a63,#a7b1aa);--green:light-dark(#0b5d38,#5cc48d);--gold:light-dark(#b38b3b,#d6b06a);--red:light-dark(#a3231b,#f08f86);--ok:light-dark(#1f6b45,#7fd3a3);--line:light-dark(#dbe5de,#27302b);--soft:light-dark(#edf5ef,#17201b);--hlbg:light-dark(#fbe9a8,#4a3c17);--fc:light-dark(#0e5c8f,#8cc6ef)}
+/* الألوان (2026-12-19): ثلاثة أوضاع تُختار من الإعدادات. أخضر ملكي (الافتراضي)، وأسود، وفاتح. ألوان هادئة غير فاقعة. */
+:root,:root[data-theme=green]{color-scheme:dark;--bg:#0f3a28;--paper:#144630;--ink:#eef1e8;--mute:#b4c5b8;--green:#a6d8b7;--gold:#cfae6e;--red:#f0a096;--ok:#93d4ae;--line:#2a5a43;--soft:#184d36;--hlbg:#5a4a1e;--fc:#a3d0ee}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b0d0c;--paper:#151917;--ink:#eaede8;--mute:#a6afa9;--green:#82c29e;--gold:#c9a96c;--red:#ec9a91;--ok:#86cca3;--line:#2a312d;--soft:#1a201d;--hlbg:#4a3c17;--fc:#8cc6ef}
+:root[data-theme=light]{color-scheme:light;--bg:#f3f0e7;--paper:#fbf9f3;--ink:#1f2620;--mute:#5d685f;--green:#1e5b3d;--gold:#a8843c;--red:#9b2a22;--ok:#1f6b45;--line:#dcd5c2;--soft:#ece7d8;--hlbg:#f0e0aa;--fc:#0e5c8f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
@@ -47,6 +49,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .qset{display:flex;flex-direction:column;gap:10px;min-width:260px}
 .qset h3{margin:0 0 4px;display:flex;align-items:center;justify-content:center;gap:8px;font-family:Amiri,serif;font-size:22px;color:var(--green)}
 .qset .btn{width:100%;box-sizing:border-box;text-decoration:none;display:block;text-align:center}
+.qthemes{display:flex;gap:8px}.qthemes button{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:12px;border:2px solid var(--line);background:var(--soft);min-height:44px;font-size:14px}
+.qthemes button[aria-pressed=true]{border-color:var(--gold);font-weight:700}.qsw{width:30px;height:30px;border-radius:50%;border:2px solid var(--gold);display:block}
+.qlbl{margin:4px 0 -2px;font-size:14px;color:var(--mute);text-align:start}
 </style>
 </head>
 <body>
@@ -328,7 +333,8 @@ let S={m:{},w:{},best:{},gm:{},mode:'quiz',theme:'light'};
 try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r)S=Object.assign(S,r)}catch(e){}
 S.gm=S.gm||{};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};try{const mh=location.hash.match(/^#import=([A-Za-z0-9_\-]+)/);if(mh){const b=mh[1].replace(/-/g,'+').replace(/_/g,'/');const js=decodeURIComponent(escape(atob(b+'==='.slice((b.length+3)%4))));const I=JSON.parse(js);if(I&&typeof I==='object'){const had=localStorage.getItem(KEY);if(!had){S=Object.assign(S,I)}else{for(const k of ['m','w','gm']){S[k]=S[k]||{};for(const id in (I[k]||{}))if(I[k][id]&&!S[k][id])S[k][id]=I[k][id]}S.best=S.best||{};for(const id in (I.best||{}))S.best[id]=Math.max(S.best[id]||0,I.best[id]||0)}S.gm=S.gm||{};save()}history.replaceState(null,'',location.pathname+location.search)}}catch(e){}
-const applyTheme=()=>{document.documentElement.dataset.theme=S.theme==='dark'?'dark':'light'};applyTheme();
+if(S.themeV!==2){S.theme='green';S.themeV=2;save()}
+const applyTheme=()=>{document.documentElement.dataset.theme=['green','dark','light'].includes(S.theme)?S.theme:'green'};applyTheme();
 const app=document.getElementById('app');
 const bySec=k=>Q.filter(q=>q.sec===k);
 const setsOf=k=>[...new Set(bySec(k).map(q=>q.set))].sort((a,b)=>a-b);
@@ -376,7 +382,7 @@ function home(){
  app.innerHTML=frame(`<div class="head"><div class="basm">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</div><div class="cart"><h1>${TX.name}</h1></div>
  <div class="sub">${TX.sub}</div>
  ${searchBox()}
- <button class="shr" id="shr"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="M8.6 10.7l6.8-4M8.6 13.3l6.8 4" stroke="currentColor" stroke-width="2"/></svg><span>${TX.share}</span></button><a class="lang" href="./" lang="ar">العربية</a><div class="tools">${resumeBtn()}<button class="tbtn" id="theme">${S.theme==='dark'?'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg><span>Light mode</span>':'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg><span>Dark mode</span>'}</button><button class="tbtn" id="reset"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M3.5 3.5v5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Start over</span></button><button class="tbtn" id="help"><span class="qm" aria-hidden="true">؟</span><span>How to use</span></button></div></div>`)+
+ <button class="shr" id="shr"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="M8.6 10.7l6.8-4M8.6 13.3l6.8 4" stroke="currentColor" stroke-width="2"/></svg><span>${TX.share}</span></button><a class="lang" href="./" lang="ar">العربية</a><div class="tools">${resumeBtn()}<button class="tbtn" id="theme"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16a5 5 0 0 0 5-5c0-4-4-7.2-9-7.2z"/><circle cx="7.5" cy="11" r="1" fill="currentColor"/><circle cx="10" cy="7.3" r="1" fill="currentColor"/><circle cx="14.5" cy="7.3" r="1" fill="currentColor"/></svg><span>Colours</span></button><button class="tbtn" id="reset"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M3.5 3.5v5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Start over</span></button><button class="tbtn" id="help"><span class="qm" aria-hidden="true">؟</span><span>How to use</span></button></div></div>`)+
  `<div id="sres"></div><div class="secs">${mainTabs(tot,m)}</div>
  <div class="about"><h2 class="ih"><span aria-hidden="true">۞</span>About the Sheikh<span aria-hidden="true">۞</span></h2>
   <button class="sealb" id="sealb" aria-label="Enlarge the seal"><img class="seal" src="seal.webp" alt="Seal of Sheikh Mustafa Fathi Saqr" width="230" height="230"></button>
@@ -415,8 +421,8 @@ function home(){
  app.querySelectorAll('[data-main]').forEach(b=>b.onclick=()=>{if(b.dataset.main==='q')quranHome()});
  document.getElementById('help').onclick=helpBox;
  document.getElementById('sealb').onclick=()=>{const d=document.createElement('div');d.className='dlg';d.innerHTML=`<div class="sealz">${document.querySelector('#sealb img').outerHTML}</div>`;document.body.appendChild(d);d.onclick=()=>d.remove()};
- document.getElementById('theme').onclick=()=>{S.theme=S.theme==='dark'?'light':'dark';save();applyTheme();home()};
- document.getElementById('reset').onclick=()=>confirmBox('Your progress and mistakes will be erased from this device. Continue?',()=>{S={m:{},w:{},best:{},gm:{},last:null,mode:S.mode,theme:S.theme};save();home()});
+ document.getElementById('theme').onclick=()=>settingsBox();
+ document.getElementById('reset').onclick=()=>confirmBox('Your progress and mistakes will be erased from this device. Continue?',()=>{S={m:{},w:{},best:{},gm:{},last:null,mode:S.mode,theme:S.theme,themeV:2};save();home()});
  scrollTo(0,0);
 }
 function quranHome(){
@@ -675,13 +681,13 @@ trVer().then(trCredit);
 const QT={"home": "Home", "set": "Settings", "dark": "Night mode", "light": "Day mode", "help": "How to use", "reset": "Start over", "lang": "العربية", "langHref": "index.html", "langCode": "ar", "close": "Close", "resetQ": "Your progress and mistakes will be erased from this device. Continue?"};
 const QHOME='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>',QGEAR='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>';
 function settingsBox(){const d=document.createElement('div');d.className='dlg';
- d.innerHTML=`<div class="qset" role="dialog" aria-label="${QT.set}"><h3>${QGEAR}${QT.set}</h3><button class="btn alt" data-a="theme">${S.theme==='dark'?QT.light:QT.dark}</button><button class="btn alt" data-a="help">${QT.help}</button><a class="btn alt" href="${QT.langHref}" lang="${QT.langCode}">${QT.lang}</a><button class="btn alt" data-a="reset">${QT.reset}</button><button class="btn" data-a="close">${QT.close}</button></div>`;
+ d.innerHTML=`<div class="qset" role="dialog" aria-label="${QT.set}"><h3>${QGEAR}${QT.set}</h3><div class="qlbl">Colours</div><div class="qthemes"><button data-t="green" aria-pressed="${S.theme==='green'}"><span class="qsw" style="background:#0f3a28"></span>Royal green</button><button data-t="dark" aria-pressed="${S.theme==='dark'}"><span class="qsw" style="background:#0b0d0c"></span>Black</button><button data-t="light" aria-pressed="${S.theme==='light'}"><span class="qsw" style="background:#f3f0e7"></span>Light</button></div><button class="btn alt" data-a="help">${QT.help}</button><a class="btn alt" href="${QT.langHref}" lang="${QT.langCode}">${QT.lang}</a><button class="btn alt" data-a="reset">${QT.reset}</button><button class="btn" data-a="close">${QT.close}</button></div>`;
  document.body.appendChild(d);
- d.onclick=e=>{if(e.target===d){d.remove();return}const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+ d.onclick=e=>{if(e.target===d){d.remove();return}const tb=e.target.closest('[data-t]');if(tb){S.theme=tb.dataset.t;save();applyTheme();d.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-pressed',x===tb));return}const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
   if(a==='close')d.remove();
-  else if(a==='theme'){S.theme=S.theme==='dark'?'light':'dark';save();applyTheme();b.textContent=S.theme==='dark'?QT.light:QT.dark;if(document.getElementById('theme'))home()}
+  
   else if(a==='help'){d.remove();helpBox()}
-  else if(a==='reset'){d.remove();confirmBox(QT.resetQ,()=>{S={m:{},w:{},best:{},gm:{},last:null,mode:S.mode,theme:S.theme};save();home()})}}}
+  else if(a==='reset'){d.remove();confirmBox(QT.resetQ,()=>{S={m:{},w:{},best:{},gm:{},last:null,mode:S.mode,theme:S.theme,themeV:2};save();home()})}}}
 function addQTools(){
  app.querySelectorAll('.top:not([data-qt])').forEach(t=>{t.dataset.qt='1';t.insertAdjacentHTML('beforeend',`<span class="qtools"><button class="ib" data-q="home" aria-label="${QT.home}" title="${QT.home}">${QHOME}</button><button class="ib" data-q="set" aria-label="${QT.set}" title="${QT.set}">${QGEAR}</button></span>`)});
  if(document.getElementById('theme')&&!app.querySelector('.qtop'))app.insertAdjacentHTML('afterbegin',`<div class="top qtop" data-qt="1"><span class="qtools"><button class="ib" data-q="set" aria-label="${QT.set}" title="${QT.set}">${QGEAR}</button></span></div>`)}
