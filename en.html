@@ -68,6 +68,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ay .lc,.qa .lc,.stem .lc{font-weight:inherit;color:light-dark(#c0001a,#ff9a9a)}
 .vb{border-bottom:3px double color-mix(in srgb,var(--gold) 45%,transparent)!important}.vb:last-child,.vb:last-of-type{border-bottom:0!important}
 </style>
+<style>.mshome{grid-column:1/-1;order:-1;display:flex;align-items:center;justify-content:center;gap:12px;padding:13px 16px;border-radius:16px;background:#6a2a33;color:#f6ead0;text-decoration:none;border:1.5px solid #cfae6e;box-shadow:var(--sh)}.mshome b{display:block;font-size:21px;line-height:1.25}.mshome small{display:block;font-size:15px;opacity:.9}.mslk{color:var(--green);font-size:15px;margin-inline-start:8px;white-space:nowrap}</style>
 </head>
 <body>
 <style>
@@ -705,7 +706,7 @@ const zr=r=>'['+r.replace(/ (?=[0-9])/,': ')+']';
 function verse(s,opt){const w=ws(s);
  return '<span class="vt">﴿'+pre(s)+w+(s.full_end?'':' …')+'﴾</span>'+vmeta(s,opt&&opt.noref)+(s.u?'<span class="tr" data-u="'+s.u+'"></span>':'')}
 function vmeta(s,noref){const t=[noref?'':s.ref,s.rb||''].filter(Boolean).join(' · ');
- return '<span class="vm">'+(s.u?auB(s.u):'')+'<span>'+qw(t)+'</span></span>'}
+ return '<span class="vm">'+(s.u?auB(s.u):'')+'<span>'+qw(t)+'</span>'+(s.u?'<a class="mslk" href="mushaf-en.html#'+Math.floor(s.u/1000)+':'+s.u%1000+'">In the mushaf</a>':'')+'</span>'}
 const pre=s=>s.hd?s.hd.map(x=>esc(x.replace('۞',''))).join(' ')+(s.hj?' ':' … '):(s.full_start?'':'… ');
 function plainVerse(s){return '﴿'+pre(s)+wsF(s)+(s.full_end?'':' …')+'﴾'+(s.u?auB(s.u):'')}
 const auB=u=>`<button class="au" data-a="${String(u).padStart(6,'0')}" aria-label="Listen to the verse recited by al-Husary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`;
@@ -732,7 +733,7 @@ function home(){
  app.innerHTML=frame(`<div class="head"><div class="basm">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</div><div class="cart"><h1>${TX.name}</h1></div>
  <div class="sub">${TX.sub}</div>
  ${searchBox()}
- <button class="shr" id="shr"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="M8.6 10.7l6.8-4M8.6 13.3l6.8 4" stroke="currentColor" stroke-width="2"/></svg><span>${TX.share}</span></button><a class="lang" href="./" lang="ar">العربية</a><div class="tools">${resumeBtn()}<button class="tbtn" id="theme"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16a5 5 0 0 0 5-5c0-4-4-7.2-9-7.2z"/><circle cx="7.5" cy="11" r="1" fill="currentColor"/><circle cx="10" cy="7.3" r="1" fill="currentColor"/><circle cx="14.5" cy="7.3" r="1" fill="currentColor"/></svg><span>Colours</span></button><button class="tbtn" id="reset"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M3.5 3.5v5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Start over</span></button><button class="tbtn" id="help"><span class="qm" aria-hidden="true">؟</span><span>How to use</span></button></div></div>`)+
+ <button class="shr" id="shr"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="M8.6 10.7l6.8-4M8.6 13.3l6.8 4" stroke="currentColor" stroke-width="2"/></svg><span>${TX.share}</span></button><a class="lang" href="./" lang="ar">العربية</a><div class="tools"><a class="mshome" href="mushaf-en.html"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg><span><b>Mushaf</b><small>${(()=>{try{const p=JSON.parse(localStorage.getItem('khadim-mushaf-page')||'0');return p?'Continue from page '+AR(p):'The Madinah mushaf with translation and Husary audio'}catch(e){return 'The Madinah mushaf with translation and Husary audio'}})()}</small></span></a>${resumeBtn()}<button class="tbtn" id="theme"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16a5 5 0 0 0 5-5c0-4-4-7.2-9-7.2z"/><circle cx="7.5" cy="11" r="1" fill="currentColor"/><circle cx="10" cy="7.3" r="1" fill="currentColor"/><circle cx="14.5" cy="7.3" r="1" fill="currentColor"/></svg><span>Colours</span></button><button class="tbtn" id="reset"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M3.5 3.5v5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Start over</span></button><button class="tbtn" id="help"><span class="qm" aria-hidden="true">؟</span><span>How to use</span></button></div></div>`)+
  `<div id="sres"></div><div class="secs">${mainTabs(tot,m)}</div>
  <div class="about"><h2 class="ih"><span aria-hidden="true">۞</span>About the Sheikh<span aria-hidden="true">۞</span></h2>
   <button class="sealb" id="sealb" aria-label="Enlarge the seal"><img class="seal" src="seal.webp" alt="Seal of Sheikh Mustafa Fathi Saqr" width="230" height="230"></button>
@@ -1500,6 +1501,8 @@ function cdChirp(){if(!CD_SND||cdState().snd===false)return;try{cdAu=cdAu||new A
   const go=e=>{ov.removeEventListener('pointerdown',go,true);if(document.body.contains(ov)&&!e.target.closest('.cdc,.cdx,.cdsnd'))cdChirp()};ov.addEventListener('pointerdown',go,true)})}catch(e){}}
 
 home();
+{const openRub=()=>{const m=location.hash.match(/^#rub=(\d+):(\d+)/);if(!m)return;const su=SURS[{2:0,3:1}[m[1]]];history.replaceState(null,'',location.pathname);if(!su){toast('Questions on this surah are coming soon');return}
+ useSur(su);const L=rubs(),i=L.findIndex(o=>+m[2]>=o.a&&+m[2]<=o.b);if(i<0){toast('Questions on this rub‘ are coming soon');surHome()}else readRub(i)};openRub();addEventListener('hashchange',openRub)}
 }
 </script>
 </body>
