@@ -532,6 +532,23 @@ html[dir=ltr] .b3c .b3t b::after{transform:rotate(135deg)}
 .langs a.lang{margin:0;padding:6px 14px;min-height:38px;display:inline-flex;align-items:center;border-radius:19px;background:var(--face);border:1.5px solid var(--edge);box-shadow:var(--lift2);color:var(--green);font-weight:700;text-decoration:none}
 .prelim{color:var(--red)!important;font-weight:700}
 .toast.long{max-width:min(92vw,460px);white-space:normal;line-height:1.7;text-align:center;padding:12px 16px;cursor:pointer}
+/* ===== نظام زراير ثابت (Dec 23): القائمة الرئيسية وقوائم السور بعمود نبيتي، والقوايم الفرعية بعمود دهبي ===== */
+.sec:not(:disabled){border:1.5px solid color-mix(in srgb,var(--wine) 32%,var(--edge))!important;border-inline-start:7px solid var(--wine)!important;border-radius:18px;min-height:86px;padding-block:14px}
+.sec:not(:disabled) .med{background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--wine) 75%,#fff) 0%,var(--wine) 70%)!important;color:#f3d27a!important;border:2px solid color-mix(in srgb,var(--gold) 80%,#fff)!important;box-shadow:0 2px 0 color-mix(in srgb,var(--wine) 55%,#000),0 0 0 3px color-mix(in srgb,var(--wine) 12%,transparent)!important;font:700 23.5px/1 "SheikhText",Amiri,serif}
+.sec:not(:disabled) .med svg{color:#f3d27a}
+.sec:not(:disabled) h3{font-size:23.5px;font-weight:700}
+.sec.sur:not(:disabled) .med{width:46px!important;height:46px!important}
+@media (hover:hover){.sec:not(:disabled):hover{border-color:var(--wine)!important;background:color-mix(in srgb,var(--wine) 4%,var(--paper))}}
+/* المادة العلمية: كل فقرة كتلة واضحة، رقمها في دايرة نبيتي، وبين كل فقرة والتانية فاصل رفيع بنقشة في النص */
+.rc{border:1.5px solid var(--edge);border-top:4px solid var(--wine);border-radius:16px;padding-top:22px;margin:0;box-shadow:var(--lift2)}
+.rc.hs{border-color:color-mix(in srgb,var(--gold) 75%,transparent);border-top-color:var(--wine)}
+.rn{top:-19px;min-width:36px;height:36px;border-radius:18px;padding:0 8px;background:var(--wine)!important;color:#f3d27a!important;border:2px solid color-mix(in srgb,var(--gold) 80%,#fff);box-shadow:0 2px 0 color-mix(in srgb,var(--wine) 55%,#000);font-size:19.5px}
+.rc+.rc{margin-top:58px}
+.rc+.rc::before{content:"";position:absolute;top:-36px;left:6%;right:6%;height:1.5px;background:linear-gradient(90deg,transparent 0%,color-mix(in srgb,var(--wine) 55%,transparent) 18%,color-mix(in srgb,var(--wine) 55%,transparent) 44%,transparent 44%,transparent 56%,color-mix(in srgb,var(--wine) 55%,transparent) 56%,color-mix(in srgb,var(--wine) 55%,transparent) 82%,transparent 100%)}
+.rc+.rc::after{content:"۞";position:absolute;top:-48px;left:50%;transform:translateX(-50%);color:var(--wine);font:21.5px/24px "SheikhText",Amiri,serif;opacity:.85;pointer-events:none}
+:root[data-theme=dark] .rc+.rc::after,:root[data-theme=green] .rc+.rc::after{color:var(--gold)}
+:root[data-theme=dark] .rc+.rc::before,:root[data-theme=green] .rc+.rc::before{background:linear-gradient(90deg,transparent 0%,color-mix(in srgb,var(--gold) 55%,transparent) 18%,color-mix(in srgb,var(--gold) 55%,transparent) 44%,transparent 44%,transparent 56%,color-mix(in srgb,var(--gold) 55%,transparent) 56%,color-mix(in srgb,var(--gold) 55%,transparent) 82%,transparent 100%)}
+.rcl>.rc:first-child,.rc:first-of-type{margin-top:22px}
 
 /* النسخة الإنجليزية: خط لاتيني واضح (Atkinson Hyperlegible Next، رخصة مفتوحة OFL) بحجم كبير ومسافات مريحة. الآيات بخط المصحف كما هي. */
 @font-face{font-family:"Reader";src:url(fonts/atkinson-next.woff2) format("woff2");font-weight:200 800;font-display:swap}
