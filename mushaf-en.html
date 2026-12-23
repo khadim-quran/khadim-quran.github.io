@@ -334,4 +334,56 @@ PN.forEach(p=>{const d=document.createElement('div');d.className='slot '+(p%2?'r
 setP();document.fonts.load('20px KhadimHafs').then(()=>Promise.all([document.fonts.load('20px BSM','\ufb51'),document.fonts.load('700 20px Sch')])).then(layout,layout);layout();let rw=innerWidth,rh=innerHeight;addEventListener('resize',()=>{if(Math.abs(innerWidth-rw)>4||Math.abs(innerHeight-rh)>90){rw=innerWidth;rh=innerHeight;layout()}});
 setTimeout(fromHash,300);
 if(!LS.g('seen',0)){LS.s('seen',1);setTimeout(()=>toast('Tap a word for its meaning and the verse’s translation. Press and hold a verse for all its options. Tap its number to show or hide the buttons.'),700)}
-</script></body></html>
+</script><!--ux1--><style>/* المرحلة الأولى: بدون ألوان، ملء الشاشة بدون إطار، شريط القلم */
+body.plain .ink{display:none}
+body.nofr .page{border-image:none!important;border-color:transparent!important;box-shadow:none!important}
+body.nofr .page::before{display:none}
+#tl{max-width:100vw;overflow-x:auto;overscroll-behavior-x:contain}
+#tl>div{flex-wrap:wrap;justify-content:center;max-width:100%}
+@media(max-width:560px){body:not(.side) #tl .ic{min-width:44px;padding:3px 4px;font-size:13px}body:not(.side) #tl .cl{width:33px}}
+body.side.draw #tl{max-height:calc(100vh - 16px);overflow-y:auto}
+#bb .ic{padding:3px 6px}
+</style><script>// المرحلة الأولى (ديسمبر ٢٠٢٦): مصحف بدون ألوان، الضغط على الصفحة ثلاث حالات، الرجوع من الأسئلة لنفس الصفحة، حفظ أقوى للرسم والملاحظات
+(()=>{
+const L={ar:{pl:'بدون ألوان',on:'المصحف الآن بدون ألوان للمراجعة. اضغط «بدون ألوان» مرة أخرى لترجع الألوان',off:'رجعت الألوان',hint:'اضغط على الكلمة لمعناها، واضغط مطوّلًا على الآية لكل خياراتها. والضغط على الصفحة: ملء الشاشة، ثم بدون إطار، ثم ترجع الأزرار'},
+ en:{pl:'Plain',on:'Plain Mushaf for revision, no colours. Tap «Plain» again to bring the colours back',off:'Colours are back',hint:'Tap a word for its meaning, and press and hold a verse for all its options. Tapping the page: full screen, then no frame, then the buttons come back'},
+ ur:{pl:'سادہ',on:'اب مصحف دہرائی کے لیے بغیر رنگوں کے ہے۔ رنگ واپس لانے کے لیے «سادہ» دوبارہ دبائیں',off:'رنگ واپس آ گئے',hint:'لفظ پر ٹیپ کریں تو معنی، آیت کو دبا کر رکھیں تو سب اختیارات۔ صفحے پر ٹیپ: پوری اسکرین، پھر بغیر فریم، پھر بٹن واپس'}}[LG]||{};
+const B=document.body;
+// ١) مصحف بدون ألوان
+let plain=LS.g('plain',0);
+const _bg=bgOf;bgOf=function(k){return plain?'':_bg(k)};
+const pb=document.createElement('button');pb.className='ic';pb.id='b-pl';
+pb.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg><span>'+L.pl+'</span>';
+$('bb').appendChild(pb);
+const setPl=t=>{B.classList.toggle('plain',!!plain);pb.setAttribute('aria-pressed',!!plain);decoAll();if(t)toast(plain?L.on:L.off)};
+pb.onclick=()=>{plain=plain?0:1;LS.s('plain',plain);setPl(1)};setPl(0);
+const eo=$('b-ed').onclick;$('b-ed').onclick=function(){if(plain){plain=0;LS.s('plain',0);setPl(0)}return eo.apply(this,arguments)};
+// ٢) الضغط على الصفحة: ملء الشاشة بالإطار، ثم بدون إطار، ثم ترجع الأزرار
+const st=()=>B.classList.contains('ui')?0:B.classList.contains('nofr')?2:1;
+let fsByUs=false;
+function setV(n){B.classList.toggle('ui',n===0);B.classList.toggle('nofr',n===2);
+ try{const de=document.documentElement;if(n>0&&!document.fullscreenElement&&de.requestFullscreen){de.requestFullscreen({navigationUI:'hide'}).then(()=>{fsByUs=true},()=>{})}
+  if(n===0&&document.fullscreenElement&&fsByUs){fsByUs=false;document.exitFullscreen().catch(()=>{})}}catch(e){}
+ layout()}
+addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#book'))return;if(long||!$('mn').hidden||drawing()||e.target.closest('.wd'))return;
+ e.stopPropagation();setV((st()+1)%3)},true);
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&fsByUs){fsByUs=false;if(st()>0)setV(0)}});
+if(!LS.g('seen-tap',0)){LS.s('seen-tap',1);if(LS.g('seen',0))setTimeout(()=>toast(L.hint),900)}
+// ٣) الرجوع من الأسئلة لنفس الصفحة، وآخر مكان للقراءة في الرئيسية
+addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href*="#rub="]');if(a)try{localStorage.setItem('khadim-from-mushaf',JSON.stringify({f:location.pathname.split('/').pop()||'mushaf.html',p:cur,t:Date.now()}))}catch(x){}},true);
+const _pt=paint;paint=function(){const r=_pt.apply(this,arguments);try{const t=$('ti');LS.s('where-'+LG,{p:cur,s:((t.firstChild&&t.firstChild.textContent)||'').trim()})}catch(e){}return r};
+// ٤) حفظ الرسم والملاحظات: نطلب من المتصفح حفظًا دائمًا، ونحتفظ بنسخة ثانية داخل الجهاز
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persisted().then(p=>p||navigator.storage.persist()).catch(()=>{})}catch(e){}
+const KEYS=['ink','hl','ul','mine','notes'],P='khadim-mushaf-';
+const IDB=()=>new Promise((ok,no)=>{const r=indexedDB.open('khadim-safe',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const dump=()=>{const o={};KEYS.forEach(k=>{const v=localStorage.getItem(P+k);if(v)o[k]=v});return o};
+let mt;const mirror=()=>{clearTimeout(mt);mt=setTimeout(async()=>{try{const db=await IDB();db.transaction('kv','readwrite').objectStore('kv').put({t:Date.now(),d:dump()},'mushaf')}catch(e){}},600)};
+const _si=saveInk;saveInk=function(){const r=_si.apply(this,arguments);mirror();return r};
+const _ls=LS.s;LS.s=function(k,v){_ls.call(LS,k,v);if(KEYS.includes(k))mirror()};
+const full=v=>v&&v!=='{}'&&v!=='[]';
+(async()=>{try{if(!window.indexedDB)return;const has=KEYS.some(k=>full(localStorage.getItem(P+k)));const db=await IDB();
+ const r=await new Promise(ok=>{const q=db.transaction('kv').objectStore('kv').get('mushaf');q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)});
+ if(!has&&r&&r.d&&Object.values(r.d).some(full)&&!sessionStorage.getItem('khadim-restored')){Object.entries(r.d).forEach(([k,v])=>localStorage.setItem(P+k,v));sessionStorage.setItem('khadim-restored','1');location.reload()}
+ else if(has)mirror()}catch(e){}})();
+})();
+</script><!--/ux1--></body></html>
