@@ -1222,6 +1222,7 @@ function rubs(){if(RUBS&&RUBSU===SU)return RUBS;const sn=SU.k==='ai'?3:2,seen=ne
  const km={};['c','d','m','l'].forEach(k=>(VIEW[k]||[]).forEach(h=>h.g.forEach(g=>g.ids.forEach(id=>{if(!km[id])km[id]=k}))));
  const used=new Set();
  Q.forEach(q=>{if(used.has(q.id))return;used.add(q.id);const a=ayaOf(q,sn);let rb=L.find(o=>a>=o.a&&a<=o.b);if(!rb)rb=L.reduce((p,o)=>!p||Math.abs(o.a-a)<Math.abs(p.a-a)?o:p,null);if(!rb)return;
+  const nq=t=>String(t||'').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\s]/g,'');if(q.sec==='m'&&rb.q.some(x=>x.a===a&&x.q.sec==='m'&&nq(x.q.q)===nq(q.q)))return;
   rb.q.push({q,a,k:km[q.id]||SECK[q.sec]||'l'})});
  L.forEach(o=>o.q.sort((x,y)=>x.a-y.a));RUBS=L.filter(o=>o.q.length);RUBSU=SU;return RUBS}
 function readList(){const L=rubs();let html='',jz='',hz='',nr=0;
@@ -1313,7 +1314,7 @@ surHome=function(){HUB=null;ensureP();
  app.innerHTML=`<div class="top"><button class="ib" id="bk" aria-label="${T.back}">→</button><h2>${SU.t}</h2></div>`+frame(`<div class="sh2"><div class="basm">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</div><h2>${SU.t}</h2>
  <div class="ring">${ringSVG(p)}<div class="t"><b>${p>=1?T.done:T.mastery}</b>${AR(m)}${T.of}${AR(tot)}${T.qs}</div></div>${SU.k==='ai'?'<p class="tip">'+T.tipAi+'</p>':''}</div>`)+
  `<div class="b3">`+
- b3card('r','k1',IC.book,T.rT,T.b3r,CNT(L.length,'rub'))+
+ b3card('r','k1',IC.book,T.rT,T.b3r,(()=>{const nr=L.filter(isRead).length;return nr?T.readSum.replace('{n}',AR(nr)).replace('{m}',AR(L.length)):CNT(L.length,'rub')})(),L.length?L.filter(isRead).length/L.length:0)+
  b3card('p','k2',IC.exam,T.pT,T.b3p,`${AR(pm)}${T.of}${AR(pq.length)}${T.qs}`,pq.length?pm/pq.length:0)+
  b3card('L','k3',IC.lat,T.lT,T.b3l,CNT(lq.length,'lat'))+`</div>`;
  bkTo(quranHome);
