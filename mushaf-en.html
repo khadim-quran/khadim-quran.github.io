@@ -118,9 +118,9 @@ const IMG={"green": ["data:image/webp;base64,UklGRqxuAwBXRUJQVlA4WAoAAAAQAAAA2wQ
 let ET='';
 let FR='';
 function layout(){const B=document.body.classList;land=innerHeight<560&&innerWidth>innerHeight*1.2;B.toggle('land',land);const side=innerWidth/innerHeight>1.12;B.toggle('side',side);
- book.style.top=(B.contains('ui')&&!land&&!edit?$('bt').offsetHeight:0)+'px';book.style.bottom=(edit&&!side?$('tl').offsetHeight:!edit&&B.contains('ui')&&!land?$('bb').offsetHeight:0)+(B.contains('pl')?62:0)+'px';
- $('bgl').textContent=land?(big?'Large page':'Two pages'):big?'Full page':'Zoom';
- const w=book.clientWidth,h=book.clientHeight;ver++;wide=land?!big:!!big;two=land?!wide:!wide&&w>=720&&w/h>1.12;document.body.classList.toggle('two',two);document.body.classList.toggle('big',wide);document.body.classList.toggle('land',land);dim={w:two?w/2-(land?4:10):Math.min(w-10,wide?(land?860:Math.max(760,w*.7)):w),h:h-8};
+ book.style.top=(B.contains('ui')&&!land&&!edit?$('bt').offsetHeight:0)+'px';book.style.bottom=(edit&&!side?$('tl').offsetHeight:!edit&&B.contains('ui')&&!land?$('bb').offsetHeight:0)+(B.contains('pl')&&!B.contains('nofr')?62:0)+'px';
+ $('bgl').textContent=land?(big?'Large page':'Two pages'):window.BGL||'';
+ const w=book.clientWidth,h=book.clientHeight;ver++;wide=land&&!big;two=land?!wide:!wide&&w>=720&&w/h>1.12;document.body.classList.toggle('two',two);document.body.classList.toggle('big',wide);document.body.classList.toggle('land',land);dim=B.contains('nofr')?{w:two?w/2:Math.min(w,land?1000:w),h:h}:{w:two?w/2-(land?4:10):Math.min(w-10,wide?(land?860:Math.max(760,w*.7)):w),h:h-8};
  [...book.children].forEach(s=>{s.innerHTML='';s.dataset.d=''});go(cur,false);paint()}
 function bgOf(k){const ts=(W[k]||[]).map(i=>D.marks[i].t).filter(t=>on[t]);if(mine[k])ts.push('e');const H=[ul[k]?`linear-gradient(${ul[k]},${ul[k]}) 0 90%/100% 3px no-repeat`:'',hl[k]?`linear-gradient(${hl[k]}66,${hl[k]}66) 0 50%/100% 78% no-repeat`:''].filter(Boolean).join(',');if(!ts.length)return H;
  const u=[...ORD].filter(t=>ts.includes(t)),n=u.length,g=[],top=u[0];
@@ -131,7 +131,7 @@ async function render(p){const slot=book.children[p-1];if(!slot||slot.dataset.d)
  try{await font(p)}catch(e){slot.dataset.d='';slot.innerHTML='<div class="wt">Could not load page '+AR(p)+'<br><button class="b" onclick="render('+p+')">Try again</button></div>';return}
  if(tk!==ver||!slot.dataset.d)return;
  if(!PW[p]){const c=document.createElement('canvas').getContext('2d');c.font='100px P'+p;PW[p]=Math.max(...D.pages[p].filter(Array.isArray).map(l=>c.measureText(l.map(w=>w[0]+w[4]).join('')).width/100))}
- const few=p<3,n=few?9:15,em=few?13.2:Math.max(PW[p]+.12,15.4),k=dim.w<560?.72:.9,Z=ST[paper],BW=w=>w*Z.s[3]/Z.W*k,TB=Z.s[0]/Z.s[3],ca=Z.o?.062:0,cz=Z.o?.05:0;
+ const few=p<3,n=few?9:15,em=few?13.2:Math.max(PW[p]+.12,15.4),k=dim.w<560?.72:.9,Z=window.frameOf?frameOf():ST[paper],BW=w=>w*Z.s[3]/Z.W*k,TB=Z.s[0]/Z.s[3],ca=Z.o?.062:0,cz=Z.o?.05:0;
  const calc=w=>{const b=BW(w),x=w*.012,f=(w-2*b-2*x)/em;return{b,x,f,v:f*.22}};
  let lo=60,hi=dim.w,M=calc(hi);const need=m=>n*m.f*(wide?1.95:few?2.1:1.6)+2*m.b*TB+2*m.v;
  if(!wide&&need(M)+(ca+cz)*hi>dim.h){for(let i=0;i<22;i++){const c=(lo+hi)/2;need(calc(c))+(ca+cz)*c>dim.h?hi=c:lo=c}M=calc(lo)}else lo=dim.w;
@@ -139,7 +139,7 @@ async function render(p){const slot=book.children[p-1];if(!slot||slot.dataset.d)
  const s=first(p)[0],ri=rubOf(...firstStart(p)),ju=Math.floor(ri/8)+1,rt=p%2,tx=(x,w)=>{MC.font='100px KhadimHafs';return Math.min(Z.o?pageW*.04:bt*.66,w/(MC.measureText(x).width/100))},jt='الجُزۡءُ '+JN[ju],st='سُورَةُ '+D.names[s-1];
  const rs=!few&&bw>27?D.rub.map((x,i)=>[x,i]).filter(x=>x[0][3]===p&&x[1]).map(([x,i])=>{const li=D.pages[p].findIndex(l=>Array.isArray(l)&&l.some(w=>w[1]===x[0]&&w[2]===x[1]&&w[3]===1));return`<div class="rb" style="top:${(li+.5)*lh+hd}px;${rt?'right':'left'}:${-bw*1.02}px;width:${bw*1.02}px;font-size:${Math.max(9.5,bw*.27)}px;transform:translateY(-50%)">${['الحزب','ربع الحزب','نصف الحزب','ثلاثة أرباع الحزب'][i%4]}<br>${A0(Math.floor(i/4)+1)}</div>`}).join(''):'';
  const ty=Z.o?-bt-pageW*ca*.48:-bt*.53;
- slot.innerHTML=`<div class="page" style="width:${pageW}px;height:${pageH}px;margin:${ca*pageW}px 0 ${cz*pageW}px;border-width:${bt}px ${bw}px;padding:${hd}px ${px}px"><div class="ct" style="top:${ty}px;left:${pageW*(Z.o?.82:.733)-bw}px;font-size:${tx(jt,pageW*(Z.o?.3:.195))}px">${jt}</div><div class="ct" style="top:${ty}px;left:${pageW*(Z.o?.18:.26)-bw}px;font-size:${tx(st,pageW*(Z.o?.3:.195))}px">${esc(st)}</div>${two?'':`<div class="bk" title="${rt?'Right-hand page':'Left-hand page'}" role="img" aria-label="${rt?'Right-hand page':'Left-hand page'}" style="height:${Math.max(19,bt*.72)}px;top:${ty}px;left:50%;transform:translate(-50%,-50%);padding:2px 4px"><svg viewBox="0 0 44 26"><path d="M22 5C16 1 8 1 2 3v19c6-2 14-2 20 2z" fill="${rt?'none':'var(--bc)'}" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/><path d="M22 5c6-4 14-4 20-2v19c-6-2-14-2-20 2z" fill="${rt?'var(--bc)':'none'}" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/></svg></div>`}${rs}<div class="lines${few?' few':''}" style="font-family:P${p};font-size:${fs}px;--lh:${lh}px">${D.pages[p].map(l=>typeof l==='number'?`<div class="ln"><div class="sh" aria-label="${SN(l)}">\ufb8c${String.fromCharCode(l<38?0xfb8c+l:0xfbd3+l-38)}</div></div>`:l==='b'?'<div class="ln bs">\ufb51\ufb52\ufb53</div>':'<div class="ln">'+l.map(w=>(w[0]?`<span class="wd" data-k="${w[1]}:${w[2]}:${w[3]}" data-a="${w[1]}:${w[2]}">${w[0]}</span>`:'')+(w[4]?`<span class="an" data-a="${w[1]}:${w[2]}">${w[4]}</span>`:'')).join('')+'</div>').join('')}<svg class="ink" viewBox="0 0 10000 10000" preserveAspectRatio="none" data-p="${p}"></svg></div><div class="ct" style="top:${Z.o?pageH-bt+pageW*cz*.5:pageH-1.5*bt}px;left:${pageW*.5-bw}px;font:700 ${Z.o?pageW*.036:bt*.5}px Sch">${A0(p)}</div></div>`;
+ slot.innerHTML=`<div class="page" style="width:${pageW}px;height:${pageH}px;margin:${ca*pageW}px 0 ${cz*pageW}px;border-width:${bt}px ${bw}px;padding:${hd}px ${px}px"><div class="ct" style="top:${ty}px;left:${pageW*(Z.o?.82:.733)-bw}px;font-size:${tx(jt,pageW*(Z.o?.3:.195))}px">${jt}</div><div class="ct" style="top:${ty}px;left:${pageW*(Z.o?.18:.26)-bw}px;font-size:${tx(st,pageW*(Z.o?.3:.195))}px">${esc(st)}</div>${`<div class="bk" title="${rt?'Right-hand page':'Left-hand page'}" role="img" aria-label="${rt?'Right-hand page':'Left-hand page'}" style="height:${Math.max(19,bt*.72)}px;top:${ty}px;left:50%;transform:translate(-50%,-50%);padding:2px 4px"><svg viewBox="0 0 44 26"><path d="M22 5C16 1 8 1 2 3v19c6-2 14-2 20 2z" fill="${rt?'none':'var(--bc)'}" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/><path d="M22 5c6-4 14-4 20-2v19c-6-2-14-2-20 2z" fill="${rt?'var(--bc)':'none'}" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/></svg></div>`}${rs}<div class="lines${few?' few':''}" style="font-family:P${p};font-size:${fs}px;--lh:${lh}px">${D.pages[p].map(l=>typeof l==='number'?`<div class="ln"><div class="sh" aria-label="${SN(l)}">\ufb8c${String.fromCharCode(l<38?0xfb8c+l:0xfbd3+l-38)}</div></div>`:l==='b'?'<div class="ln bs">\ufb51\ufb52\ufb53</div>':'<div class="ln">'+l.map(w=>(w[0]?`<span class="wd" data-k="${w[1]}:${w[2]}:${w[3]}" data-a="${w[1]}:${w[2]}">${w[0]}</span>`:'')+(w[4]?`<span class="an" data-a="${w[1]}:${w[2]}">${w[4]}</span>`:'')).join('')+'</div>').join('')}<svg class="ink" viewBox="0 0 10000 10000" preserveAspectRatio="none" data-p="${p}"></svg></div><div class="ct" style="top:${Z.o?pageH-bt+pageW*cz*.5:pageH-1.5*bt}px;left:${pageW*.5-bw}px;font:700 ${Z.o?pageW*.036:bt*.5}px Sch">${A0(p)}</div></div>`;
  inkDraw(p);
  deco(slot);if(p===cur&&anc&&wide){const e=slot.querySelector(`[data-k="${anc}"]`);if(e)slot.scrollTop+=e.getBoundingClientRect().top-slot.getBoundingClientRect().top-e.offsetHeight*.1}
 }
@@ -179,7 +179,7 @@ function menu(ay,k,x,y){const[s,a]=ay.split(':').map(Number),n=(kd)=>{let c=pick
  const M=$('mn');M.innerHTML=`<div class="mt">${NM[s-1]} ${AR(a)}</div><div class="mg">${I.map(i=>`<button data-m="${i[0]}"${i[3]||'lmn'.includes(i[0])?'':' disabled'}><svg viewBox="0 0 24 24"><path d="${i[2]}"/></svg><b>${i[1]}</b><small>${i[3]||'&nbsp;'}</small></button>`).join('')}</div>`;
  M.hidden=false;const w=M.offsetWidth,h=M.offsetHeight;M.style.left=Math.max(8,Math.min(innerWidth-w-8,x-w/2))+'px';M.style.top=(y-h-26>8?y-h-26:Math.min(innerHeight-h-8,y+30))+'px';
  book.querySelectorAll('.sel').forEach(e=>e.classList.remove('sel'));book.querySelectorAll(`[data-a="${ay}"]`).forEach(e=>e.classList.add('sel'));
- M.onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;closeMenu();const g=b.dataset.m;if(g==='l')play([[s,a]],1,'');else if(g==='m')tafsir(s,a,k);else if(g==='n')card(s+':'+a+':0',true);else items(g,s,a)}}
+ M.onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;closeMenu();const g=b.dataset.m;if(g==='l')play([[s,a]],1,'');else if(g==='m')tafsir(s,a,k);else if(g==='n')card(k||s+':'+a+':0',true);else items(g,s,a)}}
 function closeMenu(){$('mn').hidden=true;book.querySelectorAll('.sel').forEach(e=>e.classList.remove('sel'))}
 document.addEventListener('pointerdown',e=>{if(!$('mn').hidden&&!e.target.closest('#mn')&&!e.target.closest('#book'))closeMenu()},true);
 function why(m){const q=D.q[m.q];return m.t==='m'?(q.mk||q.o[q.c]):m.t==='t'&&q.ex?`${q.ex.t}: ${q.ex.x}`:q.n||(q.ex?q.ex.x:'')}
@@ -336,39 +336,92 @@ setTimeout(fromHash,300);
 if(!LS.g('seen',0)){LS.s('seen',1);setTimeout(()=>toast('Tap a word for its meaning and the verse’s translation. Press and hold a verse for all its options. Tap its number to show or hide the buttons.'),700)}
 </script><!--ux1--><style>/* المرحلة الأولى: بدون ألوان، ملء الشاشة بدون إطار، شريط القلم */
 body.plain .ink{display:none}
+body.plain .hn::before{display:none}
+/* ملء الشاشة: لا يظهر شيء غير الصفحة، والهامش الآمن لشاشات الآيفون والأندرويد ذات النوتش */
+body:not(.ui):not(.draw) #book{margin:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+body:not(.ui):not(.draw) .nv{display:none}
+body.edge:not(.ui):not(.draw) .nv{display:flex}
+/* بدون إطار: الصفحة نفسها تملأ الشاشة */
+body.nofr,body.nofr #book{background:var(--pg)}
+body.nofr .slot{padding:0}
 body.nofr .page{border-image:none!important;border-color:transparent!important;box-shadow:none!important}
-body.nofr .page::before{display:none}
+body.nofr .page::before,body.nofr .page>.ct,body.nofr .bk,body.nofr .rb{display:none}
+body.nofr #pl{display:none}
+/* شكل الكتاب الصغير أعلى الإطار: يمينه للصفحة السابقة ويساره للتالية */
+.bk{cursor:pointer;z-index:2;overflow:visible}
+.bk::after{content:"";position:absolute;inset:-13px -20px}
+/* زر الألوان: حالته مكتوبة ومرسومة */
+#b-pl .dt{display:flex;gap:3px;height:23px;align-items:center}
+#b-pl .dt i{width:11px;height:11px;border-radius:50%;background:var(--k);border:1.5px solid #f6ead0}
+#b-pl[aria-pressed=false] .dt i{background:none;opacity:.75}
+#b-pl[aria-pressed=true]{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px #f6ead0}
+.sg{display:flex;border:1.5px solid var(--gold);border-radius:24px;overflow:hidden;margin:4px auto 10px;max-width:340px}
+.sg button{flex:1;min-height:46px;font-size:18px}.sg button[aria-pressed=true]{background:var(--wine);color:#f6ead0;font-weight:700}
+.lgoff .ly{opacity:.45}
 #tl{max-width:100vw;overflow-x:auto;overscroll-behavior-x:contain}
 #tl>div{flex-wrap:wrap;justify-content:center;max-width:100%}
 @media(max-width:560px){body:not(.side) #tl .ic{min-width:44px;padding:3px 4px;font-size:13px}body:not(.side) #tl .cl{width:33px}}
 body.side.draw #tl{max-height:calc(100vh - 16px);overflow-y:auto}
 #bb .ic{padding:3px 6px}
-</style><script>// المرحلة الأولى (ديسمبر ٢٠٢٦): مصحف بدون ألوان، الضغط على الصفحة ثلاث حالات، الرجوع من الأسئلة لنفس الصفحة، حفظ أقوى للرسم والملاحظات
+@media(max-width:400px){#bb .ic{font-size:14px;padding:3px 4px}}
+</style><script>// المصحف (ديسمبر ٢٠٢٦): زر ألوان واضح، والضغط العادي للتكبير بثلاث حالات، والضغط المطوّل وحده للتفسير والتفاصيل، والرجوع من الأسئلة لنفس الصفحة، وحفظ أقوى للرسم والملاحظات
 (()=>{
-const L={ar:{pl:'بدون ألوان',on:'المصحف الآن بدون ألوان للمراجعة. اضغط «بدون ألوان» مرة أخرى لترجع الألوان',off:'رجعت الألوان',hint:'اضغط على الكلمة لمعناها، واضغط مطوّلًا على الآية لكل خياراتها. والضغط على الصفحة: ملء الشاشة، ثم بدون إطار، ثم ترجع الأزرار'},
- en:{pl:'Plain',on:'Plain Mushaf for revision, no colours. Tap «Plain» again to bring the colours back',off:'Colours are back',hint:'Tap a word for its meaning, and press and hold a verse for all its options. Tapping the page: full screen, then no frame, then the buttons come back'},
- ur:{pl:'سادہ',on:'اب مصحف دہرائی کے لیے بغیر رنگوں کے ہے۔ رنگ واپس لانے کے لیے «سادہ» دوبارہ دبائیں',off:'رنگ واپس آ گئے',hint:'لفظ پر ٹیپ کریں تو معنی، آیت کو دبا کر رکھیں تو سب اختیارات۔ صفحے پر ٹیپ: پوری اسکرین، پھر بغیر فریم، پھر بٹن واپس'}}[LG]||{};
+const L={ar:{c1:'بالألوان',c0:'بدون ألوان',key:'شرح الألوان',fs:'ملء الشاشة',on:'المصحف الآن بدون ألوان. اضغط الزر نفسه لترجع الألوان',off:'المصحف الآن بالألوان',
+  hint:'اضغط على الصفحة: تملأ الشاشة. ضغطة ثانية: بدون إطار. ضغطة ثالثة: ترجع الأزرار. ولمعنى الكلمة وتفسير الآية: اضغط مطوّلًا على الآية',lo:'الألوان مخفية الآن. اضغط على أي نوع ليظهر.'},
+ en:{c1:'Colours on',c0:'Colours off',key:'Colour key',fs:'Full screen',on:'Colours are off. Tap the same button to bring them back',off:'Colours are on',
+  hint:'Tap the page: full screen. Tap again: no frame. Third tap: the buttons come back. For word meanings and tafsir, press and hold a verse',lo:'Colours are hidden now. Tap any type to show it.'},
+ ur:{c1:'رنگین',c0:'بغیر رنگ',key:'رنگوں کی وضاحت',fs:'پوری اسکرین',on:'مصحف اب بغیر رنگوں کے ہے۔ رنگ واپس لانے کے لیے یہی بٹن دبائیں',off:'مصحف اب رنگین ہے',
+  hint:'صفحے پر ٹیپ کریں: پوری اسکرین۔ دوبارہ ٹیپ: بغیر فریم۔ تیسری ٹیپ: بٹن واپس۔ لفظ کے معنی اور آیت کی تفسیر کے لیے آیت کو دبا کر رکھیں',lo:'رنگ اس وقت چھپے ہوئے ہیں۔ دکھانے کے لیے کسی قسم کو چھوئیں۔'}}[LG];
 const B=document.body;
-// ١) مصحف بدون ألوان
+// ١) بالألوان أو بدون ألوان: الزر يكتب الحالة الحالية نفسها
 let plain=LS.g('plain',0);
 const _bg=bgOf;bgOf=function(k){return plain?'':_bg(k)};
 const pb=document.createElement('button');pb.className='ic';pb.id='b-pl';
-pb.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg><span>'+L.pl+'</span>';
-$('bb').appendChild(pb);
-const setPl=t=>{B.classList.toggle('plain',!!plain);pb.setAttribute('aria-pressed',!!plain);decoAll();if(t)toast(plain?L.on:L.off)};
-pb.onclick=()=>{plain=plain?0:1;LS.s('plain',plain);setPl(1)};setPl(0);
-const eo=$('b-ed').onclick;$('b-ed').onclick=function(){if(plain){plain=0;LS.s('plain',0);setPl(0)}return eo.apply(this,arguments)};
-// ٢) الضغط على الصفحة: ملء الشاشة بالإطار، ثم بدون إطار، ثم ترجع الأزرار
+pb.innerHTML='<span class="dt"><i style="--k:#e0453a"></i><i style="--k:#22a05a"></i><i style="--k:#2f7fdb"></i></span><span id="pbl"></span>';
+$('bb').appendChild(pb);$('b-ly').querySelector('span').textContent=L.key;
+const setPl=(v,t)=>{plain=v?1:0;LS.s('plain',plain);B.classList.toggle('plain',!!plain);pb.setAttribute('aria-pressed',!plain);$('pbl').textContent=plain?L.c0:L.c1;decoAll();if(t)toast(plain?L.on:L.off)};
+pb.onclick=()=>setPl(!plain,1);setPl(plain);
+const eo=$('b-ed').onclick;$('b-ed').onclick=function(){if(plain)setPl(0);return eo.apply(this,arguments)};
+// شرح الألوان: فوقه نفس الاختيار، والضغط على نوع والألوان مخفية يظهرها
+const _ly=layers;layers=function(){_ly();const S=$('sh'),h=S.querySelector('h2');h.textContent=L.key;
+ h.insertAdjacentHTML('afterend',`<div class="sg"><button data-pl="0" aria-pressed="${!plain}">${L.c1}</button><button data-pl="1" aria-pressed="${!!plain}">${L.c0}</button></div>${plain?`<p class="sm" style="text-align:center">${L.lo}</p>`:''}`);
+ S.querySelectorAll('[data-pl]').forEach(b=>b.onclick=()=>{setPl(+b.dataset.pl);layers()});
+ if(plain)S.querySelectorAll('[data-l]').forEach(b=>{b.style.opacity=.45;b.onclick=()=>{on[b.dataset.l]=1;LS.s('on',on);setPl(0);layers()}})};
+$('b-ly').onclick=()=>layers();
+// ٢) الضغط على الصفحة: كاملة بالإطار وحدها، ثم بدون إطار تملأ الشاشة، ثم ترجع الأزرار
 const st=()=>B.classList.contains('ui')?0:B.classList.contains('nofr')?2:1;
-let fsByUs=false;
-function setV(n){B.classList.toggle('ui',n===0);B.classList.toggle('nofr',n===2);
- try{const de=document.documentElement;if(n>0&&!document.fullscreenElement&&de.requestFullscreen){de.requestFullscreen({navigationUI:'hide'}).then(()=>{fsByUs=true},()=>{})}
+window.frameOf=()=>B.classList.contains('nofr')?{s:[9,9,9,9],W:1000,o:0}:ST[paper];
+window.BGL=L.fs;
+let fsByUs=false,fsT=0;
+const IOSAPP=navigator.standalone===true;
+function setV(n,auto){B.classList.toggle('ui',n===0);B.classList.toggle('nofr',n===2);B.classList.remove('edge');
+ try{const de=document.documentElement;if(n>0&&!auto&&!IOSAPP&&!document.fullscreenElement&&de.requestFullscreen){fsT=Date.now();de.requestFullscreen({navigationUI:'hide'}).then(()=>{fsByUs=true},()=>{})}
   if(n===0&&document.fullscreenElement&&fsByUs){fsByUs=false;document.exitFullscreen().catch(()=>{})}}catch(e){}
- layout()}
-addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#book'))return;if(long||!$('mn').hidden||drawing()||e.target.closest('.wd'))return;
- e.stopPropagation();setV((st()+1)%3)},true);
-document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&fsByUs){fsByUs=false;if(st()>0)setV(0)}});
-if(!LS.g('seen-tap',0)){LS.s('seen-tap',1);if(LS.g('seen',0))setTimeout(()=>toast(L.hint),900)}
+ layout();arm()}
+addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#book'))return;
+ if(long||!$('mn').hidden||drawing()||e.target.closest('button'))return;
+ e.stopPropagation();
+ if(e.detail&&Math.hypot(e.clientX-px,e.clientY-py)>12)return;
+ const k=e.target.closest('.bk');if(k){const r=k.getBoundingClientRect();$(e.clientX>r.left+r.width/2?'pv':'nx').click();return}
+ if(edit)return;
+ setV((st()+1)%3)},true);
+const obg=$('b-bg').onclick;$('b-bg').onclick=function(){if(land)return obg.apply(this,arguments);setV(1)};
+if(!land)$('b-bg').setAttribute('aria-pressed','false');
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&fsByUs){fsByUs=false;if(st()>0){setV(0);return}}setTimeout(layout,120)});
+// بعض الأجهزة تغيّر مقاس الشاشة على مراحل بعد ملء الشاشة
+let rz,lh=innerHeight;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(Date.now()-fsT<4000&&Math.abs(innerHeight-lh)>4)layout();lh=innerHeight},140)});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('mn').hidden)closeMenu();else if(!$('sh').classList.contains('on')&&!edit&&st()>0)setV(0)},true);
+// بالماوس فقط: سهم التقليب يظهر عند الاقتراب من حافة الشاشة
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;if(st())B.classList.toggle('edge',e.clientX<80||e.clientX>innerWidth-80);arm()},{passive:true});
+addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')B.classList.remove('edge')},true);
+// الأزرار تختفي وحدها بعد ثوانٍ من القراءة بلا لمس
+const IDLE=7000;let idle;
+function arm(){clearTimeout(idle);if(st()===0)idle=setTimeout(()=>{if(st())return;
+ const a=document.activeElement;if(edit||document.hidden||$('sh').classList.contains('on')||!$('mn').hidden||(a&&a.closest&&a.closest('.bar')&&a.matches(':focus-visible')))return arm();
+ setV(1,true)},IDLE)}
+for(const t of['pointerdown','keydown','wheel','touchmove','scroll'])addEventListener(t,arm,{passive:true,capture:true});
+arm();
+if(!LS.g('seen-tap2',0)){LS.s('seen-tap2',1);setTimeout(()=>{toast(L.hint);clearTimeout(tt);tt=setTimeout(()=>$('to').style.display='none',6500)},900)}
 // ٣) الرجوع من الأسئلة لنفس الصفحة، وآخر مكان للقراءة في الرئيسية
 addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href*="#rub="]');if(a)try{localStorage.setItem('khadim-from-mushaf',JSON.stringify({f:location.pathname.split('/').pop()||'mushaf.html',p:cur,t:Date.now()}))}catch(x){}},true);
 const _pt=paint;paint=function(){const r=_pt.apply(this,arguments);try{const t=$('ti');LS.s('where-'+LG,{p:cur,s:((t.firstChild&&t.firstChild.textContent)||'').trim()})}catch(e){}return r};
