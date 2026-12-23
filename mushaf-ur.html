@@ -681,6 +681,24 @@ html body .acts{flex-wrap:wrap}
 html.fzbig body .tools{grid-template-columns:1fr!important}
 html.fzbig body .act{white-space:normal}
 html.fzbig body .thm{flex-wrap:wrap}
+/* دليل المستخدم */
+.gdo{position:fixed;inset:0;z-index:310;background:#0008;display:flex;align-items:center;justify-content:center;padding:12px}
+.gd{zoom:var(--fz,1);width:min(520px,100%);max-height:calc(90vh / var(--fz,1));overflow-y:auto;overscroll-behavior:contain;background:var(--paper,var(--ui));color:var(--ink);border:1.5px solid var(--gold);border-radius:18px;padding:0 16px 18px;font-family:"SheikhText","Traditional Arabic","Sch","Amiri",serif;line-height:1.7}
+html[lang=en] .gd{font-family:inherit}
+.gdh{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;background:inherit;padding:10px 0 6px;border-bottom:1.5px solid var(--gold)}
+.gdh h2{margin:0;text-align:center;font-size:20px;line-height:1.35;color:var(--wine)}:root[data-theme=dark] .gdh h2,:root[data-theme=green] .gdh h2,:root[data-p=night] .gdh h2{color:var(--gold)}
+.gd button{font-family:inherit;cursor:pointer;color:inherit}
+.gdx{width:44px;height:44px;border:0;background:none;font-size:28px;line-height:1;border-radius:50%}.gdb{min-height:44px;border:1px solid var(--gold);border-radius:22px;background:none;padding:2px 12px;font-size:14.5px}
+.gdt{text-align:center;margin:8px 0;font-size:14.5px;color:var(--mute,var(--mut))}
+.gdl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.gdl button{display:grid;grid-template-columns:30px 1fr;column-gap:9px;align-items:center;text-align:start;min-height:64px;padding:8px 10px;border:1.5px solid var(--line,var(--ln));border-radius:14px;background:none}.gdl button:disabled{opacity:.55;cursor:default}
+.gdl svg{grid-row:1/3;width:28px;height:28px;fill:none;stroke:var(--gold);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.gdl b{font-size:16.5px;line-height:1.3}.gdl small{font-size:13px;line-height:1.35;color:var(--mute,var(--mut))}
+.gd details{border-bottom:1px solid var(--line,var(--ln))}.gd summary{min-height:46px;display:flex;align-items:center;cursor:pointer;font-weight:700;font-size:17px;list-style:none}.gd summary::-webkit-details-marker{display:none}
+.gd summary::after{content:"";margin-inline-start:auto;width:8px;height:8px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg)}.gd details[open] summary::after{transform:rotate(-135deg)}
+.gd ul{margin:0 0 12px;padding-inline-start:20px}.gd li{margin:4px 0;font-size:16.5px}
+.gdc{margin-top:14px}.gdc h3{margin:0 0 4px;font-size:16px;color:var(--mute,var(--mut))}.gdc p{margin:0 0 8px;font-size:15.5px}.gdc b,.gdc a{display:block}.gdc a{color:inherit;width:fit-content;min-height:32px}.gdc .gds{font-size:13.5px;color:var(--mute,var(--mut))}
+.top .pill.gdq{order:4;margin-inline-start:0}.top .pill.gdq svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+@media(max-width:560px){#bt .ic{min-width:40px!important;padding:3px 3px!important;font-size:12.5px!important}#bt{gap:1px!important}#bgl{max-width:52px;line-height:1.15}}
 </style><script>// زر «الضبط واللغة» في الرئيسية وزر «اللغة» في المصحف. الاختيار يُحفظ ويمشي على البرنامج والمصحف معًا
 (()=>{
 const P={"ar":"mushaf.html","en":"mushaf-en.html","ur":"mushaf-ur.html"},me='ur',K='khadim-lang',N={ar:'العربية',en:'English',ur:'اردو'};
@@ -723,6 +741,90 @@ function panel(){const last=document.activeElement,ov=document.createElement('di
 function put(){const th=app.querySelector('.thm');if(th&&!THM)THM=th.outerHTML;
  const tp=app.querySelector('.top');if(tp&&!tp.querySelector('.gear')){const g=document.createElement('button');g.type='button';g.className='pill gear';g.setAttribute('aria-label',T.b);g.title=T.b;g.innerHTML=GEAR;g.onclick=panel;tp.appendChild(g)}
  const h=app.querySelector('.hbar');if(!h||h.querySelector('.setb'))return;const d=document.createElement('div');d.className='setrow';d.innerHTML=`<button type="button" class="setb">${GEAR}<span>${T.b}</span><bdi lang="${me}">${N[me]}</bdi></button>`;d.firstChild.onclick=panel;h.prepend(d)}
+new MutationObserver(put).observe(app,{childList:true});put();
+})();
+</script><script>// دليل المستخدم: زر «؟» في كل قسم يفتح دليل القسم نفسه، وفي الرئيسية كل الأدلة. التواصل في آخره
+(()=>{
+const me='ur',MSH=!!document.getElementById('b-th'),SCI='mos.fathey@gmail.com',SUP='eslam.wasfy2@gmail.com';
+const G={ar:{t:'دليل المستخدم',all:'كل الأدلة',soon:'قريبًا',x:'إغلاق',sci:'للأسئلة العلمية',sciN:'فضيلة الشيخ مصطفى فتحي صقر',sup:'للدعم الفني أو لأي مشكلة في البرنامج',c:'للتواصل',
+ s:{home:['البرنامج','الصفحة الرئيسية والضبط',[
+  ['الضبط واللغة',['زر الترس أعلى الصفحة يجمع لك: اللغة، وحجم الخط، ولون البرنامج، وبطاقة الترحيب.','اللغة التي تختارها تمشي على البرنامج والمصحف معًا، وتبقى كما هي كل مرة.','حجم الخط أربع درجات: صغير، وعادي، وكبير، وكبير جدًا.']],
+  ['التنقل',['المصحف: يفتح آخر صفحة كنت تقرأ فيها.','أكمل من حيث توقفت: يرجعك إلى آخر سؤال وصلت إليه.','في أعلى كل صفحة: «الرجوع» و«الصفحة الرئيسية» والترس وعلامة الدليل «؟».']],
+  ['البحث',['اكتب آية أو كلمة أو اسم قسم، فتذهب إليه مباشرة.']],
+  ['التثبيت على جهازك',['اضغط «ثبّت البرنامج على جهازك»، فيصبح له أيقونة مثل أي برنامج، ويعمل ما فتحته من قبل بلا إنترنت.']],
+  ['ما تحفظه يبقى على جهازك',['تقدمك في الأسئلة محفوظ على الجهاز الذي تستعمله.','«البدء من جديد» يمسح التقدم في الأسئلة، فلا تضغطه إلا وأنت تريد ذلك.']]]],
+ quran:['القرآن الكريم','المادة العلمية والأسئلة',[
+  ['داخل كل سورة',['المادة العلمية: تقرأ فيها كل ربع كأنه كتاب.','اختبر نفسك: أسئلة كل ربع.','اللطائف القرآنية: من كلام الشيخ.']],
+  ['المادة العلمية',['الأزرار أعلى الربع تعرض ما تريده وحده: المتشابه، أو التجويد والوقف، أو معاني الكلمات، أو اللطائف.','اضغط «قرأت الربع» بعد الانتهاء، فيظهر تقدمك في السورة.']],
+  ['اختبر نفسك',['اختيار من متعدد: اختر الإجابة، فيظهر الصواب من المصحف.','بطاقات: فكّر في الإجابة، ثم اقلب البطاقة.','ابدأ بالمهم: ما نبّه عليه الشيخ أولًا.']],
+  ['علامة ★',['ما نبّه عليه الشيخ في مجالس التسميع من أخطاء وتنبيهات وفوائد.']],
+  ['السماع والمصحف',['زر الصوت تحت الآية: الشيخ الحصري (يحتاج إلى الإنترنت).','«في المصحف» بجانب الآية: يفتح صفحتها في المصحف.']],
+  ['تنبيه',['ضوابط الحفظ اجتهاد من أحد الطلاب، والمرجع المصحف والشيخ.','الأسئلة لتنشيط الذاكرة، ولا تُغني عن الورد والتسميع على الشيخ.']]]],
+ mushaf:['المصحف','القراءة والقلم والملاحظات',[
+  ['القراءة',['ضغطة على الصفحة تُظهر الأزرار أو تخفيها، وتختفي وحدها بعد ١٠ ثوانٍ.','اقلب الصفحة بالسحب، أو من شكل الكتاب الصغير أعلى الإطار: يمينه للسابقة ويساره للتالية.','ملء الشاشة: الصفحة بلا إطار. اضغط على الصفحة لترجع.','كبّر بإصبعين، ثم اضغط «الحجم العادي» لترجع.']],
+  ['خيارات الآية',['اضغط مطوّلًا على أي آية: القراءة، والتفسير، والتجويد، والأخطاء، والأسئلة، واللطائف، وملاحظتي.']],
+  ['الاستماع',['من زر «استماع» اختر: الصفحة، أو ربعًا، أو أكثر، أو السورة كاملة، وكم مرة تتكرر.']],
+  ['الألوان',['زر الألوان يعرض المصحف بالألوان أو بدونها.','«شرح الألوان» يبيّن معنى كل لون، وتختار منه ما يظهر.']],
+  ['القلم',['افتحه من الشريط أو من أيقونة القلم الصغيرة في الركن، وتسحبها إلى الجهة التي تريحك.','«تصغير» يجعل اللوحة دائرة صغيرة والقلم يعمل، و«تثبيت» يبقيها مفتوحة.','والقلم يعمل: لمسة قصيرة بإصبعك تُظهر الأزرار لتسمع وأنت تكتب، وراحة اليد لا تُحسب.','ثبّت القلم لحظة على الآية لتفتح خياراتها.']],
+  ['ملاحظاتي',['لكل آية ملاحظة: مكتوبة، أو بصوتك حتى ٣ دقائق، أو بخط القلم.','زر «ملاحظاتي» يُظهر العلامات عند الآيات: الدفتر للمكتوبة، والسماعة للصوتية. اضغط على العلامة لتفتحها.','تجدها كلها في «الفهرس»، ومعها «حفظ نسخة احتياطية» لتنقلها إلى جهاز آخر.']]]],
+ books:['الكتب','ينزل دليلها مع نزول القسم',null],usul:['أصول القراءات العشر','ينزل دليلها مع نزول القسم',null]}},
+en:{t:'User guide',all:'All guides',soon:'Coming soon',x:'Close',sci:'For questions of knowledge',sciN:'Sheikh Mustafa Fathi Saqr',sup:'For technical support or any problem in the app',c:'Contact',
+ s:{home:['The app','Home page and settings',[
+  ['Settings and language',['The gear at the top gathers the language, text size, app colour and welcome card.','The language you choose applies to the app and the Mushaf together, and stays every time.','Text size has four steps: small, normal, large and extra large.']],
+  ['Getting around',['Mushaf opens the last page you were reading.','Continue where you left off takes you back to your last question.','Every page has Back, Home, the gear and this guide «?» at the top.']],
+  ['Search',['Type a verse, a word or a section name to go straight to it.']],
+  ['Installing it',['Tap «Install the app» and it gets its own icon like any app. What you have opened before works without internet.']],
+  ['What is saved stays on your device',['Your progress in the questions is saved on the device you use.','«Start over» clears your progress in the questions, so tap it only if you mean to.']]]],
+ quran:['The Noble Quran','Study notes and questions',[
+  ['Inside every surah',['Study notes: read each quarter like a book.','Test yourself: the questions of each quarter.','Quranic gems: from the Sheikh’s words.']],
+  ['Study notes',['The buttons above the quarter show one type alone: similar verses, tajweed and stopping, word meanings, or gems.','Mark the quarter as read when you finish, and your progress in the surah shows.']],
+  ['Test yourself',['Multiple choice: pick an answer and the right one is shown from the mushaf.','Cards: think of the answer, then flip the card.','Start with the important ones: what the Sheikh pointed out comes first.']],
+  ['The ★ sign',['The slips, corrections and benefits the Sheikh pointed out in the recitation sessions.']],
+  ['Listening and the Mushaf',['The audio button under a verse plays Sheikh al-Husary (needs internet).','The Mushaf link beside a verse opens its page.']],
+  ['Please note',['The memory keys are a student’s own effort; the reference is the mushaf and the Sheikh.','The questions refresh the memory. They do not replace daily review and reciting to a teacher.']]]],
+ mushaf:['The Mushaf','Reading, pen and notes',[
+  ['Reading',['One tap on the page shows or hides the buttons. They hide by themselves after 10 seconds.','Turn the page by swiping, or with the small book at the top of the frame: its right side for the previous page, its left for the next.','Full screen shows the page without the frame. Tap the page to go back.','Pinch to zoom, then tap «Normal size» to return.']],
+  ['Verse options',['Press and hold any verse: recitation, translation and tafsir, tajweed, slips, questions, gems and your note.']],
+  ['Listening',['From «Listen» choose the page, a quarter, more, or the whole surah, and how many times it repeats.']],
+  ['Colours',['The colours button shows the Mushaf with or without colours.','«Colour key» explains each colour, and you choose which ones show.']],
+  ['The pen',['Open it from the bar or from the small pen in the corner, which you can drag to the side you prefer.','«Minimise» turns the panel into a small circle while the pen keeps working. «Pin» keeps it open.','While the pen is on, a short tap with your finger shows the buttons so you can listen as you write. A resting hand is ignored.','Hold the pen still on a verse to open its options.']],
+  ['My notes',['Each verse can have a note: typed, in your voice for up to 3 minutes, or handwritten.','«My notes» shows signs at the verses: a notebook for written, a speaker for voice. Tap a sign to open it.','They are all in the «Index», with a backup you can move to another device.']]]],
+ books:['Books','Its guide will come with the section',null],usul:['Foundations of the Ten Qira’at','Its guide will come with the section',null]}},
+ur:{t:'صارف رہنما',all:'تمام رہنما',soon:'جلد آ رہا ہے',x:'بند کریں',sci:'علمی سوالات کے لیے',sciN:'فضیلۃ الشیخ مصطفیٰ فتحی صقر',sup:'تکنیکی مدد یا ایپ میں کسی بھی مسئلے کے لیے',c:'رابطہ',
+ s:{home:['ایپ','ہوم پیج اور ترتیبات',[
+  ['ترتیبات اور زبان',['اوپر گیئر کے بٹن میں زبان، تحریر کا سائز، ایپ کا رنگ اور خوش آمدید کارڈ ایک جگہ ہیں۔','منتخب زبان ایپ اور مصحف دونوں پر لاگو ہوتی ہے اور ہر بار یہی رہتی ہے۔','تحریر کے چار سائز ہیں: چھوٹا، عام، بڑا اور بہت بڑا۔']],
+  ['ایپ میں آنا جانا',['مصحف وہی صفحہ کھولتا ہے جہاں آپ آخری بار پڑھ رہے تھے۔','«جہاں چھوڑا تھا وہاں سے جاری رکھیں» آپ کو آخری سوال پر لے جاتا ہے۔','ہر صفحے کے اوپر واپس، ہوم، گیئر اور رہنما «؟» کا بٹن ہے۔']],
+  ['تلاش',['آیت، لفظ یا حصے کا نام لکھیں اور سیدھا وہاں پہنچ جائیں۔']],
+  ['انسٹال کرنا',['«ایپ انسٹال کریں» دبائیں تو دوسری ایپس کی طرح اس کا آئیکن بن جائے گا، اور جو پہلے کھول چکے ہیں وہ انٹرنیٹ کے بغیر چلے گا۔']],
+  ['محفوظ چیزیں آپ کے آلے پر',['سوالات میں آپ کی پیش رفت اسی آلے پر محفوظ رہتی ہے۔','«نئے سرے سے شروع کریں» سوالات کی پیش رفت مٹا دیتا ہے، اس لیے ارادے سے ہی دبائیں۔']]]],
+ quran:['قرآنِ کریم','علمی مواد اور سوالات',[
+  ['ہر سورت کے اندر',['علمی مواد: ہر ربع کتاب کی طرح پڑھیں۔','خود کو آزمائیں: ہر ربع کے سوالات۔','قرآنی لطائف: شیخ کے کلام سے۔']],
+  ['علمی مواد',['ربع کے اوپر والے بٹن ایک ہی قسم دکھاتے ہیں: متشابہات، تجوید و وقف، الفاظ کے معانی یا لطائف۔','ربع مکمل کر کے پڑھنے کا نشان لگائیں، سورت میں آپ کی پیش رفت ظاہر ہوگی۔']],
+  ['خود کو آزمائیں',['کئی جوابات میں سے انتخاب: جواب چنیں، مصحف سے درست جواب ظاہر ہوگا۔','کارڈز: جواب سوچیں، پھر کارڈ پلٹیں۔','اہم سے شروع کریں: جن پر شیخ نے توجہ دلائی وہ پہلے۔']],
+  ['★ کا نشان',['تسمیع کی مجالس میں شیخ کی بتائی ہوئی غلطیاں، تصحیحات اور فوائد۔']],
+  ['سننا اور مصحف',['آیت کے نیچے آڈیو کا بٹن شیخ الحصری کی تلاوت چلاتا ہے (انٹرنیٹ درکار ہے)۔','آیت کے ساتھ مصحف کا لنک اس کا صفحہ کھولتا ہے۔']],
+  ['توجہ',['حفظ کے ضابطے ایک طالبِ علم کی کوشش ہیں؛ مرجع مصحف اور شیخ ہیں۔','سوالات یادداشت تازہ کرنے کے لیے ہیں؛ روزانہ کے ورد اور شیخ کو سنانے کا بدل نہیں۔']]]],
+ mushaf:['مصحف','تلاوت، قلم اور نوٹس',[
+  ['پڑھنا',['صفحے پر ایک ٹیپ سے بٹن ظاہر یا غائب ہوتے ہیں، اور ۱۰ سیکنڈ بعد خود غائب ہو جاتے ہیں۔','صفحہ سوائپ سے پلٹیں، یا فریم کے اوپر چھوٹی کتاب سے: دایاں حصہ پچھلا صفحہ، بایاں حصہ اگلا۔','پوری اسکرین میں صفحہ بغیر فریم کے ہوتا ہے۔ واپسی کے لیے صفحے پر ٹیپ کریں۔','دو انگلیوں سے بڑا کریں، پھر «عام سائز» دبائیں۔']],
+  ['آیت کے اختیارات',['کسی بھی آیت کو دبا کر رکھیں: تلاوت، ترجمہ و تفسیر، تجوید، غلطیاں، سوالات، لطائف اور آپ کا نوٹ۔']],
+  ['سننا',['«سنیں» سے صفحہ، ربع، زیادہ یا پوری سورت چنیں، اور یہ کہ کتنی بار دہرائی جائے۔']],
+  ['رنگ',['رنگوں کا بٹن مصحف کو رنگوں کے ساتھ یا بغیر دکھاتا ہے۔','«رنگوں کی وضاحت» ہر رنگ کا مطلب بتاتی ہے، اور آپ چنتے ہیں کہ کیا ظاہر ہو۔']],
+  ['قلم',['اسے پٹی سے یا کونے میں قلم کے چھوٹے نشان سے کھولیں، جسے آپ اپنی پسند کی طرف کھینچ سکتے ہیں۔','«چھوٹا کریں» سے پینل چھوٹا دائرہ بن جاتا ہے اور قلم چلتا رہتا ہے۔ «قائم رکھیں» سے کھلا رہتا ہے۔','قلم کے دوران انگلی کی ہلکی ٹیپ سے بٹن ظاہر ہوتے ہیں تاکہ لکھتے ہوئے سن سکیں۔ ہتھیلی کا لمس شمار نہیں ہوتا۔','قلم کو آیت پر لمحہ بھر روکیں تو اس کے اختیارات کھلیں گے۔']],
+  ['میرے نوٹس',['ہر آیت پر نوٹ: تحریری، اپنی آواز میں ۳ منٹ تک، یا قلم سے لکھا ہوا۔','«میرے نوٹس» آیات پر نشان دکھاتا ہے: کاپی تحریری نوٹ، اسپیکر صوتی نوٹ۔ کھولنے کے لیے نشان دبائیں۔','سب «فہرست» میں ہیں، اور بیک اپ بھی جسے دوسرے آلے پر لے جا سکتے ہیں۔']]]],
+ books:['کتابیں','اس کی رہنما حصے کے ساتھ آئے گی',null],usul:['قراءاتِ عشرہ کے اصول','اس کی رہنما حصے کے ساتھ آئے گی',null]}}}[me];
+const S=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`,IC={home:S('<path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/>'),quran:S('<path d="M12 6.500C10 5 7 4.500 3.500 5v13c3.500-.5 6.500 0 8.500 1.500 2-1.500 5-2 8.500-1.500V5C17 4.500 14 5 12 6.500zM12 6.500v13"/>'),mushaf:S('<rect x="5" y="3" width="14" height="18" rx="1.500"/><path d="M8 3v18M11 8h5M11 12h5"/>'),books:S('<path d="M4 4h4v16H4zM9 4h4v16H9zM14.500 5.200l3.800-1 3 15.600-3.800 1z"/>'),usul:S('<path d="M7 4h11a2 2 0 0 1 2 2v1h-4M16 7v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1h10M7 4a2 2 0 0 0-2 2v11"/>'),q:S('<circle cx="12" cy="12" r="9"/><path d="M9.600 9.300a2.500 2.500 0 1 1 3.400 2.300c-.7.3-1 .8-1 1.500v.6M12 17v.2"/>')};
+const contact=`<div class="gdc"><h3>${G.c}</h3><p>${G.sci}<b>${G.sciN}</b><a href="mailto:${SCI}" dir="ltr">${SCI}</a></p><p class="gds">${G.sup}<a href="mailto:${SUP}" dir="ltr">${SUP}</a></p></div>`;
+let ov=null,last=null;
+function close(){if(!ov)return;ov.remove();ov=null;removeEventListener('keydown',key,true);last&&last.isConnected&&last.focus({preventScroll:true})}
+function key(e){if(e.key==='Escape'){e.stopImmediatePropagation();close()}else if(e.key==='Tab'){const f=[...ov.querySelectorAll('button:not(:disabled),a,summary')],i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}}
+function draw(k){const s=k&&G.s[k];ov.firstChild.innerHTML=`<div class="gdh">${s?`<button type="button" class="gdb" data-gd="">${G.all}</button>`:'<span></span>'}<h2>${s?s[0]:G.t}</h2><button type="button" class="gdx" aria-label="${G.x}">×</button></div>`+(s?`<p class="gdt">${G.t} · ${s[1]}</p>${s[2].map((x,i)=>`<details${i?'':' open'}><summary>${x[0]}</summary><ul>${x[1].map(l=>`<li>${l}</li>`).join('')}</ul></details>`).join('')}`:`<div class="gdl">${Object.keys(G.s).map(i=>`<button type="button" data-gd="${i}"${G.s[i][2]?'':' disabled'}>${IC[i]}<b>${G.s[i][0]}</b><small>${G.s[i][2]?G.s[i][1]:G.soon}</small></button>`).join('')}</div>`)+contact;ov.firstChild.scrollTop=0;ov.querySelector('.gdx').focus({preventScroll:true})}
+function open(k){if(!ov){last=document.activeElement;ov=document.createElement('div');ov.className='gdo';ov.innerHTML=`<div class="gd" role="dialog" aria-modal="true" aria-label="${G.t}"></div>`;ov.onclick=e=>{const b=e.target.closest('[data-gd]');if(e.target===ov||e.target.closest('.gdx'))close();else if(b)draw(b.dataset.gd)};document.body.appendChild(ov);addEventListener('keydown',key,true)}draw(k)}
+window.khGuide=open;
+if(MSH){const b=document.createElement('button');b.className='ic';b.id='b-gd';b.innerHTML=IC.q+`<span>${me==='en'?'Guide':me==='ur'?'رہنما':'الدليل'}</span>`;b.setAttribute('aria-label',G.t);b.onclick=()=>open('mushaf');document.getElementById('b-bg').before(b);return}
+const app=document.getElementById('app');
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#help')){e.preventDefault();e.stopImmediatePropagation();open()}},true);
+function put(){const h=app.querySelector('#help span:last-child');if(h&&h.textContent!==G.t)h.textContent=G.t;
+ const tp=app.querySelector('.top');if(tp&&!tp.querySelector('.gdq')){const b=document.createElement('button');b.type='button';b.className='pill gear gdq';b.title=G.t;b.setAttribute('aria-label',G.t);b.innerHTML=IC.q;b.onclick=()=>open('quran');tp.appendChild(b)}}
 new MutationObserver(put).observe(app,{childList:true});put();
 })();
 </script><!--/setb--></body></html>
