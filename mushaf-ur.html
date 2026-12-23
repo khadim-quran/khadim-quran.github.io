@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="ur" dir="rtl" data-p="green"><head><meta charset="utf-8"><!--seth--><script>/* اللغة المختارة تمشي على البرنامج كله: أي صفحة تُفتح بلغة أخرى تنتقل إلى الصفحة نفسها باللغة المحفوظة */
+<html lang="ur" dir="rtl" data-p="green"><head><meta charset="utf-8"><!--seth--><script>/* اللغة المختارة تمشي على البرنامج كله: أي صفحة تُفتح بلغة أخرى تنتقل إلى الصفحة نفسها باللغة المحفوظة. وحجم الخط يُطبَّق من البداية */
+window.khFz=()=>{let l=1;try{l=+localStorage.getItem('khadim-fz')||1}catch(e){}const w=innerWidth,b=w>=1000?1.3:w>=700?1.15:1;document.documentElement.style.setProperty('--fz',(b*l).toFixed(3));document.documentElement.classList.toggle('fzbig',w<560&&l>1)};khFz();addEventListener('resize',khFz);
 (()=>{try{const K='khadim-lang',P={"ar":"mushaf.html","en":"mushaf-en.html","ur":"mushaf-ur.html"},me='ur',v=localStorage.getItem(K),g='khadim-lang-go';if(!P[v]||v===me){sessionStorage.removeItem(g);return}
 const t=+sessionStorage.getItem(g)||0;if(Date.now()-t<6000)return;sessionStorage.setItem(g,Date.now());
 location.replace(P[v]+location.search+location.hash)}catch(e){}})();</script><!--/seth-->
@@ -136,7 +137,7 @@ async function render(p){const slot=book.children[p-1];if(!slot||slot.dataset.d)
  if(!PW[p]){const c=document.createElement('canvas').getContext('2d');c.font='100px P'+p;PW[p]=Math.max(...D.pages[p].filter(Array.isArray).map(l=>c.measureText(l.map(w=>w[0]+w[4]).join('')).width/100))}
  const few=p<3,n=few?9:15,em=few?13.2:Math.max(PW[p]+.12,15.4),k=dim.w<560?.72:.9,Z=window.frameOf?frameOf():ST[paper],BW=w=>w*Z.s[3]/Z.W*k,TB=Z.s[0]/Z.s[3],ca=Z.o?.062:0,cz=Z.o?.05:0;
  const calc=w=>{const b=BW(w),x=w*.012,f=(w-2*b-2*x)/em;return{b,x,f,v:f*.22}};
- let lo=60,hi=dim.w,M=calc(hi);const need=m=>n*m.f*(wide?1.95:few?2.1:1.6)+2*m.b*TB+2*m.v;
+ let lo=60,hi=dim.w,M=calc(hi);const need=m=>n*m.f*(wide?1.95:few?2.1:1.48)+2*m.b*TB+2*m.v;
  if(!wide&&need(M)+(ca+cz)*hi>dim.h){for(let i=0;i<22;i++){const c=(lo+hi)/2;need(calc(c))+(ca+cz)*c>dim.h?hi=c:lo=c}M=calc(lo)}else lo=dim.w;
  const bw=M.b,bt=bw*TB,px=M.x,hd=M.v,fs=M.f,pageW=lo,lh=wide?fs*1.95:Math.min((dim.h-(ca+cz)*lo-2*bt-2*hd)/n,fs*(few?2.6:2.3)),pageH=n*lh+2*bt+2*hd;
  const s=first(p)[0],ri=rubOf(...firstStart(p)),ju=Math.floor(ri/8)+1,rt=p%2,tx=(x,w)=>{MC.font='100px KhadimHafs';return Math.min(Z.o?pageW*.04:bt*.66,w/(MC.measureText(x).width/100))},jt='الجُزۡءُ '+JN[ju],st='سُورَةُ '+D.names[s-1];
@@ -367,14 +368,33 @@ body.nofr #pl{display:none}
 body.side.draw #tl{max-height:calc(100vh - 16px);overflow-y:auto}
 #bb .ic{padding:3px 6px}
 @media(max-width:400px){#bb .ic{font-size:14px;padding:3px 4px}}
+/* أيقونة القلم في الركن، واللوحة المصغّرة */
+#pn{position:fixed;z-index:7;width:48px;height:48px;display:none;align-items:center;justify-content:center;touch-action:none;padding:0}
+#pn span{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--ui);color:var(--wine);border:1px solid var(--gold);opacity:.5}
+[data-p=night] #pn span{color:var(--gold)}
+#pn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round}
+#pn:hover span,#pn:focus-visible span{opacity:1}
+body:not(.ui):not(.nofr):not(.draw):not(.nopn) #pn,body.draw.mini #pn{display:flex}
+body.draw.mini #pn span{opacity:1;background:var(--wine);color:#f6ead0;border:3px solid var(--k,#f6ead0);width:40px;height:40px}
+body.draw.mini #tl{display:none}
+.tlx .ic[aria-pressed=true]{background:#f6ead0;color:var(--wine)}
+body.side #tl .tlx{border-top:0;padding-top:0}
+/* التكبير */
+#book{transform-origin:0 0}
+body.zm{overflow:hidden}body.zm #book{overflow:hidden;touch-action:none}body.zm .slot{overflow:hidden!important;touch-action:none}
+#zx{position:fixed;z-index:6;inset-inline-start:10px;bottom:calc(12px + env(safe-area-inset-bottom));display:none;align-items:center;gap:6px;min-height:44px;padding:4px 14px;border-radius:22px;background:var(--wine);color:#f6ead0;border:1px solid var(--gold);font-size:15px;opacity:.92}
+#zx svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}
+body.zm #zx{display:flex}body.ui.zm #zx{bottom:calc(84px + env(safe-area-inset-bottom))}body.pl.zm #zx{bottom:140px}body.draw.zm:not(.side):not(.mini) #zx{bottom:auto;top:10px}
+body.draw:not(.two) .nv{background:none;opacity:.55}
+@media(max-width:560px){body:not(.draw) #pn span{width:29px;height:29px}body:not(.draw) #pn svg{width:15px;height:15px}body:not(.draw) #pn{align-items:flex-start;justify-content:flex-end;padding:4px}}
 </style><script>// المصحف (ديسمبر ٢٠٢٦): زر ألوان واضح، والضغط العادي للتكبير بثلاث حالات، والضغط المطوّل وحده للتفسير والتفاصيل، والرجوع من الأسئلة لنفس الصفحة، وحفظ أقوى للرسم والملاحظات
 (()=>{
 const L={ar:{c1:'بالألوان',c0:'بدون ألوان',key:'شرح الألوان',fs:'ملء الشاشة',on:'المصحف الآن بدون ألوان. اضغط الزر نفسه لترجع الألوان',off:'المصحف الآن بالألوان',
-  hint:'اضغط على الصفحة: تملأ الشاشة. ضغطة ثانية: بدون إطار. ضغطة ثالثة: ترجع الأزرار. ولمعنى الكلمة وتفسير الآية: اضغط مطوّلًا على الآية',lo:'الألوان مخفية الآن. اضغط على أي نوع ليظهر.'},
+  hint:'ضغطة على الصفحة تُظهر الأزرار أو تخفيها. ولمعنى الكلمة وتفسير الآية: اضغط مطوّلًا على الآية. وللتكبير: بإصبعين. والقلم في الركن الأعلى',pen:'القلم',mini:'تصغير',pin:'تثبيت',pinned:'ستبقى لوحة القلم مفتوحة',unpin:'تصغر لوحة القلم وحدها بعد ١٠ ثوانٍ',z1:'الحجم العادي',lo:'الألوان مخفية الآن. اضغط على أي نوع ليظهر.'},
  en:{c1:'Colours on',c0:'Colours off',key:'Colour key',fs:'Full screen',on:'Colours are off. Tap the same button to bring them back',off:'Colours are on',
-  hint:'Tap the page: full screen. Tap again: no frame. Third tap: the buttons come back. For word meanings and tafsir, press and hold a verse',lo:'Colours are hidden now. Tap any type to show it.'},
+  hint:'Tap the page to show or hide the buttons. For word meanings and tafsir, press and hold a verse. Pinch to zoom. The pen is in the top corner',pen:'Pen',mini:'Minimise',pin:'Pin',pinned:'The pen panel will stay open',unpin:'The pen panel shrinks by itself after 10 seconds',z1:'Normal size',lo:'Colours are hidden now. Tap any type to show it.'},
  ur:{c1:'رنگین',c0:'بغیر رنگ',key:'رنگوں کی وضاحت',fs:'پوری اسکرین',on:'مصحف اب بغیر رنگوں کے ہے۔ رنگ واپس لانے کے لیے یہی بٹن دبائیں',off:'مصحف اب رنگین ہے',
-  hint:'صفحے پر ٹیپ کریں: پوری اسکرین۔ دوبارہ ٹیپ: بغیر فریم۔ تیسری ٹیپ: بٹن واپس۔ لفظ کے معنی اور آیت کی تفسیر کے لیے آیت کو دبا کر رکھیں',lo:'رنگ اس وقت چھپے ہوئے ہیں۔ دکھانے کے لیے کسی قسم کو چھوئیں۔'}}[LG];
+  hint:'صفحے پر ٹیپ کریں تو بٹن ظاہر یا غائب ہوں گے۔ لفظ کے معنی اور آیت کی تفسیر کے لیے آیت کو دبا کر رکھیں۔ دو انگلیوں سے بڑا کریں۔ قلم اوپر کونے میں ہے',pen:'قلم',mini:'چھوٹا کریں',pin:'قائم رکھیں',pinned:'قلم کا پینل کھلا رہے گا',unpin:'قلم کا پینل ۱۰ سیکنڈ بعد خود چھوٹا ہو جائے گا',z1:'عام سائز',lo:'رنگ اس وقت چھپے ہوئے ہیں۔ دکھانے کے لیے کسی قسم کو چھوئیں۔'}}[LG];
 const B=document.body;
 // ١) بالألوان أو بدون ألوان: الزر يكتب الحالة الحالية نفسها
 let plain=LS.g('plain',0);
@@ -391,7 +411,7 @@ const _ly=layers;layers=function(){_ly();const S=$('sh'),h=S.querySelector('h2')
  S.querySelectorAll('[data-pl]').forEach(b=>b.onclick=()=>{setPl(+b.dataset.pl);layers()});
  if(plain)S.querySelectorAll('[data-l]').forEach(b=>{b.style.opacity=.45;b.onclick=()=>{on[b.dataset.l]=1;LS.s('on',on);setPl(0);layers()}})};
 $('b-ly').onclick=()=>layers();
-// ٢) الضغط على الصفحة: كاملة بالإطار وحدها، ثم بدون إطار تملأ الشاشة، ثم ترجع الأزرار
+// ٢) ضغطة واحدة على الصفحة تُظهر الأزرار أو تخفيها. وبدون إطار من زر «ملء الشاشة» وحده
 const st=()=>B.classList.contains('ui')?0:B.classList.contains('nofr')?2:1;
 window.frameOf=()=>B.classList.contains('nofr')?{s:[9,9,9,9],W:1000,o:0}:ST[paper];
 window.BGL=L.fs;if(!land)$('bgl').textContent=L.fs;
@@ -399,32 +419,83 @@ let fsByUs=false,fsT=0;
 const IOSAPP=navigator.standalone===true;
 function setV(n,auto){B.classList.toggle('ui',n===0);B.classList.toggle('nofr',n===2);B.classList.remove('edge');
  try{const de=document.documentElement;if(n>0&&!auto&&!IOSAPP&&!document.fullscreenElement&&de.requestFullscreen){fsT=Date.now();de.requestFullscreen({navigationUI:'hide'}).then(()=>{fsByUs=true},()=>{})}
-  if(n===0&&document.fullscreenElement&&fsByUs){fsByUs=false;document.exitFullscreen().catch(()=>{})}}catch(e){}
+  }catch(e){}
  layout();arm()}
 addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#book'))return;
  if(long||!$('mn').hidden||drawing()||e.target.closest('button'))return;
  e.stopPropagation();
  if(e.detail&&Math.hypot(e.clientX-px,e.clientY-py)>12)return;
  const k=e.target.closest('.bk');if(k){const r=k.getBoundingClientRect();$(e.clientX>r.left+r.width/2?'pv':'nx').click();return}
- if(edit)return;
- setV((st()+1)%3)},true);
-const obg=$('b-bg').onclick;$('b-bg').onclick=function(){if(land)return obg.apply(this,arguments);setV(1)};
+ if(edit){$('t-x').click();setV(0);return}
+ setV(st()?0:1)},true);
+const obg=$('b-bg').onclick;$('b-bg').onclick=function(){if(land)return obg.apply(this,arguments);setV(2)};
 if(!land)$('b-bg').setAttribute('aria-pressed','false');
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&fsByUs){fsByUs=false;if(st()>0){setV(0);return}}setTimeout(layout,120)});
 // بعض الأجهزة تغيّر مقاس الشاشة على مراحل بعد ملء الشاشة
 let rz,lh=innerHeight;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(Date.now()-fsT<4000&&Math.abs(innerHeight-lh)>4)layout();lh=innerHeight},140)});
-addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('mn').hidden)closeMenu();else if(!$('sh').classList.contains('on')&&!edit&&st()>0)setV(0)},true);
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('mn').hidden)closeMenu();else if(z>1)zReset();else if(!$('sh').classList.contains('on')&&!edit&&st()>0)setV(0)},true);
 // بالماوس فقط: سهم التقليب يظهر عند الاقتراب من حافة الشاشة
 addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;if(st())B.classList.toggle('edge',e.clientX<80||e.clientX>innerWidth-80);arm()},{passive:true});
 addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')B.classList.remove('edge')},true);
 // الأزرار تختفي وحدها بعد ثوانٍ من القراءة بلا لمس
-const IDLE=7000;let idle;
-function arm(){clearTimeout(idle);if(st()===0)idle=setTimeout(()=>{if(st())return;
+const IDLE=10000;let idle;
+function arm(){clearTimeout(idle);if(st()===0&&!LS.g('stay',0))idle=setTimeout(()=>{if(st())return;
  const a=document.activeElement;if(edit||document.hidden||$('sh').classList.contains('on')||!$('mn').hidden||(a&&a.closest&&a.closest('.bar')&&a.matches(':focus-visible')))return arm();
  setV(1,true)},IDLE)}
 for(const t of['pointerdown','keydown','wheel','touchmove','scroll'])addEventListener(t,arm,{passive:true,capture:true});
+window.MU={setV,arm,plain:()=>!!plain,setPl,pen:()=>B.classList.toggle('nopn',!LS.g('pn',1)),stay:()=>arm()};
+// أيقونة القلم في الركن: خافتة وقت القراءة، وهي نفسها لوحة القلم بعد تصغيرها. تُسحب إلى أي جهة
+const PENI='<svg viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg>',pn=document.createElement('button');
+pn.id='pn';pn.setAttribute('aria-label',L.pen);pn.title=L.pen;pn.innerHTML='<span>'+PENI+'</span>';B.appendChild(pn);MU.pen();
+const pnPos=()=>{const q=LS.g('pnpos',{r:1,y:0});pn.style.top=`calc(env(safe-area-inset-top) + ${2+q.y*(innerHeight-52)}px)`;pn.style.left=q.r?'auto':'calc(env(safe-area-inset-left) + 2px)';pn.style.right=q.r?'calc(env(safe-area-inset-right) + 2px)':'auto'};pnPos();addEventListener('resize',pnPos);
+{let d=null;pn.onpointerdown=e=>{d={x:e.clientX,y:e.clientY,m:0};pn.setPointerCapture(e.pointerId)};
+ pn.onpointermove=e=>{if(!d)return;if(!d.m&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<8)return;d.m=1;pn.style.right='auto';pn.style.left=Math.max(0,Math.min(innerWidth-48,e.clientX-24))+'px';pn.style.top=Math.max(0,Math.min(innerHeight-48,e.clientY-24))+'px'};
+ pn.onpointerup=e=>{const g=d;d=null;if(!g||!g.m)return;pn.dataset.m='1';setTimeout(()=>delete pn.dataset.m,60);LS.s('pnpos',{r:e.clientX>innerWidth/2?1:0,y:Math.max(0,Math.min(1,(e.clientY-26)/(innerHeight-52)))});pnPos()};
+ pn.onpointercancel=()=>{d=null;pnPos()};
+ pn.onclick=()=>{if(pn.dataset.m)return;edit?expand():$('b-ed').click()}}
+// لوحة القلم: تصغير، وتثبيت، وتصغر وحدها بعد ١٠ ثوانٍ من تركها
+const tl=$('tl'),tx=document.createElement('div');tx.className='tlx';
+tx.innerHTML=`<button class="ic" id="t-m"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg><span>${L.mini}</span></button><button class="ic" id="t-p"><svg viewBox="0 0 24 24"><path d="M9 3h6l-1 6 4 4H6l4-4zM12 13v8"/></svg><span>${L.pin}</span></button>`;
+$('t-g').after(tx);
+let pin=LS.g('tlpin',0),tm;const pinUI=()=>$('t-p').setAttribute('aria-pressed',!!pin);pinUI();
+const tarm=ms=>{clearTimeout(tm);if(edit&&!pin&&!B.classList.contains('mini'))tm=setTimeout(()=>G?tarm(1000):collapse(),ms||10000)};
+const mark=()=>pn.style.setProperty('--k',tool==='e'||tool==='i'||tool==='n'?'#f6ead0':tool==='x'?'#e0453a':col);
+function collapse(){if(!edit)return;clearTimeout(tm);mark();B.classList.add('mini');if(!B.classList.contains('side'))layout()}
+function expand(){B.classList.remove('mini');if(!B.classList.contains('side'))layout();tarm()}
+$('t-m').onclick=e=>{e.stopPropagation();collapse()};
+$('t-p').onclick=e=>{e.stopPropagation();pin=pin?0:1;LS.s('tlpin',pin);pinUI();toast(pin?L.pinned:L.unpin);tarm()};
+tl.addEventListener('pointerdown',()=>tarm());tl.addEventListener('input',()=>tarm());
+{const b=$('b-ed'),o=b.onclick;b.onclick=function(){B.classList.remove('mini','nofr');const r=o.apply(this,arguments);tarm();return r};
+ const x=$('t-x'),q=x.onclick;x.onclick=function(){clearTimeout(tm);B.classList.remove('mini');const r=q.apply(this,arguments);arm();return r};
+ const P=LS.g('tlpos',null);if(P){tl.style.setProperty('--tx',Math.max(0,Math.min(innerWidth-130,P[0]))+'px');tl.style.setProperty('--ty',Math.max(180,Math.min(innerHeight-180,P[1]))+'px')}
+ $('t-g').addEventListener('pointerup',()=>{const v=k=>parseFloat(tl.style.getPropertyValue(k));if(!isNaN(v('--tx')))LS.s('tlpos',[v('--tx'),v('--ty')])})}
+// ٢ب) التكبير بإصبعين (أو Ctrl مع عجلة الماوس): الصفحة تكبر بإطارها والأزرار ثابتة مكانها
+let z=1,zx=0,zy=0;
+const zb=document.createElement('button');zb.id='zx';zb.innerHTML='<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M8 10.5h5"/></svg><span>'+L.z1+'</span>';B.appendChild(zb);
+const cl=(v,S)=>Math.min(0,Math.max(S*(1-z),v));
+function zAp(){const W=book.offsetWidth,H=book.offsetHeight,oy=zy;zx=cl(zx,W);zy=cl(zy,H);
+ if(z>1&&wide&&oy!==zy){const s=book.children[cur-1];if(s)s.scrollTop-=(oy-zy)/z}
+ book.style.transform=z>1?`translate(${zx}px,${zy}px) scale(${z})`:'';B.classList.toggle('zm',z>1)}
+function zAt(n,x,y){n=Math.max(1,Math.min(5,n));if(n<1.04)n=1;const X=x-book.offsetLeft,Y=y-book.offsetTop,lx=(X-zx)/z,ly=(Y-zy)/z;z=n;zx=X-lx*n;zy=Y-ly*n;zAp()}
+function zReset(){z=1;zx=zy=0;zAp()}zb.onclick=zReset;
+const _lay=layout;layout=function(){const r=_lay.apply(this,arguments);if(z>1)zAp();return r};
+const _go=go;go=function(p){if(p!==cur&&z>1)zReset();return _go.apply(this,arguments)};
+const undoG=()=>{const g=G;G=null;clearTimeout(hold);if(g&&!g.sw&&g.t!=='n'&&hist.length){[ink,hl,mine,ul]=JSON.parse(hist.pop());reInk()}};
+const TP=new Set();let sty=false;
+addEventListener('pointerdown',e=>{sty=e.pointerType==='pen';if(e.pointerType!=='touch'||!e.target.closest('#book'))return;TP.add(e.pointerId);if(TP.size>1){clearTimeout(lp);undoG();e.stopPropagation()}},true);
+for(const t of['pointerup','pointercancel'])addEventListener(t,e=>TP.delete(e.pointerId),true);
+let pz=null,pa=null;const two2=e=>{const a=e.touches[0],b=e.touches[1];return[Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)||1,(a.clientX+b.clientX)/2,(a.clientY+b.clientY)/2]};
+book.addEventListener('touchstart',e=>{if(e.touches.length===2){if(e.cancelable)e.preventDefault();clearTimeout(lp);const[d,x,y]=two2(e);pz={d,x,y,z};pa=null}
+ else if(e.touches.length===1&&z>1&&!sty){if(G&&G.sw)G=null;pa=[e.touches[0].clientX,e.touches[0].clientY]}},{passive:false});
+book.addEventListener('touchmove',e=>{if(pz&&e.touches.length>1){if(e.cancelable)e.preventDefault();const[d,x,y]=two2(e);zx+=x-pz.x;zy+=y-pz.y;pz.x=x;pz.y=y;zAt(pz.z*d/pz.d,x,y)}
+ else if(pa&&z>1&&!G){if(e.cancelable)e.preventDefault();const t=e.touches[0];zx+=t.clientX-pa[0];zy+=t.clientY-pa[1];pa=[t.clientX,t.clientY];zAp()}},{passive:false});
+for(const t of['touchend','touchcancel'])book.addEventListener(t,e=>{if(e.touches.length<2)pz=null;pa=null;if(e.touches.length===1&&z>1)pa=[e.touches[0].clientX,e.touches[0].clientY]});
+for(const t of['gesturestart','gesturechange'])book.addEventListener(t,e=>e.preventDefault());
+book.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();zAt(z*Math.exp(-Math.max(-60,Math.min(60,e.deltaY))*.01),e.clientX,e.clientY)}else if(z>1){e.preventDefault();zx-=e.deltaX;zy-=e.deltaY;zAp()}},{passive:false});
+{let m=null;book.addEventListener('pointerdown',e=>{m=z>1&&e.pointerType!=='touch'&&!drawing()&&!e.button?[e.clientX,e.clientY]:null});
+ book.addEventListener('pointermove',e=>{if(!m||!(e.buttons&1)||e.pointerType==='touch')return;zx+=e.clientX-m[0];zy+=e.clientY-m[1];m=[e.clientX,e.clientY];zAp()});addEventListener('pointerup',()=>m=null)}
 arm();
-if(!LS.g('seen-tap2',0)){LS.s('seen-tap2',1);setTimeout(()=>{toast(L.hint);clearTimeout(tt);tt=setTimeout(()=>$('to').style.display='none',6500)},900)}
+if(!LS.g('seen-tap3',0)){LS.s('seen-tap3',1);setTimeout(()=>{toast(L.hint);clearTimeout(tt);tt=setTimeout(()=>$('to').style.display='none',6500)},900)}
 // ٣) الرجوع من الأسئلة لنفس الصفحة، وآخر مكان للقراءة في الرئيسية
 addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href*="#rub="]');if(a)try{localStorage.setItem('khadim-from-mushaf',JSON.stringify({f:location.pathname.split('/').pop()||'mushaf.html',p:cur,t:Date.now()}))}catch(x){}},true);
 const _pt=paint;paint=function(){const r=_pt.apply(this,arguments);try{const t=$('ti');LS.s('where-'+LG,{p:cur,s:((t.firstChild&&t.firstChild.textContent)||'').trim()})}catch(e){}return r};
@@ -473,35 +544,65 @@ html[dir=ltr] .langs a.lang:last-child{right:auto!important;left:14px!important}
 .lgs button[aria-pressed=true]{background:var(--wine);color:#f6ead0;border-color:var(--wine);font-weight:700}
 @media(max-width:430px){#bt{gap:2px;padding-inline:4px}#bt .ic{min-width:44px;padding:3px 5px;font-size:13.5px}#bt .ti{font-size:17px}#bt .ti small{font-size:12.5px}}
 .setl [lang=en],.lgs [lang=en]{font-family:"Atkinson Hyperlegible Next",system-ui,sans-serif}
+/* حجم الخط: البرنامج كله يكبر، وعلى الكمبيوتر أعرض وأكبر تلقائيًا */
+#app{zoom:var(--fz,1)}
+@media(min-width:1000px){html body .wrap{max-width:800px!important}}
+.setp,.cdbox{zoom:var(--fz,1)}.setp{max-height:calc(88vh / var(--fz,1))}.cdbox{max-height:calc(92vh / var(--fz,1))}
+#sh{zoom:var(--fz,1);max-height:calc(80vh / var(--fz,1))}
+.setf{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.setf button,.setm button{min-height:46px;border-radius:14px;border:1.5px solid var(--line,var(--gold));background:var(--paper,var(--pg));color:var(--ink);font-family:inherit;font-size:15.5px;line-height:1.3;padding:4px;cursor:pointer}
+.setf button[aria-pressed=true]{background:var(--wine);color:#f6ead0;border-color:var(--wine);font-weight:700}
+.setm{display:flex;flex-wrap:wrap;gap:8px}.setm button{flex:1 1 130px;padding:4px 12px}
+#sh .setf button{border-color:var(--gold);background:var(--pg)}#sh .setf button[aria-pressed=true]{background:var(--wine)}
+#sh .setc{margin-top:8px}#sh .sg{margin-bottom:12px}
+.top .pill.gear{order:3;width:44px;padding:0;justify-content:center;flex:none}.top .pill.gear svg{width:21px;height:21px}
+@media(max-width:560px){#b-lg{display:none}}
+html body .acts{flex-wrap:wrap}
+html.fzbig body .tools{grid-template-columns:1fr!important}
+html.fzbig body .act{white-space:normal}
+html.fzbig body .thm{flex-wrap:wrap}
 </style><script>// زر «الضبط واللغة» في الرئيسية وزر «اللغة» في المصحف. الاختيار يُحفظ ويمشي على البرنامج والمصحف معًا
 (()=>{
 const P={"ar":"mushaf.html","en":"mushaf-en.html","ur":"mushaf-ur.html"},me='ur',K='khadim-lang',N={ar:'العربية',en:'English',ur:'اردو'};
-const T={ar:{b:'الضبط واللغة',l:'اللغة',h:'تمشي اللغة على البرنامج والمصحف معًا، وتبقى كما اخترتها كل مرة تفتح فيها البرنامج.',c:'لون البرنامج',w:'إظهار بطاقة الترحيب عند فتح البرنامج',x:'إغلاق'},
- en:{b:'Settings & language',l:'Language',h:'Your language applies to the whole app and the Mushaf, and stays the same every time you open it.',c:'App colours',w:'Show the welcome card when the app opens',x:'Close'},
- ur:{b:'ترتیبات اور زبان',l:'زبان',h:'منتخب زبان پوری ایپ اور مصحف دونوں پر لاگو ہوگی، اور ہر بار کھولنے پر یہی رہے گی۔',c:'ایپ کا رنگ',w:'ایپ کھلنے پر خوش آمدید کارڈ دکھائیں',x:'بند کریں'}}[me];
+const T={ar:{b:'الضبط واللغة',l:'اللغة',h:'تمشي اللغة على البرنامج والمصحف معًا، وتبقى كما اخترتها كل مرة تفتح فيها البرنامج.',c:'لون البرنامج',w:'إظهار بطاقة الترحيب عند فتح البرنامج',x:'إغلاق',s:'الضبط',f:'حجم الخط',fs:['صغير','عادي','كبير','كبير جدًا'],mc:'ألوان المصحف',c1:'بالألوان',c0:'بدون ألوان',key:'شرح الألوان',sh:'شكل المصحف',st:'تختفي الأزرار وحدها بعد ١٠ ثوانٍ',pn:'أيقونة القلم في الركن أثناء القراءة',nf:'ملء الشاشة بدون إطار',ex:'الخروج من ملء شاشة الجهاز',mr:'المزيد'},
+ en:{b:'Settings & language',l:'Language',h:'Your language applies to the whole app and the Mushaf, and stays the same every time you open it.',c:'App colours',w:'Show the welcome card when the app opens',x:'Close',s:'Settings',f:'Text size',fs:['Small','Normal','Large','Extra large'],mc:'Mushaf colours',c1:'Colours on',c0:'Colours off',key:'Colour key',sh:'Mushaf style',st:'Hide the buttons by themselves after 10 seconds',pn:'Pen icon in the corner while reading',nf:'Full screen without the frame',ex:'Exit full screen',mr:'More'},
+ ur:{b:'ترتیبات اور زبان',l:'زبان',h:'منتخب زبان پوری ایپ اور مصحف دونوں پر لاگو ہوگی، اور ہر بار کھولنے پر یہی رہے گی۔',c:'ایپ کا رنگ',w:'ایپ کھلنے پر خوش آمدید کارڈ دکھائیں',x:'بند کریں',s:'ترتیبات',f:'تحریر کا سائز',fs:['چھوٹا','عام','بڑا','بہت بڑا'],mc:'مصحف کے رنگ',c1:'رنگین',c0:'بغیر رنگ',key:'رنگوں کی وضاحت',sh:'مصحف کا انداز',st:'۱۰ سیکنڈ بعد بٹن خود غائب ہو جائیں',pn:'پڑھتے وقت کونے میں قلم کا نشان',nf:'بغیر فریم پوری اسکرین',ex:'پوری اسکرین سے باہر آئیں',mr:'مزید'}}[me];
 const GL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.500 6 3.500 9s-.5 6-3.500 9c-3-3-3.500-6-3.500-9s.5-6 3.500-9z"/></svg>';
 const GEAR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.8 1.17V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-2.9-1.08l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.1 14H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.08-2.9l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.100V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.900 1.080l.06-.06a2 2 0 1 1 2.830 2.830l-.06.06A1.65 1.65 0 0 0 20.900 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.510 1z"/></svg>';
 const keep=v=>{try{localStorage.setItem(K,v);sessionStorage.removeItem('khadim-lang-go')}catch(e){}};
 const btns=()=>Object.keys(N).map(k=>`<button type="button" data-lg="${k}" lang="${k}" dir="auto" aria-pressed="${k===me}">${N[k]}</button>`).join('');
+const FZ=[.88,1,1.12,1.25],fz=()=>{try{return +localStorage.getItem('khadim-fz')||1}catch(e){return 1}};
+const fzH=()=>`<div class="setf" role="group" aria-label="${T.f}">${FZ.map((v,i)=>`<button type="button" data-fz="${v}" aria-pressed="${v===fz()}">${T.fs[i]}</button>`).join('')}</div>`;
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-fz]');if(!b)return;try{localStorage.setItem('khadim-fz',b.dataset.fz)}catch(x){}khFz();b.parentNode.querySelectorAll('[data-fz]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 // أي رابط لغة موجود من قبل يحفظ الاختيار أيضًا
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.lang[lang],a.lk[lang]');if(a&&N[a.lang])keep(a.lang)},true);
 const ms=document.getElementById('b-th');
 if(ms){ // المصحف
- const b=document.createElement('button');b.className='ic';b.id='b-lg';b.innerHTML=GL+'<span>'+T.l+'</span>';ms.after(b);
- b.onclick=()=>{open_(`<h2>${T.l}</h2><div class="lgs">${btns()}</div><p class="sm" style="text-align:center">${T.h}</p>`);
-  $('sh').querySelectorAll('[data-lg]').forEach(x=>x.onclick=()=>{keep(x.dataset.lg);if(x.dataset.lg===me){shut();return}location.href=P[x.dataset.lg]+'#'+firstStart(cur).join(':')})};
+ const lang=()=>`<div class="lgs">${btns()}</div>`,wire=()=>$('sh').querySelectorAll('[data-lg]').forEach(x=>x.onclick=()=>{keep(x.dataset.lg);if(x.dataset.lg===me){shut();return}location.href=P[x.dataset.lg]+'#'+firstStart(cur).join(':')});
+ const mk=(id,ic,t,f)=>{const b=document.createElement('button');b.className='ic';b.id=id;b.innerHTML=ic+'<span>'+t+'</span>';b.onclick=f;return b};
+ const lg=mk('b-lg',GL,T.l,()=>{open_(`<h2>${T.l}</h2>${lang()}<p class="sm" style="text-align:center">${T.h}</p>`);wire()});
+ const sw=(id,t,v)=>`<label class="setc"><input type="checkbox" id="${id}"${v?' checked':''}><span>${t}</span></label>`;
+ const all=()=>{const pl=MU.plain();open_(`<h2>${T.s}</h2><h3>${T.l}</h3>${lang()}<h3>${T.f}</h3>${fzH()}<h3>${T.mc}</h3><div class="sg"><button data-pl="0" aria-pressed="${!pl}">${T.c1}</button><button data-pl="1" aria-pressed="${pl}">${T.c0}</button></div><div class="setm"><button class="b" id="s-k">${T.key}</button><button class="b" id="s-p">${T.sh}</button><button class="b" id="s-n">${T.nf}</button>${document.fullscreenElement?`<button class="b" id="s-x">${T.ex}</button>`:''}</div>${sw('s-st',T.st,!LS.g('stay',0))}${sw('s-pn',T.pn,LS.g('pn',1))}`);wire();
+  $('sh').querySelectorAll('[data-pl]').forEach(b=>b.onclick=()=>{MU.setPl(+b.dataset.pl);all()});
+  $('s-k').onclick=()=>layers();$('s-p').onclick=()=>ms.click();$('s-n').onclick=()=>{shut();MU.setV(2)};if($('s-x'))$('s-x').onclick=()=>{shut();document.exitFullscreen().catch(()=>{})};
+  $('s-st').onchange=e=>{LS.s('stay',e.target.checked?0:1);MU.arm()};$('s-pn').onchange=e=>{LS.s('pn',e.target.checked?1:0);MU.pen()}};
+ ms.after(mk('b-st',GEAR,T.s,all),lg);
  return}
 const app=document.getElementById('app');
-function panel(){const last=document.activeElement,ov=document.createElement('div');ov.className='setov';
- const th=app.querySelector('.thm'),ck=app.querySelector('.cdauto input');
- ov.innerHTML=`<div class="setp" role="dialog" aria-modal="true" aria-label="${T.b}"><button type="button" class="setx" aria-label="${T.x}">×</button><h2>${T.b}</h2><h3>${T.l}</h3><div class="setl">${btns()}</div><p>${T.h}</p>${th?`<h3>${T.c}</h3>${th.outerHTML}`:''}${ck?`<label class="setc"><input type="checkbox"${ck.checked?' checked':''}><span>${T.w}</span></label>`:''}</div>`;
+let THM='';const cs=()=>{try{return JSON.parse(localStorage.getItem('khadim-card-v1')||'{}')}catch(e){return{}}};
+function panel(){const last=document.activeElement,ov=document.createElement('div');ov.className='setov';const pick=i=>app.querySelector(i);
+ const more=['#inst','#shr','#help'].map(q=>[q,pick(q)]).filter(x=>x[1]);
+ ov.innerHTML=`<div class="setp" role="dialog" aria-modal="true" aria-label="${T.b}"><button type="button" class="setx" aria-label="${T.x}">×</button><h2>${T.b}</h2><h3>${T.l}</h3><div class="setl">${btns()}</div><p>${T.h}</p><h3>${T.f}</h3>${fzH()}<h3>${T.c}</h3>${THM}<label class="setc"><input type="checkbox"${cs().off?'':' checked'}><span>${T.w}</span></label>${more.length?`<h3>${T.mr}</h3><div class="setm">${more.map(x=>`<button type="button" data-go="${x[0]}">${x[1].querySelector('span').textContent}</button>`).join('')}</div>`:''}</div>`;
+ ov.querySelectorAll('.thm [data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===document.documentElement.dataset.theme));
  const off=()=>{ov.remove();removeEventListener('keydown',key,true);last&&last.focus&&last.focus({preventScroll:true})};
  const key=e=>{if(e.key==='Escape'){e.stopPropagation();off()}else if(e.key==='Tab'){const f=[...ov.querySelectorAll('button,input')],i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}};
  addEventListener('keydown',key,true);
- ov.addEventListener('click',e=>{const l=e.target.closest('[data-lg]');if(e.target===ov||e.target.closest('.setx'))off();else if(l){keep(l.dataset.lg);if(l.dataset.lg===me)off();else location.href=P[l.dataset.lg]}});
- if(ck)ov.querySelector('.setc input').onchange=e=>{if(ck.checked!==e.target.checked)ck.click()};
+ ov.addEventListener('click',e=>{const l=e.target.closest('[data-lg]'),m=e.target.closest('[data-go]');if(m){const t=pick(m.dataset.go);off();t&&t.click();return}if(e.target===ov||e.target.closest('.setx'))off();else if(l){keep(l.dataset.lg);if(l.dataset.lg===me)off();else location.href=P[l.dataset.lg]}});
+ ov.querySelector('.setc input').onchange=e=>{const ck=pick('.cdauto input');if(ck&&ck.checked!==e.target.checked)ck.click();else if(!ck){const s=cs();s.off=!e.target.checked;try{localStorage.setItem('khadim-card-v1',JSON.stringify(s))}catch(x){}}};
  document.body.appendChild(ov);ov.querySelector('[aria-pressed=true]').focus({preventScroll:true})}
-function put(){const h=app.querySelector('.hbar');if(!h||h.querySelector('.setb'))return;const d=document.createElement('div');d.className='setrow';d.innerHTML=`<button type="button" class="setb">${GEAR}<span>${T.b}</span><bdi lang="${me}">${N[me]}</bdi></button>`;d.firstChild.onclick=panel;h.prepend(d)}
+function put(){const th=app.querySelector('.thm');if(th&&!THM)THM=th.outerHTML;
+ const tp=app.querySelector('.top');if(tp&&!tp.querySelector('.gear')){const g=document.createElement('button');g.type='button';g.className='pill gear';g.setAttribute('aria-label',T.b);g.title=T.b;g.innerHTML=GEAR;g.onclick=panel;tp.appendChild(g)}
+ const h=app.querySelector('.hbar');if(!h||h.querySelector('.setb'))return;const d=document.createElement('div');d.className='setrow';d.innerHTML=`<button type="button" class="setb">${GEAR}<span>${T.b}</span><bdi lang="${me}">${N[me]}</bdi></button>`;d.firstChild.onclick=panel;h.prepend(d)}
 new MutationObserver(put).observe(app,{childList:true});put();
 })();
 </script><!--/setb--></body></html>

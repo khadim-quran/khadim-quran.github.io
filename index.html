@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><!--seth--><script>/* اللغة المختارة تمشي على البرنامج كله: أي صفحة تُفتح بلغة أخرى تنتقل إلى الصفحة نفسها باللغة المحفوظة */
+<meta charset="utf-8"><!--seth--><script>/* اللغة المختارة تمشي على البرنامج كله: أي صفحة تُفتح بلغة أخرى تنتقل إلى الصفحة نفسها باللغة المحفوظة. وحجم الخط يُطبَّق من البداية */
+window.khFz=()=>{let l=1;try{l=+localStorage.getItem('khadim-fz')||1}catch(e){}const w=innerWidth,b=w>=1000?1.3:w>=700?1.15:1;document.documentElement.style.setProperty('--fz',(b*l).toFixed(3));document.documentElement.classList.toggle('fzbig',w<560&&l>1)};khFz();addEventListener('resize',khFz);
 (()=>{try{const K='khadim-lang',P={"ar":"index.html","en":"en.html","ur":"ur.html"},me='ar',v=localStorage.getItem(K),g='khadim-lang-go';if(!P[v]||v===me){sessionStorage.removeItem(g);return}
 const t=+sessionStorage.getItem(g)||0;if(Date.now()-t<6000)return;sessionStorage.setItem(g,Date.now());
 location.replace(P[v]+location.search+location.hash)}catch(e){}})();</script><!--/seth-->
@@ -1608,35 +1609,65 @@ html[dir=ltr] .langs a.lang:last-child{right:auto!important;left:14px!important}
 .lgs button[aria-pressed=true]{background:var(--wine);color:#f6ead0;border-color:var(--wine);font-weight:700}
 @media(max-width:430px){#bt{gap:2px;padding-inline:4px}#bt .ic{min-width:44px;padding:3px 5px;font-size:13.5px}#bt .ti{font-size:17px}#bt .ti small{font-size:12.5px}}
 .setl [lang=en],.lgs [lang=en]{font-family:"Atkinson Hyperlegible Next",system-ui,sans-serif}
+/* حجم الخط: البرنامج كله يكبر، وعلى الكمبيوتر أعرض وأكبر تلقائيًا */
+#app{zoom:var(--fz,1)}
+@media(min-width:1000px){html body .wrap{max-width:800px!important}}
+.setp,.cdbox{zoom:var(--fz,1)}.setp{max-height:calc(88vh / var(--fz,1))}.cdbox{max-height:calc(92vh / var(--fz,1))}
+#sh{zoom:var(--fz,1);max-height:calc(80vh / var(--fz,1))}
+.setf{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.setf button,.setm button{min-height:46px;border-radius:14px;border:1.5px solid var(--line,var(--gold));background:var(--paper,var(--pg));color:var(--ink);font-family:inherit;font-size:15.5px;line-height:1.3;padding:4px;cursor:pointer}
+.setf button[aria-pressed=true]{background:var(--wine);color:#f6ead0;border-color:var(--wine);font-weight:700}
+.setm{display:flex;flex-wrap:wrap;gap:8px}.setm button{flex:1 1 130px;padding:4px 12px}
+#sh .setf button{border-color:var(--gold);background:var(--pg)}#sh .setf button[aria-pressed=true]{background:var(--wine)}
+#sh .setc{margin-top:8px}#sh .sg{margin-bottom:12px}
+.top .pill.gear{order:3;width:44px;padding:0;justify-content:center;flex:none}.top .pill.gear svg{width:21px;height:21px}
+@media(max-width:560px){#b-lg{display:none}}
+html body .acts{flex-wrap:wrap}
+html.fzbig body .tools{grid-template-columns:1fr!important}
+html.fzbig body .act{white-space:normal}
+html.fzbig body .thm{flex-wrap:wrap}
 </style><script>// زر «الضبط واللغة» في الرئيسية وزر «اللغة» في المصحف. الاختيار يُحفظ ويمشي على البرنامج والمصحف معًا
 (()=>{
 const P={"ar":"index.html","en":"en.html","ur":"ur.html"},me='ar',K='khadim-lang',N={ar:'العربية',en:'English',ur:'اردو'};
-const T={ar:{b:'الضبط واللغة',l:'اللغة',h:'تمشي اللغة على البرنامج والمصحف معًا، وتبقى كما اخترتها كل مرة تفتح فيها البرنامج.',c:'لون البرنامج',w:'إظهار بطاقة الترحيب عند فتح البرنامج',x:'إغلاق'},
- en:{b:'Settings & language',l:'Language',h:'Your language applies to the whole app and the Mushaf, and stays the same every time you open it.',c:'App colours',w:'Show the welcome card when the app opens',x:'Close'},
- ur:{b:'ترتیبات اور زبان',l:'زبان',h:'منتخب زبان پوری ایپ اور مصحف دونوں پر لاگو ہوگی، اور ہر بار کھولنے پر یہی رہے گی۔',c:'ایپ کا رنگ',w:'ایپ کھلنے پر خوش آمدید کارڈ دکھائیں',x:'بند کریں'}}[me];
+const T={ar:{b:'الضبط واللغة',l:'اللغة',h:'تمشي اللغة على البرنامج والمصحف معًا، وتبقى كما اخترتها كل مرة تفتح فيها البرنامج.',c:'لون البرنامج',w:'إظهار بطاقة الترحيب عند فتح البرنامج',x:'إغلاق',s:'الضبط',f:'حجم الخط',fs:['صغير','عادي','كبير','كبير جدًا'],mc:'ألوان المصحف',c1:'بالألوان',c0:'بدون ألوان',key:'شرح الألوان',sh:'شكل المصحف',st:'تختفي الأزرار وحدها بعد ١٠ ثوانٍ',pn:'أيقونة القلم في الركن أثناء القراءة',nf:'ملء الشاشة بدون إطار',ex:'الخروج من ملء شاشة الجهاز',mr:'المزيد'},
+ en:{b:'Settings & language',l:'Language',h:'Your language applies to the whole app and the Mushaf, and stays the same every time you open it.',c:'App colours',w:'Show the welcome card when the app opens',x:'Close',s:'Settings',f:'Text size',fs:['Small','Normal','Large','Extra large'],mc:'Mushaf colours',c1:'Colours on',c0:'Colours off',key:'Colour key',sh:'Mushaf style',st:'Hide the buttons by themselves after 10 seconds',pn:'Pen icon in the corner while reading',nf:'Full screen without the frame',ex:'Exit full screen',mr:'More'},
+ ur:{b:'ترتیبات اور زبان',l:'زبان',h:'منتخب زبان پوری ایپ اور مصحف دونوں پر لاگو ہوگی، اور ہر بار کھولنے پر یہی رہے گی۔',c:'ایپ کا رنگ',w:'ایپ کھلنے پر خوش آمدید کارڈ دکھائیں',x:'بند کریں',s:'ترتیبات',f:'تحریر کا سائز',fs:['چھوٹا','عام','بڑا','بہت بڑا'],mc:'مصحف کے رنگ',c1:'رنگین',c0:'بغیر رنگ',key:'رنگوں کی وضاحت',sh:'مصحف کا انداز',st:'۱۰ سیکنڈ بعد بٹن خود غائب ہو جائیں',pn:'پڑھتے وقت کونے میں قلم کا نشان',nf:'بغیر فریم پوری اسکرین',ex:'پوری اسکرین سے باہر آئیں',mr:'مزید'}}[me];
 const GL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.500 6 3.500 9s-.5 6-3.500 9c-3-3-3.500-6-3.500-9s.5-6 3.500-9z"/></svg>';
 const GEAR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.8 1.17V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-2.9-1.08l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.1 14H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.08-2.9l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.100V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.900 1.080l.06-.06a2 2 0 1 1 2.830 2.830l-.06.06A1.65 1.65 0 0 0 20.900 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.510 1z"/></svg>';
 const keep=v=>{try{localStorage.setItem(K,v);sessionStorage.removeItem('khadim-lang-go')}catch(e){}};
 const btns=()=>Object.keys(N).map(k=>`<button type="button" data-lg="${k}" lang="${k}" dir="auto" aria-pressed="${k===me}">${N[k]}</button>`).join('');
+const FZ=[.88,1,1.12,1.25],fz=()=>{try{return +localStorage.getItem('khadim-fz')||1}catch(e){return 1}};
+const fzH=()=>`<div class="setf" role="group" aria-label="${T.f}">${FZ.map((v,i)=>`<button type="button" data-fz="${v}" aria-pressed="${v===fz()}">${T.fs[i]}</button>`).join('')}</div>`;
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-fz]');if(!b)return;try{localStorage.setItem('khadim-fz',b.dataset.fz)}catch(x){}khFz();b.parentNode.querySelectorAll('[data-fz]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 // أي رابط لغة موجود من قبل يحفظ الاختيار أيضًا
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.lang[lang],a.lk[lang]');if(a&&N[a.lang])keep(a.lang)},true);
 const ms=document.getElementById('b-th');
 if(ms){ // المصحف
- const b=document.createElement('button');b.className='ic';b.id='b-lg';b.innerHTML=GL+'<span>'+T.l+'</span>';ms.after(b);
- b.onclick=()=>{open_(`<h2>${T.l}</h2><div class="lgs">${btns()}</div><p class="sm" style="text-align:center">${T.h}</p>`);
-  $('sh').querySelectorAll('[data-lg]').forEach(x=>x.onclick=()=>{keep(x.dataset.lg);if(x.dataset.lg===me){shut();return}location.href=P[x.dataset.lg]+'#'+firstStart(cur).join(':')})};
+ const lang=()=>`<div class="lgs">${btns()}</div>`,wire=()=>$('sh').querySelectorAll('[data-lg]').forEach(x=>x.onclick=()=>{keep(x.dataset.lg);if(x.dataset.lg===me){shut();return}location.href=P[x.dataset.lg]+'#'+firstStart(cur).join(':')});
+ const mk=(id,ic,t,f)=>{const b=document.createElement('button');b.className='ic';b.id=id;b.innerHTML=ic+'<span>'+t+'</span>';b.onclick=f;return b};
+ const lg=mk('b-lg',GL,T.l,()=>{open_(`<h2>${T.l}</h2>${lang()}<p class="sm" style="text-align:center">${T.h}</p>`);wire()});
+ const sw=(id,t,v)=>`<label class="setc"><input type="checkbox" id="${id}"${v?' checked':''}><span>${t}</span></label>`;
+ const all=()=>{const pl=MU.plain();open_(`<h2>${T.s}</h2><h3>${T.l}</h3>${lang()}<h3>${T.f}</h3>${fzH()}<h3>${T.mc}</h3><div class="sg"><button data-pl="0" aria-pressed="${!pl}">${T.c1}</button><button data-pl="1" aria-pressed="${pl}">${T.c0}</button></div><div class="setm"><button class="b" id="s-k">${T.key}</button><button class="b" id="s-p">${T.sh}</button><button class="b" id="s-n">${T.nf}</button>${document.fullscreenElement?`<button class="b" id="s-x">${T.ex}</button>`:''}</div>${sw('s-st',T.st,!LS.g('stay',0))}${sw('s-pn',T.pn,LS.g('pn',1))}`);wire();
+  $('sh').querySelectorAll('[data-pl]').forEach(b=>b.onclick=()=>{MU.setPl(+b.dataset.pl);all()});
+  $('s-k').onclick=()=>layers();$('s-p').onclick=()=>ms.click();$('s-n').onclick=()=>{shut();MU.setV(2)};if($('s-x'))$('s-x').onclick=()=>{shut();document.exitFullscreen().catch(()=>{})};
+  $('s-st').onchange=e=>{LS.s('stay',e.target.checked?0:1);MU.arm()};$('s-pn').onchange=e=>{LS.s('pn',e.target.checked?1:0);MU.pen()}};
+ ms.after(mk('b-st',GEAR,T.s,all),lg);
  return}
 const app=document.getElementById('app');
-function panel(){const last=document.activeElement,ov=document.createElement('div');ov.className='setov';
- const th=app.querySelector('.thm'),ck=app.querySelector('.cdauto input');
- ov.innerHTML=`<div class="setp" role="dialog" aria-modal="true" aria-label="${T.b}"><button type="button" class="setx" aria-label="${T.x}">×</button><h2>${T.b}</h2><h3>${T.l}</h3><div class="setl">${btns()}</div><p>${T.h}</p>${th?`<h3>${T.c}</h3>${th.outerHTML}`:''}${ck?`<label class="setc"><input type="checkbox"${ck.checked?' checked':''}><span>${T.w}</span></label>`:''}</div>`;
+let THM='';const cs=()=>{try{return JSON.parse(localStorage.getItem('khadim-card-v1')||'{}')}catch(e){return{}}};
+function panel(){const last=document.activeElement,ov=document.createElement('div');ov.className='setov';const pick=i=>app.querySelector(i);
+ const more=['#inst','#shr','#help'].map(q=>[q,pick(q)]).filter(x=>x[1]);
+ ov.innerHTML=`<div class="setp" role="dialog" aria-modal="true" aria-label="${T.b}"><button type="button" class="setx" aria-label="${T.x}">×</button><h2>${T.b}</h2><h3>${T.l}</h3><div class="setl">${btns()}</div><p>${T.h}</p><h3>${T.f}</h3>${fzH()}<h3>${T.c}</h3>${THM}<label class="setc"><input type="checkbox"${cs().off?'':' checked'}><span>${T.w}</span></label>${more.length?`<h3>${T.mr}</h3><div class="setm">${more.map(x=>`<button type="button" data-go="${x[0]}">${x[1].querySelector('span').textContent}</button>`).join('')}</div>`:''}</div>`;
+ ov.querySelectorAll('.thm [data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===document.documentElement.dataset.theme));
  const off=()=>{ov.remove();removeEventListener('keydown',key,true);last&&last.focus&&last.focus({preventScroll:true})};
  const key=e=>{if(e.key==='Escape'){e.stopPropagation();off()}else if(e.key==='Tab'){const f=[...ov.querySelectorAll('button,input')],i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}};
  addEventListener('keydown',key,true);
- ov.addEventListener('click',e=>{const l=e.target.closest('[data-lg]');if(e.target===ov||e.target.closest('.setx'))off();else if(l){keep(l.dataset.lg);if(l.dataset.lg===me)off();else location.href=P[l.dataset.lg]}});
- if(ck)ov.querySelector('.setc input').onchange=e=>{if(ck.checked!==e.target.checked)ck.click()};
+ ov.addEventListener('click',e=>{const l=e.target.closest('[data-lg]'),m=e.target.closest('[data-go]');if(m){const t=pick(m.dataset.go);off();t&&t.click();return}if(e.target===ov||e.target.closest('.setx'))off();else if(l){keep(l.dataset.lg);if(l.dataset.lg===me)off();else location.href=P[l.dataset.lg]}});
+ ov.querySelector('.setc input').onchange=e=>{const ck=pick('.cdauto input');if(ck&&ck.checked!==e.target.checked)ck.click();else if(!ck){const s=cs();s.off=!e.target.checked;try{localStorage.setItem('khadim-card-v1',JSON.stringify(s))}catch(x){}}};
  document.body.appendChild(ov);ov.querySelector('[aria-pressed=true]').focus({preventScroll:true})}
-function put(){const h=app.querySelector('.hbar');if(!h||h.querySelector('.setb'))return;const d=document.createElement('div');d.className='setrow';d.innerHTML=`<button type="button" class="setb">${GEAR}<span>${T.b}</span><bdi lang="${me}">${N[me]}</bdi></button>`;d.firstChild.onclick=panel;h.prepend(d)}
+function put(){const th=app.querySelector('.thm');if(th&&!THM)THM=th.outerHTML;
+ const tp=app.querySelector('.top');if(tp&&!tp.querySelector('.gear')){const g=document.createElement('button');g.type='button';g.className='pill gear';g.setAttribute('aria-label',T.b);g.title=T.b;g.innerHTML=GEAR;g.onclick=panel;tp.appendChild(g)}
+ const h=app.querySelector('.hbar');if(!h||h.querySelector('.setb'))return;const d=document.createElement('div');d.className='setrow';d.innerHTML=`<button type="button" class="setb">${GEAR}<span>${T.b}</span><bdi lang="${me}">${N[me]}</bdi></button>`;d.firstChild.onclick=panel;h.prepend(d)}
 new MutationObserver(put).observe(app,{childList:true});put();
 })();
 </script><!--/setb--></body>
