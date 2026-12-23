@@ -1,7 +1,10 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><!--seth--><script>/* اللغة المختارة تمشي على البرنامج كله: أي صفحة تُفتح بلغة أخرى تنتقل إلى الصفحة نفسها باللغة المحفوظة */
+(()=>{try{const K='khadim-lang',P={"ar":"index.html","en":"en.html","ur":"ur.html"},me='en',v=localStorage.getItem(K),g='khadim-lang-go';if(!P[v]||v===me){sessionStorage.removeItem(g);return}
+const t=+sessionStorage.getItem(g)||0;if(Date.now()-t<6000)return;sessionStorage.setItem(g,Date.now());
+location.replace(P[v]+location.search+location.hash)}catch(e){}})();</script><!--/seth-->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Khadim al-Quran — the Noble Quran, books and the ten qira'at</title>
 <meta name="description" content="In the service of the Book of Allah and its sciences, from the sessions with Sheikh Mustafa Fathi Saqr · please remember us in your prayers">
@@ -1626,5 +1629,67 @@ home();
  useSur(su);const L=rubs(),i=L.findIndex(o=>+m[2]>=o.a&&+m[2]<=o.b);if(i<0){toast('Questions on this rub‘ are coming soon');surHome()}else readRub(i)};openRub();addEventListener('hashchange',openRub)}
 }
 </script>
-</body>
+<!--setb--><style>/* زر الضبط واللغة */
+.setrow{flex:1 1 100%;display:flex;justify-content:center}
+.setb{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:4px 18px;border-radius:22px;border:1.5px solid var(--gold);background:var(--paper);color:var(--wine);font:700 16px/1.3 "SheikhText","Amiri",serif;cursor:pointer}
+:root[data-theme=dark] .setb,:root[data-theme=green] .setb{color:var(--gold)}
+html[lang=en] .setb,html[lang=en] .setp{font-family:inherit}
+.setb svg{width:20px;height:20px;flex:none}
+.setb bdi{font-weight:400;opacity:.85}
+.setb:focus-visible,.setp button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.setov{position:fixed;inset:0;z-index:300;background:#0008;display:flex;align-items:center;justify-content:center;padding:14px}
+.setp{position:relative;width:min(440px,100%);max-height:88vh;overflow-y:auto;background:var(--paper);color:var(--ink);border:1.5px solid var(--gold);border-radius:18px;padding:16px 16px 20px;font-family:"SheikhText","Amiri",serif}
+.setp h2{margin:4px 44px 6px;text-align:center;font-size:21px;color:var(--wine)}
+:root[data-theme=dark] .setp h2,:root[data-theme=green] .setp h2{color:var(--gold)}
+.setp h3{margin:16px 0 8px;font-size:17px;color:var(--mute)}
+.setx{position:absolute;top:10px;inset-inline-end:10px;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--ink);font-size:28px;line-height:1;cursor:pointer}
+.setl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.setl button{min-height:54px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:700 18px/1.4 inherit;font-family:inherit;font-size:18px;cursor:pointer}
+.setl button[aria-pressed=true]{background:var(--wine);border-color:var(--wine);color:#f6ead0}
+.setp p{margin:8px 0 0;font-size:14.5px;line-height:1.6;color:var(--mute)}
+html body .setp .thm button{min-height:46px;font-size:14.5px}
+html body .setp .thm{flex-wrap:wrap}
+.setc{display:flex;align-items:center;gap:10px;min-height:46px;margin-top:14px;font-size:16px;cursor:pointer}
+.setc input{width:22px;height:22px;accent-color:var(--wine);flex:none}
+/* في الإنجليزية كان زر «العربية» مختفيًا تحت زر «اردو» */
+html[dir=ltr] .langs a.lang:first-child{left:auto!important;right:14px!important}
+html[dir=ltr] .langs a.lang:last-child{right:auto!important;left:14px!important}
+/* المصحف */
+.lgs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.lgs button{min-height:56px;border:1.5px solid var(--gold);border-radius:14px;background:var(--pg);font-size:19px}
+.lgs button[aria-pressed=true]{background:var(--wine);color:#f6ead0;border-color:var(--wine);font-weight:700}
+@media(max-width:430px){#bt{gap:2px;padding-inline:4px}#bt .ic{min-width:44px;padding:3px 5px;font-size:13.5px}#bt .ti{font-size:17px}#bt .ti small{font-size:12.5px}}
+.setl [lang=en],.lgs [lang=en]{font-family:"Atkinson Hyperlegible Next",system-ui,sans-serif}
+</style><script>// زر «الضبط واللغة» في الرئيسية وزر «اللغة» في المصحف. الاختيار يُحفظ ويمشي على البرنامج والمصحف معًا
+(()=>{
+const P={"ar":"index.html","en":"en.html","ur":"ur.html"},me='en',K='khadim-lang',N={ar:'العربية',en:'English',ur:'اردو'};
+const T={ar:{b:'الضبط واللغة',l:'اللغة',h:'تمشي اللغة على البرنامج والمصحف معًا، وتبقى كما اخترتها كل مرة تفتح فيها البرنامج.',c:'لون البرنامج',w:'إظهار بطاقة الترحيب عند فتح البرنامج',x:'إغلاق'},
+ en:{b:'Settings & language',l:'Language',h:'Your language applies to the whole app and the Mushaf, and stays the same every time you open it.',c:'App colours',w:'Show the welcome card when the app opens',x:'Close'},
+ ur:{b:'ترتیبات اور زبان',l:'زبان',h:'منتخب زبان پوری ایپ اور مصحف دونوں پر لاگو ہوگی، اور ہر بار کھولنے پر یہی رہے گی۔',c:'ایپ کا رنگ',w:'ایپ کھلنے پر خوش آمدید کارڈ دکھائیں',x:'بند کریں'}}[me];
+const GL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.500 6 3.500 9s-.5 6-3.500 9c-3-3-3.500-6-3.500-9s.5-6 3.500-9z"/></svg>';
+const GEAR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.8 1.17V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-2.9-1.08l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.1 14H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.08-2.9l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.100V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.900 1.080l.06-.06a2 2 0 1 1 2.830 2.830l-.06.06A1.65 1.65 0 0 0 20.900 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.510 1z"/></svg>';
+const keep=v=>{try{localStorage.setItem(K,v);sessionStorage.removeItem('khadim-lang-go')}catch(e){}};
+const btns=()=>Object.keys(N).map(k=>`<button type="button" data-lg="${k}" lang="${k}" dir="auto" aria-pressed="${k===me}">${N[k]}</button>`).join('');
+// أي رابط لغة موجود من قبل يحفظ الاختيار أيضًا
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.lang[lang],a.lk[lang]');if(a&&N[a.lang])keep(a.lang)},true);
+const ms=document.getElementById('b-th');
+if(ms){ // المصحف
+ const b=document.createElement('button');b.className='ic';b.id='b-lg';b.innerHTML=GL+'<span>'+T.l+'</span>';ms.after(b);
+ b.onclick=()=>{open_(`<h2>${T.l}</h2><div class="lgs">${btns()}</div><p class="sm" style="text-align:center">${T.h}</p>`);
+  $('sh').querySelectorAll('[data-lg]').forEach(x=>x.onclick=()=>{keep(x.dataset.lg);if(x.dataset.lg===me){shut();return}location.href=P[x.dataset.lg]+'#'+firstStart(cur).join(':')})};
+ return}
+const app=document.getElementById('app');
+function panel(){const last=document.activeElement,ov=document.createElement('div');ov.className='setov';
+ const th=app.querySelector('.thm'),ck=app.querySelector('.cdauto input');
+ ov.innerHTML=`<div class="setp" role="dialog" aria-modal="true" aria-label="${T.b}"><button type="button" class="setx" aria-label="${T.x}">×</button><h2>${T.b}</h2><h3>${T.l}</h3><div class="setl">${btns()}</div><p>${T.h}</p>${th?`<h3>${T.c}</h3>${th.outerHTML}`:''}${ck?`<label class="setc"><input type="checkbox"${ck.checked?' checked':''}><span>${T.w}</span></label>`:''}</div>`;
+ const off=()=>{ov.remove();removeEventListener('keydown',key,true);last&&last.focus&&last.focus({preventScroll:true})};
+ const key=e=>{if(e.key==='Escape'){e.stopPropagation();off()}else if(e.key==='Tab'){const f=[...ov.querySelectorAll('button,input')],i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}};
+ addEventListener('keydown',key,true);
+ ov.addEventListener('click',e=>{const l=e.target.closest('[data-lg]');if(e.target===ov||e.target.closest('.setx'))off();else if(l){keep(l.dataset.lg);if(l.dataset.lg===me)off();else location.href=P[l.dataset.lg]}});
+ if(ck)ov.querySelector('.setc input').onchange=e=>{if(ck.checked!==e.target.checked)ck.click()};
+ document.body.appendChild(ov);ov.querySelector('[aria-pressed=true]').focus({preventScroll:true})}
+function put(){const h=app.querySelector('.hbar');if(!h||h.querySelector('.setb'))return;const d=document.createElement('div');d.className='setrow';d.innerHTML=`<button type="button" class="setb">${GEAR}<span>${T.b}</span><bdi lang="${me}">${N[me]}</bdi></button>`;d.firstChild.onclick=panel;h.prepend(d)}
+new MutationObserver(put).observe(app,{childList:true});put();
+})();
+</script><!--/setb--></body>
 </html>
