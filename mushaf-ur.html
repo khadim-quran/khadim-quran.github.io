@@ -387,14 +387,16 @@ body.zm{overflow:hidden}body.zm #book{overflow:hidden;touch-action:none}body.zm 
 body.zm #zx{display:flex}body.ui.zm #zx{bottom:calc(84px + env(safe-area-inset-bottom))}body.pl.zm #zx{bottom:140px}body.draw.zm:not(.side):not(.mini) #zx{bottom:auto;top:10px}
 body.draw:not(.two) .nv{background:none;opacity:.55}
 @media(max-width:560px){body:not(.draw) #pn span{width:29px;height:29px}body:not(.draw) #pn svg{width:15px;height:15px}body:not(.draw) #pn{align-items:flex-start;justify-content:flex-end;padding:4px}}
+body.draw.dui .bb{display:flex;transform:none;visibility:visible;z-index:6}
+body.draw.dui.side #tl{z-index:7}
 </style><script>// المصحف (ديسمبر ٢٠٢٦): زر ألوان واضح، والضغط العادي للتكبير بثلاث حالات، والضغط المطوّل وحده للتفسير والتفاصيل، والرجوع من الأسئلة لنفس الصفحة، وحفظ أقوى للرسم والملاحظات
 (()=>{
 const L={ar:{c1:'بالألوان',c0:'بدون ألوان',key:'شرح الألوان',fs:'ملء الشاشة',on:'المصحف الآن بدون ألوان. اضغط الزر نفسه لترجع الألوان',off:'المصحف الآن بالألوان',
-  hint:'ضغطة على الصفحة تُظهر الأزرار أو تخفيها. ولمعنى الكلمة وتفسير الآية: اضغط مطوّلًا على الآية. وللتكبير: بإصبعين. والقلم في الركن الأعلى',pen:'القلم',mini:'تصغير',pin:'تثبيت',pinned:'ستبقى لوحة القلم مفتوحة',unpin:'تصغر لوحة القلم وحدها بعد ١٠ ثوانٍ',z1:'الحجم العادي',lo:'الألوان مخفية الآن. اضغط على أي نوع ليظهر.'},
+  hint:'ضغطة على الصفحة تُظهر الأزرار أو تخفيها. ولمعنى الكلمة وتفسير الآية: اضغط مطوّلًا على الآية. وللتكبير: بإصبعين. والقلم في الركن الأعلى',pen:'القلم',menu:'الأزرار',mini:'تصغير',pin:'تثبيت',pinned:'ستبقى لوحة القلم مفتوحة',unpin:'تصغر لوحة القلم وحدها بعد ١٠ ثوانٍ',z1:'الحجم العادي',lo:'الألوان مخفية الآن. اضغط على أي نوع ليظهر.'},
  en:{c1:'Colours on',c0:'Colours off',key:'Colour key',fs:'Full screen',on:'Colours are off. Tap the same button to bring them back',off:'Colours are on',
-  hint:'Tap the page to show or hide the buttons. For word meanings and tafsir, press and hold a verse. Pinch to zoom. The pen is in the top corner',pen:'Pen',mini:'Minimise',pin:'Pin',pinned:'The pen panel will stay open',unpin:'The pen panel shrinks by itself after 10 seconds',z1:'Normal size',lo:'Colours are hidden now. Tap any type to show it.'},
+  hint:'Tap the page to show or hide the buttons. For word meanings and tafsir, press and hold a verse. Pinch to zoom. The pen is in the top corner',pen:'Pen',menu:'Buttons',mini:'Minimise',pin:'Pin',pinned:'The pen panel will stay open',unpin:'The pen panel shrinks by itself after 10 seconds',z1:'Normal size',lo:'Colours are hidden now. Tap any type to show it.'},
  ur:{c1:'رنگین',c0:'بغیر رنگ',key:'رنگوں کی وضاحت',fs:'پوری اسکرین',on:'مصحف اب بغیر رنگوں کے ہے۔ رنگ واپس لانے کے لیے یہی بٹن دبائیں',off:'مصحف اب رنگین ہے',
-  hint:'صفحے پر ٹیپ کریں تو بٹن ظاہر یا غائب ہوں گے۔ لفظ کے معنی اور آیت کی تفسیر کے لیے آیت کو دبا کر رکھیں۔ دو انگلیوں سے بڑا کریں۔ قلم اوپر کونے میں ہے',pen:'قلم',mini:'چھوٹا کریں',pin:'قائم رکھیں',pinned:'قلم کا پینل کھلا رہے گا',unpin:'قلم کا پینل ۱۰ سیکنڈ بعد خود چھوٹا ہو جائے گا',z1:'عام سائز',lo:'رنگ اس وقت چھپے ہوئے ہیں۔ دکھانے کے لیے کسی قسم کو چھوئیں۔'}}[LG];
+  hint:'صفحے پر ٹیپ کریں تو بٹن ظاہر یا غائب ہوں گے۔ لفظ کے معنی اور آیت کی تفسیر کے لیے آیت کو دبا کر رکھیں۔ دو انگلیوں سے بڑا کریں۔ قلم اوپر کونے میں ہے',pen:'قلم',menu:'بٹن',mini:'چھوٹا کریں',pin:'قائم رکھیں',pinned:'قلم کا پینل کھلا رہے گا',unpin:'قلم کا پینل ۱۰ سیکنڈ بعد خود چھوٹا ہو جائے گا',z1:'عام سائز',lo:'رنگ اس وقت چھپے ہوئے ہیں۔ دکھانے کے لیے کسی قسم کو چھوئیں۔'}}[LG];
 const B=document.body;
 // ١) بالألوان أو بدون ألوان: الزر يكتب الحالة الحالية نفسها
 let plain=LS.g('plain',0);
@@ -424,6 +426,7 @@ function setV(n,auto){B.classList.toggle('ui',n===0);B.classList.toggle('nofr',n
 addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#book'))return;
  if(long||!$('mn').hidden||drawing()||e.target.closest('button'))return;
  e.stopPropagation();
+ if(e.pointerType==='touch'&&near())return;
  if(e.detail&&Math.hypot(e.clientX-px,e.clientY-py)>12)return;
  const k=e.target.closest('.bk');if(k){const r=k.getBoundingClientRect();$(e.clientX>r.left+r.width/2?'pv':'nx').click();return}
  if(edit){$('t-x').click();setV(0);return}
@@ -455,7 +458,7 @@ const pnPos=()=>{const q=LS.g('pnpos',{r:1,y:0});pn.style.top=`calc(env(safe-are
  pn.onclick=()=>{if(pn.dataset.m)return;edit?expand():$('b-ed').click()}}
 // لوحة القلم: تصغير، وتثبيت، وتصغر وحدها بعد ١٠ ثوانٍ من تركها
 const tl=$('tl'),tx=document.createElement('div');tx.className='tlx';
-tx.innerHTML=`<button class="ic" id="t-m"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg><span>${L.mini}</span></button><button class="ic" id="t-p"><svg viewBox="0 0 24 24"><path d="M9 3h6l-1 6 4 4H6l4-4zM12 13v8"/></svg><span>${L.pin}</span></button>`;
+tx.innerHTML=`<button class="ic" id="t-m"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg><span>${L.mini}</span></button><button class="ic" id="t-b"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 15h18M7 17.5h2M11 17.5h2M15 17.5h2"/></svg><span>${L.menu}</span></button><button class="ic" id="t-p"><svg viewBox="0 0 24 24"><path d="M9 3h6l-1 6 4 4H6l4-4zM12 13v8"/></svg><span>${L.pin}</span></button>`;
 $('t-g').after(tx);
 let pin=LS.g('tlpin',0),tm;const pinUI=()=>$('t-p').setAttribute('aria-pressed',!!pin);pinUI();
 const tarm=ms=>{clearTimeout(tm);if(edit&&!pin&&!B.classList.contains('mini'))tm=setTimeout(()=>G?tarm(1000):collapse(),ms||10000)};
@@ -464,9 +467,14 @@ function collapse(){if(!edit)return;clearTimeout(tm);mark();B.classList.add('min
 function expand(){B.classList.remove('mini');if(!B.classList.contains('side'))layout();tarm()}
 $('t-m').onclick=e=>{e.stopPropagation();collapse()};
 $('t-p').onclick=e=>{e.stopPropagation();pin=pin?0:1;LS.s('tlpin',pin);pinUI();toast(pin?L.pinned:L.unpin);tarm()};
+// الشريط السفلي والقلم شغال: يظهر فوق الصفحة من غير ما تتحرك، ويختفي وحده، والقلم يفضل يكتب
+let dt;const dui=v=>{clearTimeout(dt);if(v&&!B.classList.contains('side')&&!B.classList.contains('mini'))collapse();B.classList.toggle('dui',!!v);if(v)dt=setTimeout(()=>$('sh').classList.contains('on')?dui(1):dui(0),10000)};
+$('t-b').onclick=e=>{e.stopPropagation();dui(!B.classList.contains('dui'))};
+$('bb').addEventListener('pointerdown',()=>{if(B.classList.contains('dui'))dui(1)});
+{const q=pb.onclick;pb.onclick=function(){if(edit&&!plain){$('t-x').click();setV(0)}return q.apply(this,arguments)}}
 tl.addEventListener('pointerdown',()=>tarm());tl.addEventListener('input',()=>tarm());
-{const b=$('b-ed'),o=b.onclick;b.onclick=function(){B.classList.remove('mini','nofr');const r=o.apply(this,arguments);tarm();return r};
- const x=$('t-x'),q=x.onclick;x.onclick=function(){clearTimeout(tm);B.classList.remove('mini');const r=q.apply(this,arguments);arm();return r};
+{const b=$('b-ed'),o=b.onclick;b.onclick=function(){if(edit){$('t-x').click();setV(0);return}B.classList.remove('mini','nofr');const r=o.apply(this,arguments);tarm();return r};
+ const x=$('t-x'),q=x.onclick;x.onclick=function(){clearTimeout(tm);dui(0);B.classList.remove('mini');const r=q.apply(this,arguments);arm();return r};
  const P=LS.g('tlpos',null);if(P){tl.style.setProperty('--tx',Math.max(0,Math.min(innerWidth-130,P[0]))+'px');tl.style.setProperty('--ty',Math.max(180,Math.min(innerHeight-180,P[1]))+'px')}
  $('t-g').addEventListener('pointerup',()=>{const v=k=>parseFloat(tl.style.getPropertyValue(k));if(!isNaN(v('--tx')))LS.s('tlpos',[v('--tx'),v('--ty')])})}
 // ٢ب) التكبير بإصبعين (أو Ctrl مع عجلة الماوس): الصفحة تكبر بإطارها والأزرار ثابتة مكانها
@@ -482,12 +490,24 @@ const _lay=layout;layout=function(){const r=_lay.apply(this,arguments);if(z>1)zA
 const _go=go;go=function(p){if(p!==cur&&z>1)zReset();return _go.apply(this,arguments)};
 const undoG=()=>{const g=G;G=null;clearTimeout(hold);if(g&&!g.sw&&g.t!=='n'&&hist.length){[ink,hl,mine,ul]=JSON.parse(hist.pop());reInk()}};
 const TP=new Set();let sty=false;
-addEventListener('pointerdown',e=>{sty=e.pointerType==='pen';if(e.pointerType!=='touch'||!e.target.closest('#book'))return;TP.add(e.pointerId);if(TP.size>1){clearTimeout(lp);undoG();e.stopPropagation()}},true);
-for(const t of['pointerup','pointercancel'])addEventListener(t,e=>TP.delete(e.pointerId),true);
+// راحة اليد: أي لمسة والقلم على الشاشة أو قريب منها أو قبل لحظة، أو لمسة عريضة، أو أكثر من لمسة معًا، لا تُحسب
+let penT=0,penDn=false,wide_=false,FT=null;if(LS.g('pens',0))penSeen=true;
+const near=()=>penDn||Date.now()-penT<900,big_=e=>Math.max(e.width||0,e.height||0)>45,noHand=()=>near()||wide_;
+for(const t of['pointerdown','pointermove','pointerup','pointercancel'])addEventListener(t,e=>{if(e.pointerType!=='pen')return;penT=Date.now();if(t==='pointerdown'){penDn=true;if(!LS.g('pens',0))LS.s('pens',1);if(FT)FT.bad=true}else if(t!=='pointermove')penDn=false},true);
+addEventListener('pointerdown',e=>{sty=e.pointerType==='pen';if(e.pointerType!=='touch'||!e.target.closest('#book'))return;TP.add(e.pointerId);if(big_(e))wide_=true;
+ if(drawing()&&penSeen){e.stopPropagation();clearTimeout(lp);if(FT)FT.bad=true;else FT={id:e.pointerId,x:e.clientX,y:e.clientY,t:Date.now(),bad:TP.size>1||noHand()};return}
+ if(TP.size>1){clearTimeout(lp);if(!penDn)undoG();e.stopPropagation()}},true);
+addEventListener('pointermove',e=>{if(e.pointerType==='touch'&&TP.has(e.pointerId)&&big_(e)){wide_=true;if(FT)FT.bad=true}},true);
+const tapUp=e=>{if(e.pointerType!=='touch')return;TP.delete(e.pointerId);const f=FT;if(!TP.size){FT=null;setTimeout(()=>{if(!TP.size)wide_=false},60)}
+ if(!f||f.id!==e.pointerId||f.bad||e.type!=='pointerup'||noHand())return;const dx=e.clientX-f.x,dy=e.clientY-f.y,ms=Date.now()-f.t;
+ if(z===1&&Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy)&&ms<700){$(dx>0?'nx':'pv').click();return}
+ // لمسة إصبع قصيرة: ننتظر لحظة، فلو نزل القلم بعدها فهي راحة يد
+ if(Math.hypot(dx,dy)<10&&ms<300){if(!$('mn').hidden){closeMenu();return}setTimeout(()=>{if(edit&&!near()&&!TP.size)dui(!B.classList.contains('dui'))},260)}};
+for(const t of['pointerup','pointercancel'])addEventListener(t,tapUp,true);
 let pz=null,pa=null;const two2=e=>{const a=e.touches[0],b=e.touches[1];return[Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)||1,(a.clientX+b.clientX)/2,(a.clientY+b.clientY)/2]};
-book.addEventListener('touchstart',e=>{if(e.touches.length===2){if(e.cancelable)e.preventDefault();clearTimeout(lp);const[d,x,y]=two2(e);pz={d,x,y,z};pa=null}
+book.addEventListener('touchstart',e=>{if(noHand()){pz=pa=null;return}if(e.touches.length===2){if(e.cancelable)e.preventDefault();clearTimeout(lp);const[d,x,y]=two2(e);pz={d,x,y,z};pa=null}
  else if(e.touches.length===1&&z>1&&!sty){if(G&&G.sw)G=null;pa=[e.touches[0].clientX,e.touches[0].clientY]}},{passive:false});
-book.addEventListener('touchmove',e=>{if(pz&&e.touches.length>1){if(e.cancelable)e.preventDefault();const[d,x,y]=two2(e);zx+=x-pz.x;zy+=y-pz.y;pz.x=x;pz.y=y;zAt(pz.z*d/pz.d,x,y)}
+book.addEventListener('touchmove',e=>{if(noHand()){pz=pa=null;return}if(pz&&e.touches.length>1){if(e.cancelable)e.preventDefault();const[d,x,y]=two2(e);zx+=x-pz.x;zy+=y-pz.y;pz.x=x;pz.y=y;zAt(pz.z*d/pz.d,x,y)}
  else if(pa&&z>1&&!G){if(e.cancelable)e.preventDefault();const t=e.touches[0];zx+=t.clientX-pa[0];zy+=t.clientY-pa[1];pa=[t.clientX,t.clientY];zAp()}},{passive:false});
 for(const t of['touchend','touchcancel'])book.addEventListener(t,e=>{if(e.touches.length<2)pz=null;pa=null;if(e.touches.length===1&&z>1)pa=[e.touches[0].clientX,e.touches[0].clientY]});
 for(const t of['gesturestart','gesturechange'])book.addEventListener(t,e=>e.preventDefault());
