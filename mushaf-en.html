@@ -699,6 +699,17 @@ html[lang=en] .gd{font-family:inherit}
 .gdc{margin-top:14px}.gdc h3{margin:0 0 4px;font-size:16px;color:var(--mute,var(--mut))}.gdc p{margin:0 0 8px;font-size:15.5px}.gdc b,.gdc a{display:block}.gdc a{color:inherit;width:fit-content;min-height:32px}.gdc .gds{font-size:13.5px;color:var(--mute,var(--mut))}
 .top .pill.gdq{order:4;margin-inline-start:0}.top .pill.gdq svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 @media(max-width:560px){#bt .ic{min-width:40px!important;padding:3px 3px!important;font-size:12.5px!important}#bt{gap:1px!important}#bgl{max-width:52px;line-height:1.15}}
+/* حسابي */
+.setrow{flex-wrap:wrap;gap:8px}.setacc svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.kqs .kqi{display:flex;width:100%;align-items:center;justify-content:center;gap:9px;min-height:50px;border:1.5px solid var(--wine);border-radius:25px;background:var(--wine);color:#f6ead0;font:inherit;font-weight:700;font-size:17px;cursor:pointer}
+.kqi svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.kqw,.kqe{font-size:14.5px;line-height:1.6;margin:8px 0}.kqw a{color:inherit}.kqe b,.kqe span{display:block}
+#sh .kqs .setm button{border-color:var(--gold);background:var(--pg)}
+.kqd{display:block;margin:8px auto 0;min-height:44px;border:0;background:none;color:var(--red,var(--e));font:inherit;font-size:14.5px;text-decoration:underline;cursor:pointer}
+.kqp{display:block;width:fit-content;margin:4px auto 0;padding:8px;font-size:13.5px;color:var(--mute)}
+.kqo{font-size:17px!important;margin:10px 0 16px!important}.kqo b{display:block}
+#kq-say{position:fixed;z-index:400;left:50%;bottom:86px;transform:translateX(-50%);max-width:min(90vw,460px);width:max-content;background:var(--wine);color:#f6ead0;border:1px solid var(--gold);border-radius:20px;padding:8px 20px;text-align:center;font-size:17px;line-height:1.6}
+[dir=rtl] .kqe b,[dir=rtl] .kqo b{text-align:right}
 </style><script>// زر «الضبط واللغة» في الرئيسية وزر «اللغة» في المصحف. الاختيار يُحفظ ويمشي على البرنامج والمصحف معًا
 (()=>{
 const P={"ar":"mushaf.html","en":"mushaf-en.html","ur":"mushaf-ur.html"},me='en',K='khadim-lang',N={ar:'العربية',en:'English',ur:'اردو'};
@@ -720,7 +731,7 @@ if(ms){ // المصحف
  const mk=(id,ic,t,f)=>{const b=document.createElement('button');b.className='ic';b.id=id;b.innerHTML=ic+'<span>'+t+'</span>';b.onclick=f;return b};
  const lg=mk('b-lg',GL,T.l,()=>{open_(`<h2>${T.l}</h2>${lang()}<p class="sm" style="text-align:center">${T.h}</p>`);wire()});
  const sw=(id,t,v)=>`<label class="setc"><input type="checkbox" id="${id}"${v?' checked':''}><span>${t}</span></label>`;
- const all=()=>{const pl=MU.plain();open_(`<h2>${T.s}</h2><h3>${T.l}</h3>${lang()}<h3>${T.f}</h3>${fzH()}<h3>${T.mc}</h3><div class="sg"><button data-pl="0" aria-pressed="${!pl}">${T.c1}</button><button data-pl="1" aria-pressed="${pl}">${T.c0}</button></div><div class="setm"><button class="b" id="s-k">${T.key}</button><button class="b" id="s-p">${T.sh}</button><button class="b" id="s-n">${T.nf}</button>${document.fullscreenElement?`<button class="b" id="s-x">${T.ex}</button>`:''}</div>${sw('s-st',T.st,!LS.g('stay',0))}${sw('s-pn',T.pn,LS.g('pn',1))}`);wire();
+ const all=()=>{const pl=MU.plain();open_(`<h2>${T.s}</h2><h3>${T.l}</h3>${lang()}<h3>${T.f}</h3>${fzH()}<h3>${T.mc}</h3><div class="sg"><button data-pl="0" aria-pressed="${!pl}">${T.c1}</button><button data-pl="1" aria-pressed="${pl}">${T.c0}</button></div><div class="setm"><button class="b" id="s-k">${T.key}</button><button class="b" id="s-p">${T.sh}</button><button class="b" id="s-n">${T.nf}</button>${document.fullscreenElement?`<button class="b" id="s-x">${T.ex}</button>`:''}</div>${sw('s-st',T.st,!LS.g('stay',0))}${sw('s-pn',T.pn,LS.g('pn',1))}`);if(window.khSync)khSync.mount($('sh'));wire();
   $('sh').querySelectorAll('[data-pl]').forEach(b=>b.onclick=()=>{MU.setPl(+b.dataset.pl);all()});
   $('s-k').onclick=()=>layers();$('s-p').onclick=()=>ms.click();$('s-n').onclick=()=>{shut();MU.setV(2)};if($('s-x'))$('s-x').onclick=()=>{shut();document.exitFullscreen().catch(()=>{})};
   $('s-st').onchange=e=>{LS.s('stay',e.target.checked?0:1);MU.arm()};$('s-pn').onchange=e=>{LS.s('pn',e.target.checked?1:0);MU.pen()}};
@@ -730,7 +741,7 @@ const app=document.getElementById('app');
 let THM='';const cs=()=>{try{return JSON.parse(localStorage.getItem('khadim-card-v1')||'{}')}catch(e){return{}}};
 function panel(){const last=document.activeElement,ov=document.createElement('div');ov.className='setov';const pick=i=>app.querySelector(i);
  const more=['#inst','#shr','#help'].map(q=>[q,pick(q)]).filter(x=>x[1]);
- ov.innerHTML=`<div class="setp" role="dialog" aria-modal="true" aria-label="${T.b}"><button type="button" class="setx" aria-label="${T.x}">×</button><h2>${T.b}</h2><h3>${T.l}</h3><div class="setl">${btns()}</div><p>${T.h}</p><h3>${T.f}</h3>${fzH()}<h3>${T.c}</h3>${THM}<label class="setc"><input type="checkbox"${cs().off?'':' checked'}><span>${T.w}</span></label>${more.length?`<h3>${T.mr}</h3><div class="setm">${more.map(x=>`<button type="button" data-go="${x[0]}">${x[1].querySelector('span').textContent}</button>`).join('')}</div>`:''}</div>`;
+ ov.innerHTML=`<div class="setp" role="dialog" aria-modal="true" aria-label="${T.b}"><button type="button" class="setx" aria-label="${T.x}">×</button><h2>${T.b}</h2><h3>${T.l}</h3><div class="setl">${btns()}</div><p>${T.h}</p><h3>${T.f}</h3>${fzH()}<h3>${T.c}</h3>${THM}<label class="setc"><input type="checkbox"${cs().off?'':' checked'}><span>${T.w}</span></label>${more.length?`<h3>${T.mr}</h3><div class="setm">${more.map(x=>`<button type="button" data-go="${x[0]}">${x[1].querySelector('span').textContent}</button>`).join('')}</div>`:''}</div>`;if(window.khSync)khSync.mount(ov.firstChild);
  ov.querySelectorAll('.thm [data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===document.documentElement.dataset.theme));
  const off=()=>{ov.remove();removeEventListener('keydown',key,true);last&&last.focus&&last.focus({preventScroll:true})};
  const key=e=>{if(e.key==='Escape'){e.stopPropagation();off()}else if(e.key==='Tab'){const f=[...ov.querySelectorAll('button,input')],i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}};
@@ -749,6 +760,7 @@ const me='en',MSH=!!document.getElementById('b-th'),SCI='mos.fathey@gmail.com',S
 const G={ar:{t:'دليل المستخدم',all:'كل الأدلة',soon:'قريبًا',x:'إغلاق',sci:'للأسئلة العلمية',sciN:'فضيلة الشيخ مصطفى فتحي صقر',sup:'للدعم الفني أو لأي مشكلة في البرنامج',c:'للتواصل',
  s:{home:['البرنامج','الصفحة الرئيسية والضبط',[
   ['الضبط واللغة',['زر الترس أعلى الصفحة يجمع لك: اللغة، وحجم الخط، ولون البرنامج، وبطاقة الترحيب.','اللغة التي تختارها تمشي على البرنامج والمصحف معًا، وتبقى كما هي كل مرة.','حجم الخط أربع درجات: صغير، وعادي، وكبير، وكبير جدًا.']],
+  ['حسابي على كل أجهزتك',['«الدخول بجوجل» اختياري، والبرنامج يعمل كاملًا من غيره.','بعد الدخول تُحفظ ملاحظاتك وتقدمك في حسابك أنت، فتجدها على أي جهاز تدخل منه بالحساب نفسه.','ما دام الدخول ساريًا يُحفظ الجديد وحده. وبعد نحو ساعة قد يطلب منك جوجل ضغطة واحدة على «مزامنة الآن».','للخروج أو لحذف نسختك: الترس ثم «حسابي».'],'acct'],
   ['التنقل',['المصحف: يفتح آخر صفحة كنت تقرأ فيها.','أكمل من حيث توقفت: يرجعك إلى آخر سؤال وصلت إليه.','في أعلى كل صفحة: «الرجوع» و«الصفحة الرئيسية» والترس وعلامة الدليل «؟».']],
   ['البحث',['اكتب آية أو كلمة أو اسم قسم، فتذهب إليه مباشرة.']],
   ['التثبيت على جهازك',['اضغط «ثبّت البرنامج على جهازك»، فيصبح له أيقونة مثل أي برنامج، ويعمل ما فتحته من قبل بلا إنترنت.']],
@@ -771,6 +783,7 @@ const G={ar:{t:'دليل المستخدم',all:'كل الأدلة',soon:'قري�
 en:{t:'User guide',all:'All guides',soon:'Coming soon',x:'Close',sci:'For questions of knowledge',sciN:'Sheikh Mustafa Fathi Saqr',sup:'For technical support or any problem in the app',c:'Contact',
  s:{home:['The app','Home page and settings',[
   ['Settings and language',['The gear at the top gathers the language, text size, app colour and welcome card.','The language you choose applies to the app and the Mushaf together, and stays every time.','Text size has four steps: small, normal, large and extra large.']],
+  ['Your account on all your devices',['Signing in with Google is optional. The app works fully without it.','After you sign in, your notes and progress are saved in your own account, so you find them on any device where you use the same account.','While you are signed in, new things are saved by themselves. After about an hour, Google may need one tap on «Sync now».','To sign out or delete your copy: the gear, then My account.'],'acct'],
   ['Getting around',['Mushaf opens the last page you were reading.','Continue where you left off takes you back to your last question.','Every page has Back, Home, the gear and this guide «?» at the top.']],
   ['Search',['Type a verse, a word or a section name to go straight to it.']],
   ['Installing it',['Tap «Install the app» and it gets its own icon like any app. What you have opened before works without internet.']],
@@ -793,6 +806,7 @@ en:{t:'User guide',all:'All guides',soon:'Coming soon',x:'Close',sci:'For questi
 ur:{t:'صارف رہنما',all:'تمام رہنما',soon:'جلد آ رہا ہے',x:'بند کریں',sci:'علمی سوالات کے لیے',sciN:'فضیلۃ الشیخ مصطفیٰ فتحی صقر',sup:'تکنیکی مدد یا ایپ میں کسی بھی مسئلے کے لیے',c:'رابطہ',
  s:{home:['ایپ','ہوم پیج اور ترتیبات',[
   ['ترتیبات اور زبان',['اوپر گیئر کے بٹن میں زبان، تحریر کا سائز، ایپ کا رنگ اور خوش آمدید کارڈ ایک جگہ ہیں۔','منتخب زبان ایپ اور مصحف دونوں پر لاگو ہوتی ہے اور ہر بار یہی رہتی ہے۔','تحریر کے چار سائز ہیں: چھوٹا، عام، بڑا اور بہت بڑا۔']],
+  ['آپ کا اکاؤنٹ ہر آلے پر',['گوگل سے سائن اِن اختیاری ہے۔ ایپ اس کے بغیر بھی پوری چلتی ہے۔','سائن اِن کے بعد آپ کے نوٹس اور پیش رفت آپ کے اپنے اکاؤنٹ میں محفوظ ہوتے ہیں، اور اسی اکاؤنٹ سے ہر آلے پر ملتے ہیں۔','سائن اِن رہنے تک نئی چیزیں خود محفوظ ہوتی ہیں۔ تقریباً ایک گھنٹے بعد گوگل «ابھی سنک کریں» پر ایک بار دبانے کو کہہ سکتا ہے۔','سائن آؤٹ یا نقل حذف کرنے کے لیے: گیئر، پھر «میرا اکاؤنٹ»۔'],'acct'],
   ['ایپ میں آنا جانا',['مصحف وہی صفحہ کھولتا ہے جہاں آپ آخری بار پڑھ رہے تھے۔','«جہاں چھوڑا تھا وہاں سے جاری رکھیں» آپ کو آخری سوال پر لے جاتا ہے۔','ہر صفحے کے اوپر واپس، ہوم، گیئر اور رہنما «؟» کا بٹن ہے۔']],
   ['تلاش',['آیت، لفظ یا حصے کا نام لکھیں اور سیدھا وہاں پہنچ جائیں۔']],
   ['انسٹال کرنا',['«ایپ انسٹال کریں» دبائیں تو دوسری ایپس کی طرح اس کا آئیکن بن جائے گا، اور جو پہلے کھول چکے ہیں وہ انٹرنیٹ کے بغیر چلے گا۔']],
@@ -817,7 +831,7 @@ const contact=`<div class="gdc"><h3>${G.c}</h3><p>${G.sci}<b>${G.sciN}</b><a hre
 let ov=null,last=null;
 function close(){if(!ov)return;ov.remove();ov=null;removeEventListener('keydown',key,true);last&&last.isConnected&&last.focus({preventScroll:true})}
 function key(e){if(e.key==='Escape'){e.stopImmediatePropagation();close()}else if(e.key==='Tab'){const f=[...ov.querySelectorAll('button:not(:disabled),a,summary')],i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}}
-function draw(k){const s=k&&G.s[k];ov.firstChild.innerHTML=`<div class="gdh">${s?`<button type="button" class="gdb" data-gd="">${G.all}</button>`:'<span></span>'}<h2>${s?s[0]:G.t}</h2><button type="button" class="gdx" aria-label="${G.x}">×</button></div>`+(s?`<p class="gdt">${G.t} · ${s[1]}</p>${s[2].map((x,i)=>`<details${i?'':' open'}><summary>${x[0]}</summary><ul>${x[1].map(l=>`<li>${l}</li>`).join('')}</ul></details>`).join('')}`:`<div class="gdl">${Object.keys(G.s).map(i=>`<button type="button" data-gd="${i}"${G.s[i][2]?'':' disabled'}>${IC[i]}<b>${G.s[i][0]}</b><small>${G.s[i][2]?G.s[i][1]:G.soon}</small></button>`).join('')}</div>`)+contact;ov.firstChild.scrollTop=0;ov.querySelector('.gdx').focus({preventScroll:true})}
+function draw(k){const s=k&&G.s[k];ov.firstChild.innerHTML=`<div class="gdh">${s?`<button type="button" class="gdb" data-gd="">${G.all}</button>`:'<span></span>'}<h2>${s?s[0]:G.t}</h2><button type="button" class="gdx" aria-label="${G.x}">×</button></div>`+(s?`<p class="gdt">${G.t} · ${s[1]}</p>${s[2].filter(x=>x[2]!=='acct'||window.khSync).map((x,i)=>`<details${i?'':' open'}><summary>${x[0]}</summary><ul>${x[1].map(l=>`<li>${l}</li>`).join('')}</ul></details>`).join('')}`:`<div class="gdl">${Object.keys(G.s).map(i=>`<button type="button" data-gd="${i}"${G.s[i][2]?'':' disabled'}>${IC[i]}<b>${G.s[i][0]}</b><small>${G.s[i][2]?G.s[i][1]:G.soon}</small></button>`).join('')}</div>`)+contact;ov.firstChild.scrollTop=0;ov.querySelector('.gdx').focus({preventScroll:true})}
 function open(k){if(!ov){last=document.activeElement;ov=document.createElement('div');ov.className='gdo';ov.innerHTML=`<div class="gd" role="dialog" aria-modal="true" aria-label="${G.t}"></div>`;ov.onclick=e=>{const b=e.target.closest('[data-gd]');if(e.target===ov||e.target.closest('.gdx'))close();else if(b)draw(b.dataset.gd)};document.body.appendChild(ov);addEventListener('keydown',key,true)}draw(k)}
 window.khGuide=open;
 if(MSH){const b=document.createElement('button');b.className='ic';b.id='b-gd';b.innerHTML=IC.q+`<span>${me==='en'?'Guide':me==='ur'?'رہنما':'الدليل'}</span>`;b.setAttribute('aria-label',G.t);b.onclick=()=>open('mushaf');document.getElementById('b-bg').before(b);return}
@@ -826,5 +840,91 @@ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#he
 function put(){const h=app.querySelector('#help span:last-child');if(h&&h.textContent!==G.t)h.textContent=G.t;
  const tp=app.querySelector('.top');if(tp&&!tp.querySelector('.gdq')){const b=document.createElement('button');b.type='button';b.className='pill gear gdq';b.title=G.t;b.setAttribute('aria-label',G.t);b.innerHTML=IC.q;b.onclick=()=>open('quran');tp.appendChild(b)}}
 new MutationObserver(put).observe(app,{childList:true});put();
+})();
+</script><script>// الدخول بحساب جوجل (اختياري) والتزامن: كل شيء في المجلد المخفي بحساب صاحبه في Google Drive، ولا يصل إلى أحد غيره
+(()=>{
+// حتى يُفتح الدخول للناس كلها عند جوجل: يظهر على الموقع المنشور لمن فتحه برابط ينتهي بـ ?acct فقط
+const OPEN=false;try{if(/[?&]acct\b/.test(location.search))localStorage.setItem('khadim-acct-try','1');if(!OPEN&&location.hostname==='khadim-quran.github.io'&&!localStorage.getItem('khadim-acct-try'))return}catch(e){return}
+const me='en',PG={"ar":"mushaf.html","en":"mushaf-en.html","ur":"mushaf-ur.html"},CID='248217639602-k5b46l2fs7b888m35dfsu9867e9q8mte.apps.googleusercontent.com',SCOPE='https://www.googleapis.com/auth/drive.appdata';
+const T={ar:{h:'حسابي',in:'الدخول بجوجل',why:'اختياري: يحفظ ملاحظاتك وتقدمك في حسابك أنت، فتجدها على كل أجهزتك. لا يراها أحد غيرك.',now:'مزامنة الآن',out:'خروج',del:'احذف نسختي من حسابي',sure:'اضغط مرة أخرى للحذف',ok:'محفوظ في حسابك',busy:'جارٍ الحفظ…',need:'اضغط «مزامنة الآن» لتحفظ الجديد',err:'تعذّر الاتصال بحسابك، حاول مرة أخرى',no:'لم يكتمل الدخول',done:'حُفظت ملاحظاتك وتقدمك في حسابك',gone:'حُذفت نسختك من حسابك، وما على هذا الجهاز باقٍ',pv:'سياسة الخصوصية',oth:'على هذا الجهاز بيانات حساب آخر:',mix:'أضفها إلى حسابي',fresh:'ابدأ ببيانات حسابي وحدها',last:'آخر حفظ'},
+ en:{h:'My account',in:'Sign in with Google',why:'Optional: keeps your notes and progress in your own account, so they are on all your devices. No one else can see them.',now:'Sync now',out:'Sign out',del:'Delete my copy from my account',sure:'Tap again to delete',ok:'Saved in your account',busy:'Saving…',need:'Tap «Sync now» to save what is new',err:'Could not reach your account, please try again',no:'Sign-in was not completed',done:'Your notes and progress are saved in your account',gone:'Your copy was deleted from your account. What is on this device stays',pv:'Privacy policy',oth:'This device has data from another account:',mix:'Add it to my account',fresh:'Start with my account’s data only',last:'Last saved'},
+ ur:{h:'میرا اکاؤنٹ',in:'گوگل سے سائن اِن کریں',why:'اختیاری: آپ کے نوٹس اور پیش رفت آپ کے اپنے اکاؤنٹ میں محفوظ ہوتے ہیں اور آپ کے سب آلات پر ملتے ہیں۔ کوئی اور انہیں نہیں دیکھ سکتا۔',now:'ابھی سنک کریں',out:'سائن آؤٹ',del:'میرے اکاؤنٹ سے میری نقل حذف کریں',sure:'حذف کے لیے دوبارہ دبائیں',ok:'آپ کے اکاؤنٹ میں محفوظ',busy:'محفوظ ہو رہا ہے…',need:'نئی چیزیں محفوظ کرنے کے لیے «ابھی سنک کریں» دبائیں',err:'آپ کے اکاؤنٹ سے رابطہ نہ ہو سکا، دوبارہ کوشش کریں',no:'سائن اِن مکمل نہیں ہوا',done:'آپ کے نوٹس اور پیش رفت آپ کے اکاؤنٹ میں محفوظ ہو گئے',gone:'آپ کے اکاؤنٹ سے نقل حذف ہو گئی۔ اس آلے پر موجود چیزیں باقی ہیں',pv:'رازداری کی پالیسی',oth:'اس آلے پر دوسرے اکاؤنٹ کا ڈیٹا ہے:',mix:'اسے میرے اکاؤنٹ میں شامل کریں',fresh:'صرف میرے اکاؤنٹ کے ڈیٹا سے شروع کریں',last:'آخری بار محفوظ'}}[me];
+const ls={g(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},s(k,v){localStorage.setItem(k,JSON.stringify(v))},r(k){localStorage.removeItem(k)}};
+const A='khadim-acct',TK='khadim-gt',APP='baqara-review-v1',RD='khadim-read-v1',M='khadim-mushaf-';
+const tok=()=>{const t=ls.g(TK,null);return t&&t.x>Date.now()+60000?t.t:null},acct=()=>ls.g(A,null);
+// ---- الدخول: صفحة جوجل نفسها ثم الرجوع إلى المكان نفسه
+function login(hint){const n=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');sessionStorage.setItem('khadim-login',JSON.stringify({n,r:location.pathname.split('/').pop()||'index.html'}));
+ const q=new URLSearchParams({client_id:CID,redirect_uri:new URL('login.html',location.href).href,response_type:'token',scope:SCOPE,state:n,include_granted_scopes:'true'});if(hint)q.set('login_hint',hint);location.href='https://accounts.google.com/o/oauth2/v2/auth?'+q}
+// ---- قاعدة صغيرة: آخر نسخة اتفق عليها الجهاز والحساب
+const DB=(n,s)=>new Promise((ok,no)=>{const r=indexedDB.open(n,1);r.onupgradeneeded=()=>r.result.createObjectStore(s);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const op=async(n,s,m,f)=>{const d=await DB(n,s);try{return await new Promise((ok,no)=>{const t=d.transaction(s,m),q=f(t.objectStore(s));t.oncomplete=()=>ok(q&&q.result);t.onerror=t.onabort=()=>no(t.error)})}finally{d.close()}};
+const base={g:e=>op('khadim-sync','b','readonly',s=>s.get(e)),s:(e,v)=>op('khadim-sync','b','readwrite',s=>s.put(v,e))},vo={g:i=>op('khadim-voice','v','readonly',s=>s.get(i)),s:(i,v)=>op('khadim-voice','v','readwrite',s=>s.put(v,i)),keys:()=>op('khadim-voice','v','readonly',s=>s.getAllKeys())};
+// ---- قراءة ما على الجهاز وكتابته
+const MAPS=['m','w','best','gm'],MK=['hl','ul','mine','notes'],LK=['ink','hand','voice'];
+function read(){const a=ls.g(APP,{})||{},o={v:1,app:{},ms:{},one:{}};MAPS.forEach(k=>o.app[k]=a[k]||{});o.app.read=ls.g(RD,{})||{};MK.concat(LK).forEach(k=>o.ms[k]=ls.g(M+k,{})||{});if(a.last)o.one.last=a.last;const p=ls.g(M+'page',null);if(p)o.one.page=p;return o}
+function write(o){const a=ls.g(APP,{})||{};MAPS.forEach(k=>a[k]=o.app[k]||{});if(o.one.last)a.last=o.one.last;ls.s(APP,a);ls.s(RD,o.app.read||{});MK.concat(LK).forEach(k=>ls.s(M+k,o.ms[k]||{}));if(o.one.page)ls.s(M+'page',o.one.page)}
+const gone=()=>{const g=new Set();if(localStorage.getItem(APP)===null)MAPS.forEach(k=>g.add(k));if(localStorage.getItem(RD)===null)g.add('read');MK.concat(LK).forEach(k=>{if(localStorage.getItem(M+k)===null)g.add(k)});return g};
+const known=b=>{if(!b)return b;const g=gone(),o={v:1,app:{},ms:{},one:b.one||{}};for(const p of['app','ms'])for(const k in b[p])if(!g.has(k))o[p][k]=b[p][k];return o};
+// ---- دمج ثلاثي: ما تغيّر في أي جهاز يبقى، وما حُذف يُحذف
+const J=v=>v===undefined?'':sj(v);function sj(v){return Array.isArray(v)?'['+v.map(sj).join()+']':v&&typeof v==='object'?'{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+sj(v[k])).join()+'}':JSON.stringify(v)}
+const pick=(b,l,r,f)=>{const B=J(b),L=J(l),R=J(r);return L===R||R===B?l:L===B?r:f(b,l,r)};
+const lst=(b,l,r)=>{const id=x=>x&&x.i?x.i:J(x),bs=new Set((b||[]).map(id)),ls_=new Set((l||[]).map(id)),rs=new Set((r||[]).map(id)),o=(l||[]).filter(x=>rs.has(id(x))||!bs.has(id(x)));(r||[]).forEach(x=>{if(!ls_.has(id(x))&&!bs.has(id(x)))o.push(x)});return o.length?o:undefined};
+const txt=(b,l,r)=>l===undefined?r:r===undefined?l:typeof l==='string'&&typeof r==='string'?l.includes(r)?l:r.includes(l)?r:l+'\n'+r:l;
+const mp=(b,l,r,f)=>{b=b||{};l=l||{};r=r||{};const o={};new Set([...Object.keys(l),...Object.keys(r)]).forEach(k=>{const v=pick(b[k],l[k],r[k],f);if(v!==undefined)o[k]=v});return o};
+function merge(b,l,r){b=b||{app:{},ms:{},one:{}};const o={v:1,app:{},ms:{},one:{}};MAPS.concat('read').forEach(k=>o.app[k]=mp(b.app[k],l.app[k],(r.app||{})[k],k==='best'?(x,y,z)=>Math.max(y||0,z||0):(x,y,z)=>y===undefined?z:y));MK.forEach(k=>o.ms[k]=mp(b.ms[k],l.ms[k],(r.ms||{})[k],txt));LK.forEach(k=>o.ms[k]=mp(b.ms[k],l.ms[k],(r.ms||{})[k],lst));o.one=mp(b.one,l.one,r.one,(x,y,z)=>y===undefined?z:y);return o}
+// ---- Google Drive
+async function api(u,o){const t=tok();if(!t)throw Error('auth');const r=await fetch('https://www.googleapis.com/'+u,{...o,headers:{...(o&&o.headers),Authorization:'Bearer '+t}});if(r.status===401){ls.r(TK);throw Error('auth')}if(!r.ok)throw Error('http '+r.status);return r}
+async function files(){let o=[],p='';do{const j=await(await api('drive/v3/files?spaces=appDataFolder&pageSize=1000&fields=nextPageToken,files(id,name,modifiedTime,md5Checksum)'+(p?'&pageToken='+encodeURIComponent(p):''))).json();o=o.concat(j.files||[]);p=j.nextPageToken}while(p);return o}
+async function put(id,name,body,mime){const bd='kq'+Math.random().toString(36).slice(2),meta=id?{}:{name,parents:['appDataFolder']};
+ return(await api('upload/drive/v3/files'+(id?'/'+id:'')+'?uploadType=multipart&fields=id,md5Checksum',{method:id?'PATCH':'POST',headers:{'Content-Type':'multipart/related; boundary='+bd},body:new Blob([`--${bd}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${bd}\r\nContent-Type: ${mime}\r\n\r\n`,body,`\r\n--${bd}--`])})).json()}
+const editing=()=>/^(TEXTAREA|INPUT)$/.test((document.activeElement||{}).tagName||'')||!!(window.NTW&&NTW.isOpen&&NTW.isOpen());
+let running=null,last='',state='';
+const vids=o=>{const s=new Set();Object.values(o.ms.voice||{}).forEach(a=>a.forEach(v=>s.add(v.i)));return s};
+async function run(apply){const ac=acct();if(!ac)return;state='busy';ui();
+ const l=read(),F=await files(),ds=F.filter(f=>f.name==='data.json').sort((a,b)=>a.modifiedTime<b.modifiedTime?1:-1),b=known(await base.g(ac.e).catch(()=>null));
+ // حُذفت النسخة من جهاز آخر: نخرج هنا ولا نعيد رفعها
+ if(b&&!ds[0]){out();return}
+ let r={app:{},ms:{},one:{}};if(ds[0])r=await(await api('drive/v3/files/'+ds[0].id+'?alt=media')).json();
+ // لو في أكثر من نسخة (جهازان بدآ معًا) نجمعها
+ for(const d of ds.slice(1)){r=merge(null,r,await(await api('drive/v3/files/'+d.id+'?alt=media')).json())}
+ const m=merge(b&&ds[0]?b:null,l,r),mj=J(m);
+ // الصوت أولًا، حتى لا يشير ملف البيانات إلى صوت غير موجود
+ const want=vids(m),rv=new Map(F.filter(f=>f.name.startsWith('v-')).map(f=>[f.name.slice(2),f.id])),lv=new Set(await vo.keys().catch(()=>[]));
+ for(const i of want){if(lv.has(i)&&!rv.has(i)){const v=await vo.g(i);await put(null,'v-'+i,new Blob([JSON.stringify({m:v.m,ay:v.ay,t:v.t,d:v.d})+'\n',v.b]),'application/octet-stream')}
+  else if(!lv.has(i)&&rv.has(i)){const f=new Uint8Array(await(await api('drive/v3/files/'+rv.get(i)+'?alt=media')).arrayBuffer()),n=f.indexOf(10),h=JSON.parse(new TextDecoder().decode(f.slice(0,n)));await vo.s(i,{...h,b:f.slice(n+1).buffer})}}
+ if(!ds[0]||ds.length>1||J(r)!==mj){if(ds[0]){const c=(await files()).find(f=>f.id===ds[0].id);if(!c||c.md5Checksum!==ds[0].md5Checksum)return run(apply)}await put(ds[0]&&ds[0].id,'data.json',new Blob([JSON.stringify(m)]),'application/json');for(const d of ds.slice(1))await api('drive/v3/files/'+d.id,{method:'DELETE'})}
+ if(b){const bv=vids(b);for(const[i,id]of rv)if(!want.has(i)&&bv.has(i))await api('drive/v3/files/'+id,{method:'DELETE'}).catch(()=>{})}
+ const same=J(l)===mj;if(same||apply&&!editing()&&J(read())===J(l)){if(!same)write(m);await base.s(ac.e,m);last=mj;ls.s(A,{...acct(),t:Date.now()});state='ok';ui();if(!same){sessionStorage.setItem('khadim-synced','1');location.reload()}return true}
+ last=J(l);ls.s(A,{...acct(),t:Date.now()});state='ok';ui();return true}
+function sync(apply){if(running)return running;return running=run(apply).catch(e=>{state=e.message==='auth'?'need':'err';ui();return false}).finally(()=>running=null)}
+async function press(){const ac=acct();if(!tok())return login(ac&&ac.e);if(await sync(true))say(T.done);else if(state==='need')login(ac&&ac.e);else say(T.err)}
+async function wipe(){if(!tok())return login(acct().e);if(running)await running;try{for(const f of await files())await api('drive/v3/files/'+f.id,{method:'DELETE'});await base.s(acct().e,null);out();say(T.gone)}catch(e){say(T.err)}}
+function out(){ls.r(TK);const a=acct();if(a)ls.s('khadim-acct-last',a.e);ls.r(A);state='';ui()}
+const say=t=>{let d=document.getElementById('kq-say');if(!d){d=document.createElement('div');d.id='kq-say';d.setAttribute('role','status');document.body.appendChild(d)}d.textContent=t;d.hidden=false;clearTimeout(say.t);say.t=setTimeout(()=>d.hidden=true,4500)};
+// ---- الواجهة
+const CL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.500a4.500 4.500 0 0 1-.6-8.960 6 6 0 0 1 11.500 1.600A3.700 3.700 0 0 1 17.500 18.500z"/></svg>',US='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c1-4 4-6 7.500-6s6.500 2 7.500 6"/></svg>';
+const stt=()=>({busy:T.busy,need:T.need,err:T.err}[state]||(!tok()&&dirty()?T.need:T.ok));let dq=null;const dirty=()=>dq;
+function fill(el){const a=acct();el.innerHTML=a?`<p class="kqe"><b dir="ltr"></b><span>${stt()}${a.t?` · ${T.last} ${new Date(a.t).toLocaleString(me==='ar'?'ar-EG':me==='ur'?'ur-PK':'en-GB',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}`:''}</span></p><div class="setm"><button type="button" data-k="now">${T.now}</button><button type="button" data-k="out">${T.out}</button></div><button type="button" class="kqd" data-k="del">${T.del}</button>`:`<button type="button" class="kqi" data-k="in">${US}<span>${T.in}</span></button><p class="kqw">${T.why} <a href="privacy.html#${me}">${T.pv}</a></p>`;
+ if(a)el.querySelector('b').textContent=a.e;
+ el.onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;if(k==='in')login(ls.g('khadim-acct-last',null));else if(k==='now')press();else if(k==='out')out();else if(b.dataset.s)wipe();else{b.dataset.s=1;b.textContent=T.sure;setTimeout(()=>{if(b.isConnected){delete b.dataset.s;b.textContent=T.del}},4000)}}}
+function ui(){document.querySelectorAll('.kqs').forEach(fill);const h=document.querySelector('.setacc');if(h){const a=acct();h.innerHTML=(a?CL:US)+`<span>${a?(state==='busy'?T.busy:!tok()&&dirty()?T.now:T.ok):T.in}</span>`}}
+window.khSync={mount(p){const s=document.createElement('section');s.innerHTML=`<h3>${T.h}</h3><div class="kqs"></div>`;p.appendChild(s);fill(s.lastChild);return s},merge,read};
+const app=document.getElementById('app');
+if(app){const put_=()=>{const r=app.querySelector('.setrow');if(r&&!r.querySelector('.setacc')){const b=document.createElement('button');b.type='button';b.className='setb setacc';b.onclick=()=>{if(!acct())login(ls.g('khadim-acct-last',null));else press()};r.appendChild(b);ui()}
+ const f=app.querySelector('.foot,footer')||(app.querySelector('.hbar')&&app.lastElementChild);if(app.querySelector('.hbar')&&f&&!app.querySelector('.kqp')){const a=document.createElement('a');a.className='kqp';a.href='privacy.html#'+me;a.textContent=T.pv;f.after(a)}};new MutationObserver(put_).observe(app,{childList:true});put_()}
+// ---- عند الرجوع من جوجل، وعند كل فتح
+async function start(){let nw=null;try{nw=sessionStorage.getItem('khadim-login-done');sessionStorage.removeItem('khadim-login-done')}catch(e){}
+ if(nw==='no')say(T.no);
+ if(sessionStorage.getItem('khadim-synced')){sessionStorage.removeItem('khadim-synced');say(T.done)}
+ if(nw==='ok'){try{const u=(await(await api('drive/v3/about?fields=user(emailAddress)')).json()).user.emailAddress,pr=(acct()||{}).e||ls.g('khadim-acct-last',null);
+   if(pr&&pr!==u&&J(read())!==J({v:1,app:{m:{},w:{},best:{},gm:{},read:{}},ms:{hl:{},ul:{},mine:{},notes:{},ink:{},hand:{},voice:{}},one:{}})&&!(await ask(pr))){const old=read();await base.s('snap:'+pr,old);write({app:{},ms:{},one:{}});const a=ls.g(APP,{});delete a.last;ls.s(APP,a);ls.r(M+'page')}
+   if(!acct()||acct().e!==u)await base.s(u,null);
+   ls.s(A,{e:u,t:(acct()||{}).e===u?(acct().t||0):0});ls.s('khadim-acct-last',u);ui();await sync(true)&&say(T.done)}catch(e){say(T.err)}return}
+ const a=acct();if(!a)return;const b=await base.g(a.e).catch(()=>null);dq=J(b||{})!==J(read());ui();if(tok())await sync(true)}
+const ask=pr=>new Promise(ok=>{const d=document.createElement('div');d.className='setov';d.innerHTML=`<div class="setp" role="alertdialog" aria-modal="true"><p class="kqo">${T.oth}<b dir="ltr"></b></p><div class="setm"><button type="button">${T.fresh}</button><button type="button">${T.mix}</button></div></div>`;d.querySelector('b').textContent=pr;const[f,m]=d.querySelectorAll('button');f.onclick=()=>{d.remove();ok(false)};m.onclick=()=>{d.remove();ok(true)};document.body.appendChild(d);f.focus()});
+// الجديد يُحفظ وحده ما دام الدخول ساريًا
+setInterval(()=>{if(!acct()||document.hidden)return;const j=J(read());if(tok()){if(j!==last&&!running)sync(false)}else{const d=j!==last&&(dq||last!=='');if(d!==dq){dq=d;ui()}}},30000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&acct()&&tok()&&!running&&J(read())!==last)sync(false)});
+start();
 })();
 </script><!--/setb--></body></html>
