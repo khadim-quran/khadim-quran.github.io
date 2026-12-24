@@ -1081,7 +1081,7 @@ let iev=null,isht=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();iev=e;if(isht&&(isht.st==='w'||isht.st==='m'))isht.ready()});
 addEventListener('appinstalled',()=>{iev=null;if(isht)isht.done()});
 const goGuide=()=>{const b=app.querySelector('#inst');if(b){NOI=1;b.click();NOI=0}};let NOI=0;
-function khInst(){if(isht)return;const o=document.createElement('div'),box=h=>{o.querySelector('.inb').innerHTML=h},x=()=>{clearInterval(tm);o.remove();isht=null};let tm=0;
+function khInst(st){if(isht)return;const o=document.createElement('div'),box=h=>{o.querySelector('.inb').innerHTML=h},x=()=>{clearInterval(tm);o.remove();isht=null};let tm=0;
  o.className='setov inov';o.innerHTML=`<div class="setp" role="dialog" aria-modal="true" aria-label="${NI.h}"><button type="button" class="setx" aria-label="${NI.x}">×</button><img src="icon-192.png" width="84" height="84" alt=""><div class="inb" aria-live="polite"></div></div>`;document.body.appendChild(o);
  const S=isht={st:'',
   wait(){S.st='w';const t0=Date.now();box(`<h2>${NI.w}</h2><div class="inr"><i></i></div><p>${NI.w2}</p>`);const u=o.querySelector('.inr i');tm=setInterval(()=>{const s=(Date.now()-t0)/1000;u.style.width=Math.min(100,s/35*100)+'%';if(s>WAIT){clearInterval(tm);S.manual()}},250)},
@@ -1091,12 +1091,12 @@ function khInst(){if(isht)return;const o=document.createElement('div'),box=h=>{o
   manual(){S.st='m';box(`<h2>${NI.m}</h2><ol class="inl">${(AND?NI.ma:NI.mp).map(t=>`<li><span>${t}</span></li>`).join('')}</ol><button type="button" class="inlk">${NI.f}</button>`)},
   other(){S.st='o';box(`<h2>${NI.o}</h2><p>${NI.o2}</p>${AND?`<a class="ingo" href="intent://${HOST}#Intent;scheme=https;package=com.android.chrome;end">${NI.ob}</a>`:''}<button type="button" class="inlk">${NI.f}</button>`)}};
  o.onclick=e=>{if(e.target===o||e.target.closest('.setx,.inok'))return x();if(e.target.closest('button.ingo'))return S.ask();if(e.target.closest('.inlk')){x();goGuide()}};
- if(WV||!('onbeforeinstallprompt'in window))S.other();else if(iev)S.ready();else{S.wait();if(navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps().then(a=>{if(a.length&&isht===S&&S.st==='w'){S.done();o.querySelector('h2').textContent=NI.al}}).catch(()=>{})}
+ if(WV||!('onbeforeinstallprompt'in window))S.other();else if(iev)S.ready();else if(st){S.st='w';box(`<h2>${NI.h}</h2><button type="button" class="ingo">${NI.b}</button>`)}else{S.wait();if(navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps().then(a=>{if(a.length&&isht===S&&S.st==='w'){S.done();o.querySelector('h2').textContent=NI.al}}).catch(()=>{})}
  return S}
 // كل أزرار التثبيت تمر من هنا، والآيفون وحده يذهب إلى خطواته
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#inst,#ipn,.tb-i');if(!b||NOI||iOS||inA()||b.matches('.tb-i')&&b.dataset.go!=='#inst')return;e.preventDefault();e.stopPropagation();const v=iev,S=khInst();if(v&&S)S.ask()},true);
 // رابط يفتح على التثبيت مباشرة: khadim-quran.github.io/?install
-if(/[?&]install\b/.test(location.search)&&!inA()){history.replaceState(null,'',location.pathname+location.hash);let n=0;const t=setInterval(()=>{const c=document.querySelector('.cdov');if(c)c.remove();if(++n>12)clearInterval(t)},150);setTimeout(()=>{if(iOS)goGuide();else khInst()},200)}
+if(/[?&]install\b/.test(location.search)&&!inA()){history.replaceState(null,'',location.pathname+location.hash);let n=0;const t=setInterval(()=>{const c=document.querySelector('.cdov');if(c)c.remove();if(++n>12)clearInterval(t)},150);setTimeout(()=>{if(iOS)goGuide();else khInst(1)},200)}
 
 const devPage=()=>{const g=app.querySelector('.ig');if(!g||g.dataset.dv)return;const S=[...g.querySelectorAll(':scope>.igs')];if(S.length!==3)return;g.dataset.dv=1;const K={};S.forEach(s=>{const t=(s.querySelector('h3')||s).textContent;K[/iPhone|الآيفون|آئی فون/.test(t)?'i':/Android|أندرويد|اینڈرائیڈ/.test(t)?'a':'p']=s});[...g.children].forEach(x=>{if(x.matches('.gold,.hint'))x.remove()});
  const pc=K.p,gd=pc.querySelector('.gold'),ol=pc.querySelectorAll('ol')[1];if(gd&&ol){const d=document.createElement('details');d.className='iosn';d.innerHTML=`<summary>${DV.d}</summary>`;gd.before(d);d.append(gd,ol)}
