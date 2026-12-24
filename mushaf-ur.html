@@ -240,19 +240,20 @@ function shut(){$('sh').classList.remove('on');$('ov').classList.remove('on');la
 let tt;function toast(t){$('to').textContent=t;$('to').style.display='block';clearTimeout(tt);tt=setTimeout(()=>$('to').style.display='none',2800)}
 
 const A=new Audio();A.preload='auto';let Q=[],qi=0,rep=1,rn=0,lab='',blocked=false,pre=null;
-const url=x=>'https://everyayah.com/data/Husary_128kbps/'+(x[1]?String(x[0]).padStart(3,'0')+String(x[1]).padStart(3,'0'):'001001')+'.mp3';
+const RCS=[["h","Husary_128kbps","شیخ الحصری","شیخ محمود خلیل الحصری"],["m","Minshawy_Murattal_128kbps","شیخ المنشاوی","شیخ محمد صدیق المنشاوی"],["b","Abdul_Basit_Murattal_192kbps","شیخ عبد الباسط","شیخ عبد الباسط عبد الصمد"]],RC=()=>RCS.find(r=>r[0]===LS.g('rc','h'))||RCS[0];
+const url=x=>'https://everyayah.com/data/'+RC()[1]+'/'+(x[1]?String(x[0]).padStart(3,'0')+String(x[1]).padStart(3,'0'):'001001')+'.mp3';
 function play(q,r,l){Q=q;qi=0;rep=r;rn=0;lab=l;document.body.classList.contains('pl')||(document.body.classList.add('pl'),setTimeout(refit,0));start()}
 function start(){const x=Q[qi];A.src=url(x);blocked=false;A.play().catch(e=>{if(e.name==='NotAllowedError')blocked=true});ui();nowMark();
  const p=x[1]&&ap[x[0]+':'+x[1]];if(p&&!(two?Math.floor((p-1)/2)===Math.floor((cur-1)/2):p===cur)&&!$('sh').classList.contains('on')){go(p,!document.hidden);paint()}
  if(Q[qi+1]){pre=new Audio();pre.preload='auto';pre.src=url(Q[qi+1])}
- if('mediaSession'in navigator&&window.MediaMetadata)navigator.mediaSession.metadata=new MediaMetadata({title:SN(x[0])+(x[1]?' · آیت '+AR(x[1]):''),artist:'شیخ محمود خلیل الحصری',album:'خادم القرآن الکریم'})}
+ if('mediaSession'in navigator&&window.MediaMetadata)navigator.mediaSession.metadata=new MediaMetadata({title:SN(x[0])+(x[1]?' · آیت '+AR(x[1]):''),artist:/*rc*/RC()[3],album:'خادم القرآن الکریم'})}
 A.onended=()=>{if(qi<Q.length-1){qi++;start()}else if(++rn<rep){qi=0;start()}else ui()};
 A.onplay=A.onpause=ui;A.onerror=()=>{if(A.getAttribute('src'))toast('آواز نہ چل سکی، انٹرنیٹ کنکشن چیک کریں')};
 function tog(){if(A.paused){A.ended?(rn=0,qi=0,start()):A.play().catch(()=>{})}else A.pause()}
 function step(d){const n=qi+d;if(n>=0&&n<Q.length){qi=n;start()}else if(Q.length===1){const x=nextA(Q[0],d);if(x){Q=[x];start()}}}
 const nextA=(x,d)=>{let[s,a]=x;a+=d;if(a<1){s--;if(s<1)return null;a=D.cnt[s-1]}else if(a>D.cnt[s-1]){s++;a=1}return ap[s+':'+a]?[s,a]:null};
 function stop(){A.pause();A.removeAttribute('src');Q=[];document.body.classList.remove('pl');nowMark();setTimeout(refit,0)}
-function ui(){if(!Q.length)return;const x=Q[qi];$('p-p').innerHTML=A.paused?'<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>':'<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg>';$('pt').innerHTML=`<b>${NM[x[0]-1]} ${x[1]?AR(x[1]):'· بسم اللہ'}</b><small>${esc(lab||'شیخ الحصری')}${Q.length>1?` · ${AR(qi+1)} / ${AR(Q.length)}`:''}</small>`;$('go').style.display=Q.length===1?'':'none'}
+function ui(){if(!Q.length)return;const x=Q[qi];$('p-p').innerHTML=A.paused?'<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>':'<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg>';$('pt').innerHTML=`<b>${NM[x[0]-1]} ${x[1]?AR(x[1]):'· بسم اللہ'}</b><small>${esc(lab?lab+' · '+RC()[2]:RC()[2])}${Q.length>1?` · ${AR(qi+1)} / ${AR(Q.length)}`:''}</small>`;$('go').style.display=Q.length===1?'':'none'}
 function nowMark(){book.querySelectorAll('.now').forEach(e=>e.classList.remove('now'));if(Q.length&&Q[qi][1])book.querySelectorAll(`[data-a="${Q[qi].join(':')}"]`).forEach((e,i)=>{e.classList.add('now');if(!i&&wide){const s=e.closest('.slot'),q=e.getBoundingClientRect(),v=s.getBoundingClientRect();if(q.top<v.top||q.bottom>v.bottom-40)s.scrollBy({top:q.top-v.top-20,behavior:'smooth'})}})}
 const list=(f,t)=>{const o=[];let x=f;while(x&&cmpA(x,t)<=0){if(x[1]===1&&x[0]!==1&&x[0]!==9)o.push([x[0],0]);o.push(x);x=nextA(x,1)}return o};
 const LASTA=(()=>{const l=D.pages[NP].filter(Array.isArray).at(-1).at(-1);return[l[1],l[2]]})();
@@ -266,11 +267,11 @@ function range(){if(how==='p'){const L=D.pages[cur].filter(Array.isArray).flat()
  const r=D.rub[from];if(how==='s'){const s=sur;return[[s,1],[s,D.cnt[s-1]]]}const e=D.rub[from+ +how];const end=e?(e[1]>1?[e[0],e[1]-1]:[e[0]-1,D.cnt[e[0]-2]]):LASTA;return[[r[0],r[1]],end]}
 let sur=2;
 function listen(){const[s,a]=firstStart(cur);from=rubOf(s,a);sur=s;how=LS.g('how','1');rp=1;draw();
- function draw(){const R=range();open_(`<h2>شیخ الحصری کی تلاوت سنیں</h2><h3>کتنا سنیں؟</h3><div class="row">${HOW.map(h=>`<button class="b" data-h="${h[0]}" aria-pressed="${h[0]===how}">${h[1]}</button>`).join('')}</div>
+ function draw(){const R=range();open_(`<h2>تلاوت سنیں</h2><h3>کس قاری کی آواز؟</h3><div class="row">${RCS.map(r=>`<button class="b" data-rc="${r[0]}" aria-pressed="${r===RC()}">${r[2]}</button>`).join('')}</div><h3>کتنا سنیں؟</h3><div class="row">${HOW.map(h=>`<button class="b" data-h="${h[0]}" aria-pressed="${h[0]===how}">${h[1]}</button>`).join('')}</div>
  ${how==='p'?'':`<h3>${how==='s'?'کون سی سورت؟':'کس ربع کے شروع سے؟'}</h3><select id="fr" aria-label="شروع">${how==='s'?Object.keys(D.sp).map(n=>`<option value="${n}"${+n===sur?' selected':''}>${SN(n)}</option>`).join(''):D.rub.map((r,i)=>`<option value="${i}"${i===from?' selected':''}>${esc(NM[r[0]-1])} ${AR(r[1])}: ${esc(r[2])}</option>`).join('')}</select>`}
  <h3>تکرار</h3><div class="row">${RP.map(r=>`<button class="b" data-r="${r[0]}" aria-pressed="${r[0]===rp}">${r[1]}</button>`).join('')}</div>
  <p style="text-align:center">${NM[R[0][0]-1]} ${AR(R[0][1])} تا ${NM[R[1][0]-1]} ${AR(R[1][1])}</p><button class="b p" id="gg" style="width:100%">▶ سننا شروع کریں</button>`);
- const S=$('sh');S.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{how=b.dataset.h;LS.s('how',how);draw()});S.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{rp=+b.dataset.r;draw()});
+ const S=$('sh');S.querySelectorAll('[data-rc]').forEach(b=>b.onclick=()=>{LS.s('rc',b.dataset.rc);draw();if(Q.length&&!A.paused)start()});S.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{how=b.dataset.h;LS.s('how',how);draw()});S.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{rp=+b.dataset.r;draw()});
  if($('fr'))$('fr').onchange=e=>{how==='s'?sur=+e.target.value:from=+e.target.value;draw()};
  $('gg').onclick=()=>{const r=range();shut();document.body.classList.remove('ui');refit();play(list(r[0],r[1]),rp,how==='s'?'پوری سورت':HOW.find(h=>h[0]===how)[1])}}}
 $('b-au').onclick=listen;
