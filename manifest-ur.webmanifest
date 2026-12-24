@@ -67,5 +67,12 @@
     }
    ]
   }
- ]
+ ],
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://khadim-quran.github.io/manifest-ur.webmanifest"
+  }
+ ],
+ "prefer_related_applications": false
 }
