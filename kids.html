@@ -1270,7 +1270,7 @@ start();
 const loc=(v)=>{try{if(v===undefined)return+localStorage.getItem('khadim-vis')||0;localStorage.setItem('khadim-vis',v)}catch(e){}return v||0};let V=loc();
 const seen=k=>{try{const j=JSON.parse(sessionStorage.getItem('khadim-vk')||'{}'),n=Date.now();if(n-(j[k]||0)<6e5)return true;j[k]=n;sessionStorage.setItem('khadim-vk',JSON.stringify(j))}catch(e){}return false};
 const get=u=>fetch(NS+u,{credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>r.ok?r.json():null).catch(()=>null);
-const show=()=>{const h=document.querySelector('#app .hbar');if(!h||V<MIN&&!/[?&]visits\b/.test(location.search))return;let e=h.querySelector('.kvs');if(!e){e=document.createElement('p');e.className='kvs';h.prepend(e)}const t=V.toLocaleString({ar:'ar-EG',en:'en-US',ur:'ur-PK'}[lg]);const w=`<span>${L}</span> <b>${lg==='ur'?t.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]):t}</b>`;if(e.innerHTML!==w)e.innerHTML=w};
+const show=()=>{const h=document.querySelector('#app .hbar');if(!h||V<MIN&&!/[?&]visits\b/.test(location.search))return;let e=h.querySelector('.kvs');if(!e){e=document.createElement('p');e.className='kvs';h.prepend(e)}const t=V.toLocaleString({ar:'ar-EG',en:'en-US',ur:'ur-PK'}[lg],{useGrouping:false});const w=`<span>${L}</span> <b>${lg==='ur'?t.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]):t}</b>`;if(e.innerHTML!==w)e.innerHTML=w};
 const put=j=>{if(j&&j.value>V){V=loc(j.value);show()}};
 window.khVisit=k=>{if(!LIVE||navigator.webdriver||seen(k))return;get(`hit/${SP}/sec-${k}`);get(`hit/${SP}/visits`).then(put)};
 new MutationObserver(show).observe(document.body,{childList:true,subtree:true});show();
