@@ -1,5 +1,5 @@
 {
- "v": "20261225-11",
+ "v": "20261225-12",
  "d": [
   [
    "2026-12-19",
@@ -19,13 +19,15 @@
   ],
   [
    "2026-12-25",
-   24
+   28
   ]
  ],
  "w": [
   {
    "t": "2026-12-19",
    "ar": [
+    "الكتب: «باب الاستفهام المكرر» درسًا تفاعليًّا في القراءات المتواترة، بأجزاء قصيرة وأسئلة واختبار شامل، و«أخطائي» لتعيد ما أخطأت فيه حتى تتقنه",
+    "زر حجم الخط في البرنامج كله، وعلامة «جديد» وإشعار مع كل كتاب ينزل",
     "البرنامج يتزيّن وحده قبل كل مناسبة: رمضان، والعيدان، وعشر ذي الحجة، وعرفة، وعاشوراء، ومعها آداب هذه الأيام، وبطاقات تهنئة وتذكير تشاركها صورةً",
     "قسم رمضان في أدوات المسلم: الإمساكية، وأحكام الصيام بمراجعها، والمريض والمرأة والأولاد، وزكاة الفطر",
     "شارك بطاقة الشيخ أو الآية أو الحديث صورةً جاهزة، ومع عدّاد رمضان معلومة أو خطوة استعداد جديدة كل مرة",
@@ -42,6 +44,8 @@
     "المزامنة بين أجهزتك بحساب جوجل"
    ],
    "en": [
+    "Books: “The Chapter of the Repeated Question” as an interactive lesson in the Mutawatir Qira’at, with short parts, questions, a final test, and “My mistakes” to redo what you got wrong until you master it",
+    "A text-size button across the whole app, and a “New” badge and a notification with every new book",
     "The app dresses up by itself before each occasion: Ramadan, both Eids, the ten days of Dhul-Hijjah, Arafah and Ashura, with what to do in those days, plus greeting and reminder cards to share as images",
     "A Ramadan section in Muslim tools: the timetable, rulings of fasting with their references, illness, women, children and zakat al-fitr",
     "Share the Sheikh’s card, a verse or a hadith as a ready image, and the Ramadan countdown brings a new hadith or a step to prepare each time",
@@ -58,6 +62,8 @@
     "Sync between your devices with a Google account"
    ],
    "ur": [
+    "کتابیں: «باب الاستفہام المکرر» قراءاتِ متواترہ میں تعاملی سبق کی صورت میں، مختصر حصوں، سوالات اور جامع امتحان کے ساتھ، اور «میری غلطیاں» تاکہ غلط جوابات پختہ ہونے تک دہرائیں",
+    "پوری ایپ میں حروف کا سائز بدلنے کا بٹن، اور ہر نئی کتاب پر «نیا» کا نشان اور اطلاع",
     "ایپ ہر موقع سے پہلے خود سج جاتی ہے: رمضان، دونوں عیدیں، عشرۂ ذی الحجہ، عرفہ اور عاشوراء، ساتھ ان دنوں کے آداب، اور تصویر کی صورت میں شیئر کرنے کے لیے مبارک باد اور یاد دہانی کے کارڈ",
     "مسلم ٹولز میں رمضان کا حصہ: نقشۂ سحر و افطار، حوالوں کے ساتھ روزے کے احکام، مریض، خواتین، بچے اور صدقۂ فطر",
     "شیخ کا کارڈ، آیت یا حدیث تصویر کی صورت میں شیئر کریں، اور رمضان کی گنتی کے ساتھ ہر بار نئی حدیث یا تیاری کا قدم",
@@ -74,6 +80,8 @@
     "گوگل اکاؤنٹ سے آپ کے آلات میں ہم آہنگی"
    ],
    "fr": [
+    "Livres : « Le chapitre de l’interrogation répétée » en leçon interactive dans les Qira’at mutawatir, en courtes parties avec des questions, un test final et « Mes erreurs » pour refaire ce qui était faux jusqu’à le maîtriser",
+    "Un bouton de taille du texte dans toute l’application, et un badge « Nouveau » et une notification à chaque nouveau livre",
     "L’application se pare d’elle-même avant chaque occasion : Ramadan, les deux Aïds, les dix jours de Dhoul-Hijja, Arafat et Achoura, avec les bonnes pratiques de ces jours, et des cartes de vœux et de rappel à partager en image",
     "Un espace Ramadan dans les outils du musulman : calendrier, règles du jeûne avec leurs références, malades, femmes, enfants et zakat al-fitr",
     "Partagez la carte du Cheikh, un verset ou un hadith en image, et le compte à rebours de Ramadan propose chaque fois un hadith ou un geste pour se préparer",
@@ -90,6 +98,8 @@
     "Synchronisation entre vos appareils avec un compte Google"
    ],
    "id": [
+    "Buku: “Bab pertanyaan berulang” sebagai pelajaran interaktif dalam Qiraat mutawatir, dengan bagian singkat, soal, ujian akhir, dan “Kesalahanku” untuk mengulang yang salah sampai dikuasai",
+    "Tombol ukuran teks di seluruh aplikasi, serta tanda “Baru” dan notifikasi untuk setiap buku baru",
     "Aplikasi berhias sendiri menjelang setiap hari istimewa: Ramadan, dua hari raya, sepuluh hari Zulhijah, Arafah, dan Asyura, beserta amalan hari-hari itu, serta kartu ucapan dan pengingat untuk dibagikan sebagai gambar",
     "Bagian Ramadan di alat muslim: imsakiah, hukum puasa dengan rujukannya, orang sakit, perempuan, anak-anak, dan zakat fitrah",
     "Bagikan kartu Syaikh, ayat, atau hadis sebagai gambar, dan hitung mundur Ramadan menampilkan hadis atau langkah persiapan baru setiap kali",
