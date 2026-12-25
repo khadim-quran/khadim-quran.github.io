@@ -5330,5 +5330,13 @@
 "Simple slide": [
 "Glissement simple",
 "Geser biasa"
+],
+"1 book": [
+"1 livre",
+"1 buku"
+],
+"%n books": [
+"%n livres",
+"%n buku"
 ]
 }
