@@ -41,16 +41,23 @@ function sheet(){const o=opt(),h=V().h||[],seg=(id,L,c)=>`<div class="sg">${L.ma
  S.querySelectorAll('[data-to]').forEach(b=>b.onchange=()=>{setO(b.dataset.to,b.checked?1:0);if(b.dataset.to==='hd'&&X){X.hide=b.checked;decoAll();eye()}});
  S.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{const g=segs(h[+b.dataset.th]),l=g[g.length-1];shut();toAy(...l[1])})}
 // ---- البدء: الميكروفون يُفتح داخل الضغطة نفسها (شرط الآيفون)
-let AC=null;const ac=()=>{try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume&&AC.resume()}catch(e){}},GV=()=>[.16,.45,1][opt().vol];
-const tone=(f,d,g,at=0,ty='sine')=>{try{const o=AC.createOscillator(),v=AC.createGain(),t=AC.currentTime+at;o.type=ty;o.frequency.value=f;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+.012);v.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(v).connect(AC.destination);o.start(t);o.stop(t+d+.02)}catch(e){}};
+// التنبيه يخرج من مشغّل الصوت العادي نفسه الذي يقرأ به القارئ، ومن ملف جاهز عالي الصوت، فلا يضيع والميكروفون مفتوح
+let AC=null;const ac=()=>{try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume&&AC.resume()}catch(e){}prime()},SR=44100;
+const tone=(d,f,l,g,at=0,ty=0)=>{const n=Math.round(l*SR),o=Math.round(at*SR);for(let i=0;i<n&&o+i<d.length;i++){const t=i/SR,p=Math.sin(2*Math.PI*f*t);d[o+i]+=g*Math.min(1,t/.006)*(ty?Math.min(1,(l-t)/.012)*Math.tanh(2.5*p):Math.exp(-5*t/l)*(p+.35*Math.sin(4*Math.PI*f*t)))}};
 // التسجيلات الثلاثة حقيقية وبلا حقوق (CC0)، ومصادرها في tasmi/snd/SOURCES.txt
-const CL_={},clip=n=>CL_[n]||(CL_[n]=fetch(BASE+'snd/'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>AC.decodeAudioData(b,ok,no))).catch(()=>{delete CL_[n]}));
-const FL={k:'knock',b:'bird',w:'drop'};
-function ring(){const o=opt(),k=o.snd,g=GV();if(k==='d'){tone(880,.5,.4*g);tone(1318,.6,.22*g,.09)}else if(k==='t'){tone(1000,.11,.5*g,0,'triangle');tone(1000,.11,.5*g,.17,'triangle')}else if(FL[k])clip(FL[k]).then(b=>{if(!b)return;const s=AC.createBufferSource(),v=AC.createGain();v.gain.value=g*1.3;s.buffer=b;s.connect(v).connect(AC.destination);s.start()});
+const FL={k:'knock',b:'bird',w:'drop'},WV={},dec=b=>new Promise((ok,no)=>{const C=window.OfflineAudioContext||window.webkitOfflineAudioContext;new C(1,SR,SR).decodeAudioData(b,ok,no)});
+const wav=d=>{const b=new ArrayBuffer(44+d.length*2),v=new DataView(b),s=(o,x)=>[...x].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));s(0,'RIFF');v.setUint32(4,36+d.length*2,true);s(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,SR,true);v.setUint32(28,SR*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);s(36,'data');v.setUint32(40,d.length*2,true);for(let i=0;i<d.length;i++)v.setInt16(44+i*2,Math.max(-1,Math.min(1,d[i]))*32767,true);return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))};
+const mkS=(k,v)=>{const id=k+v;return WV[id]||(WV[id]=(async()=>{let d;if(FL[k]){const r=await fetch(BASE+'snd/'+FL[k]+'.mp3');if(!r.ok)throw 0;const b=await dec(await r.arrayBuffer());d=b.getChannelData(0).slice()}else{d=new Float32Array(Math.round(SR*(k==='t'?.42:.95)));if(k==='t'){tone(d,1000,.15,1,0,1);tone(d,1000,.15,1,.23,1)}else{tone(d,880,.5,1);tone(d,1318,.7,.9,.16)}}
+ let m=0;for(const x of d)m=Math.max(m,Math.abs(x));const g=[.3,.65,.98][v]/(m||1);for(let i=0;i<d.length;i++)d[i]=FL[k]?Math.tanh(3*d[i]/(m||1))*g*m:d[i]*g;return{u:wav(d),d}})().catch(e=>{delete WV[id];throw e}))};
+const AL=new Audio();AL.preload='auto';let alP=0;
+// يُفتح المشغّل داخل الضغطة (شرط الآيفون)، ويُجهَّز الصوت المختار قبل الحاجة إليه
+const prime=()=>{const o=opt();if(o.snd!=='v'&&o.snd!=='n')mkS(o.snd,o.vol).catch(()=>{});if(alP)return;alP=1;AL.src=wav(new Float32Array(800));AL.dataset.u='';AL.play().catch(e=>{if(e.name==='NotAllowedError')alP=0})};
+const viaAC=d=>{try{const b=AC.createBuffer(1,d.length,SR);b.getChannelData(0).set(d);const s=AC.createBufferSource();s.buffer=b;s.connect(AC.destination);s.start()}catch(e){}};
+function ring(){const o=opt(),k=o.snd;if(k!=='v'&&k!=='n')mkS(k,o.vol).catch(()=>mkS('d',o.vol)).then(w=>{if(AL.dataset.u!==w.u){AL.dataset.u=w.u;AL.src=w.u}else AL.currentTime=0;AL.volume=1;return AL.play().catch(e=>{if(e.name!=='AbortError')viaAC(w.d)})}).catch(()=>{});
  if(k==='v'||k!=='n'&&o.vb)try{navigator.vibrate&&navigator.vibrate(k==='v'?[90,60,90]:[60,50,60])}catch(e){}}
 let rgT=0;const beep=()=>{if(Date.now()-rgT<700)return;rgT=Date.now();ring()};
 const micE=e=>e&&(e.reason==='denied'||e.name==='NotAllowedError')?T.ed:T.en2;
-async function begin(){if(X)return;let pr=null,st=null;ac();const fk=FL[opt().snd];fk&&clip(fk);
+async function begin(){if(X)return;let pr=null,st=null;ac();
  // إذن الميكروفون أولًا، قبل أي تحميل
  try{if(!navigator.mediaDevices)throw 0;if(E)pr=E.prepareMicrophone();else{const C=new(window.AudioContext||window.webkitAudioContext)();C.resume();const s=navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:false,noiseSuppression:false,autoGainControl:false}});s.catch(()=>{});pr={context:C,stream:s,release(){s.then(x=>x.getTracks().forEach(t=>t.stop()),()=>{});C.state==='closed'||C.close().catch(()=>{})}}}st=await pr.stream}catch(e){pr&&pr.release();fail(micE(e));return}
  try{if(!eng){ab=new AbortController();if(!V().ok)open_(`<h2>${T.ld}</h2><div id="smcd"><i></i></div><p id="smcm" style="text-align:center" role="status">0%</p>${V().ok?'':`<p class="smcn">${T.one}</p><p class="smcn">${T.nt}</p>`}<button class="b" id="smcc" style="width:100%">${T.ca}</button>`);const A=ab,cx=()=>{A.abort();shut()};if(q('smcc')){q('smcc').onclick=cx;q('sh').querySelector('.x').onclick=cx}else toast(T.ld2);

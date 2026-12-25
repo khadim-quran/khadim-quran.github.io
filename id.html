@@ -17,7 +17,7 @@ const okSync=()=>!own()||live()===own();
 let me=null;try{resume();if(!window.KPL){const i=g('khadim-kid');if(own()&&i&&K()['k:'+i]&&i!==live())to(i);else if(own()&&live()!==own()&&!K()['k:'+live()])to(own());me=live();
  const chk=()=>{if(live()!==me||own()&&g('khadim-kid')&&K()['k:'+g('khadim-kid')]&&g('khadim-kid')!==live())location.reload()};addEventListener('pageshow',e=>{if(e.persisted)chk()});addEventListener('storage',e=>{if(e.key==='khadim-live'&&e.newValue!==me&&me)location.reload()})}}catch(e){}
 return{own,live,to,key,first,has,del,okSync}})();</script><!--/kp--><!--seth--><script>/* اللغة المختارة تمشي على البرنامج كله: أي صفحة تُفتح بلغة أخرى تنتقل إلى الصفحة نفسها باللغة المحفوظة. وحجم الخط يُطبَّق من البداية */
-window.khFz=()=>{let l=1;try{l=+localStorage.getItem('khadim-fz')||1.12}catch(e){}const w=innerWidth,b=w>=1000?1.3:w>=700?1.15:1;document.documentElement.style.setProperty('--fz',(b*l).toFixed(3));document.documentElement.classList.toggle('fzbig',w<560&&l>1)};khFz();addEventListener('resize',khFz);
+window.khFz=()=>{let l=1;try{l=+localStorage.getItem('khadim-fz')||1.12}catch(e){}const w=innerWidth,b=w>=1000?1.3:w>=700?1.15:1;document.documentElement.style.setProperty('--fz',(b*l).toFixed(3));document.documentElement.style.setProperty('--fzb',b);document.documentElement.style.setProperty('--fzl',l);document.documentElement.classList.toggle('fzbig',w<560&&l>1)};khFz();addEventListener('resize',khFz);
 (()=>{try{const K='khadim-lang',P={"ar":"index.html","en":"en.html","fr":"fr.html","id":"id.html","ur":"ur.html"},me='id',v=localStorage.getItem(K),g='khadim-lang-go';if(!P[v]||v===me){sessionStorage.removeItem(g);return}
 const t=+sessionStorage.getItem(g)||0;if(Date.now()-t<6000)return;sessionStorage.setItem(g,Date.now());
 location.replace(P[v]+location.search+location.hash)}catch(e){}})();</script><!--/seth-->
@@ -1868,9 +1868,9 @@ html[dir=ltr] .langs a.lang:last-child{right:auto!important;left:14px!important}
 .top .pill.gear{order:3;width:44px;padding:0;justify-content:center;flex:none}.top .pill.gear svg{width:21px;height:21px}
 @media(max-width:560px){#b-lg{display:none}}
 html body .acts{flex-wrap:wrap}
-html.fzbig body .tools{grid-template-columns:1fr!important}
-html.fzbig body .act{white-space:normal}
-html.fzbig body .thm{flex-wrap:wrap}
+html.fzbig body #app:not(.hx) .tools{grid-template-columns:1fr!important}
+html.fzbig body #app:not(.hx) .act{white-space:normal}
+html.fzbig body #app:not(.hx) .thm{flex-wrap:wrap}
 /* دليل المستخدم */
 .gdo{position:fixed;inset:0;z-index:310;background:#0008;display:flex;align-items:center;justify-content:center;padding:12px}
 .gd{zoom:var(--fz,1);width:min(520px,100%);max-height:calc(90vh / var(--fz,1));overflow-y:auto;overscroll-behavior:contain;background:var(--paper,var(--ui));color:var(--ink);border:1.5px solid var(--gold);border-radius:18px;padding:0 16px 18px;font-family:"SheikhText","Traditional Arabic","Sch","Amiri",serif;line-height:1.7}
@@ -2581,5 +2581,7 @@ if(!ct.querySelector('.khorn')){const o=document.createElement('div');o.classNam
 const ban=()=>{const inn=document.querySelector('#app.one .frame .in[data-kh3]'),hb=inn&&inn.querySelector(':scope>.hbar');if(!hb)return;document.querySelectorAll('#app .acban').forEach(e=>{e.querySelectorAll('span').forEach(s=>{if(s.dir!=='auto')s.dir='auto'});if(e.parentElement!==inn||e.previousElementSibling!==hb&&!(e.previousElementSibling&&e.previousElementSibling.classList.contains('acban')))hb.after(e)})};
 const hi=()=>{const sp=document.querySelector('#app .wgb button>span');if(!sp||sp.querySelector('i'))return;const t=sp.textContent,k=t.indexOf(' ');if(k<1)return;const i=document.createElement('i');i.className='khhi';i.textContent=t.slice(0,k+1);sp.textContent=t.slice(k+1);sp.prepend(i)};
 const xs=()=>document.querySelectorAll('.dlg [role=dialog],.setov .setp,.lvo .lvp').forEach(p=>{if(p.querySelector(':scope>.setx,:scope>.lvx,:scope>.khx'))return;const cl=[...p.querySelectorAll('button')].reverse().find(b=>/^(إغلاق|Close|Fermer|Tutup|بند کریں)$/.test(b.textContent.trim()));if(!cl)return;const x=document.createElement('button');x.type='button';x.className='khx';x.textContent='×';x.setAttribute('aria-label',cl.textContent.trim());x.onclick=e=>{e.stopPropagation();cl.click()};p.classList.add('khxp');p.prepend(x)});
-new MutationObserver(()=>{run();ban();hi();xs()}).observe(document.documentElement,{childList:true,subtree:true});run();ban();hi();xs()})();</script></body>
+new MutationObserver(()=>{run();ban();hi();xs()}).observe(document.documentElement,{childList:true,subtree:true});run();ban();hi();xs()})();</script><style id="khzoom">#app.hx{zoom:var(--fzb,1)}#app.hx .hxw{zoom:var(--fzl,1)}
+#app.hx .hbar.khh>.basm.khb{font-size:15px!important;line-height:1.4;margin:2px 0 0!important}
+html.fzbig .hxd small{font-size:12.5px}html.fzbig .hxd{gap:7px}html.fzbig .hxd a{min-width:0}html.fzbig:not([lang=ar]):not([lang=ur]) .hxd b{font-size:15px}html.fzbig:not([lang=ar]):not([lang=ur]) .hxd a{padding:10px 1px}html.fzbig .hxp .ch a{font-size:13.5px;padding:4px 2px}</style></body>
 </html>
