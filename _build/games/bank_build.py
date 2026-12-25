@@ -2,7 +2,7 @@
 import json,re,sys
 S=sys.argv[1]
 # أسئلة الرسم والإعراب والتعليل: تبقى في «أسئلتي» ولا تدخل الألعاب
-HARD=set('l3 l4 l5 l7 l14 l15 ail1 ail4 ail5 ail8 ail9 ail11 ail12 ail13 ail15 aih31 aih33 aic34 aic22 aic10'.split());EASYL=set('l1 l8 l9 l11 l12 aih34 aih35'.split());PL={'ail2':(3,7),'ail3':(3,33)}
+HARD=set('ail16 ail17 ail20 l3 l4 l5 l7 l14 l15 ail1 ail4 ail5 ail8 ail9 ail11 ail12 ail13 ail15 aih31 aih33 aic34 aic22 aic10'.split());EASYL=set('l1 l8 l9 l11 l12 aih34 aih35'.split());PL={'ail2':(3,7),'ail3':(3,33)}
 def data(f):
     x=open(S+'/'+f,encoding='utf8').read();D=json.loads(re.search(r'<script id="data"[^>]*>(.*?)</script>',x,re.S).group(1));return D['q']+D['ai']['q'],D['g'],D.get('gv',{})
 AR={q['id']:q for q in data('index.html')[0]}
