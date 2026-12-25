@@ -31,3 +31,6 @@
 
 ## tasmi: التسميع بالصوت (حفص)
 الواجهة `tasmi/tasmi.js` و`tasmi.css` (بالخمس لغات داخل الملف نفسه)، ويحقنها `_build/tasmi/tasmi_patch.py` (داخل finish.sh قبل adult_build). المحرك Tilawa 3.0 (رخصة MIT) مبني في `tasmi/engine.js` من `_build/tasmi/entry.mjs`، وملفاته في `tasmi/v6/` (حوالي 56 ميجا، تنزل مرة واحدة عند أول تسميع). كله على جهاز القارئ، بلا خادم وبلا إرسال صوت. الاختيارات والسجل في `khadim-mushaf-smcm`، والأخطاء تُعلَّم في `mine`. لا تغيّر أسماء الأصناف التي تبدأ بـ smc. حفص فقط.
+## flip
+تقليب صفحات المصحف (حفص والروايات): كالورق (الافتراضي) أو سحب عادي، وصوت التقليب، والاختيار من «الضبط» (المفتاح `khadim-mushaf-turn`: m وs). `flip/flip.css` و`flip/flip.js`، ويحقنهما `flip/flip_patch.py` (داخل finish.sh قبل adult_build).
+الصوت: `tools/page-1..3.mp3`، تسجيلات برخصة CC0 من مجموعة OpenGameArt داخل حزمة npm اسمها `game-sound-effects`.

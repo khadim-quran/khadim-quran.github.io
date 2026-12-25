@@ -5318,5 +5318,25 @@
 "New book": [
 "Nouveau livre",
 "Buku baru"
+],
+"How pages turn": [
+"Façon de tourner les pages",
+"Cara membalik halaman"
+],
+"Like a paper page": [
+"Comme une page en papier",
+"Seperti kertas mushaf"
+],
+"Simple slide": [
+"Glissement simple",
+"Geser biasa"
+],
+"1 book": [
+"1 livre",
+"1 buku"
+],
+"%n books": [
+"%n livres",
+"%n buku"
 ]
 }

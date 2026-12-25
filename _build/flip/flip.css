@@ -1,0 +1,13 @@
+/* تقليب الصفحة كالورق */
+body.pturn:not(.big) #book{overflow-x:hidden;touch-action:pan-y}
+#ptn{position:fixed;overflow:hidden;z-index:1;pointer-events:none;direction:ltr;background:var(--ui)}
+#ptn .pt-pb,#ptn .pt-pw,#ptn .pt-pi,#ptn .pt-ps{position:absolute;left:0;top:0;transform-origin:0 0;isolation:isolate}
+#ptn .pt-pi,#ptn .pt-pw,#ptn .pt-ps{will-change:transform}
+#ptn .pt-pw{overflow:hidden}
+#ptn .pt-pb>.page{margin:0!important;direction:rtl}
+#ptn .pt-pbl{background:var(--pg)}
+#ptn .pt-pk{overflow:hidden}
+#ptn .pt-bk1{box-shadow:0 0 26px 2px #0005}
+#ptn .pt-s1 i,#ptn .pt-s2 i{position:absolute;top:0;bottom:0;display:block}
+#ptn .pt-s1 i{right:0;width:100%;background:linear-gradient(to left,#0000005c,#0000002b 28%,#0000 100%)}
+#ptn .pt-s2 i{left:0;width:100%;background:linear-gradient(to right,#00000038 0,#0000000a 9%,#ffffff40 20%,#ffffff0d 42%,#00000014 74%,#0000 100%)}
