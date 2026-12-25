@@ -71,8 +71,8 @@ for f in('riwayat.html','riwayat-en.html','riwayat-ur.html'):
     t=sub(t,"const word=x=>esc(x).replace(/\\{([a-z]+)([^}]*)\\}/g,(m,c,t)=>`<span style=\"color:var(--K${G(c[0])})\">${t}</span>`)","const word=x=>esc(x).replace(/\\{([a-z]+)([^}]*)\\}/g,(m,c,t)=>c==='j'?t:`<span style=\"color:var(--K${KC(c,[...O].find(z=>tp(c).includes(z)))})\">${t}</span>`)",f)
     a=t.index("${L.length?L.map(x=>`<div class=\"kw${ay+':'+x[0]===k?' me':''}\">");b=t.index(".join(''):`<p class=\"sm\" style=\"text-align:center\">${K?T.no",a)
     t=t[:a]+"""${(m=>m.length?`<p style="text-align:center"><b style="color:var(--Km)">${m.join(' · ')}</b></p>`:'')([...new Set((INK&&INK[(ap[ay]||cur)-1]||{})[k]||[])].filter(v=>v[0]==='t'||v[0]==='n').map(v=>X.tn[v[0]]+' · '+X.ha))}${L.length?L.map(x=>card1(ay,x,ay+':'+x[0]===k))"""+t[b:]
-    # يفتح نظيفًا
-    t=sub(t,"let plain=LS.g('plain',0);","let plain=1;",f)
+    # كل المصاحف تفتح بالألوان، ومن أخفاها يُحفظ اختياره (قرار د. إسلام، 25 ديسمبر 5:07 م)
+    t=sub(t,"let plain=LS.g('plain',0);","let plain=LS.g('plain2',0);",f);t=sub(t,"LS.s('plain',plain)","LS.s('plain2',plain)",f)
     t=sub(t,"setPl(plain);\nconst eo=","setPl(plain);if(window.khUsul&&RIW==='warsh')try{if(!localStorage.getItem('khadim-mushaf-raw-'+RIW)){localStorage.setItem('khadim-mushaf-raw-'+RIW,1);setTimeout(()=>{if(!$('sh').classList.contains('on')){$('to').className='';khUsul()}},900)}}catch(e){}\nconst eo=",f)
     for q,z in(('ومصحف السوسي بنص المجمع وخطه. ','ومصحف السوسي بنص المجمع وخطه. ودلالات الألوان ومواضعها قوبلت بمصاحف الروايات في موقع إسلام ويب. '),('Al-Susi uses the Complex’s text and font. ','Al-Susi uses the Complex’s text and font. The colour key and its places were checked against the riwayah Mushafs of Islamweb. '),('سوسی کا متن اور خط بھی کمپلیکس کا ہے۔ ','سوسی کا متن اور خط بھی کمپلیکس کا ہے۔ رنگوں کی علامات اور مقامات کا اسلام ویب کے مصاحفِ روایات سے مقابلہ کیا گیا۔ ')): t=sub(t,q,z,f)
     # زر الراوي: أصول الرواية أولًا
@@ -81,5 +81,5 @@ for f in('riwayat.html','riwayat-en.html','riwayat-ur.html'):
     open(f'{S}/{f}','w',encoding='utf-8').write(t);print(f,'ok')
 for f in('mushaf.html','mushaf-en.html','mushaf-ur.html'):
     t=open(f'{S}/{f}',encoding='utf-8').read()
-    if "let plain=1;" in t: continue
-    t=sub(t,"let plain=LS.g('plain',0);","let plain=1;",f);open(f'{S}/{f}','w',encoding='utf-8').write(t);print(f,'ok')
+    if "plain2" in t: continue
+    t=sub(t,"let plain=LS.g('plain',0);","let plain=LS.g('plain2',0);",f);t=sub(t,"LS.s('plain',plain)","LS.s('plain2',plain)",f);open(f'{S}/{f}','w',encoding='utf-8').write(t);print(f,'ok')

@@ -31,7 +31,7 @@ L={'index.html':('ar',dict(n='8 أقسام',soon='قريبًا',open='افتح �
 CSS='''.bkin{margin:4px 0 14px;text-align:center;color:var(--mute);font-size:16px;line-height:1.7}
 .bkg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}@media(min-width:760px){.bkg{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .bkt{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 10px 12px;border:1.5px solid var(--gold);border-radius:16px;background:var(--paper);color:inherit;font:inherit;text-align:center;box-shadow:var(--sh)}
-button.bkt{cursor:pointer}.bkt i{display:grid;place-items:center;width:58px;height:58px;border-radius:16px;background:var(--green);color:var(--gold2,#e9cf8f);margin-bottom:2px}.bkt i svg{width:32px;height:32px}
+button.bkt{cursor:pointer}.bkt.on{box-shadow:0 0 0 3px var(--gold)}.bkt i{display:grid;place-items:center;width:58px;height:58px;border-radius:16px;background:var(--green);color:var(--gold2,#e9cf8f);margin-bottom:2px}.bkt i svg{width:32px;height:32px}
 .bkt b{font:700 21px/1.35 "SheikhText","Amiri",serif;color:var(--green)}.bkt p{margin:0;flex:1;font-size:14.5px;line-height:1.6;color:var(--mute)}
 .bkt small{font:700 14px/1.4 "SheikhText","Amiri",serif;color:var(--gold);border:1px solid var(--gold);border-radius:20px;padding:1px 14px}'''
 def js(lg,u,sec):
@@ -42,7 +42,9 @@ def js(lg,u,sec):
 function booksHome(){app.innerHTML=`<div class="top"><button class="ib" id="bk" aria-label="${TX.back}">${TX.arrow}</button><h2>${TX.books}</h2></div>`+frame(`<p class="bkin">${BKU.intro}</p><div class="bkg">${BKS.map(s=>{const c=BKL.filter(b=>b.s===s.k).length,g=c?'button':'div';return `<${g} class="bkt" data-bs="${s.k}"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${s.i}</svg></i><b>${s.t}</b><p>${s.d}</p><small>${c?AR(c):BKU.soon}</small></${g}>`}).join('')}</div>`);
  document.getElementById('bk').onclick=home;app.querySelectorAll('button[data-bs]').forEach(b=>b.onclick=()=>booksSec(b.dataset.bs));scrollTo(0,0)}
 function booksSec(k){const s=BKS.find(x=>x.k===k);app.innerHTML=`<div class="top"><button class="ib" id="bk" aria-label="${TX.back}">${TX.arrow}</button><h2>${s.t}</h2></div>`+frame(BKL.filter(b=>b.s===k).map(b=>`<div class="bkt" style="margin-bottom:12px"><b>${b.t}</b><p>${b.d}</p><a class="btn" href="${b.u}" target="_blank" rel="noopener">${BKU.open}</a></div>`).join(''));
- document.getElementById('bk').onclick=booksHome;scrollTo(0,0)}/*books1*/
+ document.getElementById('bk').onclick=booksHome;scrollTo(0,0)}
+// من فروع البطاقة في الرئيسية: القسم الذي فيه كتب يُفتح، وغيره يُشار إليه في صفحة الأقسام
+window.khBooks={L:BKS,go:k=>{if(k&&BKL.some(b=>b.s===k))return booksSec(k);booksHome();const e=k&&app.querySelector(`[data-bs="${k}"]`);if(e){e.classList.add('on');e.scrollIntoView({block:'center'})}}};/*books1*/
 '''%(q(u['n']),q(u['soon']),q(u['open']),q(u['intro']),A,B)
 for f,(lg,u,sec) in L.items():
     p=S+'/'+f;x=open(p,encoding='utf-8',newline='').read()
