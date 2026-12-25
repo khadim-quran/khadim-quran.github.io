@@ -14,22 +14,25 @@ I=dict(mt='<path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1z
  fw='<circle cx="12" cy="12" r="5"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.600 5.600l2.900 2.900M15.500 15.500l2.900 2.900M18.400 5.600l-2.900 2.900M8.500 15.500l-2.900 2.900"/>',
  tr='<circle cx="12" cy="8" r="4"/><path d="M4 21c.6-5 3.700-7.500 8-7.500s7.400 2.500 8 7.500"/>',
  th='<path d="M6 3v7a4 4 0 0 0 4 4h8M6 10v11"/><path d="M15 11l3 3-3 3"/>')
-L={'index.html':('ar',dict(n='8 أقسام',soon='قريبًا',open='افتح الكتاب',lesson='ابدأ الدرس',intro='كل كتاب ينزل في قسمه أول بأول بإذن الله.'),
+L={'index.html':('ar',dict(n='8 أقسام',soon='قريبًا',open='افتح الكتاب',lesson='ابدأ الدرس',nw='جديد',intro='كل كتاب ينزل في قسمه أول بأول بإذن الله.'),
  dict(mt=('القراءات المتواترة','القراءات العشر من الشاطبية والدرة والطيبة'),sh=('القراءات الشاذة','ما رُوي خارج القراءات العشر المتواترة'),
  tw=('التوجيه','وجه كل قراءة في اللغة والمعنى'),rs=('الرسم','كتابة كلمات المصحف بالرسم العثماني'),
  db=('الضبط','علامات المصحف: الحركات والسكون والشدّة والمد'),fw=('الفواصل','رؤوس الآي وعدّها'),
  tr=('التراجم','سِيَر القراء والرواة'),th=('التحريرات','تنقيح أوجه القراءات ونسبتها إلى طرقها')))
-,'en.html':('en',dict(n='8 sections',soon='Soon',open='Open the book',lesson='Start the lesson',intro='Each book will be added to its section as it is completed, in sha Allah.'),
+,'en.html':('en',dict(n='8 sections',soon='Soon',open='Open the book',lesson='Start the lesson',nw='New',intro='Each book will be added to its section as it is completed, in sha Allah.'),
  dict(mt=('Mutawatir Qira’at','The ten Qira’at through al-Shatibiyyah, al-Durrah and al-Tayyibah'),sh=('Shadh Qira’at','Readings transmitted outside the ten mutawatir Qira’at'),
  tw=('Tawjih','The basis of each reading in language and meaning'),rs=('Rasm','How the words of the Mushaf are written in the Uthmani script'),
  db=('Dabt','The signs of the Mushaf: vowels, sukun, shaddah and madd'),fw=('Fawasil','Verse endings and how they are counted'),
  tr=('Biographies','The lives of the reciters and transmitters'),th=('Tahrirat','Verifying the ways of recitation and tracing each to its route')))
-,'ur.html':('ur',dict(n='8 حصے',soon='جلد',open='کتاب کھولیں',lesson='سبق شروع کریں',intro='ہر کتاب مکمل ہوتے ہی اپنے حصے میں شامل ہوگی، ان شاء اللہ۔'),
+,'ur.html':('ur',dict(n='8 حصے',soon='جلد',open='کتاب کھولیں',lesson='سبق شروع کریں',nw='نیا',intro='ہر کتاب مکمل ہوتے ہی اپنے حصے میں شامل ہوگی، ان شاء اللہ۔'),
  dict(mt=('قراءاتِ متواترہ','شاطبیہ، درہ اور طیبہ کے طریق سے دس قراءات'),sh=('قراءاتِ شاذہ','دس متواتر قراءات کے علاوہ مروی قراءات'),
  tw=('توجیہ','ہر قراءت کی لغوی اور معنوی وجہ'),rs=('رسم','رسمِ عثمانی میں مصحف کے کلمات کی کتابت'),
  db=('ضبط','مصحف کی علامات: حرکات، سکون، شد اور مد'),fw=('فواصل','آیات کے اختتام اور ان کی گنتی'),
  tr=('تراجم','قراء اور راویوں کے حالات'),th=('تحریرات','قراءات کی وجوہ کی تنقیح اور طرق کی طرف نسبت')))}
-CSS='''.bkin{margin:4px 0 14px;text-align:center;color:var(--mute);font-size:16px;line-height:1.7}
+CSS='''html body .bknew{all:unset;display:inline-flex!important;align-items:center;gap:3px;width:auto!important;height:auto!important;margin:0 0 0 0;margin-inline-start:6px;padding:1px 9px 1px 7px!important;border-radius:20px!important;vertical-align:middle;font:700 13px/1.5 "SheikhText","Amiri",sans-serif!important;color:#4a3408!important;background:linear-gradient(180deg,#fff1c4,#e2c27a 55%,#c49a45)!important;border:1px solid #a8843c!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 5px -2px rgba(90,60,10,.55)!important;white-space:nowrap;flex:none!important;position:static!important}
+html body .bknew svg{all:unset;display:block!important;width:13px!important;height:13px!important;flex:none!important;fill:#fffbea!important;stroke:#8a6420!important;stroke-width:1.4!important;stroke-linejoin:round}
+html body .hxb [data-k] .bknew{margin-inline-start:4px;font-size:11.5px!important;padding:0 7px 0 5px!important}html body .bkt .bknew{margin:0}html body .hxb .hrm .bknew{align-self:flex-start;margin:2px 0 0}
+.bkin{margin:4px 0 14px;text-align:center;color:var(--mute);font-size:16px;line-height:1.7}
 .bkg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}@media(min-width:760px){.bkg{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .bkt{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 10px 12px;border:1.5px solid var(--gold);border-radius:16px;background:var(--paper);color:inherit;font:inherit;text-align:center;box-shadow:var(--sh)}
 button.bkt{cursor:pointer}.bkt.on{box-shadow:0 0 0 3px var(--gold)}.bkt i{display:grid;place-items:center;width:58px;height:58px;border-radius:16px;background:var(--green);color:var(--gold2,#e9cf8f);margin-bottom:2px}.bkt i svg{width:32px;height:32px}
@@ -38,15 +41,28 @@ button.bkt{cursor:pointer}.bkt.on{box-shadow:0 0 0 3px var(--gold)}.bkt i{displa
 def js(lg,u,sec):
     q=lambda s:json.dumps(s,ensure_ascii=False)
     A=','.join('{k:%s,t:%s,d:%s,i:%s}'%(q(k),q(v[0]),q(v[1]),q(I[k])) for k,v in sec.items())
-    B=','.join('{s:%s,t:%s,d:%s,u:%s,l:%d}'%(q(b['s']),q(b['t'][lg]),q(b.get('d',{}).get(lg,'')),q(b['url']),1 if b.get('lesson') else 0) for b in BK)
-    return '''/*books0*/const BKU={n:%s,soon:%s,open:%s,lesson:%s,intro:%s};const BKS=[%s],BKL=[%s];
+    B=','.join('{s:%s,t:%s,d:%s,u:%s,l:%d,n:%s}'%(q(b['s']),q(b['t'][lg]),q(b.get('d',{}).get(lg,'')),q(b['url']),1 if b.get('lesson') else 0,q(b.get('new',''))) for b in BK)
+    return '''/*books0*/const BKU={n:%s,soon:%s,open:%s,lesson:%s,nw:%s,intro:%s};const BKS=[%s],BKL=[%s];
 function booksHome(){app.innerHTML=`<div class="top"><button class="ib" id="bk" aria-label="${TX.back}">${TX.arrow}</button><h2>${TX.books}</h2></div>`+frame(`<p class="bkin">${BKU.intro}</p><div class="bkg">${BKS.map(s=>{const c=BKL.filter(b=>b.s===s.k).length,g=c?'button':'div';return `<${g} class="bkt" data-bs="${s.k}"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${s.i}</svg></i><b>${s.t}</b><p>${s.d}</p><small>${c?AR(c):BKU.soon}</small></${g}>`}).join('')}</div>`);
  document.getElementById('bk').onclick=home;app.querySelectorAll('button[data-bs]').forEach(b=>b.onclick=()=>booksSec(b.dataset.bs));scrollTo(0,0)}
-function booksSec(k){const s=BKS.find(x=>x.k===k);app.innerHTML=`<div class="top"><button class="ib" id="bk" aria-label="${TX.back}">${TX.arrow}</button><h2>${s.t}</h2></div>`+frame(BKL.filter(b=>b.s===k).map(b=>`<div class="bkt" style="margin-bottom:12px"><b>${b.t}</b><p>${b.d}</p>${b.l?`<a class="btn" href="${b.u}">${BKU.lesson}</a>`:`<a class="btn" href="${b.u}" target="_blank" rel="noopener">${BKU.open}</a>`}</div>`).join(''));
+function booksSec(k){const s=BKS.find(x=>x.k===k);app.innerHTML=`<div class="top"><button class="ib" id="bk" aria-label="${TX.back}">${TX.arrow}</button><h2>${s.t}</h2></div>`+frame(BKL.filter(b=>b.s===k).map(b=>`<div class="bkt" style="margin-bottom:12px"><b>${b.t}</b>${BKN().includes(b)?bkBadge(0):''}<p>${b.d}</p>${b.l?`<a class="btn" href="${b.u}" data-bku="${b.u}">${BKU.lesson}</a>`:`<a class="btn" href="${b.u}" target="_blank" rel="noopener">${BKU.open}</a>`}</div>`).join(''));
  document.getElementById('bk').onclick=booksHome;scrollTo(0,0)}
+// علامة «جديد» (نجمة دهبية + العدد): الكتاب اللي فيه "new" في books.json، لمدة 60 يومًا، لحد ما الطالب يفتحه (يتحفظ على جهازه)
+const BKSEEN='khadim-books-seen',bkSeen=()=>{try{return JSON.parse(localStorage.getItem(BKSEEN)||'[]')}catch(e){return []}};
+function BKN(){const s=bkSeen(),t=Date.now();return BKL.filter(b=>b.n&&t-Date.parse(b.n)<5184e6&&!s.includes(b.u))}
+const bkBadge=n=>`<span class="bknew"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.5.8-4.8 4.5 1.2 6.4L12 17.1l-5.7 3.1 1.2-6.4-4.8-4.5 6.5-.8z"/></svg>${BKU.nw}${n?' '+AR(n):''}</span>`;
+function bkMark(){const N=BKN(),by={};N.forEach(b=>by[b.s]=(by[b.s]||0)+1);
+ document.querySelectorAll('.bknew').forEach(e=>{if(!N.length)e.remove()});if(!N.length)return;
+ const add=(el,n,where)=>{if(!el)return;const has=where==='afterend'?(el.nextElementSibling&&el.nextElementSibling.classList.contains('bknew')):!!el.querySelector(':scope>.bknew');if(!has)el.insertAdjacentHTML(where||'beforeend',bkBadge(n))};
+ document.querySelectorAll('.hxb .hrm b').forEach(e=>add(e,N.length,'afterend'));
+ document.querySelectorAll('.secs [data-main=b] h3').forEach(e=>add(e,N.length,'afterend'));
+ document.querySelectorAll('.hxb [data-k]').forEach(e=>{if(by[e.dataset.k])add(e,by[e.dataset.k])});
+ document.querySelectorAll('.bkt[data-bs] > b').forEach(e=>{const k=e.parentNode.dataset.bs;if(by[k])add(e,by[k],'afterend')})}
+new MutationObserver(bkMark).observe(document.body,{childList:true,subtree:true});addEventListener('pageshow',bkMark);
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-bku]');if(!a)return;try{const s=bkSeen();if(!s.includes(a.dataset.bku)){s.push(a.dataset.bku);localStorage.setItem(BKSEEN,JSON.stringify(s))}}catch(x){}});
 // من فروع البطاقة في الرئيسية: القسم الذي فيه كتب يُفتح، وغيره يُشار إليه في صفحة الأقسام
 window.khBooks={L:BKS,go:k=>{if(k&&BKL.some(b=>b.s===k))return booksSec(k);booksHome();const e=k&&app.querySelector(`[data-bs="${k}"]`);if(e){e.classList.add('on');e.scrollIntoView({block:'center'})}}};window.khSurs=i=>{if(i===undefined)return SURS;useSur(SURS[i]);surHome()};/*books1*/
-'''%(q(u['n']),q(u['soon']),q(u['open']),q(u['lesson']),q(u['intro']),A,B)
+'''%(q(u['n']),q(u['soon']),q(u['open']),q(u['lesson']),q(u['nw']),q(u['intro']),A,B)
 for f,(lg,u,sec) in L.items():
     p=S+'/'+f;x=open(p,encoding='utf-8',newline='').read()
     def r(a,b):

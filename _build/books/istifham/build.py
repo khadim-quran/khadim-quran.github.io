@@ -446,6 +446,17 @@ def deep(o):
     if isinstance(o, list): return [deep(i) for i in o]
     if isinstance(o, dict): return {k: deep(v) for k, v in o.items()}
     return o
+# رقم ثابت لكل سؤال (من نصه وإجابته) ورقم جزئه، لقسم «أخطائي»
+import hashlib
+def qid(q): return hashlib.md5((re.sub(r'<[^>]+>', '', q['q']) + '|' + re.sub(r'<[^>]+>', '', ' / '.join(q['o'][i] for i in q['a']))).encode()).hexdigest()[:10]
+for i, u in enumerate(U):
+    for q in u['quiz']: q['id'] = qid(q); q['u'] = i
+UID = {q['id']: q['u'] for u in U for q in u['quiz']}
+POOLU = [7] * 6 + [8, 9, 10, 11, 12]
+for k, pool in enumerate(EXAM['places']):
+    for q in pool: q['id'] = qid(q); q['u'] = UID.get(q['id'], POOLU[k])
+for name, du in (('core', 6), ('table', 13), ('verse', 3)):
+    for q in EXAM[name]: q['id'] = qid(q); q['u'] = UID.get(q['id'], du)
 DATA = dict(U=[dict(t=u['t'], s=u['s'], h=''.join(u['items']), q=u['quiz'], n=u['n']) for u in U], EXAM=EXAM, EXP=EXP, RAWI=RAWI, CARDS=CARDS)
 js_data = json.dumps(deep(DATA), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 
