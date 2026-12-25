@@ -38,8 +38,8 @@ def add(K,r,D):
 def madd(t,nx):
     """المد المتصل والمنفصل من علامة المد في نص المجمع: سببه همزة قطع بعد حرف المد"""
     o=[]
-    for m in re.finditer('([اوي\u0670\u06e5\u06e6ىے]\u0670?)\u0653',t):
-        rest=t[m.end():];r2=re.sub('^(اْ|\u0640)','',rest);core=re.sub('[\u06d6-\u06dc\u00a0٠-٩]','',r2)
+    for m in re.finditer('([اوي\u0670\u06e5\u06e6ىے]\u0670?)[\u06d6-\u06dc]?\u0653',t):
+        rest=t[m.end():];r2=re.sub('^(اْ|ا$|\u0640)','',rest);core=re.sub('[\u06d6-\u06dc\u00a0٠-٩]','',r2)
         if re.match('[ءأإؤئ\u0654\u0655]',r2):
             c=re.sub('^[وف]َ','',re.sub('^أَ(?=[وف])','',t));o.append(('n' if re.match('(يَٰ|هَٰ)\u0653',c) and m.start()<=t.find('ٰ\u0653') and not core.startswith('ئ') else 't',m.start(),m.end()))
         elif not core and re.match('[أإءئؤ]',nx.lstrip('۞\u00a0')): o.append(('n',m.start(),m.end()))

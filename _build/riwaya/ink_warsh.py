@@ -16,5 +16,6 @@ for pi,p in enumerate(I.words(json.load(open(S+'/riwayat/warsh.json')))):
             if w[0]: WH[w[0]]=(pi,li,j,w[1]);j+=2
             if w[2]: j+=2
 st['tan'],st['tanleft']=tanween.fix(P,WH,json.load(open(S+'/riwayat/kh-warsh.json')),lambda pi:load(r,pi+1,S+'/riwayat'),I.pieces,I.bbox)
+st['dagger']=tanween.dagger(P,WH,lambda pi:load(r,pi+1,S+'/riwayat'),I.pieces)
 json.dump(P,open(S+'/riwayat/ink-warsh.json','w'),separators=(',',':'))
 print({k:(v if not isinstance(v,list) else len(v)) for k,v in st.items()})

@@ -47,3 +47,19 @@ def fix(O,WH,K,load,pieces,bbox,code='hrf'):
                     l=min(p[0][0] for p in dm);bad={p[1][0] for p in dm if p[0][0]-l>5.2}
                     if bad: q[1:]=[c for c in q[1:] if c[0]=='o' or not set(c[0])&bad];done.append(k)
     return done,left
+def dagger(O,WH,load,pieces):
+    """المد على ألف خنجرية: الألف الصغيرة تاخد لون علامة المد اللي فوقها. ويحذف أي حكم فاضي من الرسم"""
+    n=0;G={}
+    for k,(pi,li,j,t) in WH.items():
+        e=O[pi].get(k)
+        if not e: continue
+        for q in e:
+            if q[0] in 'tn' and len(q)==2 and '\u0670\u0653' in t and q[1][0]!='o' and len(q[1])==1:
+                if pi not in G: g=load(pi);G={pi:pieces(g,pi)}
+                P=G[pi];s=next((p for p in P if set(p[1])&set(q[1][0])),None)
+                if not s: continue
+                c=(s[0][0]+s[0][2])/2;d=[p for p in P if p[0][2]-p[0][0]<3.4 and 4<p[0][3]-p[0][1]<10 and abs((p[0][0]+p[0][2])/2-c)<4 and -1.5<p[0][1]-s[0][1]<7]
+                if len(d)==1: q.append([list(d[0][1])]);n+=1
+        O[pi][k]=[q for q in e if len(q)>1]
+        if not O[pi][k]: del O[pi][k]
+    return n
