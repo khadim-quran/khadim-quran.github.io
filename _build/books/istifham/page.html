@@ -7,7 +7,7 @@
 <meta name="description" content="باب الاستفهام المكرر من الشاطبية والدرة والطيبة لفضيلة الشيخ مصطفى فتحي صقر: درس تفاعلي بأجزاء قصيرة وأسئلة واختبار شامل">
 <link rel="icon" href="../favicon-64.png">
 <link rel="preload" href="../fonts/kfgqpc-hafs-v2.woff2" as="font" type="font/woff2" crossorigin>
-<script>try{var t=localStorage.getItem('khadim-theme-v2');document.documentElement.dataset.theme=(t==='dark'||t==='green')?t:'light'}catch(e){document.documentElement.dataset.theme='light'}
+<script>/* صفحة الكتاب دائمًا على الورق الفاتح، لتبقى ألوان الهمزات والقراء وأرقام الأبيات هي نفس ألوان الكتاب المطبوع */document.documentElement.dataset.theme='light';
 try{var z=+localStorage.getItem('khadim-fz')||1;document.documentElement.style.setProperty('--fz',z)}catch(e){}</script>
 <style>
 @font-face{font-family:"KhadimHafs";src:url(../fonts/kfgqpc-hafs-v2.woff2) format("woff2");font-display:swap}
@@ -32,6 +32,13 @@ a{color:var(--nv)}
 .q{font-family:"KhadimHafs","Amiri Quran",serif;font-weight:400;font-size:1.2em;line-height:2}
 .r{color:var(--hz)}.b{font-weight:700}.ty{color:var(--pT)}.pS{color:var(--pS)}.pD{color:var(--pD)}.nv{color:var(--nv)}.gd{color:var(--gold)}
 .mute{color:var(--mute)}.sm{font-size:.9em}
+/* حجم الخط: زران في كبسولة واحدة، حرف «أ» صغير وكبير مع علامة ناقص وزائد في دائرة ذهبية */
+.khfz{flex:none;display:inline-flex;align-items:center;height:42px;border-radius:21px;border:1.5px solid #c9a85a;background:linear-gradient(180deg,#fffdf7,#f4ead3);box-shadow:inset 0 1px 0 #fff,0 3px 8px -5px rgba(90,60,10,.55);overflow:hidden}
+.khfz button{display:inline-flex;align-items:flex-end;gap:1px;height:100%;padding:0 10px;border:0;background:none;color:#1e5640;font:700 20px/1 "SheikhText","Amiri",serif;cursor:pointer}
+.khfz button b{line-height:1;padding-bottom:9px}.khfz button b.s{font-size:15px;padding-bottom:11px}
+.khfz svg{width:15px;height:15px;margin-bottom:20px;fill:url(#gb);stroke:none}.khfz svg path{stroke:#fff;stroke-width:1.7;stroke-linecap:round;fill:none}
+.khfz i{width:1px;height:22px;background:#d9c38e}
+.khfz button:active{background:rgba(201,168,90,.18)}.khfz button:focus-visible{outline:2px solid #1e5640;outline-offset:-3px}
 /* الغلاف */
 .cover{margin:14px 0;background:var(--paper);border:2px solid var(--gold);border-radius:8px;padding:5px;box-shadow:var(--sh)}
 .cover>div{border:1px solid var(--gold);border-radius:4px;padding:20px 16px;text-align:center}
@@ -41,19 +48,20 @@ a{color:var(--nv)}
 .cover .by{margin-top:8px;font-size:1.05em}.cover .by b{color:var(--nv)}
 .ring{display:flex;align-items:center;justify-content:center;gap:14px;margin:14px 0 4px}
 .ring svg{width:84px;height:84px}.ring .t{text-align:start;color:var(--mute);font-size:.92em}.ring .t b{display:block;color:var(--ink);font-size:1.15em}
-.go{display:block;width:100%;margin:10px 0 0;padding:12px;border-radius:14px;border:0;background:var(--green);color:var(--paper);font-weight:700;font-size:1.1em;box-shadow:0 3px 0 var(--line)}
+.go{display:block;width:100%;margin:10px 0 0;padding:12px;border-radius:14px;border:1px solid #c9a85a;background:linear-gradient(180deg,#2a6c50,#1a4c37);color:#fbf3dc;font-weight:700;font-size:1.1em;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 4px 0 #0f3324,0 8px 14px -8px rgba(17,58,42,.7)}
 :root[data-theme=green] .go,:root[data-theme=dark] .go{color:#15201a}
 .tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
 @media(min-width:640px){.tools{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .tool{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 8px;border:1.5px solid var(--gold);border-radius:16px;background:var(--paper);box-shadow:var(--sh);text-align:center;line-height:1.4}
-.tool i{font-style:normal;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--green);color:#efd9a0}
+.tool i{font-style:normal;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#f3dfa6;background:radial-gradient(120% 90% at 30% 18%,#3d8a68 0%,#1e5640 52%,#113a2a 100%);border:1.5px solid #c9a85a;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -4px 8px rgba(0,0,0,.28),0 6px 12px -6px rgba(17,58,42,.75),0 0 0 3px rgba(201,168,90,.18)}
+.tool i svg{filter:drop-shadow(0 1px 1px rgba(0,0,0,.45))}
 :root[data-theme=green] .tool i,:root[data-theme=dark] .tool i{color:#1b2a22}
-.tool i svg{width:26px;height:26px}.tool b{color:var(--green)}.tool small{color:var(--mute);font-size:.8em}
+.tool i svg{width:28px;height:28px}.tool b{color:var(--green)}.tool small{color:var(--mute);font-size:.8em}
 .tool[disabled]{opacity:.7;cursor:default}.tool .soon{color:var(--gold);border:1px solid var(--gold);border-radius:20px;padding:0 12px;font-weight:700;font-size:.8em}
 .map{list-style:none;margin:8px 0;padding:0;display:flex;flex-direction:column;gap:8px}
 .map button{width:100%;display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--paper);text-align:start;line-height:1.45}
-.map .n{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--gold);color:var(--gold);font-weight:700}
-.map .ok .n{background:var(--green);border-color:var(--green);color:var(--paper)}
+.map .n{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#5a4214;font-weight:700;background:radial-gradient(100% 100% at 32% 22%,#fff3cf 0%,#e9cf8f 45%,#b98f43 100%);border:1px solid #a8843c;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 4px rgba(90,60,10,.35),0 3px 6px -3px rgba(90,60,10,.6)}
+.map .ok .n{color:#f3dfa6;background:radial-gradient(100% 100% at 32% 22%,#3d8a68 0%,#1e5640 55%,#113a2a 100%);border-color:#c9a85a}
 .map b{display:block;color:var(--green)}.map small{display:block;color:var(--mute);font-size:.82em}
 .map .sc{flex:none;font-size:.8em;color:var(--ok);font-weight:700}
 .sect{margin:22px 0 6px;color:var(--gold);font-weight:700;text-align:center}
@@ -77,17 +85,26 @@ details.fn>summary::before{content:"+";width:22px;height:22px;flex:none;border-r
 details.fn[open]>summary::before{content:"−"}
 details.fn>summary::-webkit-details-marker{display:none}
 details.fn>p,details.fn>.verses{margin:0 12px 10px}
-/* الأبيات */
-.verses{display:flex;flex-direction:column;margin:6px 0}
-.vs{display:flex;align-items:center;gap:8px;padding:7px 2px;border-bottom:1px solid color-mix(in srgb,var(--gold) 55%,transparent)}
-.vs:first-child{border-top:1px solid color-mix(in srgb,var(--gold) 55%,transparent)}
-.vn{flex:none;font-weight:700;font-size:.85em;min-width:3.6em;text-align:center}
-.vs .vn .pS,.vs .vn .pD,.vs .vn .ty{font-weight:700}
-.vh{flex:1;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:4px;font-weight:700;font-size:.95em;line-height:1.7;text-align:center}
-.tri{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;font-family:Arial,sans-serif;font-size:11px;line-height:.75;color:var(--ink);letter-spacing:-2px;padding:0 2px}
-.tri i{font-style:normal;display:block}.tri.sm{vertical-align:middle;margin:0 4px}
-@media(max-width:520px){.vh{grid-template-columns:1fr;gap:0}.vh .h1{text-align:right}.vh .h2{text-align:left}.vh .tri{justify-self:center;margin:-2px 0}}
-.vs.ft .vn{min-width:5.6em}
+/* الأبيات: مثل الكتاب، الشطران متلاصقان وبينهما ثلاث نقط (نقطة فوق نقطتين)، والجدول على قدر أطول شطر */
+.verses{display:grid;grid-template-columns:max-content max-content max-content max-content;justify-content:safe center;margin:8px 0;max-width:100%;overflow:hidden}
+.vs{display:contents}
+.vs>*{display:block;padding:6px 0;border-bottom:1px solid #C9A75A;font-weight:700;line-height:1.75;white-space:nowrap}
+.vs:first-child>*{border-top:1px solid #C9A75A}
+.vs>.vn{display:flex;align-items:center;justify-content:center;padding-inline-end:10px!important;font-size:.85em}
+.vs .h1{text-align:left}.vs .h2{text-align:right}.vs>.tri{display:flex}
+.tri{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;font:400 13px/1 Arial,Helvetica,sans-serif;color:#1A1A1A;letter-spacing:-1px;padding:0 1px!important}
+.tri i{font-style:normal;display:block;height:.42em;line-height:.42em}
+.tri.sm{vertical-align:middle;margin:0 2px}
+.verses.ft .vn{font-size:.8em}
+.card>.verses,.card>.mem+.verses{margin-inline:-8px;max-width:calc(100% + 16px)}
+/* الشاشة الضيقة جدًا: لو البيت جنب البيت هيصغر عن حد القراءة، الشطر تحت الشطر متلاصقين والنقط بينهما */
+.verses.stk{display:flex;flex-direction:column}
+.stk .vs{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;border-bottom:1px solid #C9A75A;padding:5px 0}
+.stk .vs:first-child{border-top:1px solid #C9A75A}
+.stk .vs>*{border:0!important;padding:0!important;white-space:normal}
+.stk .vn{grid-row:1/4;padding-inline-end:8px!important}
+.stk .h1,.stk .tri,.stk .h2{grid-column:2;justify-content:center;text-align:center}
+.stk .tri{margin:0}
 .hide2 .h2{filter:blur(6px);cursor:pointer;user-select:none;transition:filter .2s}.hide2 .h2.show{filter:none}
 .mem{display:flex;justify-content:flex-end;margin:-4px 0 2px}
 .mem button{border:1px solid var(--gold);background:var(--soft);border-radius:20px;padding:2px 12px;font-size:.82em;color:var(--green)}
@@ -100,7 +117,7 @@ details.fn>p,details.fn>.verses{margin:0 12px 10px}
 .tag.s6{color:var(--ok)}.tag.s5{color:var(--hz)}
 .ijs{display:flex;flex-direction:column;gap:8px}
 .ij{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:12px;background:var(--cream);border:1px solid var(--line)}
-.ij .sym{flex:none;min-width:64px;text-align:center;padding:2px 6px;border-radius:10px;background:var(--green);color:var(--paper);font-weight:700;white-space:nowrap}
+.ij .sym{flex:none;min-width:64px;text-align:center;padding:2px 8px;border-radius:10px;color:#f7ecd0;font-weight:700;white-space:nowrap;background:linear-gradient(180deg,#2c6f52,#174a35);border:1px solid #c9a85a;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 2px 4px -2px rgba(17,58,42,.6)}
 :root[data-theme=green] .ij .sym,:root[data-theme=dark] .ij .sym{color:#15201a}
 .ij .rule{font-weight:700}.ij .who{line-height:1.7}
 .tafsil .pat{text-align:center;font-size:1.25em;margin:2px 0 8px}
@@ -175,9 +192,14 @@ const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+
 const ico={map:'<path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/>',who:'<circle cx="12" cy="8" r="4"/><path d="M4 21c.6-5 3.7-7.5 8-7.5s7.4 2.5 8 7.5"/>',
  cards:'<rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v13"/>',exam:'<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
  tab:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/>',pdf:'<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M12 11v6M9.5 14.5L12 17l2.5-2.5"/>'};
-const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ico[k]}</svg>`;
-const fz=d=>{let z=+(getComputedStyle(document.documentElement).getPropertyValue('--fz'))||1;z=Math.min(1.5,Math.max(.85,Math.round((z+d)*100)/100));document.documentElement.style.setProperty('--fz',z);try{localStorage.setItem('khadim-fz',z)}catch(e){}};
-const top=(t,back)=>`<div class="top"><button class="ib" id="bk" aria-label="رجوع">→</button><h2>${t}</h2><button class="ib sm" id="fzm" aria-label="تصغير الخط">أ-</button><button class="ib sm" id="fzp" aria-label="تكبير الخط">أ+</button></div>`;
+const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="url(#gg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ico[k]}</svg>`;
+document.body.insertAdjacentHTML('afterbegin','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1c4"/><stop offset=".55" stop-color="#e2c27a"/><stop offset="1" stop-color="#b8892b"/></linearGradient><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3c47c"/><stop offset="1" stop-color="#a8843c"/></linearGradient></defs></svg>');
+const FZS=[.88,1,1.12,1.25];const fz=d=>{let v=1;try{v=+localStorage.getItem('khadim-fz')||1}catch(e){}let i=FZS.findIndex(x=>Math.abs(x-v)<.01);if(i<0)i=1;i=Math.max(0,Math.min(FZS.length-1,i+(d>0?1:-1)));document.documentElement.style.setProperty('--fz',FZS[i]);try{localStorage.setItem('khadim-fz',FZS[i])}catch(e){}fitV()};
+// يصغّر خط الأبيات على الشاشة الضيقة حتى يبقى البيت جنب البيت في سطر واحد
+const fitV=()=>app.querySelectorAll('.verses').forEach(v=>{v.classList.remove('stk');v.style.fontSize='';let f=parseFloat(getComputedStyle(v).fontSize),n=0;while(v.scrollWidth>v.clientWidth+1&&n++<60){f-=.5;v.style.fontSize=f+'px';if(f<13.5){v.classList.add('stk');v.style.fontSize='';break}}});
+addEventListener('resize',()=>fitV());
+const FZB=`<span class="khfz" role="group" aria-label="حجم الخط"><button type="button" id="fzm" aria-label="تصغير الخط" title="تصغير الخط"><b class="s">أ</b><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.2"/><path d="M4.6 8h6.8"/></svg></button><i aria-hidden="true"></i><button type="button" id="fzp" aria-label="تكبير الخط" title="تكبير الخط"><b>أ</b><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.2"/><path d="M4.6 8h6.8M8 4.6v6.8"/></svg></button></span>`;
+const top=(t,back)=>`<div class="top"><button class="ib" id="bk" aria-label="رجوع">→</button><h2>${t}</h2>${FZB}</div>`;
 const wire=back=>{document.getElementById('bk').onclick=back;document.getElementById('fzm').onclick=()=>fz(-.08);document.getElementById('fzp').onclick=()=>fz(.08);scrollTo(0,0)};
 const go=h=>{location.hash=h};
 const doneN=()=>U.filter((u,i)=>S.d[i]!=null).length;
@@ -186,7 +208,7 @@ function ring(p){const r=34,c=2*Math.PI*r;return `<svg viewBox="0 0 84 84"><circ
 function home(){
  const n=doneN(),nx=U.findIndex((u,i)=>S.d[i]==null),cont=nx<0?0:nx;
  const part=(a,b)=>U.slice(a,b).map((u,k)=>{const i=a+k,d=S.d[i];return `<li><button data-u="${i}" class="${d!=null?'ok':''}"><span class="n">${d!=null?'✓':i+1}</span><span style="flex:1"><b>${u.t}</b><small>${u.s}</small></span>${d!=null?`<span class="sc">${d}%</span>`:''}</button></li>`}).join('');
- app.innerHTML=`<div class="top"><a class="ib" href="../index.html" aria-label="خادم القرآن الكريم">→</a><h2>الكتب · القراءات المتواترة</h2><button class="ib sm" id="fzm" aria-label="تصغير الخط">أ-</button><button class="ib sm" id="fzp" aria-label="تكبير الخط">أ+</button></div>
+ app.innerHTML=`<div class="top"><a class="ib" href="../index.html" aria-label="خادم القرآن الكريم">→</a><h2>الكتب · القراءات المتواترة</h2>${FZB}</div>
  <div class="cover"><div><div class="orn">۞ ۞ ۞</div><h1>باب الاستفهام المكرر</h1><div class="st">من الشاطبية والدرة والطيبة</div><div class="by">إعداد فضيلة الشيخ <b>مصطفى فتحي صقر</b></div>
  <div class="ring">${ring(n/U.length)}<div class="t"><b>${n?(n===U.length?'أتممت الأجزاء كلها':'تقدّمك في الكتاب'):'ابدأ من أول جزء'}</b>${n} من ${U.length} جزءًا${S.best!=null?` · أفضل نتيجة في الاختبار الشامل ${S.best}%`:''}</div></div>
  <button class="go" id="cont">${n?(nx<0?'راجع من البداية':'تابع: '+U[cont].t):'ابدأ الدرس'}</button></div></div>
@@ -227,7 +249,7 @@ function unitView(i){
  // وضع الحفظ: إخفاء الشطر الثاني
  app.querySelectorAll('.card .verses').forEach(v=>{if(v.closest('details'))return;const b=document.createElement('div');b.className='mem';b.innerHTML='<button aria-pressed="false">وضع الحفظ: أخفِ الشطر الثاني</button>';v.before(b);
   b.firstChild.onclick=e=>{const on=v.classList.toggle('hide2');e.currentTarget.setAttribute('aria-pressed',on);v.querySelectorAll('.h2').forEach(h=>h.classList.remove('show'))}});
- app.querySelectorAll('.verses .h2').forEach(h=>h.onclick=()=>h.classList.toggle('show'));
+ app.querySelectorAll('.verses .h2').forEach(h=>h.onclick=()=>h.classList.toggle('show'));fitV();if(document.fonts)document.fonts.ready.then(fitV);
  app.querySelectorAll('.tj tbody th').forEach(t=>t.onclick=()=>{const r=t.parentNode,on=r.classList.contains('hl');app.querySelectorAll('.tj tr').forEach(x=>x.classList.remove('hl'));if(!on)r.classList.add('hl')});
  const qz=document.getElementById('qz');
  document.getElementById('qs').onclick=()=>{qz.innerHTML='<h3>اختبر نفسك في هذا الجزء</h3><div id="qb"></div>';

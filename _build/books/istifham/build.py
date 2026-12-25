@@ -50,8 +50,8 @@ def verse_rows(rows, foot=False):
         num = rh(row[0][0])[0] if row[0] else ''
         h1 = rh(row[1][0])[0] if row[1] else ''
         h2 = rh(row[3][0])[0] if len(row) > 3 and row[3] else ''
-        h.append('<div class="vs%s"><span class="vn">%s</span><div class="vh"><span class="h1">%s</span><span class="tri" aria-hidden="true"><i>•</i><i>••</i></span><span class="h2">%s</span></div></div>' % (' ft' if foot else '', num, h1, h2))
-    return '<div class="verses">' + ''.join(h) + '</div>'
+        h.append('<div class="vs"><span class="vn">%s</span><span class="h1">%s</span><span class="tri" aria-hidden="true"><i>•</i><i>••</i></span><span class="h2">%s</span></div>' % (num, h1, h2))
+    return '<div class="verses%s">' % (' ft' if foot else '') + ''.join(h) + '</div>'
 
 def fn_html(n):
     out = []
@@ -183,7 +183,7 @@ def verse_auto(vs, pr=0):
         random.shuffle(same)
         if len(same) < 2: continue
         qs.append(mq('أكمل البيت من %s (%s):<div class="qv">%s <span class="tri sm"><i>•</i><i>••</i></span> ……</div>' % (PN[v['p']], v['n'].strip('()'), v['h1']),
-                     ['<span class="vt">%s</span>' % x for x in [v['h2']] + same[:3]], 0, '%s %s: %s ∴ %s' % (PN[v['p']], v['n'], v['h1'], v['h2']), pr=pr))
+                     ['<span class="vt">%s</span>' % x for x in [v['h2']] + same[:3]], 0, '%s %s: <span class="vt">%s</span> <span class="tri sm"><i>•</i><i>••</i></span> <span class="vt">%s</span>' % (PN[v['p']], v['n'], v['h1'], v['h2']), pr=pr))
     return qs
 
 random.seed(7)
@@ -276,7 +276,7 @@ unit('تعريف الباب', 'ما الاستفهام المكرر؟ وأين �
 unit('أدلة الباب', 'أبيات الباب من الشاطبية والدرة والطيبة', [
     C(H('من الشاطبية (789–793)'), '<p class="tx sm">%s</p>' % P(46)[0], verse_rows(B[47]['t'])),
     C(H('من الدرة (25–26)'), '<p class="tx sm">%s</p>' % P(48)[0], verse_rows(B[49]['t'])),
-    C(H('من طيبة النشر (185–189)'), '<p class="tx sm">%s</p>' % P(50)[0], verse_rows(B[51]['t'])),
+    C(H('من الطيبة (185–189)'), '<p class="tx sm">%s</p>' % P(50)[0], verse_rows(B[51]['t'])),
 ], verse_auto(V_BAB, pr=1) + [
     mq('بيت «%s» رقمه في الشاطبية:' % VT(47, 1, 1), ['790', '789', '792', '793'], 0, 'الشاطبية (790).'),
     mq('بيت «%s» من:' % VT(47, 3, 3), ['الشاطبية (792)', 'الدرة (26)', 'الطيبة (186)'], 0, 'الشاطبية (792).'),
@@ -292,7 +292,7 @@ unit('حصر المواضع الأحد عشر', 'المواضع كلها بتر�
     C(H('قسمة المواضع'), keybox('<ul><li><b>الستة</b> (لم يخرج فيها أحد عن أصله): [الرعد: ٥]، [الإسراء: ٤٩]، [الإسراء: ٩٨]، [المؤمنون: ٨٢]، [السجدة: ١٠]، [الصافات: ٥٣].</li><li><b>الخمسة</b> (خالف فيها بعض القراء أصولهم): [النمل: ٦٧]، [العنكبوت: ٢٨–٢٩]، [الصافات: ١٦]، [الواقعة: ٤٧]، [النازعات: ١٠–١١].</li></ul>')),
 ], [
     mq('أول مواضع الاستفهام المكرر في القرآن الكريم:', ['[الرعد: ٥]', '[الإسراء: ٤٩]', '[المؤمنون: ٨٢]', '[النمل: ٦٧]'], 0, fn_plain(1)),
-    mq('كم موضعًا منه في سورة الإسراء؟', ['2', '1', '3'], 0, 'الإسراء: ٤٩ و٩٨.'),
+    mq('كم موضعًا منه في سورة الإسراء؟', ['2', '1', '3'], 0, '[الإسراء: ٤٩] و[الإسراء: ٩٨].'),
     mq('كم موضعًا منه في سورة الصافات؟', ['2', '1', '3'], 0, '[الصافات (الأول): ١٦] و[الصافات (الثاني): ٥٣].'),
     mq('الموضع الذي تكرر فيه %s:' % Q('﴿%s﴾' % W44[4]), ['[العنكبوت: ٢٨–٢٩]', '[النمل: ٦٧]', '[الواقعة: ٤٧]', '[الرعد: ٥]'], 0, P(58, strip_num=True)[0]),
     mq('الموضع الذي جاء فيه %s أولًا ثم %s:' % (Q('﴿%s﴾' % W44[2]), Q('﴿%s﴾' % W44[3])), ['[النازعات: ١٠–١١]', '[السجدة: ١٠]', '[الواقعة: ٤٧]', '[الصافات: ١٦]'], 0, P(63, strip_num=True)[0]),
@@ -384,9 +384,9 @@ unit('الجدول الجامع', 'مذاهب القراء العشرة في ا�
 
 # ── الجزء 14: الملحق والمصادر ──
 unit('ملحق المتون والمصادر', 'باب الهمزتين من كلمة كاملًا من المنظومات الثلاث', [
-    C(H('من الشاطبية: باب الهمزتين من كلمة (183–201)'), '<p class="tx sm">%s</p>' % P(190)[0], verse_rows(B[192]['t'])),
-    C(H('من الدرة: باب الهمزتين من كلمة (23–26)'), '<p class="tx sm">%s</p>' % P(193)[0], verse_rows(B[195]['t'])),
-    C(H('من طيبة النشر: باب الهمزتين من كلمة (175–191)'), '<p class="tx sm">%s</p>' % P(196)[0], verse_rows(B[198]['t'])),
+    C(H('من الشاطبية (183–201): باب الهمزتين من كلمة'), '<p class="tx sm">%s</p>' % P(190)[0], verse_rows(B[192]['t'])),
+    C(H('من الدرة (23–26): باب الهمزتين من كلمة'), '<p class="tx sm">%s</p>' % P(193)[0], verse_rows(B[195]['t'])),
+    C(H('من الطيبة (175–191): باب الهمزتين من كلمة'), '<p class="tx sm">%s</p>' % P(196)[0], verse_rows(B[198]['t'])),
     C(H('المصادر'), *[para(i, 'tx li sm') for i in range(200, 205)], '<div class="nbox sm">%s</div>' % P(205)[0]),
     C('<div class="endsig"><b>%s</b><a href="../index.html" aria-label="خادم القرآن الكريم"><img src="seal-blue.webp" alt="" width="150" height="150"></a></div>' % P(187)[0], cls='end'),
 ], verse_auto(V_ANX), n=6)
@@ -433,8 +433,17 @@ for c in CARDS:
     seen.add(c['f']); CC.append(c)
 CARDS = CC
 
+# اسم المنظومة ورقم البيت بلون المنظومة الثابت في كل مكان (الكتاب: الشاطبية 7B1E2B، الدرة 1B6B3A، الطيبة 8A5D12)
+PCLS = {'الشاطبية': 'pS', 'الدرة': 'pD', 'الطيبة': 'pT'}
+PC_RE = re.compile(r'(?<![\u0621-\u064A])(الشاطبية|الدرة|الطيبة) \(([0-9][0-9–\-، ]*)\)')
+def PC(s): return PC_RE.sub(lambda m: '<span class="%s b">%s (%s)</span>' % (PCLS[m.group(1)], m.group(1), m.group(2)), s)
+def deep(o):
+    if isinstance(o, str): return PC(o)
+    if isinstance(o, list): return [deep(i) for i in o]
+    if isinstance(o, dict): return {k: deep(v) for k, v in o.items()}
+    return o
 DATA = dict(U=[dict(t=u['t'], s=u['s'], h=''.join(u['items']), q=u['quiz'], n=u['n']) for u in U], EXAM=EXAM, EXP=EXP, RAWI=RAWI, CARDS=CARDS)
-js_data = json.dumps(DATA, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+js_data = json.dumps(deep(DATA), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 
 TPL = open(D + '/page.html', encoding='utf-8').read()
 out = TPL.replace('/*DATA*/', 'const DATA=' + js_data + ';')
