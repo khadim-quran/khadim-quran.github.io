@@ -1505,7 +1505,41 @@ khVisit(/mushaf/.test(location.pathname)?'mushaf':/kids/.test(location.pathname)
 [data-riw] #qs .qr .qa,#qs.rv .qa{font-family:RW}
 #qs .qo{padding:8px 14px 9px;border-radius:16px;border:1.3px solid #d3b272;background:#d3b27224}#qs .qo .qa{display:block;font-size:21px;line-height:1.95}#qs .qo small{font-size:15.500px;color:var(--mut)}#qs .qr em{font-style:normal;font-weight:700;color:var(--mut)}#mn .mg svg circle{fill:none}
 #mn .mg:has(button:nth-child(5):last-child){grid-template-columns:repeat(5,1fr)}#mn .mg:has(button:nth-child(5):last-child) button{font-size:14px}
-</style><script type="text/plain" class="rwx">// البحث من عنوان السورة أعلى المصحف: سورة، أو آية، أو صفحة، أو جزء، أو كلمات من آية. يعمل في حفص والروايات بنص كل رواية
+</style><style id="barcss">/* الشريط العلوي: صف للأزرار وفي وسطه زر الرواية، وصف للسورة والبحث */
+#bt{flex-wrap:wrap;row-gap:7px!important;padding-bottom:9px!important}
+#bt .brk{order:4;flex:0 0 100%;height:0;margin-top:-7px}
+#bt .rwb{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;margin:0 4px 3px;padding:3px 10px 4px;border-radius:15px;border:1px solid #fff1c4;background:linear-gradient(180deg,#fbe7ae,#eac468 55%,#d6a640);color:#4a1620;box-shadow:0 4px 0 #8d651c,0 7px 12px -2px #0009,inset 0 1px 0 #fff8;transition:transform .1s,box-shadow .1s}
+#bt .rwb:active{transform:translateY(3px);box-shadow:0 1px 0 #8d651c,0 2px 5px #0008}
+#bt .rwb span{min-width:0;display:grid;text-align:center;line-height:1.15}#bt .rwb small{display:block;white-space:nowrap;opacity:1;font-size:13px;font-weight:700;color:#6a3a20}
+#bt .rwb b{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+#bt .rwb svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#bt .rwb .rwv{width:17px;height:17px;stroke-width:3}
+#bt .tis,#bt .tis:hover{order:5;flex:1 1 0;margin:0;padding:0 4px;border:0;background:none;box-shadow:none;border-radius:10px}#bt .tis::before{display:none}
+#b-sr{order:6;flex:1.15 1 0;min-width:0;display:flex;align-items:center;gap:6px;height:44px;margin:0 2px;padding:0 4px 0 4px;padding-inline-start:13px;border-radius:22px;border:1.5px solid #e2c27c;background:#fffaf0;box-shadow:inset 0 2px 5px #6a2a3338;color:#75594d;font-size:16px;text-align:start}
+#b-sr span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#b-sr i{flex:none;width:36px;height:34px;display:grid;place-items:center;border-radius:17px;background:linear-gradient(180deg,#8f4552,#5e2430);color:#fdf1d3;box-shadow:0 2px 0 #3d131b}#b-sr svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+#bt .rwb:focus-visible,#b-sr:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(max-width:560px){html:not([data-riw]) #bt .rwb{padding-inline:7px;gap:5px}html:not([data-riw]) #bt .rwb>svg:first-child{display:none}}
+@media(max-width:375px){#bt .rwb>svg:first-child{display:none}#bt .rwb b{font-size:16px}#b-sr{font-size:14.5px}}
+html:not([lang=ar]):not([lang=ur]) #b-sr{font-size:14.5px}
+@media(min-width:1000px){#bt{flex-wrap:nowrap}#bt .brk{display:none}#bt .rwb{flex:0 1 250px}#bt .tis,#bt .tis:hover{order:0}#b-sr{order:0;flex:0 1 290px}#b-gd,#b-bg{order:1}}
+/* الموبايل بالعرض: صف واحد، والبحث عدسة */
+body.land #bt{flex-wrap:nowrap;padding-bottom:6px!important}body.land #bt .brk{display:none}body.land #bt .rwb{flex:0 0 auto;min-height:40px}body.land #bt .rwb small{display:none}body.land #bt .tis{order:0;white-space:nowrap;overflow:hidden}body.land #b-gd,body.land #b-bg{order:1}body.land #b-bg svg{flex:none}
+@media(max-width:999px){body.land #b-sr{order:0;flex:none;height:40px;padding:0 3px}body.land #b-sr span,body.land #b-lg,body.land #bt .tis small{display:none}body.land #b-sr i{height:32px}}
+/* الشريط السفلي: أزرار متساوية بارزة، والمفعّل منها ذهبي */
+#bb{gap:5px;align-items:stretch!important;padding:7px 6px calc(9px + env(safe-area-inset-bottom))!important}
+#bb .ic{flex:1 1 0;min-width:0!important;min-height:52px;padding:4px 1px!important;border-radius:14px;border:1px solid #d3b27266;background:linear-gradient(180deg,#8a4450,#642833);box-shadow:0 3px 0 #3d131b,inset 0 1px 0 #ffffff24;color:#fdf1d3;transition:transform .1s,box-shadow .1s}
+#bb .ic:active{transform:translateY(2px);box-shadow:0 1px 0 #3d131b}
+#bb .ic[aria-pressed=true]{background:linear-gradient(180deg,#fbe7ae,#e3b955);border-color:#fff1c4;color:#4a1620;box-shadow:0 3px 0 #8d651c,inset 0 1px 0 #fff8;font-weight:700}
+#bb .ic>span:not(.dt){max-width:100%;text-align:center;line-height:1.15}
+#b-pl[aria-pressed=true] .dt i{border-color:#fffaf0!important}
+body.land #bb .ic{min-height:40px}
+@media(min-width:700px){#bb{justify-content:center!important}#bb .ic{flex:0 1 130px}}
+/* قائمة الروايات */
+#sh h2+[data-usl]{margin-top:16px}.rwl{display:grid;gap:9px;margin:18px 0 10px}[data-usl]+.rwl{margin-top:10px}.rwl button{display:grid;text-align:start;padding:9px 16px 10px;border:1.5px solid #d3b272!important;border-radius:15px;background:linear-gradient(180deg,var(--pg),color-mix(in srgb,var(--gold) 13%,var(--pg)));box-shadow:0 3px 0 color-mix(in srgb,var(--gold) 60%,transparent)}.rwl button:active{transform:translateY(2px);box-shadow:none}.rwl b{font-size:20px;line-height:1.5;color:var(--wine)}[data-p=night] .rwl b{color:var(--gold)}.rwl small{color:var(--mut);font-size:15.5px;line-height:1.4}
+.rwl [aria-pressed=true]{background:linear-gradient(180deg,#8a4450,#642833)!important;border-color:#f0cd7c!important;box-shadow:0 3px 0 #3d131b!important}.rwl [aria-pressed=true] b{color:#fdf1d3!important}.rwl [aria-pressed=true] small{color:#f0dcb4}
+/* ما تحت الشريط ينزل بقدر ارتفاعه */
+#trb{top:calc(var(--bth,68px) + 7px)!important}#tms{top:calc(var(--bth,68px) + 53px)!important}#to{top:calc(var(--bth,68px) + 12px)}#tmv{padding-top:calc(var(--bth,68px) + 98px)!important}
+@media(max-width:430px){html:not([lang=ar]):not([lang=ur]) #bb .ic{font-size:11.3px}html:not([lang=ar]):not([lang=ur]) #bb .ic[aria-pressed=true]{font-size:11px}}</style><script type="text/plain" class="rwx">// البحث من عنوان السورة أعلى المصحف: سورة، أو آية، أو صفحة، أو جزء، أو كلمات من آية. يعمل في حفص والروايات بنص كل رواية
 (()=>{const ti=document.getElementById('ti');if(!ti||typeof goA!=='function')return;const me='en',B=document.body,RV=typeof RIW!=='undefined';
 const T={ar:{t:'البحث في المصحف',ph:'آية أو سورة أو صفحة',x:'إغلاق',p:'صفحة',j:'الجزء',h:'الحزب',a:'آية',go:'انتقل إلى',rc:'بحثت من قبل',eg:'جرّب مثلًا',eg4:'اصبروا وصابروا',c:['الكل','هذه السورة','هذا الجزء'],no:'لا توجد نتيجة. جرّب كلمة أقل، أو اكتبها بلا تشكيل.',n:n=>n===1?'في آية واحدة':n===2?'في آيتين':n<11?'في '+n+' آيات':'في '+n+' آية',m:'عرض المزيد',l:'جارٍ تجهيز البحث…',e:'تعذّر التحميل. تأكد من الاتصال بالإنترنت ثم أعد المحاولة.',s:'مرّر للوصول إلى أي صفحة',cl:'مسح',w:'أين وردت؟',w1:'مواضع تشبه هذه الآية',w0:'لا يشبهها موضع آخر في ثلاث كلمات متتالية أو أكثر.',wn:n=>n===1?'كلمة متطابقة':n===2?'كلمتان متطابقتان':n<11?n+' كلمات متطابقة':n+' كلمة متطابقة',wf:'متطابقة تمامًا'},
 en:{t:"Chercher dans le Mushaf",ph:"Verset, sourate ou page",x:"Fermer",p:'Page',j:'Juz',h:'Hizb',a:"verset",go:"Aller à",rc:"Recherches récentes",eg:"Essayez",eg4:'اصبروا وصابروا',c:["Tout","Cette sourate","Ce juz’"],no:"Aucun résultat. Essayez moins de mots, en arabe et sans voyelles.",n:n=>n===1?"Dans 1 verset":"Dans "+n+" versets",m:"Voir plus",l:"Préparation de la recherche…",e:"Chargement impossible. Vérifiez votre connexion et réessayez.",s:"Glissez vers n’importe quelle page",cl:"Effacer",w:"Semblables",w1:"Passages semblables à ce verset",w0:"Aucun autre passage ne partage trois mots de suite ou plus.",wn:n=>n===1?"1 mot identique":n+" mots identiques",wf:"Identique"},
@@ -1515,6 +1549,13 @@ const LENS='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10
 ti.setAttribute('role','button');ti.tabIndex=0;ti.title=T.t;ti.classList.add('tis');
 const dress=()=>{const s=ti.querySelector('small');if(!s||s.dataset.k)return;const q=s.textContent.split('·').map(x=>x.trim());if(q.length<3)return;s.dataset.k=1;s.innerHTML=`<span>${es(q[0])} · ${es(q[1])}</span><i> · </i><span class="tp">${es(q[2])}</span>`;ti.setAttribute('aria-label',T.t+'. '+ti.firstChild.textContent+'، '+q.join('، '))};
 new MutationObserver(dress).observe(ti,{childList:true});dress();
+/*bar0*/(()=>{const g=i=>document.getElementById(i),bt=g('bt'),X={ar:{h:'اختر الرواية',s:'ابحث عن آية أو سورة',o:'المصحف المفتوح الآن'},en:{h:"Choisir une riwaya",s:"Verset ou sourate",o:"Le Mushaf ouvert"},ur:{h:'روایت منتخب کریں',s:'آیت یا سورت',o:'ابھی کھلا ہوا مصحف'}}[me];
+const N=RV?RWN:{ar:{hafs:['حفص','عن عاصم'],shubah:['شعبة','عن عاصم'],warsh:['ورش','عن نافع'],qalun:['قالون','عن نافع'],duri:['الدوري','عن أبي عمرو'],susi:['السوسي','عن أبي عمرو']},en:{hafs:['Hafs',"d’après ‘Asim"],shubah:["Chouba","d’après ‘Asim"],warsh:["Warch","d’après Nafi‘"],qalun:["Qaloun","d’après Nafi‘"],duri:["Ad-Douri","d’après Abou ‘Amr"],susi:["As-Soussi","d’après Abou ‘Amr"]},ur:{hafs:['حفص','عن عاصم'],shubah:['شعبہ','عن عاصم'],warsh:['ورش','عن نافع'],qalun:['قالون','عن نافع'],duri:['دوری','عن ابی عمرو'],susi:['سوسی','عن ابی عمرو']}}[me],R=RV?RIW:'hafs';
+let b=g('b-rw');if(!b){b=document.createElement('button');b.id='b-rw';ti.before(b);const U={ar:'riwayat.html',en:'riwayat-fr.html',ur:'riwayat-ur.html'}[me];
+ b.onclick=()=>{open_(`<h2>${X.h}</h2><div class="rwl">${Object.keys(N).map(r=>`<button type="button" data-r="${r}" aria-pressed="${r===R}"><b>${N[r].join(' ')}</b>${r===R?`<small>${X.o}</small>`:''}</button>`).join('')}</div>`);g('sh').querySelectorAll('[data-r]').forEach(x=>x.onclick=()=>{const r=x.dataset.r;if(r===R)return shut();try{const k='khadim-mushaf-'+r+'~page';if(localStorage.getItem(k)===null)localStorage.setItem(k,cur)}catch(e){}location.href=U+'?r='+r})}}
+b.className='rwb';b.type='button';b.setAttribute('aria-label',X.h+': '+N[R].join(' '));b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 4.800 7 4.300 3.500 4.500v13.500c3.500-.2 6.500.3 8.500 2 2-1.700 5-2.200 8.500-2V4.500C17 4.300 14 4.800 12 6.500zM12 6.500V20"/></svg><span><small>${{ar:X.h,en:"Riwaya",ur:'روایت'}[me]}</small><b>${(me==='ar'?'رواية ':'')+N[R][0]}</b></span><svg class="rwv" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>`;
+const s=document.createElement('button');s.type='button';s.id='b-sr';s.setAttribute('aria-label',T.t);s.innerHTML=`<span>${X.s}</span><i>${LENS}</i>`;s.onclick=e=>{e.stopPropagation();ti.click()};ti.after(s);
+const k=document.createElement('i');k.className='brk';bt.append(k);const H=()=>document.documentElement.style.setProperty('--bth',bt.offsetHeight+'px');H();try{new ResizeObserver(H).observe(bt);layout()}catch(e){}})();/*bar1*/
 // ---- تطبيع الكلمة: الألف الصغيرة مرة ألفًا ومرة محذوفة، والهمزات بلا كراسي
 const N=(t,mode)=>{t=t.normalize('NFC').replace(/\u0640/g,'').replace(/[\u06e6\u06e7]/g,m=>m==='\u06e7'?'ي':'').replace(/\u06e8/g,'ن');
  if(mode!==1&&mode!==3)t=t.replace(/و\u0670/g,'ا').replace(/ى\u0670(?=[\u064b-\u065f\u06d6-\u06ed]*[\u0621-\u064a])/g,'ا').replace(/ى\u0670/g,'ى').replace(/\u0670/g,'ا');
