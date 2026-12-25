@@ -1,0 +1,45 @@
+/* القرآن في قسم الأطفال داخل مصحف حفص (‎html.kd‎) */
+html.kd{--kr:#ffeeb8;--kc:#ffd76a;--kg:#d3f0dc;--kb:#fff3dc;--kw:#8a3b56;--bg:#e3ede6}
+html.kd[data-kf=bst]{--bg:#eef8ec;--pn:#e4f3e2;--fr:#2f7d57;--fd:#1d5a3c;--ln:#cfe6d3}
+html.kd[data-kf=sma]{--bg:#e9f2fc;--pn:#e2eefa;--fr:#2f5f93;--fd:#234a75;--ln:#cddff2}
+html.kd[data-kf=nor]{--bg:#fbf0ee;--pn:#f7e6e6;--fr:#8a3b56;--fd:#6a2a40;--ln:#eed6d6}
+html.kd:not(.kdr) body>*{visibility:hidden}
+html.kd #bt>:not(.kdx),html.kd #bb>:not(.kdx):not(#smco):not(.smcx),html.kd #pn,html.kd #trb,html.kd #tms,html.kd #tra,html.kd #tl,html.kd #pbar,html.kd .plr,html.kd .nv,html.kd .cdov{display:none!important}
+html.kd .bar{background:var(--kb);color:#43293a;box-shadow:0 0 0 2px #f0dfbf}
+html.kd #bt{gap:8px;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;justify-content:space-between}
+.kdb{flex:none;width:50px;height:50px;border-radius:50%;border:0;background:#fff;color:var(--kw);display:grid;place-items:center;box-shadow:0 3px 0 #0002}
+.kdb svg,.kda1 svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.kdt{flex:1 1 0;min-width:0;text-align:center;line-height:1.25;color:var(--kw)}.kdt b{display:block;font-size:21px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.kdt small{font-size:17px;color:#6d5562}
+.kdv{flex:none;display:flex;padding:4px;gap:4px;border-radius:29px;background:#fff;box-shadow:inset 0 0 0 2px #f0c56a}
+.kdv button{min-width:66px;height:46px;padding:0 12px;border:0;border-radius:23px;background:none;color:#43293a;font-size:21px;font-weight:700;line-height:1.2}
+.kdv button[aria-pressed=true]{background:#23877a;color:#fff;box-shadow:0 3px 0 #17645a}
+html:not([lang=ar]):not([lang=ur]) .kdv button{font-size:17px;min-width:54px;padding:0 9px}
+html.kd #bb{flex-wrap:wrap;gap:0 10px;justify-content:center;align-items:center;min-height:104px;padding-top:6px}
+.kdp{box-sizing:border-box;flex:0 0 100%;padding-right:18px;display:flex;align-items:center;gap:8px;font-size:16px;color:#6d5562}.kdp i{flex:1;height:10px;border-radius:5px;background:#eedcb8;overflow:hidden}.kdp u{display:block;height:100%;width:0;border-radius:5px;background:#3aa866;transition:width .4s}.kdp small{font-size:16px;direction:ltr}
+.kdg{flex:1 1 auto;max-width:300px;min-height:60px;display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:30px;background:#ffc94a;color:#43293a;box-shadow:0 5px 0 #d99a1d;font-size:22px;margin-bottom:6px}.kdg:active{transform:translateY(3px)}
+.kdg svg.sr{width:28px;height:28px;fill:#fff;stroke:#b87a08;stroke-width:1.4}.kdg.dn svg.sr{fill:#e07b00}
+.kda1{flex:none;width:52px;height:56px;border-radius:26px;border:0;background:#fff;color:var(--kw);display:none;place-items:center;box-shadow:0 4px 0 #0002;margin-bottom:6px}.kda1:disabled{opacity:.3}body.kv1 .kda1{display:grid}
+body.smc .kdx.kdp,body.smc .kdx.kdg,body.smc .kdx.kda1{display:none!important}
+html.kd #smcs{color:#43293a;font-size:19px}html.kd #smcs .er{background:#c8403a;color:#fff}
+html.kd #bb{overflow:visible}
+/* المدى المظلل */
+html.kd .an.kin{background:radial-gradient(closest-side,#fff 74%,transparent 78%) center/82% 1.02em no-repeat,linear-gradient(var(--kr),var(--kr)) 0 50%/101% 88% no-repeat}
+html.kd .an.kin.kdn{background:radial-gradient(closest-side,#fff 74%,transparent 78%) center/82% 1.02em no-repeat,linear-gradient(var(--kg),var(--kg)) 0 50%/101% 88% no-repeat}
+html.kd .an.kin.kcu{background:radial-gradient(closest-side,#fff 74%,transparent 78%) center/82% 1.02em no-repeat,linear-gradient(var(--kc),var(--kc)) 0 50%/101% 88% no-repeat}
+html.kd:not([data-kf=grn]) .page .ct{background:#fffef8;border-radius:1em;padding:.1em .6em;box-shadow:0 0 0 1.5px #cfa544}
+/* الآية وحدها */
+#kda{position:fixed;inset-inline:0;z-index:2;display:none;padding:10px;background:var(--bg);touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+body.kv1 #kda{display:block}body.kv1 #book{visibility:hidden}
+.kdf{box-sizing:border-box;width:min(1100px,100%);height:100%;margin:auto;border:26px solid transparent;background:#fffef8;background-clip:padding-box;display:flex;flex-direction:column}
+.kdh{flex:none;margin:4px 0 0;text-align:center;font-size:19px;font-weight:700;color:var(--kw);line-height:1.5}
+.kds{flex:1 1 0;min-height:0;overflow-y:auto;display:flex;flex-direction:column;padding:4px 12px 10px;scrollbar-width:thin}
+.kbs{margin:0 auto;font:.55em/1.7 "BSM";color:#111;-webkit-text-stroke:0}
+.kdw{margin:auto;max-width:100%;text-align:center;line-height:2;color:var(--ink)}
+#kda .an{background:radial-gradient(closest-side,var(--pn) 78%,transparent 82%) center/82% 1.02em no-repeat!important}
+@media(min-width:760px){.kdf{border-width:40px}.kdh{font-size:24px}.kdt b{font-size:25px}.kdv button{min-width:110px;height:52px;font-size:25px}html:not([lang=ar]):not([lang=ur]) .kdv button{font-size:21px;min-width:96px}.kdb{width:56px;height:56px}.kdg{font-size:26px}}
+body.land .kdf{border-width:18px}html.kd body.land #bb{min-height:0;padding-top:4px;flex-wrap:nowrap}body.land .kdp{display:none}html.kd body.land #bt{padding-top:4px;padding-bottom:4px}body.land .kdb{width:42px;height:42px}body.land .kdv button{height:36px;font-size:18px}body.land .kdg{min-height:46px;font-size:19px}body.land .kda1{height:46px}body.land .kdt b{display:inline;font-size:19px}
+.kpop{position:fixed;inset:0;z-index:9;display:grid;place-items:center;pointer-events:none}.kpop svg{width:150px;height:150px;fill:#ffc94a;stroke:#d99a1d;stroke-width:.8;animation:kpop 1s ease-out forwards}@keyframes kpop{0%{transform:scale(.2) rotate(-40deg);opacity:0}40%{transform:scale(1.15) rotate(8deg);opacity:1}70%{transform:scale(1);opacity:1}100%{transform:translateY(-40vh) scale(.3);opacity:0}}
+.kdsg{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}.kdsg button{flex:1 1 auto;min-height:50px;min-width:50px;padding:4px 12px;border:2px solid var(--ln);border-radius:16px;background:#fff;color:#43293a;font-size:18px;line-height:1.35}.kdsg [aria-pressed=true]{background:#23877a;color:#fff;border-color:#17645a;font-weight:700}
+#sh .kpp{grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}#sh .kpp span{width:58px;background:#fff}#sh .kpp button{font-size:14px;color:#43293a;background:#fff}#sh .kpp [aria-pressed=true]{border-color:#23877a;border-width:3px}
+html.kd #to{background:#8a3b56;color:#fff}
+body.smcl .kdp{padding-right:0;padding-left:18px}

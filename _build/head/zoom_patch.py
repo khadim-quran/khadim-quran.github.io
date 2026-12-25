@@ -6,7 +6,7 @@ S=sys.argv[1]
 A="document.documentElement.style.setProperty('--fz',(b*l).toFixed(3));";B="document.documentElement.style.setProperty('--fzb',b);document.documentElement.style.setProperty('--fzl',l);"
 CSS='''<style id="khzoom">#app.hx{zoom:var(--fzb,1)}#app.hx .hxw{zoom:var(--fzl,1)}
 #app.hx .hbar.khh>.basm.khb{font-size:15px!important;line-height:1.4;margin:2px 0 0!important}
-html.fzbig .hxd small{font-size:12.5px}html.fzbig .hxd{gap:7px}html.fzbig .hxd a{min-width:0}html.fzbig:not([lang=ar]):not([lang=ur]) .hxd b{font-size:15px}html.fzbig:not([lang=ar]):not([lang=ur]) .hxd a{padding:10px 1px}html.fzbig .hxp .ch a{font-size:13.5px;padding:4px 2px}</style>'''
+html.fzbig .hxd small{font-size:12.5px}html.fzbig .hxd{gap:7px}html.fzbig .hxd a{min-width:0}html.fzbig:not([lang=ar]):not([lang=ur]) body #app .hxd b{font-size:15px!important}html.fzbig:not([lang=ar]):not([lang=ur]) .hxd a{padding:10px 1px}html.fzbig .hxp .ch a{font-size:13.5px;padding:4px 2px}</style>'''
 for f in('index','en','ur'):
     p=f'{S}/{f}.html';t=open(p,encoding='utf-8',newline='').read()
     t=re.sub(r'<style id="khzoom">.*?</style>','',t,flags=re.S).replace(B,'')

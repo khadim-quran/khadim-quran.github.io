@@ -38,7 +38,7 @@ function sheet(){const o=opt(),h=V().h||[],seg=(id,L,c)=>`<div class="sg">${L.ma
  ${(CV?[['vb',T.vb]]:[]).concat([['hd',T.hd],['mk',T.mk]]).map(x=>`<label class="setc"><input type="checkbox" data-to="${x[0]}"${o[x[0]]?' checked':''}><span>${x[1]}</span></label>`).join('')}${CV?'':`<p class="smcn">${T.ni}</p>`}<h3>${T.pl}</h3>${seg('pl',T.pr,o.pos)}<p class="smcn">${T.nt}</p>
  ${h.length?`<h3>${T.ls}</h3><div class="smcl_">${h.slice(0,10).map((x,i)=>`<button data-th="${i}"><span>${segs(x).slice(0,3).map(g=>rng(...g)).join('، ')}</span><small>${AR(x.m)} ${T.mn}</small></button>`).join('')}</div>`:''}`);
  const S=q('sh'),re=()=>{const y=S.scrollTop;sheet();S.scrollTop=y};S.querySelectorAll('[data-sk]').forEach(b=>b.onclick=()=>{setO('snd',b.dataset.sk);re();ac();ring()});S.querySelectorAll('[data-vl]').forEach(b=>b.onclick=()=>{setO('vol',+b.dataset.vl);re();ac();ring()});S.querySelectorAll('[data-pl]').forEach(b=>b.onclick=()=>{setO('pos',+b.dataset.pl);place();re()});
- S.querySelectorAll('[data-to]').forEach(b=>b.onchange=()=>{setO(b.dataset.to,b.checked?1:0);if(b.dataset.to==='hd'&&X){X.hide=b.checked;decoAll();eye()}});
+ S.querySelectorAll('[data-to]').forEach(b=>b.onchange=()=>{setO(b.dataset.to,b.checked?1:0);if(b.dataset.to==='hd'&&X){X.hide=b.checked;redo();eye()}});
  S.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{const g=segs(h[+b.dataset.th]),l=g[g.length-1];shut();toAy(...l[1])})}
 // ---- البدء: الميكروفون يُفتح داخل الضغطة نفسها (شرط الآيفون)
 // التنبيه يخرج من مشغّل الصوت العادي نفسه الذي يقرأ به القارئ، ومن ملف جاهز عالي الصوت، فلا يضيع والميكروفون مفتوح
@@ -70,10 +70,10 @@ function fail(t){open_(`<h2>${T.h}</h2><p style="font-size:18px;line-height:1.8"
 // ---- أثناء التسميع: بلا تحديد مدى. المحرك يبدأ من الصفحة المفتوحة، ويلتقط أي موضع آخر في المصحف وحده
 const _deco=deco;deco=function(r){_deco(r);if(X)dress(r)};
 const cls=(e,i)=>{const x=X,c=e.classList;if(i===undefined)return;c.toggle('smch',x.hide&&!x.seen.has(i));c.toggle('smcc',i===x.cu);c.toggle('smce',x.er.has(i));c.toggle('smck_',!x.er.has(i)&&x.hint.has(i))};
-const dress=r=>r.querySelectorAll('.wd').forEach(e=>cls(e,WI[e.dataset.k]));
-const upd=i=>{const w=WL[i];if(!w)return;const e=book.querySelector(`.wd[data-k="${w[0]}:${w[1]}:${w[2]}"]`);e&&cls(e,i)};
+const redo=()=>{decoAll();const k=q('kda');k&&dress(k)},dress=r=>r.querySelectorAll('.wd').forEach(e=>cls(e,WI[e.dataset.k]));
+const upd=i=>{const w=WL[i];if(!w)return;document.querySelectorAll(`.wd[data-k="${w[0]}:${w[1]}:${w[2]}"]`).forEach(e=>cls(e,i))};
 const seenP=p=>two?Math.floor((p-1)/2)===Math.floor((cur-1)/2):p===cur;
-const turn=i=>{const p=WL[i][3];X.tp=p;if(!seenP(p)){go(p,true);paint()}else if(wide){const e=book.querySelector(`.wd[data-k="${WL[i][0]}:${WL[i][1]}:${WL[i][2]}"]`);if(e){const r=e.getBoundingClientRect(),h=innerHeight-q('bb').offsetHeight;if(r.top<(document.body.classList.contains('ui')?q('bt').offsetHeight:0)+8||r.bottom>h*.85)e.scrollIntoView({block:'center',behavior:'smooth'})}}};
+const turn=i=>{const p=WL[i][3];X.tp=p;window.khKid&&khKid.turn(WL[i][0],WL[i][1],WL[i][2]);if(!seenP(p)){go(p,true);paint()}else if(wide){const e=book.querySelector(`.wd[data-k="${WL[i][0]}:${WL[i][1]}:${WL[i][2]}"]`);if(e){const r=e.getBoundingClientRect(),h=innerHeight-q('bb').offsetHeight;if(r.top<(document.body.classList.contains('ui')?q('bt').offsetHeight:0)+8||r.bottom>h*.85)e.scrollIntoView({block:'center',behavior:'smooth'})}}};
 const say=(t,h)=>{const e=q('smct');if(e&&e.textContent!==t)e.textContent=t;const b=q('smc-w');b&&b.classList.toggle('smcp',!!h)};
 const cnt=()=>{const e=q('smce');if(e){e.hidden=!X.all.length;e.textContent=AR(X.all.length)+' ✕'}};
 const eye=()=>{const e=q('smc-h');if(e)e.lastChild.textContent=X.hide?T.sh:T.hi};
@@ -90,8 +90,8 @@ async function run(pr){const o=opt(),p=cur;
  X={cu:-1,seen:new Set(),er:new Map(),all:[],hint:new Set(),hc:0,hide:!!o.hd,t0:Date.now(),vo:0,lt:0,ws:Date.now(),nag:0,hold:0,jp:null,bk:null,sg:[],buf:[],sl:Date.now(),qs:0,tp:p,pr};const x=X;
  document.body.classList.remove('nofr');document.body.classList.add('smc','ui');if(edit)q('t-x').click();const bb=q('bb');bb.classList.add('smcb');bb.querySelectorAll('.smcx').forEach(e=>e.remove());const rt=LN==='ar'||LN==='ur';
  bb.insertAdjacentHTML('beforeend',`<i class="smcx smcz"></i><div id="smcs" class="smcx"><b id="smct" role="status">${T.go2}</b><span class="er" id="smce" hidden></span></div>`+[['smc-w',T.w,rt?'M15 5l-7 7 7 7':'M9 5l7 7-7 7'],['smc-y',T.a,rt?'M18 5l-7 7 7 7M11 5l-7 7 7 7':'M6 5l7 7-7 7M13 5l7 7-7 7'],['smc-h',X.hide?T.sh:T.hi,'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z'],['smc-s',T.gs,'M4 7h10M18 7h2M4 17h2M10 17h10M14 7a2 2 0 1 0 4 0 2 2 0 1 0-4 0zM6 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0z']].map(b=>`<button class="ic smcx" id="${b[0]}">${ico(b[2])}<span>${b[1]}</span></button>`).join(''));
- q('smc-w').onclick=()=>hint(0);q('smc-y').onclick=()=>hint(1);q('smc-h').onclick=()=>{X.hide=!X.hide;eye();decoAll()};q('smc-s').onclick=()=>sheet();mode(md);
- if(LS.g('tm',0)){const b=document.querySelector('#tms [data-tm="0"]');b&&b.click()}layout();decoAll();window.MU&&MU.arm();
+ q('smc-w').onclick=()=>hint(0);q('smc-y').onclick=()=>hint(1);q('smc-h').onclick=()=>{X.hide=!X.hide;eye();redo()};q('smc-s').onclick=()=>sheet();mode(md);
+ if(LS.g('tm',0)){const b=document.querySelector('#tms [data-tm="0"]');b&&b.click()}layout();redo();window.MU&&MU.arm();
  try{navigator.wakeLock.request('screen').then(w=>{X===x?x.wl=w:w.release()},()=>{})}catch(e){}
  try{decl(x,p);await mic(x,pr);x.m=1}catch(e){console.error(e);pr.release();close();fail(T.ex)}}
 const errAdd=(x,i,c,to)=>{x.all.push({i,c,t:Date.now()});x.er.set(i,{c,to})};
@@ -114,7 +114,7 @@ function miss(x,a,b){const f=ax(WL[a][0],WL[a][1]);if(a-f<3&&b>lastOf(WL[a][0],W
  if(old===null)for(const k of[...x.er.keys()])if(k>=a&&k<b){x.er.delete(k);x.all=x.all.filter(m=>m.i!==k)}
  const hd=old===null?a:Math.min(a,old),to=old===null?Math.max(a,b-1):x.er.get(old).to;if(old!==null)x.all.forEach(m=>{if(m.i===old)m.i=hd});else x.all.push({i:a,c:3,t:Date.now()});for(let k=hd;k<=to;k++){x.er.set(k,k===hd?{c:3,to}:{c:3,of:1});show(k)}if(old===null)alarm(x,3,a);else cnt()}
 // الرجوع لإعادة المقطع: يُخفى ما بعد موضعه من جديد ليُسمَّع مرة أخرى
-function back(x,p,i){if(i<p-9)x.bk={i,n:0};else if(x.bk){if(i>p&&++x.bk.n>=3){for(let k=i+1;k<i+400&&WL[k];k++){x.seen.delete(k);x.hint.delete(k);x.er.delete(k)}for(let k=x.bk.i;k<=i;k++)x.er.delete(k);x.bk=null;decoAll()}else if(i<p&&i<x.bk.i)x.bk.i=i}}
+function back(x,p,i){if(i<p-9)x.bk={i,n:0};else if(x.bk){if(i>p&&++x.bk.n>=3){for(let k=i+1;k<i+400&&WL[k];k++){x.seen.delete(k);x.hint.delete(k);x.er.delete(k)}for(let k=x.bk.i;k<=i;k++)x.er.delete(k);x.bk=null;redo()}else if(i<p&&i<x.bk.i)x.bk.i=i}}
 // قراءة مستمرة بلا تقدّم: تنبيه. والسكوت الطويل: زر «كلمة» ينبّه بهدوء. وتغيير الصفحة باليد: يستعد للصفحة الجديدة
 function level(x,lv){if(X!==x)return;const n=Date.now(),d=Math.min(200,n-(x.lt||n));x.lt=n;orb.style.setProperty('--v',Math.max(0,Math.min(1,(lv+52)/34)).toFixed(2));
  x.fl=x.fl===undefined?lv:lv<x.fl?lv*.3+x.fl*.7:x.fl+.004*d/20;if(lv>Math.max(-48,x.fl+12)){x.vo+=d;x.qs=n;x.lv=n}else if(n-(x.qs||n)>1100)x.sl=n;
@@ -123,21 +123,21 @@ function level(x,lv){if(X!==x)return;const n=Date.now(),d=Math.min(200,n-(x.lt||
  if(x.nag)return;if(x.cu<0){if(x.vo>14000){x.nag=1;say(T.go2,0)}return}
  if(x.vo>3500&&!x.rd){x.rd=1;const B=x.buf;x.buf=B.slice(-Math.ceil(4*x.sr/2048));decl(x,WL[x.cu][3],1);x.buf=B}
  if(x.vo>6500){x.nag=1;beep();say(T.st,1)}else if(n-x.ws>7000&&x.vo<1500){x.nag=2;say(T.st,1)}}
-function hint(all){const x=X;let i=x.cu>=0&&seenP(WL[x.cu][3])?x.cu+1:PF_[cur];while(WL[i]&&x.seen.has(i))i++;if(!WL[i])return;x.hc++;x.vo=0;x.ws=Date.now();x.nag=0;const a=WL[i];do{show(i,1);i++}while(all&&WL[i]&&WL[i][0]===a[0]&&WL[i][1]===a[1]);turn(i-1);say(nm(a[0],a[1]))}
+function hint(all){const x=X;const kd=window.khKid&&khKid.at();let i=x.cu>=0&&seenP(WL[x.cu][3])&&(!kd||WL[x.cu][0]===kd[0]&&WL[x.cu][1]===kd[1])?x.cu+1:kd?ax(...kd):PF_[cur];while(WL[i]&&x.seen.has(i))i++;if(!WL[i])return;x.hc++;x.vo=0;x.ws=Date.now();x.nag=0;const a=WL[i];do{show(i,1);i++}while(all&&WL[i]&&WL[i][0]===a[0]&&WL[i][1]===a[1]);turn(i-1);say(nm(a[0],a[1]))}
 // الأشرطة بقانون المصحف نفسه: لمسة تظهرها ولمسة تخفيها، وتختفي وحدها بعد 10 ثوانٍ. ويبقى صف التسميع وحده، والصفحة تأخذ باقي الشاشة
 const _lay=layout;layout=function(){if(X)document.documentElement.style.setProperty('--smcbh',q('bb').offsetHeight+'px');_lay()};
-function close(){const x=X;X=null;try{x.wl&&x.wl.release()}catch(e){}try{x.pr.release()}catch(e){}document.body.classList.remove('smc');orb.style.removeProperty('--v');mode(md);const b=q('bb');b.classList.remove('smcb');b.querySelectorAll('.smcx').forEach(e=>e.remove());book.querySelectorAll('.wd').forEach(e=>e.classList.remove('smch','smcc','smce','smck_'));document.body.classList.add('ui');layout();window.MU&&MU.arm()}
+function close(){const x=X;X=null;try{x.wl&&x.wl.release()}catch(e){}try{x.pr.release()}catch(e){}document.body.classList.remove('smc');orb.style.removeProperty('--v');mode(md);const b=q('bb');b.classList.remove('smcb');b.querySelectorAll('.smcx').forEach(e=>e.remove());document.querySelectorAll('.wd').forEach(e=>e.classList.remove('smch','smcc','smce','smck_'));document.body.classList.add('ui');layout();window.MU&&MU.arm()}
 async function finish(bad){const x=X;if(!x||x.end||x.fin)return;x.fin=1;
  // آخر الأحكام المعلّقة تُحسم قبل الإغلاق
  say(T.ld2);try{x.pr.stream.then(s=>s.getTracks().forEach(t=>t.stop()));await Promise.race([x.s.end(),new Promise(r=>setTimeout(r,3000))])}catch(e){}if(X!==x)return;x.end=1;try{x.s.dispose()}catch(e){}
  const G=x.sg.filter(g=>g[1]-g[0]>=2),M=x.all.slice().sort((a,b)=>a.i-b.i),mk=opt().mk,ay=new Set();G.forEach(g=>{for(let i=g[0];i<=g[1];i++)ay.add(WL[i][0]+':'+WL[i][1])});const R=G.map(g=>[[WL[g[0]][0],WL[g[0]][1]],[WL[g[1]][0],WL[g[1]][1]]]);
  if(G.length){const v=V();v.h=[{t:Date.now(),g:R.slice(-12),m:M.length,n:x.hc,d:Math.round((Date.now()-x.t0)/1000)},...(v.h||[])].slice(0,100);SV(v);
   if(mk&&M.length){M.forEach(m=>{const w=WL[m.i],key=w[0]+':'+w[1]+':'+w[2];if(!mine[key])mine[key]={n:T.t+': '+(m.c===4?T.mv+' '+nm(WL[m.to][0],WL[m.to][1]):T.er[m.c]),d:Date.now()}});LS.s('mine',mine)}}
- close();if(bad)return fail(T.ex);if(!G.length)return;
+ close();if(window.khKid&&G.length)khKid.done([...ay].map(k=>k.split(':').map(Number)).filter(([s,a])=>{const f=ax(s,a),l=lastOf(s,a);for(let i=f;i<=l;i++)if(x.er.has(i)||x.hint.has(i)||!x.seen.has(i))return false;return true}));if(bad)return fail(T.ex);if(!G.length)return;
  open_(`<h2>${T.sv}</h2><p style="text-align:center">${R.map(g=>rng(...g)).join('، ')}</p><div class="smcr"><div><b>${AR(ay.size)}</b>${T.ac}</div><div><b>${AR(M.length)}</b>${T.mn}</div><div><b>${AR(x.hc)}</b>${T.hn}</div></div>${M.length?`<p class="smcn">${T.tm}${mk?'. '+T.md:''}</p><div class="smcl_">${M.map(m=>{const i=m.i,w=WL[i];return`<button data-ti="${i}"><span style="font-family:P${w[3]};font-size:25px" dir="rtl">${[...Array(Math.min(3,lastOf(w[0],w[1])-i+1))].map((_,j)=>WG[w[0]+':'+w[1]+':'+(w[2]+j)][0]).join(' ')}</span><small>${nm(w[0],w[1])} · ${m.c===4?T.mv+' '+nm(WL[m.to][0],WL[m.to][1]):T.er[m.c]}</small></button>`}).join('')}</div>`:`<p style="text-align:center;font-size:19px">${x.hc?'':T.no}</p>`}<button class="b p" id="smc-ok" style="width:100%">${T.ok}</button>`);
- q('smc-ok').onclick=shut;M.forEach(m=>font(WL[m.i][3]).catch(()=>{}));q('sh').querySelectorAll('[data-ti]').forEach(b=>b.onclick=()=>{const i=+b.dataset.ti;shut();go(WL[i][3],false);paint()})}
+ q('smc-ok').onclick=()=>{shut();window.khKid&&khKid.closed()};M.forEach(m=>font(WL[m.i][3]).catch(()=>{}));q('sh').querySelectorAll('[data-ti]').forEach(b=>b.onclick=()=>{const i=+b.dataset.ti;shut();go(WL[i][3],false);paint()})}
 // اللمس أثناء التسميع كما هو في المصحف. والكلمة المخفية وحدها لا تفتح التفسير حتى لا تنكشف
 const _menu=menu;menu=function(ay,k){if(X&&X.hide&&k&&!X.seen.has(WI[k]))return;return _menu.apply(this,arguments)};
 addEventListener('keydown',e=>{if(X&&e.key==='Escape'&&!q('sh').classList.contains('on')){e.preventDefault();e.stopPropagation();finish()}},true);
 addEventListener('pagehide',()=>{if(X)finish()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&X)finish()});
-if(location.hash==='#tasmi')setTimeout(openT,600);window.khTasmi={get x(){return X},decl:r=>decl(X,WL[Math.max(0,X.cu)][3],r)}})();
+if(location.hash==='#tasmi')setTimeout(openT,600);window.khTasmi={get x(){return X},md:()=>md,mode,sheet,decl:r=>decl(X,WL[Math.max(0,X.cu)][3],r)}})();
