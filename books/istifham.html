@@ -8,7 +8,7 @@
 <link rel="icon" href="../favicon-64.png">
 <link rel="preload" href="../fonts/kfgqpc-hafs-v2.woff2" as="font" type="font/woff2" crossorigin>
 <script>/* صفحة الكتاب دائمًا على الورق الفاتح، لتبقى ألوان الهمزات والقراء وأرقام الأبيات هي نفس ألوان الكتاب المطبوع */document.documentElement.dataset.theme='light';
-try{var z=+localStorage.getItem('khadim-fz')||1;document.documentElement.style.setProperty('--fz',z)}catch(e){}</script>
+try{var z=+localStorage.getItem('khadim-fz')||1.12;document.documentElement.style.setProperty('--fz',z)}catch(e){}</script>
 <style>
 @font-face{font-family:"KhadimHafs";src:url(../fonts/kfgqpc-hafs-v2.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"SheikhText";src:local("Traditional Arabic"),local("TraditionalArabic"),url(../fonts/scheherazade-400.woff2) format("woff2");font-weight:400;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF;font-display:swap}
@@ -33,12 +33,8 @@ a{color:var(--nv)}
 .r{color:var(--hz)}.b{font-weight:700}.ty{color:var(--pT)}.pS{color:var(--pS)}.pD{color:var(--pD)}.nv{color:var(--nv)}.gd{color:var(--gold)}
 .mute{color:var(--mute)}.sm{font-size:.9em}
 /* حجم الخط: زران في كبسولة واحدة، حرف «أ» صغير وكبير مع علامة ناقص وزائد في دائرة ذهبية */
-.khfz{flex:none;display:inline-flex;align-items:center;height:42px;border-radius:21px;border:1.5px solid #c9a85a;background:linear-gradient(180deg,#fffdf7,#f4ead3);box-shadow:inset 0 1px 0 #fff,0 3px 8px -5px rgba(90,60,10,.55);overflow:hidden}
-.khfz button{display:inline-flex;align-items:flex-end;gap:1px;height:100%;padding:0 10px;border:0;background:none;color:#1e5640;font:700 20px/1 "SheikhText","Amiri",serif;cursor:pointer}
-.khfz button b{line-height:1;padding-bottom:9px}.khfz button b.s{font-size:15px;padding-bottom:11px}
-.khfz svg{width:15px;height:15px;margin-bottom:20px;fill:url(#gb);stroke:none}.khfz svg path{stroke:#fff;stroke-width:1.7;stroke-linecap:round;fill:none}
-.khfz i{width:1px;height:22px;background:#d9c38e}
-.khfz button:active{background:rgba(201,168,90,.18)}.khfz button:focus-visible{outline:2px solid #1e5640;outline-offset:-3px}
+.gear{position:fixed;z-index:95;top:calc(14px + env(safe-area-inset-top,0px));inset-inline-end:14px;width:46px;height:46px;display:grid;place-items:center;padding:0;border-radius:50%;border:1.5px solid #c9a85a;background:#fffdf7;color:#7B1E2B;box-shadow:0 5px 14px -6px rgba(40,25,10,.55);cursor:pointer}.gear svg{width:23px;height:23px}.top{padding-inline-end:58px!important}
+.gsh{position:fixed;inset:0;z-index:300;display:grid;place-items:end center;background:#0008}.gsp{box-sizing:border-box;width:100%;max-width:520px;padding:18px 18px calc(18px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;background:#fffdf7;text-align:center}@media(min-width:700px){.gsh{place-items:center}.gsp{border-radius:24px}}.gsp h3{margin:0 0 12px;color:#173E76;font-size:22px}.gsb{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gsb button{min-height:50px;border:1.5px solid #d9c38e;border-radius:16px;background:#fff;color:#2b2320;font:700 18px/1.3 "SheikhText","Amiri",serif;cursor:pointer}.gsb button[aria-pressed=true]{border-color:#1e5640;background:#eaf3ec;color:#1e5640}.gsp p{margin:10px 0 0;color:#6f625a;font-size:15px}.gsx{min-height:44px;margin-top:8px;border:0;background:none;color:#7B1E2B;font:inherit;font-size:17px;text-decoration:underline;cursor:pointer}
 /* الغلاف */
 .cover{margin:14px 0;background:var(--paper);border:2px solid var(--gold);border-radius:8px;padding:5px;box-shadow:var(--sh)}
 .cover>div{border:1px solid var(--gold);border-radius:4px;padding:20px 16px;text-align:center}
@@ -195,13 +191,14 @@ const ico={map:'<path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1
  tab:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/>',mist:'<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M3.5 3.5v5h5"/><path d="M12 8v4.5l3 2"/>',pdf:'<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M12 11v6M9.5 14.5L12 17l2.5-2.5"/>'};
 const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="url(#gg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ico[k]}</svg>`;
 document.body.insertAdjacentHTML('afterbegin','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1c4"/><stop offset=".55" stop-color="#e2c27a"/><stop offset="1" stop-color="#b8892b"/></linearGradient><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3c47c"/><stop offset="1" stop-color="#a8843c"/></linearGradient></defs></svg>');
-const FZS=[.88,1,1.12,1.25];const fz=d=>{let v=1;try{v=+localStorage.getItem('khadim-fz')||1}catch(e){}let i=FZS.findIndex(x=>Math.abs(x-v)<.01);if(i<0)i=1;i=Math.max(0,Math.min(FZS.length-1,i+(d>0?1:-1)));document.documentElement.style.setProperty('--fz',FZS[i]);try{localStorage.setItem('khadim-fz',FZS[i])}catch(e){}fitV()};
+const FZS=[.88,1,1.12,1.25],FZL=['صغير','عادي','كبير','كبير جدًا'];const fzv=()=>{let v=1.12;try{v=+localStorage.getItem('khadim-fz')||1.12}catch(e){}return v};const setFz=v=>{document.documentElement.style.setProperty('--fz',v);try{localStorage.setItem('khadim-fz',v)}catch(e){}fitV()};
+const fzSheet=()=>{const o=document.createElement('div');o.className='gsh';o.innerHTML=`<div class="gsp" role="dialog" aria-label="الضبط"><h3>حجم الخط</h3><div class="gsb">${FZS.map((v,i)=>`<button type="button" data-v="${v}" aria-pressed="${Math.abs(v-fzv())<.01}">${FZL[i]}</button>`).join('')}</div><p>نفس حجم الخط في البرنامج كله.</p><button type="button" class="gsx">إغلاق</button></div>`;const x=()=>o.remove();o.onclick=e=>{const b=e.target.closest('[data-v]');if(b){setFz(+b.dataset.v);o.querySelectorAll('[data-v]').forEach(q=>q.setAttribute('aria-pressed',q===b))}else if(e.target===o||e.target.closest('.gsx'))x()};document.body.append(o);o.querySelector('[aria-pressed=true],[data-v]').focus()};
 // يصغّر خط الأبيات على الشاشة الضيقة حتى يبقى البيت جنب البيت في سطر واحد
 const fitV=()=>app.querySelectorAll('.verses').forEach(v=>{v.style.fontSize='';let f=parseFloat(getComputedStyle(v).fontSize),n=0;if(v.scrollWidth>v.clientWidth+1){f=f*v.clientWidth/v.scrollWidth;v.style.fontSize=f.toFixed(2)+'px';while(v.scrollWidth>v.clientWidth+1&&n++<40){f-=.25;v.style.fontSize=f.toFixed(2)+'px'}}});
 addEventListener('resize',()=>fitV());
-const FZB=`<span class="khfz" role="group" aria-label="حجم الخط"><button type="button" id="fzm" aria-label="تصغير الخط" title="تصغير الخط"><b class="s">أ</b><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.2"/><path d="M4.6 8h6.8"/></svg></button><i aria-hidden="true"></i><button type="button" id="fzp" aria-label="تكبير الخط" title="تكبير الخط"><b>أ</b><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.2"/><path d="M4.6 8h6.8M8 4.6v6.8"/></svg></button></span>`;
+const FZB=`<button type="button" class="gear" id="gear" aria-label="الضبط" title="الضبط"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>`;
 const top=(t,back)=>`<div class="top"><button class="ib" id="bk" aria-label="رجوع">→</button><h2>${t}</h2>${FZB}</div>`;
-const wire=back=>{document.getElementById('bk').onclick=back;document.getElementById('fzm').onclick=()=>fz(-.08);document.getElementById('fzp').onclick=()=>fz(.08);scrollTo(0,0)};
+const wire=back=>{document.getElementById('bk').onclick=back;document.getElementById('gear').onclick=fzSheet;scrollTo(0,0)};
 const go=h=>{location.hash=h};
 const doneN=()=>U.filter((u,i)=>S.d[i]!=null).length;
 function ring(p){const r=34,c=2*Math.PI*r;return `<svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="${r}" fill="none" stroke="var(--line)" stroke-width="8"/><circle cx="42" cy="42" r="${r}" fill="none" stroke="var(--gold)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${c*p} ${c}" transform="rotate(-90 42 42)" ${p?'':'visibility="hidden"'}/><text x="42" y="49" text-anchor="middle" font-size="19" font-weight="700" fill="var(--ink)">${Math.round(p*100)}%</text></svg>`}
@@ -223,7 +220,7 @@ function home(){
  document.getElementById('cont').onclick=()=>go('#u'+(nx<0?0:cont));
  app.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>go('#u'+b.dataset.u));
  app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>go(b.dataset.g));
- document.getElementById('fzm').onclick=()=>fz(-.08);document.getElementById('fzp').onclick=()=>fz(.08);scrollTo(0,0)}
+ document.getElementById('gear').onclick=fzSheet;scrollTo(0,0)}
 
 // محرك الأسئلة: قائمة أسئلة → سؤال سؤال، وتصحيح فوري بشرح من الكتاب
 function quiz(box,list,onEnd){

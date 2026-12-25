@@ -17,7 +17,7 @@ const okSync=()=>!own()||live()===own();
 let me=null;try{resume();if(!window.KPL){const i=g('khadim-kid');if(own()&&i&&K()['k:'+i]&&i!==live())to(i);else if(own()&&live()!==own()&&!K()['k:'+live()])to(own());me=live();
  const chk=()=>{if(live()!==me||own()&&g('khadim-kid')&&K()['k:'+g('khadim-kid')]&&g('khadim-kid')!==live())location.reload()};addEventListener('pageshow',e=>{if(e.persisted)chk()});addEventListener('storage',e=>{if(e.key==='khadim-live'&&e.newValue!==me&&me)location.reload()})}}catch(e){}
 return{own,live,to,key,first,has,del,okSync}})();</script><!--/kp--><!--seth--><script>/* اللغة المختارة تمشي على البرنامج كله: أي صفحة تُفتح بلغة أخرى تنتقل إلى الصفحة نفسها باللغة المحفوظة. وحجم الخط يُطبَّق من البداية */
-window.khFz=()=>{let l=1;try{l=+localStorage.getItem('khadim-fz')||1}catch(e){}const w=innerWidth,b=w>=1000?1.3:w>=700?1.15:1;document.documentElement.style.setProperty('--fz',(b*l).toFixed(3));document.documentElement.classList.toggle('fzbig',w<560&&l>1)};khFz();addEventListener('resize',khFz);
+window.khFz=()=>{let l=1;try{l=+localStorage.getItem('khadim-fz')||1.12}catch(e){}const w=innerWidth,b=w>=1000?1.3:w>=700?1.15:1;document.documentElement.style.setProperty('--fz',(b*l).toFixed(3));document.documentElement.classList.toggle('fzbig',w<560&&l>1)};khFz();addEventListener('resize',khFz);
 (()=>{try{const K='khadim-lang',P={"ar":"index.html","en":"en.html","fr":"fr.html","id":"id.html","ur":"ur.html"},me='ur',v=localStorage.getItem(K),g='khadim-lang-go';if(!P[v]||v===me){sessionStorage.removeItem(g);return}
 const t=+sessionStorage.getItem(g)||0;if(Date.now()-t<6000)return;sessionStorage.setItem(g,Date.now());
 location.replace(P[v]+location.search+location.hash)}catch(e){}})();</script><!--/seth-->
@@ -96,29 +96,51 @@ html body .hxb [data-k] .bknew{margin-inline-start:4px;font-size:11.5px!importan
 .bkt{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 10px 12px;border:1.5px solid var(--gold);border-radius:16px;background:var(--paper);color:inherit;font:inherit;text-align:center;box-shadow:var(--sh)}
 button.bkt{cursor:pointer}.bkt.on{box-shadow:0 0 0 3px var(--gold)}.bkt i{display:grid;place-items:center;width:58px;height:58px;border-radius:16px;background:var(--green);color:var(--gold2,#e9cf8f);margin-bottom:2px}.bkt i svg{width:32px;height:32px}
 .bkt b{font:700 21px/1.35 "SheikhText","Amiri",serif;color:var(--green)}.bkt p{margin:0;flex:1;font-size:14.5px;line-height:1.6;color:var(--mute)}
-.bkt small{font:700 14px/1.4 "SheikhText","Amiri",serif;color:var(--gold);border:1px solid var(--gold);border-radius:20px;padding:1px 14px}</style><style id="khfzcss">.khfz{flex:none;display:inline-flex;align-items:center;height:42px;margin-inline-start:auto;border-radius:21px;border:1.5px solid #c9a85a;background:linear-gradient(180deg,#fffdf7,#f4ead3);box-shadow:inset 0 1px 0 #fff,0 3px 8px -5px rgba(90,60,10,.55);overflow:hidden;direction:rtl}
-.khfz button{display:inline-flex;align-items:flex-end;gap:1px;height:100%;min-height:0;margin:0;padding:0 10px;border:0;border-radius:0;background:none;box-shadow:none;color:#1e5640;font:700 20px/1 "SheikhText","Amiri",serif;cursor:pointer}
-.khfz button b{line-height:1;padding-bottom:9px}.khfz button b.s{font-size:15px;padding-bottom:11px}
-.khfz svg{width:15px;height:15px;margin-bottom:20px;flex:none}.khfz svg circle{fill:url(#khfzg)}.khfz svg path{stroke:#fff;stroke-width:1.7;stroke-linecap:round;fill:none}
-.khfz i{width:1px;height:22px;background:#d9c38e}.khfz button:active{background:rgba(201,168,90,.18)}.khfz button:focus-visible{outline:2px solid #1e5640;outline-offset:-3px}
-.hbar .khfz{margin-inline-start:0}</style><style id="khhdcss">
-#app .in>.basm.khb{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 12px!important;padding-top:2px;font-size:clamp(21px,5.8vw,26px)!important;line-height:1.7;color:color-mix(in srgb,var(--gold,#b98a3c) 72%,var(--ink,#2b2320))}
-#app .in>.basm.khb::before,#app .in>.basm.khb::after{content:"";flex:0 1 46px;height:1px;background:linear-gradient(90deg,transparent,var(--gold,#b98a3c))}
-#app .in>.basm.khb::after{background:linear-gradient(270deg,transparent,var(--gold,#b98a3c))}
-#app.one .head{margin:0 0 14px!important}
-#app.one .head .cart.khc{display:flex!important;align-items:center;justify-content:center;gap:13px;width:auto;max-width:100%;margin:0 auto!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;white-space:normal}
-#app .khseal{flex:none;width:64px;height:64px;border-radius:50%;box-shadow:0 4px 12px -4px rgba(60,40,10,.55),0 0 0 1px color-mix(in srgb,var(--gold,#b98a3c) 60%,transparent)}
-#app .khtt{text-align:start;min-width:0}
-#app.one .head .cart.khc .khtt h1{margin:0!important;font-size:clamp(27px,7.6vw,36px)!important;line-height:1.3!important;white-space:nowrap}
-#app.one .head .cart.khc .khtt .sub{margin:1px 0 0!important;font-size:clamp(13.5px,3.7vw,17px)!important;line-height:1.5!important;text-wrap:pretty}
-#app.one .head .cart.khc .khtt .sub b{font-size:inherit!important;line-height:inherit!important}
-#app .khrow{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:12px}
-#app.one .head .khrow .how{min-height:38px;margin:0;padding:1px 18px;font-size:15.5px}
-#app .khrow .khfz{margin:0!important}
-#app .in>.hbar.khh{margin-top:2px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--gold,#b98a3c) 40%,transparent)}
-html[lang=ur] #app.one .head .cart.khc .khtt h1{line-height:1.9!important;font-size:clamp(26px,7vw,34px)!important}html[lang=ur] #app.one .head .cart.khc .khtt .sub{line-height:2.1!important;margin-top:4px!important}html[lang=ur] #app .acban span{line-height:2}
-html[lang=en] #app.one .head .cart.khc .khtt h1,html[lang=fr] #app.one .head .cart.khc .khtt h1,html[lang=id] #app.one .head .cart.khc .khtt h1{white-space:normal;font-size:clamp(22px,6.2vw,32px)!important}
-@media(min-width:700px){#app .khseal{width:80px;height:80px}#app.one .head .cart.khc{gap:18px}}
+.bkt small{font:700 14px/1.4 "SheikhText","Amiri",serif;color:var(--gold);border:1px solid var(--gold);border-radius:20px;padding:1px 14px}</style><style id="khhdcss">
+#app.one>.frame{margin-top:0!important}#app.one>.frame>.in{padding-top:6px!important}
+#app .in>.hbar.khh{display:flex!important;flex-wrap:wrap!important;align-items:center;justify-content:space-between;gap:6px;margin:0 0 10px!important;padding:0!important;border:0!important}
+#app .hbar.khh>.wgb{order:1;flex:1 1 0;width:auto;min-width:0;margin:0;justify-content:flex-start}
+#app .hbar.khh>.wgb button{min-height:40px;max-width:100%;padding:1px 4px;padding-inline-end:12px;gap:5px;font-size:15px;overflow:hidden}
+#app .hbar.khh>.wgb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#app .hbar.khh>.wgb img{height:32px}
+#app .hbar.khh>.wgb small{display:none}
+#app .wgb .wge2{display:none!important}
+#app .khhi{font-style:normal}@media(max-width:400px){#app .khhi{display:none}}
+#app .hbar.khh>.setrow{order:2;flex:0 0 auto!important;display:flex!important;flex-wrap:nowrap;gap:5px;width:auto!important;margin:0!important;margin-inline-end:44px!important;justify-content:flex-end}
+#app .hbar.khh>.setrow .setb{flex:none!important;width:40px;height:40px;min-height:0!important;padding:0!important;border-radius:50%!important;justify-content:center;gap:0}
+#app .hbar.khh>.setrow .setb>span{display:none}
+#app .hbar.khh>.setrow .setb svg{width:21px;height:21px}
+#app .hbar.khh>.setrow.op{flex:1 1 100%!important;flex-wrap:wrap;justify-content:center;margin-inline-end:0!important}
+#app .hbar.khh>.setrow.op .setb:not(:first-child):not(.ntb):not(.hxm){width:auto;padding:0 14px!important;border-radius:21px!important;gap:6px}
+#app .hbar.khh>.setrow.op .setb:not(:first-child):not(.ntb):not(.hxm)>span{display:inline}
+#app .hbar.khh>.basm{order:3;flex:1 1 100%}
+#app .hbar.khh>.head{order:4;flex:1 1 100%}
+#app .hbar.khh .lvb{display:contents!important}
+#app .hbar.khh .lvb button{order:5;flex:1 1 0!important;min-width:0!important;max-width:none!important;min-height:44px!important;margin:0!important;padding:3px 8px!important;border-radius:16px!important;font-size:clamp(13px,3.6vw,16px)!important;line-height:1.3!important;text-wrap:balance}
+#app .hbar.khh>.kvs{order:6;flex:0 0 auto;width:auto!important;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;margin:0!important;padding:2px 10px;border:1.5px solid color-mix(in srgb,var(--gold,#b98a3c) 70%,transparent);border-radius:16px;font-size:12px;line-height:1.3;color:var(--mute,#6f625a);text-align:center}
+#app .hbar.khh>.kvs b{font-size:15px;color:var(--wine,#6a2a33)}
+#app .hbar.khh>.kvs span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#app .hbar.khh>.kvs::before{content:"";width:22px;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E") center/contain no-repeat;color:var(--gold,#b98a3c)}
+:root[data-theme=dark] #app .hbar.khh>.kvs b,:root[data-theme=green] #app .hbar.khh>.kvs b{color:var(--gold,#d9b45b)}
+#app.one .setrow>.setb:first-child,#app .top>.gear:not(.gdq){position:fixed!important;z-index:95;top:calc(14px + env(safe-area-inset-top,0px));inset-inline-end:14px;inset-inline-start:auto;width:46px!important;height:46px!important;min-height:0!important;margin:0!important;padding:0!important;display:grid!important;place-items:center;border-radius:50%!important;border:1.5px solid var(--gold,#b98a3c)!important;background:var(--paper,#fffdf7)!important;color:var(--wine,#6a2a33)!important;box-shadow:0 5px 14px -6px rgba(40,25,10,.55)!important}
+:root[data-theme=dark] #app.one .setrow>.setb:first-child,:root[data-theme=dark] #app .top>.gear:not(.gdq),:root[data-theme=green] #app.one .setrow>.setb:first-child,:root[data-theme=green] #app .top>.gear:not(.gdq){color:var(--gold,#d9b45b)!important}
+#app.one .setrow>.setb:first-child>span{display:none}
+#app.one .setrow>.setb:first-child svg,#app .top>.gear:not(.gdq) svg{width:23px;height:23px}
+#app .top:has(>.gear){padding-inline-end:58px!important}
+#app .hbar.khh>.basm.khb{display:flex;align-items:center;justify-content:center;gap:12px;margin:6px 0 4px!important;font-size:clamp(20px,5.6vw,25px)!important;line-height:1.7;color:color-mix(in srgb,var(--gold,#b98a3c) 72%,var(--ink,#2b2320))}
+#app .hbar.khh>.basm.khb::before,#app .hbar.khh>.basm.khb::after{content:"";flex:0 1 44px;height:1px;background:linear-gradient(90deg,transparent,var(--gold,#b98a3c))}
+#app .hbar.khh>.basm.khb::after{background:linear-gradient(270deg,transparent,var(--gold,#b98a3c))}
+#app.one .hbar.khh>.head{margin:0 0 8px!important;text-align:center}
+#app.one .head .cart.khc{display:block!important;margin:0 auto!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;white-space:normal}
+#app.one .head .cart.khc h1{margin:0!important;font-size:clamp(32px,9vw,44px)!important;line-height:1.3!important}
+#app.one .head .cart.khc .khorn{display:flex;align-items:center;justify-content:center;gap:9px;margin:2px auto 6px;color:var(--gold,#b98a3c);font-size:11px!important;line-height:1!important}
+#app .khorn::before,#app .khorn::after{content:"";width:58px;height:1px;background:linear-gradient(90deg,transparent,var(--gold,#b98a3c))}
+#app .khorn::after{background:linear-gradient(270deg,transparent,var(--gold,#b98a3c))}
+#app.one .head .cart.khc .sub.khsub{display:block!important;margin:0!important;font-size:clamp(15px,4.2vw,18px)!important;line-height:1.6!important;color:var(--mute,#6f625a)}
+#app.one .head .cart.khc .sub.khsub b{display:inline!important;font-size:inherit!important;line-height:inherit!important}
+#app.one .head .how{min-height:36px;margin-top:10px;padding:1px 18px;font-size:15.5px}
+html[lang=ur] #app.one .head .cart.khc h1{line-height:1.9!important}html[lang=ur] #app.one .head .cart.khc .sub.khsub{line-height:2.1!important}html[lang=ur] #app .acban span{line-height:2}html[lang=ur] #app .hbar.khh .lvb button{line-height:1.7!important}
+html[lang=en] #app.one .head .cart.khc h1,html[lang=fr] #app.one .head .cart.khc h1,html[lang=id] #app.one .head .cart.khc h1{font-size:clamp(27px,7.4vw,38px)!important}
 </style><style id="khbkban">#app .acban.acbk b{background:linear-gradient(180deg,#7c3340,#5c222c);color:#fdf1d3}#app .acban.acbk{border-color:#c49a45;background:linear-gradient(180deg,color-mix(in srgb,#f3dfa8 40%,var(--card,#fffdf7)),var(--card,#fffdf7))}</style></head>
 <body>
 <style>
@@ -2041,7 +2063,7 @@ const GL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
 const GEAR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.8 1.17V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-2.9-1.08l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.1 14H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.08-2.9l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.100V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.900 1.080l.06-.06a2 2 0 1 1 2.830 2.830l-.06.06A1.65 1.65 0 0 0 20.900 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.510 1z"/></svg>';
 const keep=v=>{try{localStorage.setItem(K,v);sessionStorage.removeItem('khadim-lang-go')}catch(e){}};
 const btns=()=>Object.keys(N).map(k=>`<button type="button" data-lg="${k}" lang="${k}" dir="auto" aria-pressed="${k===me}">${N[k]}</button>`).join('');
-const FZ=[.88,1,1.12,1.25],fz=()=>{try{return +localStorage.getItem('khadim-fz')||1}catch(e){return 1}};
+const FZ=[.88,1,1.12,1.25],fz=()=>{try{return +localStorage.getItem('khadim-fz')||1.12}catch(e){return 1}};
 const BL={ar:['سُمك خط القرآن','عادي','تخين','أتخن'],en:['Quran script thickness','Normal','Bold','Bolder'],ur:['قرآن کے خط کی موٹائی','عام','موٹا','زیادہ موٹا']}[me],qb=()=>{try{const v=localStorage.getItem('khadim-qb');if(v!==null)return+v;return(JSON.parse(localStorage.getItem('khadim-mushaf-look')||'{}').b)||0}catch(e){return 0}},qbA=()=>{const c=document.documentElement.classList,v=qb();c.toggle('mb1',v===1);c.toggle('mb2',v===2)},qbH=()=>`<h3>${BL[0]}</h3><div class="setf mbk" role="group" aria-label="${BL[0]}">${[0,1,2].map(i=>`<button type="button" data-mb="${i}" aria-pressed="${qb()===i}"><span style="-webkit-text-stroke:${[0,.6,1.1][i]}px currentColor">${BL[i+1]}</span></button>`).join('')}</div>`;qbA();
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-mb]');if(!b)return;try{localStorage.setItem('khadim-qb',b.dataset.mb)}catch(x){}qbA();b.parentNode.querySelectorAll('[data-mb]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 const fzH=()=>`<div class="setf" role="group" aria-label="${T.f}">${FZ.map((v,i)=>`<button type="button" data-fz="${v}" aria-pressed="${v===fz()}">${T.fs[i]}</button>`).join('')}</div>`;
@@ -2570,15 +2592,10 @@ function put(){const h=app.querySelector('.head'),m=app.querySelector('a.hms'),o
  // بطاقة الروايات بشكلها الأخضر وأزرار الرواة، وزر الكتب: من الأقسام الأصلية المخفية نفسها
  const rv=app.querySelector('.hrv:not(.hxv)'),x=w.querySelector('.hxt');if(rv){const c=rv.cloneNode(true);c.classList.add('hxv');x.before(c)}
  const bk=app.querySelector('.secs [data-main=b]'),K=window.khBooks;if(bk&&K){const c=document.createElement('div');c.className='hrv hxv hxb';c.innerHTML=`<button type="button" class="hrm"><i><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="11" y="11" width="42" height="42" rx="2"/><rect x="11" y="11" width="42" height="42" rx="2" transform="rotate(45 32 32)"/></g><path d="M20 22h7v20h-7zM27 22h7v20h-7zM35.500 23.600l5.800-1.500 5 18.600-5.800 1.500z" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"/></svg></i><span><b>${bk.querySelector('h3').textContent}</b><small>${bk.querySelector('.cnt').textContent}</small></span></button><div class="hrc">${K.L.map(s=>`<button type="button" data-k="${s.k}">${s.t}</button>`).join('')}</div>`;c.querySelector('.hrm').onclick=()=>K.go();c.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>K.go(b.dataset.k));x.before(c)}}
-new MutationObserver(put).observe(app,{childList:true,subtree:true});put();addEventListener('pageshow',e=>{if(e.persisted){const w=app.querySelector('.hxw');w&&w.remove();put()}})})();</script><!--/homex--><!--live0--><script defer src="tools/live.js?v=2026122512"></script><!--live1--><!--card0--><script defer src="tools/card.js?v=c1e9f8be"></script><!--card1--><script id="khfzjs">(()=>{const S=[.88,1,1.12,1.25],lg=(document.documentElement.lang||'ar').slice(0,2),T={ar:['تصغير الخط','تكبير الخط','حجم الخط','أ'],ur:['متن چھوٹا کریں','متن بڑا کریں','متن کا سائز','ا'],en:['Smaller text','Larger text','Text size','A'],fr:['Réduire le texte','Agrandir le texte','Taille du texte','A'],id:['Perkecil teks','Perbesar teks','Ukuran teks','A']}[lg]||['تصغير الخط','تكبير الخط','حجم الخط','أ'];
-const get=()=>{try{return +localStorage.getItem('khadim-fz')||1}catch(e){return 1}};
-const H=`<span class="khfz" role="group" aria-label="${T[2]}"><button type="button" data-khfz="-1" aria-label="${T[0]}" title="${T[0]}"><b class="s">${T[3]}</b><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.2"/><path d="M4.6 8h6.8"/></svg></button><i aria-hidden="true"></i><button type="button" data-khfz="1" aria-label="${T[1]}" title="${T[1]}"><b>${T[3]}</b><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.2"/><path d="M4.6 8h6.8M8 4.6v6.8"/></svg></button></span>`;
-document.body.insertAdjacentHTML('afterbegin','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="khfzg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3c47c"/><stop offset="1" stop-color="#a8843c"/></linearGradient></defs></svg>');
-const add=()=>document.querySelectorAll('.top:not(.qtop),.hbar').forEach(t=>{if(!t.querySelector(':scope>.khfz')&&!(t.classList.contains('hbar')&&t.parentElement&&t.parentElement.querySelector('.khfz')))t.insertAdjacentHTML('beforeend',H)});
-add();new MutationObserver(add).observe(document.body,{childList:true,subtree:true});
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-khfz]');if(!b)return;let i=S.findIndex(x=>Math.abs(x-get())<.01);if(i<0)i=1;i=Math.max(0,Math.min(S.length-1,i+(+b.dataset.khfz)));try{localStorage.setItem('khadim-fz',S[i])}catch(x){}
- if(window.khFz)khFz();else document.documentElement.style.setProperty('--fz',S[i]);document.querySelectorAll('[data-fz]').forEach(x=>x.setAttribute('aria-pressed',Math.abs(+x.dataset.fz-S[i])<.01))})})();</script><script id="khhdjs">(()=>{const run=()=>{const inn=document.querySelector('#app.one .frame .in');if(!inn||inn.dataset.kh2)return;const hd=inn.querySelector(':scope>.head'),hb=inn.querySelector(':scope>.hbar'),bs=hd&&hd.querySelector('.basm'),ct=hd&&hd.querySelector('.cart'),h1=ct&&ct.querySelector('h1');if(!hd||!hb||!bs||!h1)return;inn.dataset.kh2=1;
-bs.classList.add('khb');inn.prepend(bs);hd.after(hb);hb.classList.add('khh');ct.classList.add('khc');const i=new Image();i.src='seal-s.webp';i.alt='';i.width=i.height=80;i.className='khseal';i.decoding='async';const t=document.createElement('div');t.className='khtt';t.append(h1);const sb=hd.querySelector('.sub');if(sb)t.append(sb);ct.append(i,t);const hw=hd.querySelector('.how'),fz=hb.querySelector(':scope>.khfz');if(hw){const r=document.createElement('div');r.className='khrow';hw.before(r);r.append(hw);if(fz)r.append(fz)}};
-const ban=()=>{const inn=document.querySelector('#app.one .frame .in[data-kh2]'),hb=inn&&inn.querySelector(':scope>.hbar');if(!hb)return;document.querySelectorAll('#app .acban').forEach(e=>{e.querySelectorAll('span').forEach(s=>{if(s.dir!=='auto')s.dir='auto'});if(e.parentElement!==inn||e.previousElementSibling!==hb&&!(e.previousElementSibling&&e.previousElementSibling.classList.contains('acban')))hb.after(e)})};
-new MutationObserver(()=>{run();ban()}).observe(document.documentElement,{childList:true,subtree:true});run();ban()})();</script></body>
+new MutationObserver(put).observe(app,{childList:true,subtree:true});put();addEventListener('pageshow',e=>{if(e.persisted){const w=app.querySelector('.hxw');w&&w.remove();put()}})})();</script><!--/homex--><!--live0--><script defer src="tools/live.js?v=2026122512"></script><!--live1--><!--card0--><script defer src="tools/card.js?v=c1e9f8be"></script><!--card1--><script id="khhdjs">(()=>{const run=()=>{const inn=document.querySelector('#app.one .frame .in');if(!inn||inn.dataset.kh3)return;const hb=inn.querySelector(':scope>.hbar'),hd=inn.querySelector('.head'),bs=hd&&hd.querySelector('.basm'),ct=hd&&hd.querySelector('.cart'),h1=ct&&ct.querySelector('h1');if(!hb||!hd||!bs||!h1||!hb.querySelector('.setrow'))return;inn.dataset.kh3=1;
+inn.prepend(hb);hb.classList.add('khh');bs.classList.add('khb');hb.append(bs,hd);ct.classList.add('khc');
+if(!ct.querySelector('.khorn')){const o=document.createElement('div');o.className='khorn';o.setAttribute('aria-hidden','true');o.textContent='۞';h1.after(o)}const sb=hd.querySelector('.sub');if(sb){sb.classList.add('khsub');ct.append(sb)}};
+const ban=()=>{const inn=document.querySelector('#app.one .frame .in[data-kh3]'),hb=inn&&inn.querySelector(':scope>.hbar');if(!hb)return;document.querySelectorAll('#app .acban').forEach(e=>{e.querySelectorAll('span').forEach(s=>{if(s.dir!=='auto')s.dir='auto'});if(e.parentElement!==inn||e.previousElementSibling!==hb&&!(e.previousElementSibling&&e.previousElementSibling.classList.contains('acban')))hb.after(e)})};
+const hi=()=>{const sp=document.querySelector('#app .wgb button>span');if(!sp||sp.querySelector('i'))return;const t=sp.textContent,k=t.indexOf(' ');if(k<1)return;const i=document.createElement('i');i.className='khhi';i.textContent=t.slice(0,k+1);sp.textContent=t.slice(k+1);sp.prepend(i)};
+new MutationObserver(()=>{run();ban();hi()}).observe(document.documentElement,{childList:true,subtree:true});run();ban();hi()})();</script></body>
 </html>
