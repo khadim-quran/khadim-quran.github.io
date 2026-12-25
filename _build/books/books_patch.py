@@ -44,7 +44,7 @@ function booksHome(){app.innerHTML=`<div class="top"><button class="ib" id="bk" 
 function booksSec(k){const s=BKS.find(x=>x.k===k);app.innerHTML=`<div class="top"><button class="ib" id="bk" aria-label="${TX.back}">${TX.arrow}</button><h2>${s.t}</h2></div>`+frame(BKL.filter(b=>b.s===k).map(b=>`<div class="bkt" style="margin-bottom:12px"><b>${b.t}</b><p>${b.d}</p><a class="btn" href="${b.u}" target="_blank" rel="noopener">${BKU.open}</a></div>`).join(''));
  document.getElementById('bk').onclick=booksHome;scrollTo(0,0)}
 // من فروع البطاقة في الرئيسية: القسم الذي فيه كتب يُفتح، وغيره يُشار إليه في صفحة الأقسام
-window.khBooks={L:BKS,go:k=>{if(k&&BKL.some(b=>b.s===k))return booksSec(k);booksHome();const e=k&&app.querySelector(`[data-bs="${k}"]`);if(e){e.classList.add('on');e.scrollIntoView({block:'center'})}}};/*books1*/
+window.khBooks={L:BKS,go:k=>{if(k&&BKL.some(b=>b.s===k))return booksSec(k);booksHome();const e=k&&app.querySelector(`[data-bs="${k}"]`);if(e){e.classList.add('on');e.scrollIntoView({block:'center'})}}};window.khSurs=i=>{if(i===undefined)return SURS;useSur(SURS[i]);surHome()};/*books1*/
 '''%(q(u['n']),q(u['soon']),q(u['open']),q(u['intro']),A,B)
 for f,(lg,u,sec) in L.items():
     p=S+'/'+f;x=open(p,encoding='utf-8',newline='').read()
