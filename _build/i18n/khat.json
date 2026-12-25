@@ -1,0 +1,332 @@
+{
+"باب": [
+"Door",
+"دروازہ",
+"Porte",
+"Pintu"
+],
+"ليل": [
+"Night",
+"رات",
+"Nuit",
+"Malam"
+],
+"كتاب": [
+"Book",
+"کتاب",
+"Livre",
+"Buku"
+],
+"طفل": [
+"Child",
+"بچہ",
+"Enfant",
+"Anak"
+],
+"ظل": [
+"Shade",
+"سایہ",
+"Ombre",
+"Bayangan"
+],
+"بيت": [
+"House",
+"گھر",
+"Maison",
+"Rumah"
+],
+"توت": [
+"Mulberries",
+"شہتوت",
+"Mûres",
+"Murbei"
+],
+"ثوب": [
+"Garment",
+"لباس",
+"Vêtement",
+"Pakaian"
+],
+"فيل": [
+"Elephant",
+"ہاتھی",
+"Éléphant",
+"Gajah"
+],
+"دار": [
+"Home",
+"گھر",
+"Demeure",
+"Tempat tinggal"
+],
+"ذهب": [
+"Gold",
+"سونا",
+"Or",
+"Emas"
+],
+"رب": [
+"Lord",
+"رب",
+"Seigneur",
+"Tuhan"
+],
+"زيت": [
+"Oil",
+"تیل",
+"Huile",
+"Minyak"
+],
+"ورد": [
+"Roses",
+"گلاب",
+"Roses",
+"Mawar"
+],
+"نور": [
+"Light",
+"نور",
+"Lumière",
+"Cahaya"
+],
+"قلم": [
+"Pen",
+"قلم",
+"Stylo",
+"Pena"
+],
+"سماء": [
+"Sky",
+"آسمان",
+"Ciel",
+"Langit"
+],
+"شمس": [
+"Sun",
+"سورج",
+"Soleil",
+"Matahari"
+],
+"صلاة": [
+"Prayer",
+"نماز",
+"Prière",
+"Salat"
+],
+"ضوء": [
+"Light",
+"روشنی",
+"Lumière",
+"Cahaya"
+],
+"يد": [
+"Hand",
+"ہاتھ",
+"Main",
+"Tangan"
+],
+"جمل": [
+"Camel",
+"اونٹ",
+"Chameau",
+"Unta"
+],
+"حج": [
+"Hajj",
+"حج",
+"Hajj",
+"Haji"
+],
+"خبز": [
+"Bread",
+"روٹی",
+"Pain",
+"Roti"
+],
+"عين": [
+"Eye",
+"آنکھ",
+"Œil",
+"Mata"
+],
+"غيمة": [
+"Cloud",
+"بادل",
+"Nuage",
+"Awan"
+],
+"مسجد": [
+"Mosque",
+"مسجد",
+"Mosquée",
+"Masjid"
+],
+"هلال": [
+"Crescent moon",
+"ہلال",
+"Croissant de lune",
+"Bulan sabit"
+],
+"الله": [
+"Allah",
+"اللہ",
+"Allah",
+"Allah"
+],
+"محمد": [
+"Muhammad ﷺ",
+"محمد ﷺ",
+"Muhammad ﷺ",
+"Muhammad ﷺ"
+],
+"نبي": [
+"Prophet",
+"نبی",
+"Prophète",
+"Nabi"
+],
+"قرآن": [
+"Quran",
+"قرآن",
+"Coran",
+"Al-Quran"
+],
+"أبي": [
+"My father",
+"میرے ابو",
+"Mon père",
+"Ayahku"
+],
+"أمي": [
+"My mother",
+"میری امی",
+"Ma mère",
+"Ibuku"
+],
+"علم": [
+"Knowledge",
+"علم",
+"Savoir",
+"Ilmu"
+],
+"خير": [
+"Goodness",
+"بھلائی",
+"Le bien",
+"Kebaikan"
+],
+"صدق": [
+"Truthfulness",
+"سچائی",
+"Sincérité",
+"Kejujuran"
+],
+"سلام": [
+"Peace",
+"سلام",
+"Paix",
+"Salam, damai"
+],
+"شكرا": [
+"Thank you",
+"شکریہ",
+"Merci",
+"Terima kasih"
+],
+"مدرسة": [
+"School",
+"اسکول",
+"École",
+"Sekolah"
+],
+"معلم": [
+"Teacher",
+"استاد",
+"Enseignant",
+"Guru"
+],
+"صديق": [
+"Friend",
+"دوست",
+"Ami",
+"Teman"
+],
+"جميل": [
+"Beautiful",
+"خوبصورت",
+"Beau",
+"Indah"
+],
+"الله ربي": [
+"Allah is my Lord",
+"اللہ میرا رب ہے",
+"Allah est mon Seigneur",
+"Allah Tuhanku"
+],
+"الإسلام ديني": [
+"Islam is my religion",
+"اسلام میرا دین ہے",
+"L’islam est ma religion",
+"Islam agamaku"
+],
+"محمد نبيي": [
+"Muhammad ﷺ is my Prophet",
+"محمد ﷺ میرے نبی ہیں",
+"Muhammad ﷺ est mon Prophète",
+"Muhammad ﷺ Nabiku"
+],
+"القرآن كتابي": [
+"The Quran is my book",
+"قرآن میری کتاب ہے",
+"Le Coran est mon livre",
+"Al-Quran kitabku"
+],
+"بسم الله": [
+"In the name of Allah",
+"اللہ کے نام سے",
+"Au nom d’Allah",
+"Dengan nama Allah"
+],
+"الحمد لله": [
+"All praise is for Allah",
+"سب تعریف اللہ کے لیے ہے",
+"Louange à Allah",
+"Segala puji bagi Allah"
+],
+"أحب أبي وأمي": [
+"I love my father and mother",
+"مجھے اپنے امی ابو سے محبت ہے",
+"J’aime mon père et ma mère",
+"Aku sayang ayah dan ibuku"
+],
+"أذهب إلى المسجد": [
+"I go to the mosque",
+"میں مسجد جاتا ہوں",
+"Je vais à la mosquée",
+"Aku pergi ke masjid"
+],
+"أقرأ القرآن كل يوم": [
+"I read the Quran every day",
+"میں ہر روز قرآن پڑھتا ہوں",
+"Je lis le Coran chaque jour",
+"Aku membaca Al-Quran setiap hari"
+],
+"العلم نور": [
+"Knowledge is light",
+"علم روشنی ہے",
+"Le savoir est une lumière",
+"Ilmu adalah cahaya"
+],
+"أكتب على السطر": [
+"I write on the line",
+"میں سطر پر لکھتا ہوں",
+"J’écris sur la ligne",
+"Aku menulis di atas garis"
+],
+"خطي جميل": [
+"My handwriting is beautiful",
+"میری لکھائی خوبصورت ہے",
+"Mon écriture est belle",
+"Tulisanku indah"
+]
+}
