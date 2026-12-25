@@ -11,7 +11,7 @@ def place(q):
         if z and z.get('u'):return divmod(z['u'],1000)
     if q['id'] in PL:return PL[q['id']]
     m=re.search(r'(البقرة|آل عمران)\s+(\d+)',q.get('loc','')+' '+q['q']);return({'البقرة':2,'آل عمران':3}[m[1]],int(m[2])) if m else None
-for lg,f in(('ar','index.html'),('en','en.html'),('ur','ur.html')):
+for lg,f in(('ar','index.html'),('en','en.html'),('ur','ur.html'),('fr','fr.html'),('id','id.html')):
     Q,G,_=data(f);out=[];drop=0
     for q in Q:
         if q['sec'] not in 'abcl' or q['id'] in HARD:continue

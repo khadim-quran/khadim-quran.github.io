@@ -12,3 +12,8 @@
 
 **بطاقة الترحيب (25 ديسمبر):** `_build/card/card_patch.py` زر «شارك البطاقة» (صورة من `card.js`)، وبدون عدّ، والختم الصغير. `seal_small.py` يولّد seal-m.webp وseal-s.webp من seal.webp نفسه. finish.sh يشغّل card_patch.
 **سطر رمضان المتغيّر:** النصوص في `_build/ramadan/items.py`، ويبنيها `ramadan_build.py` (يشغّله finish.sh) إلى `tools/ramadan-*.json`، ويعرضها live.js. لا يُضاف حديث إلا برقمه ونصه من كتابه.
+## الفرنسية والإندونيسية: المصادر والأسئلة
+- ترجمة معاني الآيات: `french_rashid` و`indonesian_affairs` من QuranEnc. التفسير: «المختصر في التفسير» (`french_mokhtasar` و`indonesian_mokhtasar`) من QuranEnc. الأحاديث: صياغة HadeethEnc حيث وُجدت.
+- نص الأسئلة وشرحها: `_build/i18n/questions.json`، والمفتاح هو النص الإنجليزي وفيه `{1}` و`{2}` مكان كل نص عربي. سؤال جديد يظهر مع `--missing` بسطر يبدأ بـ `Q|`.
+- بنك ألعاب الأطفال للغتين `kids/bank-fr.json` و`kids/bank-id.json` يُبنى في آخر `finish.sh`.
+- ملف المراجعين: `python3 _build/i18n/review.py . <مجلد خارج الموقع>` يعمل ملف إكسل لكل لغة.
