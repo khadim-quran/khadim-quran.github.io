@@ -2405,5 +2405,11 @@ const put=j=>{if(j&&j.value>V){V=loc(j.value);show()}};
 window.khVisit=k=>{if(!LIVE||navigator.webdriver||seen(k))return;get(`hit/${SP}/sec-${k}`);get(`hit/${SP}/visits`).then(put)};
 new MutationObserver(show).observe(document.body,{childList:true,subtree:true});show();
 khVisit(/mushaf/.test(location.pathname)?'mushaf':/kids/.test(location.pathname)?'kids':'home')})();
-</script><!--/setb--></body>
+</script><!--/setb--><!--abprog0--><style>html body .abp{padding:0;margin:12px 0;border:1px solid var(--gold);border-radius:16px;background:var(--card,var(--paper));box-shadow:0 2px 6px rgba(0,0,0,.10)}
+html body .abp .abd p{margin:10px 0;line-height:1.95;text-align:center;text-wrap:pretty}
+html body .abp .abpm{display:inline-flex;flex-direction:column;align-items:center;gap:2px;margin-top:6px;padding:9px 18px;border:1px solid var(--gold);border-radius:12px;color:var(--green);text-decoration:none;font-weight:700}
+html body .abp .abpm small{font-weight:400;font-size:13px;color:var(--mute)}</style><script>(()=>{const app=document.getElementById('app');if(!app)return;const H="<details class=\"abd\"><summary><img src=\"favicon-64.png\" alt=\"\" width=\"40\" height=\"40\"><span>About this app<\/span><\/summary><p>This work is for the sake of Allah: an ongoing charity (sadaqah jariyah) on behalf of myself, my family and my friends, and everyone who contributes to it until the Day of Judgement, by reading, checking, reviewing, studying, offering an idea or sharing it. I call Allah to witness to this.<\/p><p>We ask Allah for acceptance, help and increase. Be my partners in the reward. May Allah reward you with good.<\/p><a class=\"abpm\" href=\"mailto:eslam.wasfy2@gmail.com?subject=Idea%20or%20feedback%3A%20Khadim%20al-Quran\"><span>✉ Share your idea or feedback<\/span><small dir=\"ltr\">eslam.wasfy2@gmail.com<\/small><\/a><\/details>";
+const put=()=>{const a=app.querySelector('.about');if(!a){return}let b=app.querySelector('.abp');if(b&&a.nextElementSibling===b)return;
+if(!b){b=document.createElement('section');b.className=a.className.replace(/\babout\b/,'')+' abp';b.innerHTML=H}a.after(b)};
+new MutationObserver(put).observe(app,{childList:true,subtree:true});put()})();</script><!--abprog1--></body>
 </html>
