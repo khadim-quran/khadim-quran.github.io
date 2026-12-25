@@ -3638,5 +3638,141 @@
 "Short surahs or less": [
 "Petites sourates ou moins",
 "Surah pendek atau kurang"
+],
+"Islamic knowledge": [
+"Culture islamique",
+"Pengetahuan Islam"
+],
+"Source": [
+"Source",
+"Sumber"
+],
+"Save": [
+"Enregistrer",
+"Simpan"
+],
+"Saved": [
+"Enregistré",
+"Tersimpan"
+],
+"Edit": [
+"Modifier",
+"Ubah"
+],
+"Bowling": [
+"Bowling",
+"Boling"
+],
+"One to four players in turn, over five lanes": [
+"De un à quatre joueurs à tour de rôle, sur cinq pistes",
+"Satu sampai empat pemain bergiliran, di lima lintasan"
+],
+"Choose the players, 1 to 4": [
+"Choisis les joueurs, de 1 à 4",
+"Pilih pemain, 1 sampai 4"
+],
+"Begin": [
+"Commencer",
+"Mulai"
+],
+"Garden lane": [
+"Piste du jardin",
+"Lintasan kebun"
+],
+"Beach lane": [
+"Piste de la plage",
+"Lintasan pantai"
+],
+"Windy lane": [
+"Piste du vent",
+"Lintasan angin"
+],
+"Gate lane": [
+"Piste de la barrière",
+"Lintasan gerbang"
+],
+"Star lane": [
+"Piste des étoiles",
+"Lintasan bintang"
+],
+"Slide the ball left or right, then push it forward with your finger": [
+"Glisse la boule à gauche ou à droite, puis pousse-la vers l’avant avec le doigt",
+"Geser bola ke kiri atau kanan, lalu dorong ke depan dengan jari"
+],
+"The sides are up, so the ball stays in": [
+"Les bords sont relevés, la boule reste sur la piste",
+"Sisi dinaikkan, bola tidak akan keluar"
+],
+"Mind the sides!": [
+"Attention aux bords !",
+"Awas sisi lintasan!"
+],
+"The pins are moving!": [
+"Les quilles bougent !",
+"Pinnya bergerak!"
+],
+"Wait for the gate, then throw!": [
+"Attends la barrière, puis lance !",
+"Tunggu gerbangnya, lalu lempar!"
+],
+"Moving pins and the gate together!": [
+"Quilles mobiles et barrière ensemble !",
+"Pin bergerak dan gerbang sekaligus!"
+],
+"Now playing:": [
+"À toi :",
+"Giliran:"
+],
+"A full strike!": [
+"Strike !",
+"Semua jatuh sekaligus!"
+],
+"You got them all!": [
+"Toutes les quilles !",
+"Semua pin jatuh!"
+],
+"The ball went out!": [
+"La boule est sortie !",
+"Bolanya keluar!"
+],
+"The gate stopped it!": [
+"La barrière l’a arrêtée !",
+"Gerbang menahannya!"
+],
+"Extra throw!": [
+"Lancer en plus !",
+"Lemparan tambahan!"
+],
+"Answer right the first time for an extra throw": [
+"Réponds juste du premier coup pour un lancer en plus",
+"Jawab benar pada percobaan pertama untuk lemparan tambahan"
+],
+"A lovely draw": [
+"Une belle égalité",
+"Seri yang indah"
+],
+"Well done! You reached the target": [
+"Bravo ! Tu as atteint l’objectif",
+"Hebat! Kamu mencapai target"
+],
+"So close! Try again": [
+"Tout près ! Essaie encore",
+"Hampir! Coba lagi"
+],
+"Another round": [
+"Une autre partie",
+"Satu babak lagi"
+],
+"Target": [
+"Objectif",
+"Target"
+],
+"Your best score": [
+"Ton meilleur score",
+"Skor terbaikmu"
+],
+"One point for each pin, 20 for a full strike, and 15 for all of them in two throws": [
+"Un point par quille, 20 pour un strike et 15 pour toutes en deux lancers",
+"Satu poin tiap pin, 20 jika semua jatuh sekaligus, dan 15 jika semua jatuh dalam dua lemparan"
 ]
 }
