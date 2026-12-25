@@ -28,3 +28,6 @@
 
 ## bar
 شريط المصحف (حفص والروايات): زر الرواية الذهبي، وخانة البحث، والشريط السفلي. `bar/bar.css` و`bar/bar.js`، ويحقنهما `bar/bar_patch.py` (داخل finish.sh قبل adult_build).
+
+## tasmi: التسميع بالصوت (حفص)
+الواجهة `tasmi/tasmi.js` و`tasmi.css` (بالخمس لغات داخل الملف نفسه)، ويحقنها `_build/tasmi/tasmi_patch.py` (داخل finish.sh قبل adult_build). المحرك Tilawa 3.0 (رخصة MIT) مبني في `tasmi/engine.js` من `_build/tasmi/entry.mjs`، وملفاته في `tasmi/v6/` (حوالي 56 ميجا، تنزل مرة واحدة عند أول تسميع). كله على جهاز القارئ، بلا خادم وبلا إرسال صوت. الاختيارات والسجل في `khadim-mushaf-smcm`، والأخطاء تُعلَّم في `mine`. لا تغيّر أسماء الأصناف التي تبدأ بـ smc. حفص فقط.

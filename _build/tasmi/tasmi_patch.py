@@ -1,0 +1,13 @@
+# -*- coding: utf-8 -*-
+"""التسميع بالصوت في مصحف حفص (الملفات في tasmi/). يحقن السطرين في صفحات المصحف، ويمنع عامل الخدمة من تخزين ملفات المحرك مرتين.
+python3 _build/tasmi/tasmi_patch.py <مجلد الموقع>   (آمن لو اتكرر، ويشغّله finish.sh قبل adult_build)"""
+import sys,re,hashlib
+S=sys.argv[1];h=lambda f:hashlib.md5(open(f'{S}/tasmi/{f}','rb').read()).hexdigest()[:8]
+tag=f'<!--tasmi--><link rel="stylesheet" href="tasmi/tasmi.css?v={h("tasmi.css")}"><script src="tasmi/tasmi.js?v={h("tasmi.js")}"></script><!--/tasmi-->'
+for l in('','-en','-ur'):
+    p=f'{S}/mushaf{l}.html';t=open(p,encoding='utf-8',newline='').read();t=re.sub(r'<!--tasmi-->.*?<!--/tasmi-->','',t,flags=re.S)
+    assert t.count('</body></html>')==1,p
+    open(p,'w',encoding='utf-8',newline='').write(t.replace('</body></html>',tag+'</body></html>'));print('tasmi ok',l or 'ar')
+p=f'{S}/sw.js';t=open(p,encoding='utf-8',newline='').read();A="\\/login\\.html$/.test(u.pathname)";B="\\/login\\.html$|\\/tasmi\\/v6\\/(models|reference)\\//.test(u.pathname)"
+if B not in t:
+    assert t.count(A)==1;open(p,'w',encoding='utf-8',newline='').write(t.replace(A,B))
