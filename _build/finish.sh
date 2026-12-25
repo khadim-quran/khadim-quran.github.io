@@ -1,0 +1,9 @@
+#!/bin/sh
+# آخر خطوة قبل أي نشر، بعد أي بناء أو تعديل: اللغات الخمس، والعدّادات والجرس، ثم صفحات الفرنسية والإندونيسية.   sh _build/finish.sh .
+set -e
+S=${1:-.};D=$S/_build
+node "$D/i18n/kids_i18n.js" "$S" --missing
+python3 "$D/i18n/lessons_patch.py" "$S"
+python3 "$D/live_patch.py" "$S"
+python3 "$D/i18n/langs5.py" "$S"
+node "$D/i18n/adult_build.js" "$S"

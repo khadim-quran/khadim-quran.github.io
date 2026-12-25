@@ -9,4 +9,4 @@ p=sys.argv[1]+'/_build/i18n/dict.json';o=open(p,encoding='utf8').read();D=json.l
 for f in glob.glob(sys.argv[2]+'/*_dict.json'):D.update(json.load(open(f,encoding='utf8')))
 open(p,'w',encoding='utf8').write(json.dumps(D,ensure_ascii=False,indent=0)+('\n' if o.endswith('\n') else ''))
 P
-node "$S/_build/i18n/kids_i18n.js" "$S" --missing
+sh "$S/_build/finish.sh" "$S"
