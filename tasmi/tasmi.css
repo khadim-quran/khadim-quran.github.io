@@ -54,3 +54,5 @@ body.smcw.smcl #bb{padding-right:6px!important;padding-left:104px!important}body
 #sh .smck{justify-content:center}#bb.smcb .smcx.ic{min-width:0!important}
 @media(prefers-reduced-motion:reduce){#smco::before,#smco::after{animation:none!important}}
 body.smc:not(.land):not(.draw) #book{bottom:var(--smcbh,120px)!important}
+
+#smcs.off b{white-space:normal;padding:5px 12px;border-radius:14px;background:#fdf1d3;color:#8d1f18;font-size:17px;box-shadow:0 0 0 3px #e0453a}html.kd #smcs.off b{background:#c8403a;color:#fff;font-size:18px}

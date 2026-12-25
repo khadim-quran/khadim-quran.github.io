@@ -87,9 +87,9 @@ const TAP="registerProcessor('smc',class extends AudioWorkletProcessor{construct
 async function mic(x,pr){const c=pr.context,st=await pr.stream,u=URL.createObjectURL(new Blob([TAP],{type:'application/javascript'}));c.state==='suspended'&&c.resume();await c.audioWorklet.addModule(u);URL.revokeObjectURL(u);const n=new AudioWorkletNode(c,'smc'),z=c.createGain();z.gain.value=0;c.createMediaStreamSource(st).connect(n);n.connect(z).connect(c.destination);x.sr=c.sampleRate;const mx=Math.ceil(8*x.sr/2048);
  n.port.onmessage=e=>{if(X!==x||x.end)return;const f=e.data;let a=0;for(let i=0;i<f.length;i+=2)a+=f[i]*f[i];x.buf.push(f);if(x.buf.length>mx)x.buf.shift();x.w8?x.w8.push(f):push(x,x.s,f);level(x,10*Math.log10(a*2/f.length+1e-12))}}
 async function run(pr){const o=opt(),p=cur;
- X={cu:-1,seen:new Set(),er:new Map(),all:[],hint:new Set(),hc:0,hide:!!o.hd,t0:Date.now(),vo:0,lt:0,ws:Date.now(),nag:0,hold:0,jp:null,bk:null,sg:[],buf:[],sl:Date.now(),qs:0,tp:p,pr};const x=X;
+ words();X={cu:-1,seen:new Set(),er:new Map(),all:[],hint:new Set(),hc:0,hide:!!o.hd,t0:Date.now(),vo:0,lt:0,ws:Date.now(),nag:0,hold:0,jp:null,bk:null,sg:[],buf:[],sl:Date.now(),qs:0,tp:p,pr};const x=X;
  document.body.classList.remove('nofr');document.body.classList.add('smc','ui');if(edit)q('t-x').click();const bb=q('bb');bb.classList.add('smcb');bb.querySelectorAll('.smcx').forEach(e=>e.remove());const rt=LN==='ar'||LN==='ur';
- bb.insertAdjacentHTML('beforeend',`<i class="smcx smcz"></i><div id="smcs" class="smcx"><b id="smct" role="status">${T.go2}</b><span class="er" id="smce" hidden></span></div>`+[['smc-w',T.w,rt?'M15 5l-7 7 7 7':'M9 5l7 7-7 7'],['smc-y',T.a,rt?'M18 5l-7 7 7 7M11 5l-7 7 7 7':'M6 5l7 7-7 7M13 5l7 7-7 7'],['smc-h',X.hide?T.sh:T.hi,'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z'],['smc-s',T.gs,'M4 7h10M18 7h2M4 17h2M10 17h10M14 7a2 2 0 1 0 4 0 2 2 0 1 0-4 0zM6 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0z']].map(b=>`<button class="ic smcx" id="${b[0]}">${ico(b[2])}<span>${b[1]}</span></button>`).join(''));
+ bb.insertAdjacentHTML('beforeend',`<i class="smcx smcz"></i><div id="smcs" class="smcx"><b id="smct" role="status">${G2()}</b><span class="er" id="smce" hidden></span></div>`+[['smc-w',T.w,rt?'M15 5l-7 7 7 7':'M9 5l7 7-7 7'],['smc-y',T.a,rt?'M18 5l-7 7 7 7M11 5l-7 7 7 7':'M6 5l7 7-7 7M13 5l7 7-7 7'],['smc-h',X.hide?T.sh:T.hi,'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z'],['smc-s',T.gs,'M4 7h10M18 7h2M4 17h2M10 17h10M14 7a2 2 0 1 0 4 0 2 2 0 1 0-4 0zM6 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0z']].map(b=>`<button class="ic smcx" id="${b[0]}">${ico(b[2])}<span>${b[1]}</span></button>`).join(''));
  q('smc-w').onclick=()=>hint(0);q('smc-y').onclick=()=>hint(1);q('smc-h').onclick=()=>{X.hide=!X.hide;eye();redo()};q('smc-s').onclick=()=>sheet();mode(md);
  if(LS.g('tm',0)){const b=document.querySelector('#tms [data-tm="0"]');b&&b.click()}layout();redo();window.MU&&MU.arm();
  try{navigator.wakeLock.request('screen').then(w=>{X===x?x.wl=w:w.release()},()=>{})}catch(e){}
@@ -97,17 +97,39 @@ async function run(pr){const o=opt(),p=cur;
 const errAdd=(x,i,c,to)=>{x.all.push({i,c,t:Date.now()});x.er.set(i,{c,to})};
 const alarm=(x,c,i,m)=>{beep();x.hold=Date.now()+3000;say(m||T.al[c]+': '+nm(WL[i][0],WL[i][1]));cnt()};
 function on1(x,e){if(X!==x||x.end)return;
- if(e.type==='position'&&e.state==='locked'&&e.observed[0]){const i=ix(e.observed[0].word),p=x.cu;if(i===undefined||i===p)return;const now=Date.now();
+ if(e.type==='position'&&e.state==='locked'&&e.observed[0]){let i=ix(e.observed[0].word);const p=x.cu,K=rng_();if(i===undefined)return;const now=Date.now();
+  if(p<0&&K&&(i<K[0]||i>K[1])){const k=twin(i,K[0],K[1]);if(k<0){x.os=(x.os||0)+1;if(x.os>=4)off(x,i,-1);return}i=k}
+  if(p>=0&&!near_(i,p)){const k=twin(i,p,p+8);if(k>=0)i=k}
+  if(i===p)return;
+  if(p>=0&&near_(i,p)&&stay_(x,p,i,K))return;
+  if(K&&p>=K[0]&&i>K[1]&&near_(i,p)&&K[1]-p<4){for(let j=p+1;j<=K[1];j++)show(j);return finish()}
   if(p<0||!near_(i,p)){ // موضع جديد بعيد: أول البدء، أو انتقال
-   if(p>=0){if(!x.fj||!near_(i,x.fj.i)){x.fj={i,n:0,from:p};return}if(++x.fj.n<2){x.fj.i=i;return}
+   if(p>=0){if(!x.fj||!near_(i,x.fj.i)){x.fj={i,n:0,from:p,t:now};return}if(++x.fj.n<(free(x,K)?2:3)||!free(x,K)&&now-x.fj.t<1000){x.fj.i=i;x.vo=0;return}
+    if(!free(x,K))return off(x,i,p);
     x.all=x.all.filter(m=>{const k=now-m.t>15000||Math.abs(m.i-p)>3;if(!k)x.er.delete(m.i);return k});
-    if(now-x.sl>8500){x.all.push({i:p,c:4,t:now,to:i});x.er.set(p,{c:4});upd(p);alarm(x,4,i,T.mv+': '+nm(WL[i][0],WL[i][1]))}}
-   const f=x.fj;x.fj=null;x.jp=x.bk=null;const st=f?Math.min(i,f.i):i;let a=st;const w0=ax(WL[i][0],WL[i][1]);if(st-w0<=8)a=w0;for(let j=a;j<i;j++)show(j);x.sg.push([a,i])}
+    }
+   const f=x.fj;x.fj=null;x.jp=x.bk=null;const st=f?Math.min(i,f.i):i;let a=st;const w0=ax(WL[i][0],WL[i][1]);if(st-w0<=8)a=w0;if(K&&p<0&&a>K[0]&&st-K[0]<=5)a=K[0];for(let j=a;j<i;j++)show(j);x.sg.push([a,i])}
   else{x.fj=null;if(i>p&&i-p<=3)for(let j=p+1;j<i;j++)show(j);skip(x,p,i);back(x,p,i);const g=x.sg[x.sg.length-1];g[0]=Math.min(g[0],i);g[1]=Math.max(g[1],i)}
-  x.vo=0;x.nag=0;x.rd=0;if(!x.fj)x.pw=now;x.ws=now;x.cu=i;show(i);upd(p);turn(i);if(now>x.hold)say(nm(WL[i][0],WL[i][1]));cnt();
+  if(x.aw){x.aw=null;x.hold=0;offUI(false)}x.vo=0;x.nag=0;x.rd=0;if(!x.fj)x.pw=now;x.ws=now;x.cu=i;show(i);upd(p);turn(i);if(now>x.hold)say(nm(WL[i][0],WL[i][1]));cnt();
   const pg=WL[i][3];if(pg<x.dp||pg>x.dp+17){if(++x.far>=3)decl(x,pg,1)}else x.far=0}
  else if(e.type==='checker'&&e.state==='confirmed'&&e.location){const c=['wrong_word','omitted_word','added_word','skipped_passage'].indexOf(e.errorClass),i=ix(e.location);if(c<0||i===undefined||x.cu<0||!near_(i,x.cu)&&c!==3||Math.abs(i-x.cu)>400)return;
+  if((x.aw||x.jh)&&i>x.cu+2)return;if(c===3&&i<=x.cu+1&&x.gap===undefined&&x.jh)return;
   if(c===3)return miss(x,i,x.gap&&i<=x.gap.b&&x.gap.b-i<400?x.gap.b:x.cu);if(x.er.has(i)||x.hint.has(i)&&c<2)return;errAdd(x,i,c);show(i);alarm(x,c,i)}}
+// دخل في موضع آخر أو ترك آية: ينبّه ويثبت في مكانه، ولا يتحرك معه، حتى يرجع إلى موضعه (في قسم الأطفال دائمًا، ولا ينتقل الكبير إلا بعد سكوت مقصود)
+const TW={ar:{in:'دخلت في ',ot:'دخلت في موضع آخر. ',bk:'ارجع إلى ',sk:'تركت آية. ',rg:'اقرأ من الآيات المختارة: '},en:{in:'You slipped into ',ot:'You slipped into another place. ',bk:'Go back to ',sk:'You skipped a verse. ',rg:'Recite the chosen verses: '},ur:{in:'آپ یہاں چلے گئے: ',ot:'آپ کسی اور جگہ چلے گئے۔ ',bk:'واپس آئیں: ',sk:'ایک آیت رہ گئی۔ ',rg:'چنی ہوئی آیات پڑھیں: '},fr:{in:'Vous êtes entré dans ',ot:'Vous êtes passé à un autre endroit. ',bk:'Revenez à ',sk:'Un verset a été sauté. ',rg:'Récitez les versets choisis : '},id:{in:'Anda masuk ke ',ot:'Anda masuk ke tempat lain. ',bk:'Kembali ke ',sk:'Satu ayat terlewat. ',rg:'Bacalah ayat yang dipilih: '}}[LN];
+let TX=null;const words=()=>{if(TX)return;TX={};fetch('kids/text.json').then(r=>r.json()).then(j=>j.forEach((s,k)=>s.forEach((a,n)=>{const w=a.split(' ').filter(x=>/[\u0621-\u064a\u0671]/.test(x)).map(x=>x.normalize('NFC').replace(/[^\u0621-\u064a\u0671]/g,'')),f=ax(k+1,n+1);if(f!==undefined&&lastOf(k+1,n+1)-f+1===w.length)w.forEach((x,i)=>TX[f+i]=x)}))).catch(()=>{TX=null})};
+const same=(i,k)=>TX&&TX[i]&&TX[i]===TX[k]&&TX[i-1]===TX[k-1];
+// الكلمات المتطابقة في موضعين (المتشابه) تُحسب للموضع الذي هو فيه، ولا يُنبَّه إلا حين يفترقان
+const twin=(i,a,b)=>{for(let k=a;k<=b;k++)if(same(i,k))return k;return-1};
+const rng_=()=>{const K=window.khKid&&khKid.rng&&khKid.rng();return K?[ax(K[0],K[1]),lastOf(K[0],K[2])]:null};
+const G2=()=>{const K=window.khKid&&khKid.rng&&khKid.rng();return K?TW.rg+nm(K[0],K[1]):T.go2};
+const offUI=v=>{const e=q('smcs');e&&e.classList.toggle('off',v)};
+function off(x,i,p,sk){const n=Date.now(),w=WL[p+1]||WL[p],m=p<0?TW.rg+nm(...WL[rng_()[0]]):(sk?TW.sk:x.fj&&x.fj.n>5?TW.in+nm(WL[i][0],WL[i][1])+'. ':TW.ot)+TW.bk+nm(w[0],w[1]);x.vo=0;x.nag=0;x.ws=n;
+ if(!x.aw&&p>=0){const k=sk?p+1:p;if(!x.all.some(e=>e.i===k&&e.c===(sk?3:4)))x.all.push({i:k,c:sk?3:4,t:n,to:i})}
+ if(!x.aw||n-x.aw.b>6500){beep();x.aw={i,b:n}}x.hold=n+4000;say(m,1);offUI(true);cnt()}
+const free=(x,K)=>!K&&Date.now()-x.sl<8500;
+const whole=(p,i)=>{if(i-p-1<3||WL[i][0]===WL[p][0]&&WL[i][1]===WL[p][1])return false;for(let j=p+1;j<i;j++)if(X.seen.has(j))return false;return true};
+function stay_(x,p,i,K){if(!(i>p&&whole(p,i))||free(x,K)){x.jh=null;return false}const h=x.jh;if(!h||i<h.l-2)x.jh={l:i,n:0};else if(i>h.l){h.l=i;if(++h.n>=3)off(x,i,p,1)}x.vo=0;x.ws=Date.now();return true}
 // ترك آيات والانتقال إلى ما بعدها: ينبّه بعد أربع كلمات متتابعة، ولا ينتظر آخر الآية
 function skip(x,p,i){const j=x.jp;if(i-p>3&&(WL[i][1]!==WL[p][1]||WL[i][0]!==WL[p][0])&&!x.seen.has(i-1))x.jp=x.gap={a:p+1,b:i,n:0};else if(j){if(i<j.b)x.jp=null;else if(i>p&&++j.n>=4){x.jp=null;miss(x,j.a,j.b)}}}
 function miss(x,a,b){const f=ax(WL[a][0],WL[a][1]);if(a-f<3&&b>lastOf(WL[a][0],WL[a][1]))a=f;let old=null;for(const[k,m]of x.er)if(m.c===3&&!m.of&&a<=m.to&&b>=k){old=k;break}
@@ -117,10 +139,11 @@ function miss(x,a,b){const f=ax(WL[a][0],WL[a][1]);if(a-f<3&&b>lastOf(WL[a][0],W
 function back(x,p,i){if(i<p-9)x.bk={i,n:0};else if(x.bk){if(i>p&&++x.bk.n>=3){for(let k=i+1;k<i+400&&WL[k];k++){x.seen.delete(k);x.hint.delete(k);x.er.delete(k)}for(let k=x.bk.i;k<=i;k++)x.er.delete(k);x.bk=null;redo()}else if(i<p&&i<x.bk.i)x.bk.i=i}}
 // قراءة مستمرة بلا تقدّم: تنبيه. والسكوت الطويل: زر «كلمة» ينبّه بهدوء. وتغيير الصفحة باليد: يستعد للصفحة الجديدة
 function level(x,lv){if(X!==x)return;const n=Date.now(),d=Math.min(200,n-(x.lt||n));x.lt=n;orb.style.setProperty('--v',Math.max(0,Math.min(1,(lv+52)/34)).toFixed(2));
- x.fl=x.fl===undefined?lv:lv<x.fl?lv*.3+x.fl*.7:x.fl+.004*d/20;if(lv>Math.max(-48,x.fl+12)){x.vo+=d;x.qs=n;x.lv=n}else if(n-(x.qs||n)>1100)x.sl=n;
- if(cur!==x.tp&&!seenP(x.tp)&&n-x.ws>1500&&n-(x.lv||0)>700){x.tp=cur;x.ws=n;decl(x,cur);say(T.go2)}
+ x.fl=x.fl===undefined?lv:lv<x.fl?lv*.3+x.fl*.7:x.fl+.004*d/20;if(lv>Math.max(-48,x.fl+12)){x.vo+=d;x.qs=n;x.lv=n}else if(n-(x.qs||n)>4000)x.sl=n;
+ if(cur!==x.tp&&!seenP(x.tp)&&n-x.ws>1500&&n-(x.lv||0)>700){x.tp=cur;x.ws=n;decl(x,cur);say(G2())}
  if(n-Math.max(x.ws,x.lv||0)>240000)return finish();
- if(x.nag)return;if(x.cu<0){if(x.vo>14000){x.nag=1;say(T.go2,0)}return}
+ {const K=x.cu>=0&&rng_();if(K&&x.cu>=K[1]&&!x.aw&&n-Math.max(x.ws,x.lv||0)>2500)return finish()}
+ if(x.nag||x.aw)return;if(x.cu<0){if(x.vo>14000){x.nag=1;say(G2(),0)}return}
  if(x.vo>3500&&!x.rd){x.rd=1;const B=x.buf;x.buf=B.slice(-Math.ceil(4*x.sr/2048));decl(x,WL[x.cu][3],1);x.buf=B}
  if(x.vo>6500){x.nag=1;beep();say(T.st,1)}else if(n-x.ws>7000&&x.vo<1500){x.nag=2;say(T.st,1)}}
 function hint(all){const x=X;const kd=window.khKid&&khKid.at();let i=x.cu>=0&&seenP(WL[x.cu][3])&&(!kd||WL[x.cu][0]===kd[0]&&WL[x.cu][1]===kd[1])?x.cu+1:kd?ax(...kd):PF_[cur];while(WL[i]&&x.seen.has(i))i++;if(!WL[i])return;x.hc++;x.vo=0;x.ws=Date.now();x.nag=0;const a=WL[i];do{show(i,1);i++}while(all&&WL[i]&&WL[i][0]===a[0]&&WL[i][1]===a[1]);turn(i-1);say(nm(a[0],a[1]))}

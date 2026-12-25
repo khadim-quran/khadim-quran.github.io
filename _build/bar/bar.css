@@ -33,3 +33,4 @@ body.land #bb .ic{min-height:40px}
 /* ما تحت الشريط ينزل بقدر ارتفاعه */
 #trb{top:calc(var(--bth,68px) + 7px)!important}#tms{top:calc(var(--bth,68px) + 53px)!important}#to{top:calc(var(--bth,68px) + 12px)}#tmv{padding-top:calc(var(--bth,68px) + 98px)!important}
 @media(max-width:430px){html:not([lang=ar]):not([lang=ur]) #bb .ic{font-size:11.3px}html:not([lang=ar]):not([lang=ur]) #bb .ic[aria-pressed=true]{font-size:11px}}
+@media(max-width:380px){html:is([lang=ar],[lang=ur]) #bb .ic{font-size:11.5px;letter-spacing:-.2px}}@media(max-width:340px){#bb .ic{font-size:9.5px!important}}
