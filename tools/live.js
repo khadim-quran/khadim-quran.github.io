@@ -87,7 +87,7 @@ function imsak(back,on){const R=T.rm,go=()=>tools().then(z=>{if(!hasLoc())return
   const n=new Date(),e=occ().find(e=>e.o==='ram'),st=inR()?1-hij(n)[1]:e?e.i:0,rows=[];for(let i=0;i<31;i++){const d=new Date(n.getFullYear(),n.getMonth(),n.getDate()+st+i,12),h=hij(d);if(h[0]!==9)break;rows.push([h[1],d,z.d(d)])}
   const f=t=>t.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}).replace(/\s?[AP]M/,''),N=z.names,C=[0,2,3,4,5];
   win(R.im,`<table class="rmi"><thead><tr><th>${T.o.ram}</th><th>${R.dt}</th>${C.map(c=>`<th>${N[c]}</th>`).join('')}</tr></thead><tbody>${rows.map(([h,d,t])=>`<tr${d.toDateString()===n.toDateString()?' class="on"':''}><td>${h}</td><td dir="ltr">${d.getDate()}/${d.getMonth()+1}</td>${C.map(c=>`<td${c===0||c===4?' class="b"':''} dir="ltr">${f(t[c])}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="lvn">${R.nt} ${T.ocn}</p>${back}`,o=>{on(o);o.querySelector('tr.on')?.scrollIntoView({block:'center'})})}).catch(()=>{});go()}
-window.khLive=HF&&{hij,adj,win,esc,KID,lg,app,T,ram:ramWin};if(HF){const z=D.createElement('script');z.src='tools/season.js?v=77a753fa';D.head.append(z)}
+window.khLive=HF&&{hij,adj,win,esc,KID,lg,app,T,ram:ramWin};if(HF){const z=D.createElement('script');z.src='tools/season.js?v=f6b5b12c';D.head.append(z)}
 /* ---- الصلاة: نفس حساب «أدوات المسلم» */
 let tP=null;const tools=()=>window.khTools?Promise.resolve(window.khTools):tP||(tP=new Promise((ok,no)=>{const s=D.createElement('script');s.src='tools/tools.js';s.onload=()=>ok(window.khTools);s.onerror=()=>{tP=null;s.remove();no()};D.head.append(s)}));
 const hasLoc=()=>{try{return JSON.parse(localStorage.getItem('khadim-tools')||'{}').la!=null}catch(e){return false}};

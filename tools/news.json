@@ -1,5 +1,5 @@
 {
- "v": "20261225-9",
+ "v": "20261225-10",
  "d": [
   [
    "2026-12-19",
@@ -19,14 +19,14 @@
   ],
   [
    "2026-12-25",
-   23
+   24
   ]
  ],
  "w": [
   {
    "t": "2026-12-19",
    "ar": [
-    "البرنامج يتزيّن وحده قبل كل مناسبة: رمضان، والعيدان، وعشر ذي الحجة، وعرفة، وعاشوراء، ومعها آداب هذه الأيام",
+    "البرنامج يتزيّن وحده قبل كل مناسبة: رمضان، والعيدان، وعشر ذي الحجة، وعرفة، وعاشوراء، ومعها آداب هذه الأيام، وبطاقات تهنئة وتذكير تشاركها صورةً",
     "قسم رمضان في أدوات المسلم: الإمساكية، وأحكام الصيام بمراجعها، والمريض والمرأة والأولاد، وزكاة الفطر",
     "شارك بطاقة الشيخ أو الآية أو الحديث صورةً جاهزة، ومع عدّاد رمضان معلومة أو خطوة استعداد جديدة كل مرة",
     "مصاحف خمس روايات: شعبة وورش وقالون والدوري والسوسي، مع ألوان مواضع الخلاف والاستماع بكل رواية",
@@ -42,7 +42,7 @@
     "المزامنة بين أجهزتك بحساب جوجل"
    ],
    "en": [
-    "The app dresses up by itself before each occasion: Ramadan, both Eids, the ten days of Dhul-Hijjah, Arafah and Ashura, with what to do in those days",
+    "The app dresses up by itself before each occasion: Ramadan, both Eids, the ten days of Dhul-Hijjah, Arafah and Ashura, with what to do in those days, plus greeting and reminder cards to share as images",
     "A Ramadan section in Muslim tools: the timetable, rulings of fasting with their references, illness, women, children and zakat al-fitr",
     "Share the Sheikh’s card, a verse or a hadith as a ready image, and the Ramadan countdown brings a new hadith or a step to prepare each time",
     "Mushafs of five riwayat: Shu‘bah, Warsh, Qalun, al-Duri and al-Susi, with the differences coloured and recitation in each",
@@ -58,7 +58,7 @@
     "Sync between your devices with a Google account"
    ],
    "ur": [
-    "ایپ ہر موقع سے پہلے خود سج جاتی ہے: رمضان، دونوں عیدیں، عشرۂ ذی الحجہ، عرفہ اور عاشوراء، ساتھ ان دنوں کے آداب",
+    "ایپ ہر موقع سے پہلے خود سج جاتی ہے: رمضان، دونوں عیدیں، عشرۂ ذی الحجہ، عرفہ اور عاشوراء، ساتھ ان دنوں کے آداب، اور تصویر کی صورت میں شیئر کرنے کے لیے مبارک باد اور یاد دہانی کے کارڈ",
     "مسلم ٹولز میں رمضان کا حصہ: نقشۂ سحر و افطار، حوالوں کے ساتھ روزے کے احکام، مریض، خواتین، بچے اور صدقۂ فطر",
     "شیخ کا کارڈ، آیت یا حدیث تصویر کی صورت میں شیئر کریں، اور رمضان کی گنتی کے ساتھ ہر بار نئی حدیث یا تیاری کا قدم",
     "پانچ روایات کے مصاحف: شعبہ، ورش، قالون، دوری اور سوسی، رنگین فرق اور ہر روایت میں تلاوت کے ساتھ",
@@ -74,7 +74,7 @@
     "گوگل اکاؤنٹ سے آپ کے آلات میں ہم آہنگی"
    ],
    "fr": [
-    "L’application se pare d’elle-même avant chaque occasion : Ramadan, les deux Aïds, les dix jours de Dhoul-Hijja, Arafat et Achoura, avec les bonnes pratiques de ces jours",
+    "L’application se pare d’elle-même avant chaque occasion : Ramadan, les deux Aïds, les dix jours de Dhoul-Hijja, Arafat et Achoura, avec les bonnes pratiques de ces jours, et des cartes de vœux et de rappel à partager en image",
     "Un espace Ramadan dans les outils du musulman : calendrier, règles du jeûne avec leurs références, malades, femmes, enfants et zakat al-fitr",
     "Partagez la carte du Cheikh, un verset ou un hadith en image, et le compte à rebours de Ramadan propose chaque fois un hadith ou un geste pour se préparer",
     "Moushafs de cinq riwayat : Chouba, Warch, Qaloun, ad-Douri et as-Soussi, avec les différences en couleur et la récitation de chacune",
@@ -90,7 +90,7 @@
     "Synchronisation entre vos appareils avec un compte Google"
    ],
    "id": [
-    "Aplikasi berhias sendiri menjelang setiap hari istimewa: Ramadan, dua hari raya, sepuluh hari Zulhijah, Arafah, dan Asyura, beserta amalan hari-hari itu",
+    "Aplikasi berhias sendiri menjelang setiap hari istimewa: Ramadan, dua hari raya, sepuluh hari Zulhijah, Arafah, dan Asyura, beserta amalan hari-hari itu, serta kartu ucapan dan pengingat untuk dibagikan sebagai gambar",
     "Bagian Ramadan di alat muslim: imsakiah, hukum puasa dengan rujukannya, orang sakit, perempuan, anak-anak, dan zakat fitrah",
     "Bagikan kartu Syaikh, ayat, atau hadis sebagai gambar, dan hitung mundur Ramadan menampilkan hadis atau langkah persiapan baru setiap kali",
     "Mushaf lima riwayat: Syu‘bah, Warsy, Qalun, ad-Duri, dan as-Susi, dengan perbedaan berwarna dan tilawah tiap riwayat",

@@ -43,22 +43,43 @@ async function draw(c,title){
  return new Promise((r,j)=>cv.toBlob(b=>b?r(new File([b],'khadim-quran-card.jpg',{type:'image/jpeg'})):j(),'image/jpeg',.93))}
 const words=(c,t)=>[t,(c.t?c.t+': ':'')+(c.k==='v'?'﴿'+c.x+'﴾':c.x)+(c.tr?'\n'+c.tr:''),mine(c)?W.by:lab(c),W.app+'\n'+URL_].filter(Boolean).join('\n\n');
 const cap=(c,t)=>(mine(c)?t+'\n'+W.by+'\n\n':'')+W.app+'\n'+URL_;
-function sheet(f,c,t){const u=URL.createObjectURL(f),d=D.createElement('div');d.className='khs';d.dir=RT?'rtl':'ltr';d.setAttribute('role','dialog');d.setAttribute('aria-label',W.t);
- d.innerHTML=`<div><img src="${u}" alt=""><p><a class="btn" download="khadim-quran-card.jpg" href="${u}">${W.s}</a><a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(words(c,t))}">${W.w}</a><button type="button" class="btn alt k1">${W.c}</button><button type="button" class="btn alt k2">${W.x}</button></p></div>`;
+function sheet(f,T){const u=URL.createObjectURL(f),d=D.createElement('div');d.className='khs';d.dir=RT?'rtl':'ltr';d.setAttribute('role','dialog');d.setAttribute('aria-label',W.t);
+ d.innerHTML=`<div><img src="${u}" alt=""><p><a class="btn" download="khadim-quran-card.jpg" href="${u}">${W.s}</a><a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(T)}">${W.w}</a><button type="button" class="btn alt k1">${W.c}</button><button type="button" class="btn alt k2">${W.x}</button></p></div>`;
  D.body.append(d);const cl=()=>{d.remove();removeEventListener('keydown',k,true);URL.revokeObjectURL(u)},k=e=>{if(e.key==='Escape'){e.stopPropagation();cl()}};addEventListener('keydown',k,true);
- d.onclick=e=>{if(e.target===d||e.target.closest('.k2'))cl();const b=e.target.closest('.k1');if(b)navigator.clipboard.writeText(words(c,t)).then(()=>{b.textContent=W.ok}).catch(()=>{})}}
+ d.onclick=e=>{if(e.target===d||e.target.closest('.k2'))cl();const b=e.target.closest('.k1');if(b)navigator.clipboard.writeText(T).then(()=>{b.textContent=W.ok}).catch(()=>{})}}
 const st=D.createElement('style');st.textContent=`.cdq.cdh{direction:rtl}html:is([lang=en],[lang=fr],[lang=id]) .cdov.cdnew .cdq:not(.ay){line-height:1.6!important;font-size:clamp(17px,4.6vw,20px)!important}.cdov.cdnew .cdr{margin-bottom:0!important}.cdov.cdnew .cdbtns{flex-wrap:wrap;margin-top:12px!important}.cdov.cdnew .cdbtns .cds{flex:1 0 100%!important;display:flex;align-items:center;justify-content:center;gap:9px;min-height:46px!important;border-radius:23px!important;font-size:17.5px!important}.cds svg{width:21px;height:21px;flex:none}.cds[aria-busy=true]{opacity:.65}
 .cdov.cdnew .cdbtns .cdn,.cdov.cdnew .cdbtns .cdc{flex:1 1 0!important;min-width:0!important;padding:3px 8px!important}.cdnew .cdi.cdsl{width:104px!important;height:104px!important;margin:-6px auto 4px!important;box-shadow:none!important}.cdnew .cdi.cdsl img{width:104px!important;height:104px!important;filter:drop-shadow(0 3px 6px #3b1a1f55)}
 .khs{position:fixed;inset:0;z-index:90;background:#1a0d0dcc;display:grid;place-items:center;padding:14px;overflow:auto}.khs>div{width:min(420px,100%);background:var(--paper,#fffdf6);border-radius:18px;padding:12px}.khs img{display:block;width:100%;max-height:66vh;object-fit:contain;border-radius:10px}.khs p{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 0}.khs .btn{margin:0!important;min-height:44px;display:grid;place-items:center;text-align:center;text-decoration:none}`;
 D.head.append(st);
 const IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3.500M7.500 7.500 12 3l4.500 4.500M5 12v7.500h14V12"/></svg>';
+function share(b,p,T,C){let file=null;p.then(f=>file=f).catch(()=>{});
+ b.onclick=async()=>{b.setAttribute('aria-busy','true');try{const f=file||await p,o={files:[f],text:C};
+   if(navigator.canShare&&navigator.canShare(o)&&matchMedia('(pointer:coarse)').matches){try{await navigator.share(o)}catch(e){if(e.name!=='AbortError')sheet(f,T)}}else sheet(f,T)}
+  catch(e){if(navigator.share)navigator.share({text:T}).catch(()=>{});else open('https://wa.me/?text='+encodeURIComponent(T))}b.removeAttribute('aria-busy')}}
+// بطاقة التهنئة بالمناسبة: g = {t: العنوان، l: السطور، c: [لون أعلى، لون أسفل، ذهبي]، top وlow: رسمتان SVG}
+async function greet(g0){const ref=(g0.l.find(t=>t[0]==='~')||'').slice(1),LN=g0.l.filter(t=>t[0]!=='~');const UI=getComputedStyle(D.body).fontFamily,B=LG==='ur'?UI:'"SheikhText",Amiri,serif',[a,b,gold]=g0.c,X=IW/2,IH=1350;
+ await Promise.all([D.fonts.load('700 90px '+B,g0.t+W.app),D.fonts.load('400 60px '+B,g0.t+g0.l.join(''))].map(p=>p.catch(()=>{})));
+ const sv=(vb,w,h,x)=>img('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" width="${w}" height="${h}">${x}</svg>`));
+ const[sl,tp,lo]=await Promise.all([img('seal.webp'),sv('0 0 360 52',930,134,g0.top),sv('0 60 360 100',984,273,g0.low)]);
+ const cv=D.createElement('canvas'),g=cv.getContext('2d');cv.width=IW;cv.height=IH;
+ const box=(x,y,w,h,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()};
+ g.fillStyle='#fbf3e2';g.fillRect(0,0,IW,IH);const q=g.createLinearGradient(0,30,0,IH);q.addColorStop(0,a);q.addColorStop(1,b);
+ g.save();box(30,30,1020,1290,44);g.fillStyle=q;g.fill();g.clip();const gl=g.createRadialGradient(X,400,60,X,400,520);gl.addColorStop(0,'#ffffff2e');gl.addColorStop(1,'#ffffff00');g.fillStyle=gl;g.fillRect(0,0,IW,IH);g.drawImage(lo,48,1031);g.restore();
+ g.strokeStyle=gold;g.lineWidth=5;box(48,48,984,1254,32);g.stroke();g.lineWidth=1.500;box(60,60,960,1230,24);g.stroke();g.drawImage(tp,75,g0.y||50);
+ for(const[x,y,z]of[[150,330,17],[210,470,10],[140,600,13],[930,330,17],[870,470,10],[940,600,13]]){g.beginPath();for(let i=0;i<8;i++){const r=i%2?z*.34:z,t=i*Math.PI/4;g.lineTo(x+r*Math.sin(t),y-r*Math.cos(t))}g.closePath();g.fillStyle=gold;g.fill()}
+ g.save();g.shadowColor='#00000066';g.shadowBlur=34;g.shadowOffsetY=12;g.drawImage(sl,X-185,212,370,370);g.restore();
+ g.textAlign='center';g.textBaseline='middle';g.direction=RT?'rtl':'ltr';
+ const line=(t,y,z,w,col,max)=>{do{g.font=`${w} ${z}px ${B}`;z-=2}while(g.measureText(t).width>max&&z>24);g.fillStyle=col;g.fillText(t,X,y)};
+ line(g0.t,LG==='ur'?704:692,LG==='ur'?92:RT?128:104,700,gold,860);
+ g.strokeStyle=gold;g.lineWidth=2.500;g.beginPath();g.moveTo(X-210,796);g.lineTo(X-22,796);g.moveTo(X+22,796);g.lineTo(X+210,796);g.stroke();g.save();g.translate(X,796);g.rotate(Math.PI/4);g.fillStyle=gold;g.fillRect(-8,-8,16,16);g.restore();
+ let lz=LG==='ur'?46:RT?62:50;for(;lz>30;lz-=2){g.font=`400 ${lz}px ${B}`;if(LN.every(t=>g.measureText(t).width<=850))break}if(ref)line(ref,LG==='ur'?1078:1052,LG==='ur'?30:RT?38:32,400,gold,700);LN.forEach((t,i)=>line(t,880+i*(LG==='ur'?104:88),lz,400,'#fdf1d3',850));
+ line(W.app,1186,LG==='ur'?38:RT?52:46,700,gold,800);g.direction='ltr';g.font='600 30px '+UI;g.fillStyle='#fdf1d3';g.fillText(HOST,X,1246);
+ return new Promise((r,j)=>cv.toBlob(b=>b?r(new File([b],'khadim-quran-card.jpg',{type:'image/jpeg'})):j(),'image/jpeg',.93))}
+window.khGreet=(b,g)=>{const x=[g.t,...g.l.map(t=>t.replace('~',''))].join('\n')+'\n\n'+W.app+'\n'+URL_;share(b,greet(g),x,x)};window.khGreetDraw=greet;
 window.khCard=ov=>{const c=window._cd,r=ov&&ov.querySelector('.cdbtns');if(!c||!r)return;let b=r.querySelector('.cds');
  if(!b){b=D.createElement('button');b.type='button';b.className='btn cds';b.innerHTML=IC+'<span></span>';b.lastChild.textContent=W.b;r.prepend(b);r.querySelector('.cdc').classList.add('alt')}
  const t=ov.querySelector('.cdt').textContent.replace(/۞/g,'').trim();
  // الصورة تُجهَّز مع ظهور البطاقة، فتُفتح المشاركة فور الضغط (آيفون لا يسمح بالانتظار بعد الضغط)
- let file=null;const p=draw(c,t).then(f=>file=f);p.catch(()=>{});
- b.onclick=async()=>{b.setAttribute('aria-busy','true');try{const f=file||await p,o={files:[f],text:cap(c,t)};
-   if(navigator.canShare&&navigator.canShare(o)&&matchMedia('(pointer:coarse)').matches){try{await navigator.share(o)}catch(e){if(e.name!=='AbortError')sheet(f,c,t)}}else sheet(f,c,t)}
-  catch(e){if(navigator.share)navigator.share({text:words(c,t)}).catch(()=>{});else open('https://wa.me/?text='+encodeURIComponent(words(c,t)))}b.removeAttribute('aria-busy')}};
+ share(b,draw(c,t),words(c,t),cap(c,t))};
 window.khCardDraw=draw;
 const o=D.querySelector('.cdov');if(o)khCard(o)})();
