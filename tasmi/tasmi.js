@@ -89,7 +89,7 @@ function miss(x,a,b){if(a<x.i0)a=x.i0;{const f=ax(WL[a][0],WL[a][1]);if(a-f<3&&f
  const hd=old===null?a:Math.min(a,old),to=old===null?Math.max(a,b-1):x.er.get(old).to;for(let k=hd;k<=to;k++){if(k===hd)x.er.set(k,{c:3,to});else x.er.set(k,{c:3,of:hd+1});show(k)}if(old===null){x.n++;alarm(x,3,a)}else cnt()}
 // قراءة مستمرة بلا تقدّم في الآية: تنبيه، حتى لا يظل القارئ على لفظ غير صحيح. والسكوت الطويل: زر «كلمة» ينبّه بهدوء
 function level(x,lv){if(X!==x)return;const n=Date.now(),v=orb;if(n-x.lt<60){x.pk=Math.max(x.pk||-99,lv);return}lv=Math.max(lv,x.pk||-99);x.pk=-99;const d=Math.min(200,n-(x.lt||n));x.lt=n;v&&v.style.setProperty('--v',Math.max(0,Math.min(1,(lv+52)/34)).toFixed(2));
- x.fl=x.fl===undefined?lv:lv<x.fl?lv*.3+x.fl*.7:x.fl+.004*d/20;if(x.mx<x.i0)return;if(lv>Math.max(-48,x.fl+12))x.vo+=d;
+ x.fl=x.fl===undefined?lv:lv<x.fl?lv*.3+x.fl*.7:x.fl+.004*d/20;if(lv>Math.max(-48,x.fl+12))x.vo+=d;if(x.mx<x.i0){if(!x.nag&&x.vo>12000){x.nag=1;beep();say(T.st+' ('+nm(...x.r.a)+')',1)}return}
  if(x.cu===x.i1||x.nag)return;if(x.vo>6500){x.nag=1;beep();say(T.st,1)}else if(n-x.ws>7000&&x.vo<1500){x.nag=2;say(T.st,1)}}
 function hint(all){const x=X;let i=Math.max(x.cu+1,x.i0);while(i<=x.i1&&x.seen.has(i))i++;if(i>x.i1)return;x.hc++;x.vo=0;x.ws=Date.now();x.nag=0;const a=WL[i];do{show(i,1);i++}while(all&&i<=x.i1&&WL[i][0]===a[0]&&WL[i][1]===a[1]);turn(i-1);say(nm(a[0],a[1]))}
 new MutationObserver(()=>{if(X&&!document.body.classList.contains('ui')){document.body.classList.add('ui');layout()}}).observe(document.body,{attributes:true,attributeFilter:['class']});
