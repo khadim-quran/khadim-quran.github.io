@@ -440,7 +440,7 @@ const L={ar:{c1:'بالألوان',c0:'بدون ألوان',key:'شرح الأل
   hint:'صفحے پر ٹیپ کریں تو بٹن ظاہر یا غائب ہوں گے۔ لفظ کے معنی اور آیت کی تفسیر کے لیے آیت کو دبا کر رکھیں۔ دو انگلیوں سے بڑا کریں۔ قلم اوپر کونے میں ہے',pen:'قلم',menu:'بٹن',mini:'چھوٹا کریں',pin:'قائم رکھیں',pinned:'قلم کا پینل کھلا رہے گا',unpin:'قلم کا پینل 10 سیکنڈ بعد خود چھوٹا ہو جائے گا',z1:'عام سائز',lo:'رنگ اس وقت چھپے ہوئے ہیں۔ دکھانے کے لیے کسی قسم کو چھوئیں۔'}}[LG];
 const B=document.body;
 // 1) بالألوان أو بدون ألوان: الزر يكتب الحالة الحالية نفسها
-let plain=LS.g('plain',0);
+let plain=1;
 const _bg=bgOf;bgOf=function(k){return plain?'':_bg(k)};
 const pb=document.createElement('button');pb.className='ic';pb.id='b-pl';
 pb.innerHTML='<span class="dt"><i style="--k:#e0453a"></i><i style="--k:#22a05a"></i><i style="--k:#2f7fdb"></i></span><span id="pbl"></span>';

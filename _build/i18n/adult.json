@@ -4994,5 +4994,249 @@
 "Done today": [
 "Fait aujourd’hui",
 "Selesai hari ini"
+],
+"8 sections": [
+"8 rubriques",
+"8 bagian"
+],
+"Open the book": [
+"Ouvrir le livre",
+"Buka kitab"
+],
+"Each book will be added to its section as it is completed, in sha Allah.": [
+"Chaque livre sera ajouté à sa rubrique dès qu’il sera prêt, in cha Allah.",
+"Setiap kitab akan ditambahkan ke bagiannya begitu selesai, insya Allah."
+],
+"Mutawatir Qira’at": [
+"Qira’at mutawatir",
+"Qira’at Mutawatir"
+],
+"The ten Qira’at through al-Shatibiyyah, al-Durrah and al-Tayyibah": [
+"Les dix Qira’at par la Shatibiyya, la Durra et la Tayyiba",
+"Sepuluh qira’at melalui asy-Syathibiyyah, ad-Durrah, dan ath-Thayyibah"
+],
+"Shadh Qira’at": [
+"Qira’at shadh",
+"Qira’at Syadz"
+],
+"Readings transmitted outside the ten mutawatir Qira’at": [
+"Lectures transmises en dehors des dix Qira’at mutawatir",
+"Bacaan yang diriwayatkan di luar sepuluh qira’at mutawatir"
+],
+"Tawjih": [
+"Tawjih",
+"Taujih"
+],
+"The basis of each reading in language and meaning": [
+"Le fondement de chaque lecture, dans la langue et le sens",
+"Dasar setiap bacaan dari segi bahasa dan makna"
+],
+"Rasm": [
+"Rasm",
+"Rasm"
+],
+"How the words of the Mushaf are written in the Uthmani script": [
+"L’écriture des mots du Mushaf selon le rasm othmanien",
+"Penulisan kata-kata Mushaf dengan rasm Utsmani"
+],
+"Dabt": [
+"Dabt",
+"Dhabth"
+],
+"The signs of the Mushaf: vowels, sukun, shaddah and madd": [
+"Les signes du Mushaf : voyelles, soukoun, chadda et madd",
+"Tanda baca Mushaf: harakat, sukun, tasydid, dan mad"
+],
+"Fawasil": [
+"Fawasil",
+"Fawashil"
+],
+"Verse endings and how they are counted": [
+"Les fins de versets et leur décompte",
+"Akhir ayat dan cara penghitungannya"
+],
+"Biographies": [
+"Biographies",
+"Biografi"
+],
+"The lives of the reciters and transmitters": [
+"La vie des lecteurs et des transmetteurs",
+"Riwayat hidup para qari dan perawi"
+],
+"Tahrirat": [
+"Tahrirat",
+"Tahrirat"
+],
+"Verifying the ways of recitation and tracing each to its route": [
+"Vérifier les variantes de récitation et rattacher chacune à sa voie",
+"Meneliti wajah-wajah bacaan dan menisbahkannya kepada jalurnya"
+],
+"The pages of Warsh, Qalun, al-Duri and Shuʿbah are the printed pages of the King Fahd Glorious Quran Printing Complex, unchanged. Al-Susi uses the Complex’s text and font. The colour key and its places were checked against the riwayah Mushafs of Islamweb. Verse numbers follow the riwayah. Your notes, pen and place are kept separately for each riwayah.": [
+"Les pages de Warch, Qaloun, ad-Douri et Chouba sont les pages imprimées du Complexe du Roi Fahd pour l’impression du Noble Coran, sans modification. As-Soussi utilise le texte et la police du Complexe. La numérotation des versets suit la riwaya. Tes notes, ton stylet et ta place sont gardés séparément pour chaque riwaya. La légende des couleurs et leurs emplacements ont été comparés aux Mushafs des riwayat d’Islamweb.",
+"Halaman Warsy, Qalun, ad-Duri, dan Syu‘bah adalah halaman cetakan Kompleks Percetakan Al-Quran Raja Fahd, tanpa perubahan. As-Susi memakai teks dan huruf Kompleks. Nomor ayat mengikuti riwayat. Catatan, pena, dan tempatmu disimpan terpisah untuk setiap riwayat. Arti warna dan letaknya telah dicocokkan dengan mushaf-mushaf riwayat di Islamweb."
+],
+"Rules of": [
+"Règles de",
+"Kaidah"
+],
+"Madd al-badal": [
+"Madd al-badal",
+"Mad badal"
+],
+"Leen before hamzah": [
+"Lin avant hamza",
+"Lin sebelum hamzah"
+],
+"Muttasil and munfasil madd": [
+"Madd muttasil et munfasil",
+"Mad muttashil dan munfashil"
+],
+"An ayah ending with “ha”. Warsh has two ways: fath, which is adopted here, and taqlil.": [
+"Fin de verset en « ha ». Warsh a deux lectures : le fath, retenu ici, et le taqlil.",
+"Akhir ayat dengan “ha”. Warsy memiliki dua wajah: fathah, yang dipakai di sini, dan taqlil."
+],
+"Rules on this page": [
+"Règles de cette page",
+"Kaidah di halaman ini"
+],
+"Choose a rule to leave it alone on the page.": [
+"Choisissez une règle pour ne voir qu’elle sur la page.",
+"Pilih satu kaidah agar hanya itu yang tampak di halaman."
+],
+"Next place": [
+"Suivant",
+"Berikutnya"
+],
+"All colours": [
+"Toutes les couleurs",
+"Semua warna"
+],
+"There are no coloured rules on this page.": [
+"Aucune règle colorée sur cette page.",
+"Tidak ada kaidah berwarna di halaman ini."
+],
+"Show the second way": [
+"Afficher la seconde lecture",
+"Tampilkan wajah kedua"
+],
+"Hide the second way": [
+"Masquer la seconde lecture",
+"Sembunyikan wajah kedua"
+],
+"Adopted here: fath. The second way: taqlil.": [
+"Retenu ici : le fath. Seconde lecture : le taqlil.",
+"Yang dipakai: fathah. Wajah kedua: taqlil."
+],
+"Two ways": [
+"Deux lectures",
+"Dua wajah"
+],
+"Muttasil madd": [
+"Madd muttasil",
+"Mad muttashil"
+],
+"Munfasil madd": [
+"Madd munfasil",
+"Mad munfashil"
+],
+"Rules of this riwayah": [
+"Règles de cette riwaya",
+"Kaidah riwayat ini"
+],
+"This summary is being reviewed by the Sheikh.": [
+"Ce résumé est en cours de révision par le Cheikh.",
+"Ringkasan ini sedang ditinjau oleh Syekh."
+],
+"six counts": [
+"six temps",
+"enam harakat"
+],
+"Start reading": [
+"Commencer la lecture",
+"Mulai membaca"
+],
+"Show me a place": [
+"Montrer un exemple",
+"Tunjukkan contoh"
+],
+"The two madds": [
+"Les deux madds",
+"Dua mad"
+],
+"Naql": [
+"Naql",
+"Naql"
+],
+"Single hamzah": [
+"Hamza isolée",
+"Hamzah tunggal"
+],
+"Two hamzahs": [
+"Deux hamzas",
+"Dua hamzah"
+],
+"Taqlil": [
+"Taqlil",
+"Taqlil"
+],
+"Idgham": [
+"Idgham",
+"Idgham"
+],
+"Between two surahs": [
+"Entre deux sourates",
+"Di antara dua surah"
+],
+"Three ways: basmalah, a silent pause, or joining.": [
+"Trois possibilités : la basmala, une pause sans reprise du souffle, ou la liaison.",
+"Tiga wajah: basmalah, saktah, atau washal."
+],
+"Six counts in both, one way only, as in ﴿اَ۬لسَّمَآءِ﴾ and ﴿بِمَآ أُنزِلَ﴾.": [
+"Six temps pour les deux, sans autre possibilité, comme ﴿اَ۬لسَّمَآءِ﴾ et ﴿بِمَآ أُنزِلَ﴾.",
+"Enam harakat pada keduanya, satu wajah saja, seperti ﴿اَ۬لسَّمَآءِ﴾ dan ﴿بِمَآ أُنزِلَ﴾."
+],
+"Three ways: 2, 4 or 6 counts, as in ﴿ءَامَنُواْ﴾, with a few excepted words.": [
+"Trois possibilités : 2, 4 ou 6 temps, comme ﴿ءَامَنُواْ﴾, sauf quelques mots.",
+"Tiga wajah: 2, 4, atau 6 harakat, seperti ﴿ءَامَنُواْ﴾, dengan beberapa kata pengecualian."
+],
+"Two ways: 4 or 6 counts, as in ﴿شَےْءٖ﴾ and ﴿سَوْءٖ﴾.": [
+"Deux possibilités : 4 ou 6 temps, comme ﴿شَےْءٖ﴾ et ﴿سَوْءٖ﴾.",
+"Dua wajah: 4 atau 6 harakat, seperti ﴿شَےْءٖ﴾ dan ﴿سَوْءٖ﴾."
+],
+"The vowel of a hamzah moves to the sakin consonant ending the word before it, and the hamzah drops, as in ﴿مَنَ اٰمَنَ﴾. The definite lam is included, as in ﴿اُ۬لَارْضَ﴾.": [
+"La voyelle de la hamza passe à la consonne sans voyelle qui termine le mot précédent, et la hamza disparaît, comme ﴿مَنَ اٰمَنَ﴾. Le lam de l’article est inclus, comme ﴿اُ۬لَارْضَ﴾.",
+"Harakat hamzah dipindahkan ke huruf mati di akhir kata sebelumnya, lalu hamzahnya dibuang, seperti ﴿مَنَ اٰمَنَ﴾. Termasuk lam ta‘rif, seperti ﴿اُ۬لَارْضَ﴾."
+],
+"A sakin hamzah that is the first root letter changes to a madd letter, as in ﴿يُومِنُونَ﴾, except words from iwaʾ.": [
+"La hamza sans voyelle qui est la première lettre de la racine devient une lettre de prolongation, comme ﴿يُومِنُونَ﴾, sauf les mots de la famille de « iwa ».",
+"Hamzah mati yang menjadi huruf pertama akar kata diganti huruf mad, seperti ﴿يُومِنُونَ﴾, kecuali kata-kata dari bab iwa’."
+],
+"In one word: the second is eased with no added alif, and when both have fathah it may also change to alif, as in ﴿ءَآنذَرْتَهُمُۥٓ﴾. In two words with the same vowel: ease the second, or change it to a madd letter.": [
+"Dans un mot : la seconde est adoucie sans alif ajouté ; si les deux portent une fatha, elle peut aussi devenir un alif, comme ﴿ءَآنذَرْتَهُمُۥٓ﴾. Dans deux mots de même voyelle : adoucir la seconde ou la changer en lettre de prolongation.",
+"Dalam satu kata: yang kedua dibaca tashil tanpa tambahan alif, dan bila keduanya berfathah boleh juga diganti alif, seperti ﴿ءَآنذَرْتَهُمُۥٓ﴾. Dalam dua kata dengan harakat yang sama: tashil pada yang kedua, atau diganti huruf mad."
+],
+"Before a hamzah the mim takes dammah joined to a waw, held for six counts, as in ﴿عَلَيْهِمُۥٓ ءَآنذَرْتَهُمُۥٓ﴾.": [
+"Avant une hamza, le mim prend une damma prolongée par un waw, sur six temps, comme ﴿عَلَيْهِمُۥٓ ءَآنذَرْتَهُمُۥٓ﴾.",
+"Sebelum hamzah, mim diberi dhammah yang disambung dengan waw, enam harakat, seperti ﴿عَلَيْهِمُۥٓ ءَآنذَرْتَهُمُۥٓ﴾."
+],
+"A raʾ with fathah or dammah is thin after a sakin yaʾ or an attached kasrah, as in ﴿خَيْرٞ﴾ and ﴿سِرَاجاٗ﴾, with some exceptions.": [
+"Le ra portant fatha ou damma est fin après un ya sans voyelle ou une kasra du même mot, comme ﴿خَيْرٞ﴾ et ﴿سِرَاجاٗ﴾, avec quelques exceptions.",
+"Ra berfathah atau berdhammah dibaca tipis setelah ya mati atau kasrah asli, seperti ﴿خَيْرٞ﴾ dan ﴿سِرَاجاٗ﴾, dengan beberapa pengecualian."
+],
+"A lam with fathah is heavy after ṣad, ṭaʾ or ẓaʾ that has fathah or sukun, as in ﴿ظَلَمَ﴾.": [
+"Le lam portant fatha est emphatique après ṣad, ṭa ou ẓa portant fatha ou sans voyelle, comme ﴿ظَلَمَ﴾.",
+"Lam berfathah dibaca tebal setelah shad, tha, atau zha yang berfathah atau mati, seperti ﴿ظَلَمَ﴾."
+],
+"After raʾ: taqlil only, as in ﴿بُشْر۪ىٰ﴾. Other words ending in alif from yaʾ: fath or taqlil, as in ﴿بِالْهُد۪ىٰ﴾. Ayah endings in the eleven surahs: taqlil, while those with “ha” have two ways and fath is adopted here, as in ﴿وَضُحَيٰهَا﴾.": [
+"Après un ra : taqlil uniquement, comme ﴿بُشْر۪ىٰ﴾. Les autres mots terminés par un alif issu de ya : fath ou taqlil, comme ﴿بِالْهُد۪ىٰ﴾. Fins de versets des onze sourates : taqlil ; celles qui contiennent « ha » ont deux lectures et le fath est retenu ici, comme ﴿وَضُحَيٰهَا﴾.",
+"Setelah ra: hanya taqlil, seperti ﴿بُشْر۪ىٰ﴾. Kata lain yang berakhir alif dari ya: fathah atau taqlil, seperti ﴿بِالْهُد۪ىٰ﴾. Akhir ayat pada sebelas surah: taqlil, sedangkan yang mengandung “ha” memiliki dua wajah dan yang dipakai di sini fathah, seperti ﴿وَضُحَيٰهَا﴾."
+],
+"The dal of “qad” merges into ḍad and ẓaʾ, and the feminine taʾ into ẓaʾ, as in ﴿فَقَد ظَّلَمَ﴾.": [
+"Le dal de « qad » s’assimile au ḍad et au ẓa, et le ta du féminin au ẓa, comme ﴿فَقَد ظَّلَمَ﴾.",
+"Dal pada “qad” diidghamkan ke dhad dan zha, dan ta’ ta’nits ke zha, seperti ﴿فَقَد ظَّلَمَ﴾."
+],
+"The yaʾ takes fathah before a hamzah in most places, as in ﴿إِنِّيَ أَعْلَمُ﴾, with a few exceptions.": [
+"Le ya prend une fatha avant une hamza dans la plupart des cas, comme ﴿إِنِّيَ أَعْلَمُ﴾, avec quelques exceptions.",
+"Ya diberi fathah sebelum hamzah di kebanyakan tempat, seperti ﴿إِنِّيَ أَعْلَمُ﴾, dengan beberapa pengecualian."
 ]
 }

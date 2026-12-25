@@ -1,0 +1,59 @@
+# -*- coding: utf-8 -*-
+"""أقسام الكتب الثمانية (طلب الشيخ، 25 ديسمبر 2026) جوه «الكتب» في الرئيسية.
+python3 _build/books/books_patch.py <مجلد الموقع>   (آمن لو اتكرر، ويشغّله finish.sh قبل adult_build)
+كتاب جديد = عنصر في books.json: {"s":"tw","t":{"ar":"…","en":"…","ur":"…"},"d":{"ar":"…","en":"…","ur":"…"},"url":"books/x.pdf"}
+s: mt المتواترة، sh الشاذة، tw التوجيه، rs الرسم، db الضبط، fw الفواصل، tr التراجم، th التحريرات. القسم الفاضي يظهر «قريبًا» وحده."""
+import sys,os,re,json
+S=sys.argv[1];D=os.path.dirname(os.path.abspath(__file__));BK=json.load(open(D+'/books.json',encoding='utf-8'))
+I=dict(mt='<path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/>',
+ sh='<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9.500 12h6M9.500 16h4"/>',
+ tw='<circle cx="12" cy="12" r="9"/><path d="M15.500 8.500l-2 5-5 2 2-5z"/>',
+ rs='<path d="M4 20l1.200-4.500L16.500 4.200a2 2 0 0 1 3 3L8.500 18.700z"/><path d="M14.500 6.300l3 3"/>',
+ db='<path d="M4 17c2.500 2.500 13.500 2.500 16 0v-4"/><path d="M8 6l5-2M8 10l5-2"/><circle cx="17" cy="7" r="1.800"/>',
+ fw='<circle cx="12" cy="12" r="5"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.600 5.600l2.900 2.900M15.500 15.500l2.900 2.900M18.400 5.600l-2.900 2.900M8.500 15.500l-2.900 2.900"/>',
+ tr='<circle cx="12" cy="8" r="4"/><path d="M4 21c.6-5 3.700-7.500 8-7.500s7.400 2.500 8 7.500"/>',
+ th='<path d="M6 3v7a4 4 0 0 0 4 4h8M6 10v11"/><path d="M15 11l3 3-3 3"/>')
+L={'index.html':('ar',dict(n='8 أقسام',soon='قريبًا',open='افتح الكتاب',intro='كل كتاب ينزل في قسمه أول بأول بإذن الله.'),
+ dict(mt=('القراءات المتواترة','القراءات العشر من الشاطبية والدرة والطيبة'),sh=('القراءات الشاذة','ما رُوي خارج القراءات العشر المتواترة'),
+ tw=('التوجيه','وجه كل قراءة في اللغة والمعنى'),rs=('الرسم','كتابة كلمات المصحف بالرسم العثماني'),
+ db=('الضبط','علامات المصحف: الحركات والسكون والشدّة والمد'),fw=('الفواصل','رؤوس الآي وعدّها'),
+ tr=('التراجم','سِيَر القراء والرواة'),th=('التحريرات','تنقيح أوجه القراءات ونسبتها إلى طرقها')))
+,'en.html':('en',dict(n='8 sections',soon='Soon',open='Open the book',intro='Each book will be added to its section as it is completed, in sha Allah.'),
+ dict(mt=('Mutawatir Qira’at','The ten Qira’at through al-Shatibiyyah, al-Durrah and al-Tayyibah'),sh=('Shadh Qira’at','Readings transmitted outside the ten mutawatir Qira’at'),
+ tw=('Tawjih','The basis of each reading in language and meaning'),rs=('Rasm','How the words of the Mushaf are written in the Uthmani script'),
+ db=('Dabt','The signs of the Mushaf: vowels, sukun, shaddah and madd'),fw=('Fawasil','Verse endings and how they are counted'),
+ tr=('Biographies','The lives of the reciters and transmitters'),th=('Tahrirat','Verifying the ways of recitation and tracing each to its route')))
+,'ur.html':('ur',dict(n='8 حصے',soon='جلد',open='کتاب کھولیں',intro='ہر کتاب مکمل ہوتے ہی اپنے حصے میں شامل ہوگی، ان شاء اللہ۔'),
+ dict(mt=('قراءاتِ متواترہ','شاطبیہ، درہ اور طیبہ کے طریق سے دس قراءات'),sh=('قراءاتِ شاذہ','دس متواتر قراءات کے علاوہ مروی قراءات'),
+ tw=('توجیہ','ہر قراءت کی لغوی اور معنوی وجہ'),rs=('رسم','رسمِ عثمانی میں مصحف کے کلمات کی کتابت'),
+ db=('ضبط','مصحف کی علامات: حرکات، سکون، شد اور مد'),fw=('فواصل','آیات کے اختتام اور ان کی گنتی'),
+ tr=('تراجم','قراء اور راویوں کے حالات'),th=('تحریرات','قراءات کی وجوہ کی تنقیح اور طرق کی طرف نسبت')))}
+CSS='''.bkin{margin:4px 0 14px;text-align:center;color:var(--mute);font-size:16px;line-height:1.7}
+.bkg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}@media(min-width:760px){.bkg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.bkt{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 10px 12px;border:1.5px solid var(--gold);border-radius:16px;background:var(--paper);color:inherit;font:inherit;text-align:center;box-shadow:var(--sh)}
+button.bkt{cursor:pointer}.bkt i{display:grid;place-items:center;width:58px;height:58px;border-radius:16px;background:var(--green);color:var(--gold2,#e9cf8f);margin-bottom:2px}.bkt i svg{width:32px;height:32px}
+.bkt b{font:700 21px/1.35 "SheikhText","Amiri",serif;color:var(--green)}.bkt p{margin:0;flex:1;font-size:14.5px;line-height:1.6;color:var(--mute)}
+.bkt small{font:700 14px/1.4 "SheikhText","Amiri",serif;color:var(--gold);border:1px solid var(--gold);border-radius:20px;padding:1px 14px}'''
+def js(lg,u,sec):
+    q=lambda s:json.dumps(s,ensure_ascii=False)
+    A=','.join('{k:%s,t:%s,d:%s,i:%s}'%(q(k),q(v[0]),q(v[1]),q(I[k])) for k,v in sec.items())
+    B=','.join('{s:%s,t:%s,d:%s,u:%s}'%(q(b['s']),q(b['t'][lg]),q(b.get('d',{}).get(lg,'')),q(b['url'])) for b in BK)
+    return '''/*books0*/const BKU={n:%s,soon:%s,open:%s,intro:%s};const BKS=[%s],BKL=[%s];
+function booksHome(){app.innerHTML=`<div class="top"><button class="ib" id="bk" aria-label="${TX.back}">${TX.arrow}</button><h2>${TX.books}</h2></div>`+frame(`<p class="bkin">${BKU.intro}</p><div class="bkg">${BKS.map(s=>{const c=BKL.filter(b=>b.s===s.k).length,g=c?'button':'div';return `<${g} class="bkt" data-bs="${s.k}"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${s.i}</svg></i><b>${s.t}</b><p>${s.d}</p><small>${c?AR(c):BKU.soon}</small></${g}>`}).join('')}</div>`);
+ document.getElementById('bk').onclick=home;app.querySelectorAll('button[data-bs]').forEach(b=>b.onclick=()=>booksSec(b.dataset.bs));scrollTo(0,0)}
+function booksSec(k){const s=BKS.find(x=>x.k===k);app.innerHTML=`<div class="top"><button class="ib" id="bk" aria-label="${TX.back}">${TX.arrow}</button><h2>${s.t}</h2></div>`+frame(BKL.filter(b=>b.s===k).map(b=>`<div class="bkt" style="margin-bottom:12px"><b>${b.t}</b><p>${b.d}</p><a class="btn" href="${b.u}" target="_blank" rel="noopener">${BKU.open}</a></div>`).join(''));
+ document.getElementById('bk').onclick=booksHome;scrollTo(0,0)}/*books1*/
+'''%(q(u['n']),q(u['soon']),q(u['open']),q(u['intro']),A,B)
+for f,(lg,u,sec) in L.items():
+    p=S+'/'+f;x=open(p,encoding='utf-8',newline='').read()
+    def r(a,b):
+        global x
+        if b in x: return
+        assert x.count(a)==1,(f,x.count(a),a);x=x.replace(a,b)
+    x=re.sub(r'/\*books0\*/.*?/\*books1\*/\n','',x,flags=re.S);x=re.sub('<style id="bkcss">.*?</style>','',x,flags=re.S)
+    k=x.index('function quranHome(){');x=x[:k]+js(lg,u,sec)+x[k:]
+    k=x.index('</head>');x=x[:k]+'<style id="bkcss">'+CSS+'</style>'+x[k:]
+    r('soon(TX.n[1],TX.books,TX.booksd)','`<button class="sec mt" data-main="b"><span class="med">${TX.n[1]}</span><span><h3>${TX.books}</h3><p>${TX.booksd}</p></span><span class="cnt">${BKU.n}</span></button>`')
+    r("if(b.dataset.main==='q')quranHome()});","if(b.dataset.main==='q')quranHome();if(b.dataset.main==='b')booksHome()});")
+    r('{t:TX.books,d:TX.soon,go:null}','{t:TX.books,d:TX.booksd,go:booksHome},...BKS.map(s=>({t:s.t,d:TX.books,go:booksHome}))')
+    open(p,'w',encoding='utf-8',newline='').write(x);print('books ok',f)
