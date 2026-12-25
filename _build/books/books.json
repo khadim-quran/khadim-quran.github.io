@@ -14,5 +14,63 @@
   "url": "books/istifham.html",
   "lesson": true,
   "new": "2026-12-25"
+ },
+ {
+  "s": "th",
+  "t": {
+   "ar": "إتحاف البرية بتحريرات الشاطبية",
+   "en": "Ithaf al-Bariyyah bi-Tahrirat al-Shatibiyyah",
+   "ur": "اتحاف البریہ بتحریرات الشاطبیہ"
+  },
+  "a": {
+   "ar": "الشيخ حسن بن خلف الحسيني",
+   "en": "Shaykh Hasan ibn Khalaf al-Husayni",
+   "ur": "شیخ حسن بن خلف الحسینی"
+  },
+  "d": {
+   "ar": "منظومة في تحرير مسائل الشاطبية في القراءات السبع، على وزن الشاطبية نفسها.",
+   "en": "A poem verifying the issues of al-Shatibiyyah in the seven Qira’at, in the same metre as al-Shatibiyyah.",
+   "ur": "سات قراءات میں شاطبیہ کے مسائل کی تحریر پر منظومہ، شاطبیہ ہی کے وزن پر۔"
+  }
+ },
+ {
+  "s": "th",
+  "t": {
+   "ar": "تحريرات ابن الجزري للقراءات العشر من طريق طيبة النشر",
+   "en": "Tahrirat Ibn al-Jazari lil-Qira’at al-Ashr min Tariq Tayyibat al-Nashr",
+   "ur": "تحریرات ابن الجزری للقراءات العشر من طریق طیبۃ النشر"
+  },
+  "a": {
+   "ar": "د. علي بن سعد الغامدي المكي",
+   "en": "Dr. Ali ibn Saad al-Ghamdi al-Makki",
+   "ur": "ڈاکٹر علی بن سعد الغامدی المکی"
+  },
+  "d": {
+   "ar": "تحريرات الإمام ابن الجزري للقراءات العشر من طريق طيبة النشر. النسخة الإلكترونية المعتمدة من قناة المؤلف.",
+   "en": "Imam Ibn al-Jazari’s tahrirat of the ten Qira’at through Tayyibat al-Nashr. The approved electronic edition, from the author’s channel. In Arabic.",
+   "ur": "طیبۃ النشر کے طریق سے دس قراءات کی امام ابن الجزری کی تحریرات۔ مصنف کے چینل سے منظور شدہ الیکٹرانک نسخہ، عربی میں۔"
+  },
+  "url": "https://t.me/D_alghamdi/251",
+  "new": "2026-12-26"
+ },
+ {
+  "s": "th",
+  "t": {
+   "ar": "مطلع الفجر في نظم كتاب تحريرات ابن الجزري للقراءات العشر من طريق طيبة النشر",
+   "en": "Matla al-Fajr fi Nazm Kitab Tahrirat Ibn al-Jazari lil-Qira’at al-Ashr min Tariq Tayyibat al-Nashr",
+   "ur": "مطلع الفجر فی نظم کتاب تحریرات ابن الجزری للقراءات العشر من طریق طیبۃ النشر"
+  },
+  "a": {
+   "ar": "د. علي بن سعد الغامدي المكي",
+   "en": "Dr. Ali ibn Saad al-Ghamdi al-Makki",
+   "ur": "ڈاکٹر علی بن سعد الغامدی المکی"
+  },
+  "d": {
+   "ar": "نظم المؤلف لكتابه «تحريرات ابن الجزري»، وهو في آخر ملف الكتاب نفسه، من قناة المؤلف.",
+   "en": "The author’s own versification of his book Tahrirat Ibn al-Jazari, at the end of the same file, from the author’s channel. In Arabic.",
+   "ur": "مصنف کی اپنی کتاب «تحریرات ابن الجزری» کی نظم، اسی فائل کے آخر میں، مصنف کے چینل سے۔"
+  },
+  "url": "https://t.me/D_alghamdi/251?single",
+  "new": "2026-12-26"
  }
 ]
