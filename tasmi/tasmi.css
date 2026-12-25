@@ -4,24 +4,22 @@ body.smc .wd.smch{color:transparent!important;background:linear-gradient(color-m
 body.smc .wd.smch *{visibility:hidden}
 body.smc .wd.smcc{background:color-mix(in srgb,var(--gold) 38%,transparent)!important;border-radius:6px}
 body.smc .wd.smce{background:#e0453a55!important;border-radius:6px}
-body.smc .wd.smck{background:#e2952b55!important;border-radius:6px}
-body.smc .nv{display:none}
-#bb.smcb>:not(.smcx):not(#smco){display:none!important}#bb:not(.smcb)>.smcx{display:none!important}
+body.smc .wd.smck_{background:#e2952b55!important;border-radius:6px}
+body:not(.ui) #bb.smcb>:not(.smcx):not(#smco),body.land #bb.smcb>:not(.smcx):not(#smco){display:none!important}#bb.smcb>.smcx{order:-2}#bb.smcb>.smcz{order:-1;flex:0 0 100%;height:0}body.land #bb.smcb>.smcz,body:not(.ui) #bb.smcb>.smcz{display:none}#bb:not(.smcb)>.smcx{display:none!important}
 #bb.smcb{flex-wrap:wrap}
 #smcs{flex:1 0 100%!important;display:flex;align-items:center;gap:10px;color:#fdf1d3;font-size:17px;line-height:1.35;min-height:34px;padding:0 6px}
 #smcs b{flex:1;min-width:0;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #smcs .er{flex:none;padding:1px 11px;border-radius:14px;background:#fdf1d3;color:#7a1f1a;font-weight:700;font-size:16px}
-#smcg{flex:1 0 100%!important;height:5px;border-radius:3px;background:#fdf1d333;overflow:hidden}#smcg i{display:block;height:100%;width:0;background:#f0cd7c;transition:width .3s;margin-inline-start:0}
 #bb .smcp{animation:smcp 1s ease-in-out infinite}@keyframes smcp{50%{background:linear-gradient(180deg,#fbe7ae,#e3b955);color:#4a1620}}
 @media(prefers-reduced-motion:reduce){#bb .smcp{animation:none;outline:3px solid #f0cd7c}}
 #sh .smcf{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}#sh .smcf label{display:grid;font-size:15px;gap:2px}#sh .smcf .w{grid-column:1/-1}#sh .smcf select{min-height:46px;font-size:18px;width:100%;margin:0}
 #sh .smcn{font-size:15.5px;line-height:1.7;color:var(--mut);margin:10px 0}
-#sh .smcl{display:grid;gap:6px;margin:8px 0}#sh .smcl button{display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:46px;padding:4px 14px;border:1.5px solid var(--gold);border-radius:14px;background:var(--pg);font-size:16.5px;text-align:start}
-#sh .smcl small{color:var(--mut);font-size:15px;flex:none}#sh .smcl .qa{font-size:22px}
+#sh .smcl_{display:grid;gap:6px;margin:8px 0}#sh .smcl_ button{display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:46px;padding:4px 14px;border:1.5px solid var(--gold);border-radius:14px;background:var(--pg);font-size:16.5px;text-align:start}
+#sh .smcl_ small{color:var(--mut);font-size:15px;flex:none}#sh .smcl_ .qa{font-size:22px}
 #sh .smcr{display:flex;gap:8px;text-align:center;margin:10px 0}#sh .smcr div{flex:1;border:1.5px solid var(--gold);border-radius:14px;padding:6px 4px;font-size:15px;line-height:1.4}#sh .smcr b{display:block;font-size:25px;color:var(--wine)}[data-p=night] #sh .smcr b{color:var(--gold)}
 #smcd{height:12px;border-radius:6px;background:color-mix(in srgb,var(--gold) 25%,transparent);overflow:hidden;margin:16px 0 8px}#smcd i{display:block;height:100%;width:0;background:var(--gold)}
-body.land #bb.smcb{flex-wrap:nowrap}body.land #bb.smcb .ic{flex:0 1 auto;padding-inline:9px!important}body.land #smcg{display:none}body.land #smcs{flex:1 1 0!important;min-width:0}
-body.smc #bt,body.smc #trb,body.smc #tms,body.smc #tl{display:none!important}
+body.land #bb.smcb{flex-wrap:nowrap}body.land #bb.smcb .ic{flex:0 0 auto;padding-inline:9px!important}body.land #smcs{flex:1 1 0!important;min-width:0}
+body.smc #trb,body.smc #tms,body.smc #tra{display:none!important}
 body.smc #bb{visibility:visible!important;opacity:1!important;transform:none!important;pointer-events:auto!important}
 /* الزر الكبير: وجهان ينقلب بينهما */
 body.smcw #b-au{display:none!important}body.smcw #bb{padding-right:104px!important;overflow:visible}
@@ -43,3 +41,16 @@ html:not([lang=ar]):not([lang=ur]) #smcom b{font-size:14px}
 #smcop svg{flex:none;width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#smcop span{display:grid}#smcop b{font-size:20px;line-height:1.3}#smcop small{font-size:15px;line-height:1.4}
 body.land #smco{width:62px;height:62px;bottom:5px}body.land.smcw #bb{padding-right:80px!important}body.land #smco svg{width:24px;height:24px}body.land #smcom b{font-size:12.5px}body.land #smcof{width:28px;height:28px}
 @media(prefers-reduced-motion:reduce){#smcom{transition:none}}
+/* هوية الزر: نجمة المصحف الثمانية حول الزر */
+#smco::before,#smco::after{content:"";position:absolute;inset:6px;border-radius:13px;background:linear-gradient(135deg,#8d2f41,#5a1f2c);border:2px solid #e9c877;box-shadow:0 6px 14px -3px #000a;transition:border-color .3s}
+#smco::after{transform:rotate(45deg);box-shadow:none}#smcom{inset:9px;z-index:1}#smcof{z-index:2;top:-13px;left:-13px}
+#smco[data-m=l]::before,#smco[data-m=l]::after{border-color:#a9dcc0}
+#smcom .fc{border-width:2px;box-shadow:0 3px 0 #0003,inset 0 2px 0 #fff9}#smcom .fb{box-shadow:0 3px 0 #0003,inset 0 2px 0 #fff7}
+#smco[data-f="3"]::before{animation:smcr 14s linear infinite}#smco[data-f="3"]::after{animation:smcr2 14s linear infinite}@keyframes smcr{to{transform:rotate(360deg)}}@keyframes smcr2{from{transform:rotate(45deg)}to{transform:rotate(405deg)}}
+#smcom svg{width:29px;height:29px}#smcom b{font-size:16px}html:not([lang=ar]):not([lang=ur]) #smcom b{font-size:12.5px}
+body.land #smcom{inset:7px}body.land #smco::before,body.land #smco::after{inset:4px;border-radius:9px}body.land #smco svg{width:20px;height:20px}body.land #smcom b{font-size:11px}
+/* لليد اليسرى */
+body.smcw.smcl #bb{padding-right:6px!important;padding-left:104px!important}body.smcl #smco{right:auto;left:9px}body.smcl #smcof{left:auto;right:-13px}body.smcl #smcop{right:auto;left:10px}body.land.smcw.smcl #bb{padding-left:80px!important}
+#sh .smck{justify-content:center}#bb.smcb .smcx.ic{min-width:0!important}
+@media(prefers-reduced-motion:reduce){#smco::before,#smco::after{animation:none!important}}
+body.smc:not(.land):not(.draw) #book{bottom:var(--smcbh,120px)!important}
