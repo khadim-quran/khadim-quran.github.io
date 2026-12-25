@@ -66,7 +66,7 @@ body.big .page{flex:none}body.land .bt{padding-block:2px}body.land .ic{flex-dire
 .wt{color:var(--mut);text-align:center;font-size:20px}.mk{padding:2px 6px;border-radius:8px}.mk.me{background:color-mix(in srgb,var(--m) 15%,transparent);font-size:20px}
 .wd:active,.an:active{background-color:color-mix(in srgb,var(--m) 14%,transparent)}
 .jz{display:flex;flex-wrap:wrap;gap:6px}.jz .b{min-width:46px;padding:4px 8px}
-.ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;-webkit-text-stroke:0}body.draw:not(.hand) .ink{pointer-events:auto;touch-action:none;cursor:crosshair}
+.ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;-webkit-text-stroke:0}body.draw:not(.hand) .ink{pointer-events:auto;z-index:6;touch-action:none;cursor:crosshair}
 .ink path{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 #tl{position:fixed;bottom:0;inset-inline:0;z-index:6;display:none;flex-wrap:wrap;justify-content:center;gap:4px 14px;background:var(--wine);color:#f6ead0;padding:5px 6px calc(6px + env(safe-area-inset-bottom))}body.draw #tl{display:flex}body.draw .bar{display:none}
 #tl div{display:flex;gap:4px;align-items:center}#tl .ic{min-width:52px;padding:3px 6px}#tl .cl{width:38px;height:44px;display:flex;align-items:center;justify-content:center}#tl .cl i{width:27px;height:27px;border-radius:50%;background:var(--k);border:2px solid #f6ead0}#tl .cl[aria-pressed=true] i{box-shadow:0 0 0 3px var(--wine),0 0 0 6px #f6ead0}
@@ -380,7 +380,7 @@ $('b-ly').onclick=layers;if(!SITE)$('b-hm').onclick=e=>{e.preventDefault();toast
 
 const CL=['#f2c200','#e0453a','#22a05a','#2f7fdb','#9a55d0','#222222'];let tool=LS.g('tool','h'),col=LS.g('col',CL[0]),fat=LS.g('fat',0),penSeen=false,WD=['Thin','Medium','Wide'],hist=[];
 function toolsUI(){document.querySelectorAll('[data-tool]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tool===tool));$('cls').innerHTML=CL.map((c,i)=>`<button class="cl" data-c="${c}" aria-label="${['Yellow','Red','Green','Blue','Purple','Black'][i]}" aria-pressed="${c===col}"><i style="--k:${c}"></i></button>`).join('');$('cls').insertAdjacentHTML('beforeend',`<label class="cl cust" aria-label="Another colour" aria-pressed="${!CL.includes(col)}"><i style="--k:${CL.includes(col)?'conic-gradient(red,#fd0,#0c4,#09f,#a3f,red)':col}"></i><input type="color" id="cc" value="${CL.includes(col)?'#e07a1f':col}"></label>`);$('cc').oninput=e=>{col=e.target.value;LS.s('col',col)};$('cc').onchange=toolsUI;$('t-wl').textContent=WD[fat];document.body.classList.toggle('hand',tool==='i')}
-$('tl').onclick=e=>{const a=e.target.closest('[data-tool]'),c=e.target.closest('[data-c]');if(a){tool=a.dataset.tool;LS.s('tool',tool);toast({i:'Normal touch: tap or press and hold, as with a finger',h:'Drag over words to highlight them',u:'Drag over words to underline them',p:'Write or draw freely',x:'Tap each word you slipped on',n:'Tap any verse to write a note on it',e:'Drag over what you want to erase'}[tool])}if(c){col=c.dataset.c;LS.s('col',col)}toolsUI()};
+$('tl').onclick=e=>{const a=e.target.closest('[data-tool]'),c=e.target.closest('[data-c]');if(a){tool=a.dataset.tool;LS.s('tool',tool);toast({i:'Normal touch: tap or press and hold, as with a finger',h:'Drag over words to highlight them',u:'Drag over words to underline them',p:'Write or draw freely, with a pen or your finger',x:'Tap each word you slipped on',n:'Tap any verse to write a note on it',e:'Erases everything: pen, highlight and underline'}[tool])}if(c){col=c.dataset.c;LS.s('col',col)}toolsUI()};
 $('b-ed').onclick=()=>{edit=true;document.body.classList.add('draw');toolsUI();layout()};
 $('t-x').onclick=()=>{edit=false;hist=[];document.body.classList.remove('draw','hand');layout()};
 $('t-w').onclick=()=>{fat=(fat+1)%3;LS.s('fat',fat)};
@@ -396,19 +396,22 @@ function inkDraw(p){const s=book.querySelector(`.ink[data-p="${p}"]`);if(s)s.inn
 let G=null;
 let hold;book.addEventListener('pointerdown',e=>{if(!drawing())return;if(!$('mn').hidden){closeMenu();return}const s=e.target.closest('.ink');if(!s||e.button>0&&e.button!==5)return;if(e.pointerType==='pen')penSeen=true;
  if(penSeen&&e.pointerType==='touch'){G={sw:1,x:e.clientX,id:e.pointerId};return}
- e.preventDefault();s.setPointerCapture(e.pointerId);const R=s.getBoundingClientRect();G={s,R,p:+s.dataset.p,id:e.pointerId,t:e.button===5||e.buttons&32?'e':tool,d:[],x:e.clientX,y:e.clientY};if(G.t!=='n')snap();move(e);
+ e.preventDefault();s.setPointerCapture(e.pointerId);const R=s.getBoundingClientRect();G={s,R,p:+s.dataset.p,id:e.pointerId,pt:e.pointerType,t:e.button===5||e.buttons&32?'e':tool,d:[],x:e.clientX,y:e.clientY};if(G.t!=='n')snap();move(e);
 
  clearTimeout(hold);hold=setTimeout(()=>{if(!G||G.sw)return;const g=G,n=document.elementsFromPoint(g.x,g.y).find(q=>q.dataset&&q.dataset.a);if(!n)return;G=null;if(g.t!=='n'&&hist.length){[ink,hl,mine,ul]=JSON.parse(hist.pop());reInk()}long=true;buzz();menu(n.dataset.a,n.dataset.k,g.x,g.y)},620)});
+const ptd=(p,a,b)=>{const u=b[0]-a[0],v=b[1]-a[1],l=u*u+v*v,t=l?Math.max(0,Math.min(1,((p[0]-a[0])*u+(p[1]-a[1])*v)/l)):0;return Math.hypot(p[0]-a[0]-t*u,p[1]-a[1]-t*v)},crs=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]),sgd=(a,b,c,d)=>crs(a,b,c)*crs(a,b,d)<0&&crs(c,d,a)*crs(c,d,b)<0?0:Math.min(ptd(a,c,d),ptd(b,c,d),ptd(c,a,b),ptd(d,a,b));
+const ERK={ar:'كلمة عليها ملاحظة مكتوبة لم تُمسح. احذفها من الملاحظة نفسها',en:'A word with a written note was kept. Delete it from the note itself',ur:'جس لفظ پر لکھا ہوا نوٹ ہے وہ نہیں مٹایا گیا۔ اسے نوٹ ہی سے حذف کریں'}[document.documentElement.lang]||'';
 const wAt=(x,y)=>document.elementsFromPoint(x,y).find(n=>n.classList&&n.classList.contains('wd'));
 const mk1=k=>{const e=book.querySelector(`.wd[data-k="${k}"]`);if(e){e.style.background=bgOf(k)}};
 function move(e){const{R,p,t}=G;for(const v of(e.getCoalescedEvents&&e.getCoalescedEvents().length?e.getCoalescedEvents():[e])){const x=Math.round((v.clientX-R.left)/R.width*1e4),y=Math.round((v.clientY-R.top)/R.height*1e4);
  if(t==='p'){const n=G.d.length;if(!n||Math.hypot((x-G.d[n-2])*R.width,(y-G.d[n-1])*R.height)>1.6e4){G.d.push(x,y);if(!G.el){G.s.insertAdjacentHTML('beforeend',pth({d:G.d,c:col,f:fat},R.width));G.el=G.s.lastElementChild}G.el.setAttribute('d',pd(G.d))}}
  else if(t==='h'){const w=wAt(v.clientX,v.clientY);if(w&&hl[w.dataset.k]!==col){hl[w.dataset.k]=col;mk1(w.dataset.k)}}
  else if(t==='u'){const w=wAt(v.clientX,v.clientY);if(w&&ul[w.dataset.k]!==col){ul[w.dataset.k]=col;mk1(w.dataset.k)}}
- else if(t==='e'){const w=wAt(v.clientX,v.clientY);if(w&&(hl[w.dataset.k]||ul[w.dataset.k])){delete hl[w.dataset.k];delete ul[w.dataset.k];mk1(w.dataset.k)}
-  const L=ink[p]||[],n=L.filter(q=>{for(let i=0;i<q.d.length;i+=2)if(Math.hypot((q.d[i]-x)*R.width,(q.d[i+1]-y)*R.height)<14e4)return false;return true});if(n.length!==L.length){n.length?ink[p]=n:delete ink[p];inkDraw(p)}}}}
+ else if(t==='e'){const ex=G.ex??v.clientX,ey=G.ey??v.clientY,st=Math.max(1,Math.ceil(Math.hypot(v.clientX-ex,v.clientY-ey)/8));for(let i=1;i<=st;i++){const w=wAt(ex+(v.clientX-ex)*i/st,ey+(v.clientY-ey)*i/st),k=w&&w.dataset.k;if(!k)continue;const m=mine[k];if(m&&m.n){if(!G.nt){G.nt=1;toast(ERK)}}if(hl[k]||ul[k]||m&&!m.n){delete hl[k];delete ul[k];if(m&&!m.n)delete mine[k];mk1(k)}}G.ex=v.clientX;G.ey=v.clientY;const er=G.pt==='touch'?20:14,A=[(ex-R.left),(ey-R.top)],Z_=[(v.clientX-R.left),(v.clientY-R.top)];
+  const L=ink[p]||[],n=L.filter(q=>{const D_=q.d,sx=R.width/1e4,sy=R.height/1e4,r=er+(q.f===2?R.width*.012:0);for(let i=0;i<D_.length;i+=2){const j=i+2<D_.length?i+2:i;if(sgd(A,Z_,[D_[i]*sx,D_[i+1]*sy],[D_[j]*sx,D_[j+1]*sy])<r)return false}return true});if(n.length!==L.length){n.length?ink[p]=n:delete ink[p];inkDraw(p)}}}}
 book.addEventListener('pointermove',e=>{if(G&&Math.hypot(e.clientX-G.x,e.clientY-(G.y??e.clientY))>7)clearTimeout(hold);if(G&&!G.sw&&e.pointerId===G.id)move(e)});
 const end=e=>{clearTimeout(hold);if(!G||e.pointerId!==G.id)return;const g=G;G=null;if(g.sw){const dx=e.clientX-g.x;if(Math.abs(dx)>50)$(dx>0?'nx':'pv').click();return}
+ if(g.t!=='n'&&hist.length&&Math.hypot(e.clientX-g.x,e.clientY-g.y)<6){const nb=document.elementsFromPoint(g.x,g.y).map(n=>n.closest&&n.closest('.nbm')).find(Boolean);if(nb){const ay=nb.closest('.an').dataset.a;[ink,hl,mine,ul]=JSON.parse(hist.pop());reInk();NTW.open(ay);return}}
  if(g.t==='p'&&g.d.length)(ink[g.p]=ink[g.p]||[]).push({d:g.d,c:col,f:fat});
  if(g.t==='x'||g.t==='n'){const w=wAt(g.x,g.y);if(w&&g.t==='x'){const k=w.dataset.k;if(mine[k])delete mine[k];else mine[k]={n:'',d:Date.now()};mk1(k)}else if(w)card(w.dataset.k,true)}
  if(g.t!=='n')saveInk()};
@@ -603,11 +606,14 @@ const _go=go;go=function(p){if(p!==cur&&z>1)zReset();return _go.apply(this,argum
 const undoG=()=>{const g=G;G=null;clearTimeout(hold);if(g&&!g.sw&&g.t!=='n'&&hist.length){[ink,hl,mine,ul]=JSON.parse(hist.pop());reInk()}};
 const TP=new Set();let sty=false;
 // راحة اليد: أي لمسة والقلم على الشاشة أو قريب منها أو قبل لحظة، أو لمسة عريضة، أو أكثر من لمسة معًا، لا تُحسب
-let penT=0,penDn=false,wide_=false,FT=null;if(LS.g('pens',0))penSeen=true;
+let penT=0,penDn=false,wide_=false,FT=null;let lastF=null;$('b-ed').addEventListener('click',()=>penSeen=sty);$('tl').addEventListener('click',e=>{if(e.target.closest('[data-tool]'))penSeen=sty});
+addEventListener('pointerup',e=>{if(e.pointerType==='touch'&&G&&!G.sw&&G.id===e.pointerId&&G.t!=='n'){const o=lastF={t:Date.now()};setTimeout(()=>o.n=hist.length)}},true);
+const palmUndo=()=>{if(G&&G.pt==='touch')undoG();else if(lastF&&Date.now()-lastF.t<600&&hist.length&&hist.length===lastF.n){[ink,hl,mine,ul]=JSON.parse(hist.pop());saveInk();reInk()}lastF=null};
+
 const near=()=>penDn||Date.now()-penT<900,big_=e=>Math.max(e.width||0,e.height||0)>45,noHand=()=>near()||wide_;
-for(const t of['pointerdown','pointermove','pointerup','pointercancel'])addEventListener(t,e=>{if(e.pointerType!=='pen')return;penT=Date.now();if(t==='pointerdown'){penDn=true;if(!LS.g('pens',0))LS.s('pens',1);if(FT)FT.bad=true}else if(t!=='pointermove')penDn=false},true);
+for(const t of['pointerdown','pointermove','pointerup','pointercancel'])addEventListener(t,e=>{if(e.pointerType!=='pen')return;penT=Date.now();if(t==='pointerdown'){penDn=true;if(drawing()&&e.target.closest('#book')){palmUndo();penSeen=true}if(!LS.g('pens',0))LS.s('pens',1);if(FT)FT.bad=true}else if(t!=='pointermove')penDn=false},true);
 addEventListener('pointerdown',e=>{sty=e.pointerType==='pen';if(e.pointerType!=='touch'||!e.target.closest('#book'))return;TP.add(e.pointerId);if(big_(e))wide_=true;
- if(drawing()&&penSeen){e.stopPropagation();clearTimeout(lp);if(FT)FT.bad=true;else FT={id:e.pointerId,x:e.clientX,y:e.clientY,t:Date.now(),bad:TP.size>1||noHand()};return}
+ if(drawing()&&(penSeen||near()||LS.g('pens',0)&&big_(e))){e.stopPropagation();clearTimeout(lp);if(FT)FT.bad=true;else FT={id:e.pointerId,x:e.clientX,y:e.clientY,t:Date.now(),bad:TP.size>1||noHand()};return}
  if(TP.size>1){clearTimeout(lp);if(!penDn)undoG();e.stopPropagation()}},true);
 addEventListener('pointermove',e=>{if(e.pointerType==='touch'&&TP.has(e.pointerId)&&big_(e)){wide_=true;if(FT)FT.bad=true}},true);
 const tapUp=e=>{if(e.pointerType!=='touch')return;TP.delete(e.pointerId);const f=FT;if(!TP.size){FT=null;setTimeout(()=>{if(!TP.size)wide_=false},60)}
@@ -1190,7 +1196,7 @@ const G={ar:{t:'دليل المستخدم',all:'كل الأدلة',soon:'قري�
   ['خيارات الآية',['اضغط مطوّلًا على أي آية: القراءة، والتفسير، والتجويد، والأخطاء، والأسئلة، واللطائف، وملاحظتي.']],
   ['الاستماع',['من زر «استماع» اختر: الصفحة، أو ربعًا، أو أكثر، أو السورة كاملة، وكم مرة تتكرر.']],
   ['الألوان',['زر الألوان يعرض المصحف بالألوان أو بدونها.','«شرح الألوان» يبيّن معنى كل لون، وتختار منه ما يظهر.']],
-  ['القلم',['افتحه من الشريط أو من أيقونة القلم الصغيرة في الركن، وتسحبها إلى الجهة التي تريحك.','«تصغير» يجعل اللوحة دائرة صغيرة والقلم يعمل، و«تثبيت» يبقيها مفتوحة.','والقلم يعمل: لمسة قصيرة بإصبعك تُظهر الأزرار لتسمع وأنت تكتب، وراحة اليد لا تُحسب.','ثبّت القلم لحظة على الآية لتفتح خياراتها.']],
+  ['القلم',['افتحه من الشريط أو من أيقونة القلم الصغيرة في الركن، وتسحبها إلى الجهة التي تريحك.','«تصغير» يجعل اللوحة دائرة صغيرة والقلم يعمل، و«تثبيت» يبقيها مفتوحة.','اكتب بالقلم أو بإصبعك، والممحاة تمسح كل شيء: القلم والتظليل والخط.','عند الكتابة بقلم الشاشة لا تُحسب راحة اليد، ولمسة قصيرة بإصبعك تُظهر الأزرار. ولتكتب بإصبعك بعده اضغط أي أداة بإصبعك.','ثبّت القلم لحظة على الآية لتفتح خياراتها.']],
   ['شكل الصفحة',['من «الضبط» أعلى المصحف: خط عادي أو تخين أو أتخن، وظل في منتصف المصحف كالكتاب المفتوح، وصوت تقليب الصفحة. كل منها تشغّله أو توقفه.']],
   ['مواضع الخلاف في مصاحف الروايات',['كل كلمة تخالف رواية حفص مظللة، ولكل نوع لون: الفرش، والهمز، والإمالة، والإدغام، والياءات، وغيرها.','زر «ألوان الخلاف» يشرح الألوان، وتختار منه الفرش وحده أو الأصول وحدها.','اضغط على الكلمة مطولًا ثم «الخلاف» لترى لفظ الرواية ولفظ حفص.']],
   ['البحث في المصحف',['اضغط اسم السورة أعلى المصحف، واكتب كلمة أو أكثر من الآية بلا تشكيل، فتظهر كل مواضعها.','واكتب اسم سورة، أو «البقرة 255»، أو رقم صفحة، أو «الجزء 5»، فتنتقل إليها مباشرة.','«هذه السورة» و«هذا الجزء» تحصران النتائج في موضعك الحالي.','لمعرفة ما يشبه آية: اضغط عليها مطولًا ثم «أين وردت؟»، فتظهر المواضع التي تتفق معها في ثلاث كلمات متتالية أو أكثر.']],
@@ -1230,7 +1236,7 @@ en:{t:'User guide',all:'All guides',soon:'Coming soon',x:'Close',sci:'For questi
   ['Verse options',['Press and hold any verse: recitation, translation and tafsir, tajweed, slips, questions, gems and your note.']],
   ['Listening',['From «Listen» choose the page, a quarter, more, or the whole surah, and how many times it repeats.']],
   ['Colours',['The colours button shows the Mushaf with or without colours.','«Colour key» explains each colour, and you choose which ones show.']],
-  ['The pen',['Open it from the bar or from the small pen in the corner, which you can drag to the side you prefer.','«Minimise» turns the panel into a small circle while the pen keeps working. «Pin» keeps it open.','While the pen is on, a short tap with your finger shows the buttons so you can listen as you write. A resting hand is ignored.','Hold the pen still on a verse to open its options.']],
+  ['The pen',['Open it from the bar or from the small pen in the corner, which you can drag to the side you prefer.','«Minimise» turns the panel into a small circle while the pen keeps working. «Pin» keeps it open.','Write with a pen or your finger. The eraser removes everything: pen, highlight and underline.','When you write with a screen pen, a resting hand is ignored and a short finger tap shows the buttons. To write with your finger again, tap any tool with your finger.','Hold the pen still on a verse to open its options.']],
   ['Page look',['From «Settings» above the Mushaf: normal, bold or bolder script, a shadow at the middle like an open book, and a page-turning sound. Turn each one on or off.']],
   ['Differences in the riwayat',['Every word that differs from Hafs is shaded, with one colour per type.','The “Differences” button explains the colours and lets you show word forms or rules only.','Press and hold a word, then tap “Difference” to compare it with Hafs.']],
   ['Searching the Mushaf',['Tap the surah name at the top, then type one or more Arabic words without vowel marks to see every place.','You can also type a surah name, “Al-Baqarah 255”, a page number or “Juz 5” to go straight there.','“This surah” and “This juz” limit the results to where you are.','To find what resembles an ayah, press and hold it, then tap “Similar”.']],
@@ -1270,7 +1276,7 @@ ur:{t:'صارف رہنما',all:'تمام رہنما',soon:'جلد آ رہا ہ�
   ['آیت کے اختیارات',['کسی بھی آیت کو دبا کر رکھیں: تلاوت، ترجمہ و تفسیر، تجوید، غلطیاں، سوالات، لطائف اور آپ کا نوٹ۔']],
   ['سننا',['«سنیں» سے صفحہ، ربع، زیادہ یا پوری سورت چنیں، اور یہ کہ کتنی بار دہرائی جائے۔']],
   ['رنگ',['رنگوں کا بٹن مصحف کو رنگوں کے ساتھ یا بغیر دکھاتا ہے۔','«رنگوں کی وضاحت» ہر رنگ کا مطلب بتاتی ہے، اور آپ چنتے ہیں کہ کیا ظاہر ہو۔']],
-  ['قلم',['اسے پٹی سے یا کونے میں قلم کے چھوٹے نشان سے کھولیں، جسے آپ اپنی پسند کی طرف کھینچ سکتے ہیں۔','«چھوٹا کریں» سے پینل چھوٹا دائرہ بن جاتا ہے اور قلم چلتا رہتا ہے۔ «قائم رکھیں» سے کھلا رہتا ہے۔','قلم کے دوران انگلی کی ہلکی ٹیپ سے بٹن ظاہر ہوتے ہیں تاکہ لکھتے ہوئے سن سکیں۔ ہتھیلی کا لمس شمار نہیں ہوتا۔','قلم کو آیت پر لمحہ بھر روکیں تو اس کے اختیارات کھلیں گے۔']],
+  ['قلم',['اسے پٹی سے یا کونے میں قلم کے چھوٹے نشان سے کھولیں، جسے آپ اپنی پسند کی طرف کھینچ سکتے ہیں۔','«چھوٹا کریں» سے پینل چھوٹا دائرہ بن جاتا ہے اور قلم چلتا رہتا ہے۔ «قائم رکھیں» سے کھلا رہتا ہے۔','قلم یا انگلی سے لکھیں۔ ربر سب کچھ مٹاتا ہے: قلم، ہائی لائٹ اور لکیر۔','اسکرین کے قلم سے لکھتے ہوئے ہتھیلی کا لمس شمار نہیں ہوتا، اور انگلی کی ہلکی ٹیپ سے بٹن ظاہر ہوتے ہیں۔ دوبارہ انگلی سے لکھنے کے لیے انگلی سے کوئی بھی ٹول دبائیں۔','قلم کو آیت پر لمحہ بھر روکیں تو اس کے اختیارات کھلیں گے۔']],
   ['صفحے کا انداز',['مصحف کے اوپر «ترتیبات» سے: عام، موٹا یا زیادہ موٹا خط، درمیان میں کھلی کتاب جیسا سایہ، اور صفحہ پلٹنے کی آواز۔ ہر ایک کو آن یا آف کریں۔']],
   ['روایات میں اختلاف کے مقامات',['حفص سے مختلف ہر لفظ رنگین ہے اور ہر قسم کا الگ رنگ ہے۔','لفظ کو دبا کر رکھیں، پھر «اختلاف» دبا کر حفص سے موازنہ دیکھیں۔']],
   ['مصحف میں تلاش',['اوپر سورت کے نام پر ٹیپ کریں اور آیت کا ایک یا زیادہ لفظ بغیر اعراب کے لکھیں، تمام مقامات سامنے آ جائیں گے۔','سورت کا نام، صفحہ نمبر یا «پارہ 5» لکھ کر سیدھے وہاں جائیں۔']],
