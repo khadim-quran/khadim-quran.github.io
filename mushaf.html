@@ -1082,7 +1082,7 @@ const devPage=()=>{const g=app.querySelector('.ig');if(!g||g.dataset.dv)return;c
 new MutationObserver(()=>{put();devPage()}).observe(app,{childList:true});put();devPage();
 })();
 // الأذان داخل المصحف أيضًا إذا كان مفعّلًا
-if(!document.getElementById('app'))try{const g=JSON.parse(localStorage.getItem('khadim-tools')||'{}');if(g.r&&g.la!=null)addEventListener('load',()=>setTimeout(()=>{const s=document.createElement('script');s.src='tools/tools.js';document.head.appendChild(s)},1500))}catch(e){}
+if(!document.getElementById('app'))try{const g=JSON.parse(localStorage.getItem('khadim-tools')||'{}');if(g.r!==false&&g.la!=null)addEventListener('load',()=>setTimeout(()=>{const s=document.createElement('script');s.src='tools/tools.js';document.head.appendChild(s)},1500))}catch(e){}
 </script><script>// دليل المستخدم: زر «؟» في كل قسم يفتح دليل القسم نفسه، وفي الرئيسية كل الأدلة. التواصل في آخره
 (()=>{
 const me='ar',MSH=!!document.getElementById('b-th'),SCI='mostafa@sakracademycom.com',SUP='eslam.wasfy2@gmail.com';
