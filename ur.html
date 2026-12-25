@@ -1151,7 +1151,7 @@ const TRK='urdu_junagarhi';let TRV=null;const TRC={};
 async function trVer(){if(TRV)return TRV;try{const c=JSON.parse(localStorage.getItem('qe-ver-ur')||'null');if(c&&Date.now()-c.t<864e5){TRV=c.v;return TRV}}catch(e){}
  try{const j=await (await fetch('https://quranenc.com/api/v1/translations/list/ur')).json();const t=(j.translations||j).find(x=>x.key===TRK);TRV=t?String(t.version):'1.1.2';try{localStorage.setItem('qe-ver-ur',JSON.stringify({v:TRV,t:Date.now()}))}catch(e){}}catch(e){TRV='1.1.2'}return TRV}
 async function trSura(s){if(TRC[s])return TRC[s];const v=await trVer(),k='qe-'+TRK+'-'+v+'-'+s;try{const c=localStorage.getItem(k);if(c)return TRC[s]=JSON.parse(c)}catch(e){}
- if(!TRC['p'+s])TRC['p'+s]=fetch('https://quranenc.com/api/v1/translation/sura/'+TRK+'/'+s).then(r=>r.json()).then(j=>{const m={};(j.result||j).forEach(x=>m[+x.aya]=[x.translation,x.footnotes||'']);try{localStorage.setItem(k,JSON.stringify(m))}catch(e){}return TRC[s]=m});
+ if(!TRC['p'+s])TRC['p'+s]=(f=>f().then(r=>r.ok?r:Promise.reject()).catch(()=>new Promise(r=>setTimeout(r,900)).then(f)))(()=>fetch('https://quranenc.com/api/v1/translation/sura/'+TRK+'/'+s)).then(r=>r.json()).then(j=>{const m={};(j.result||j).forEach(x=>m[+x.aya]=[x.translation,x.footnotes||'']);try{localStorage.setItem(k,JSON.stringify(m))}catch(e){}return TRC[s]=m});
  return TRC['p'+s]}
 function trCredit(){const v=TRV||'—';document.querySelectorAll('.trv').forEach(e=>{if(e.textContent!==v)e.textContent=v})}
 async function fillTr(){const els=[...document.querySelectorAll('.tr:not([data-ok])')];if(!els.length)return;

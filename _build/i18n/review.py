@@ -48,10 +48,15 @@ for k,t in TX.items():
         if LT.search(m[3]):rel.append((m[2],m[1],'',m[3]))
     R=[L(f'ramadan-{x}.json') for x in('ar','en',lg)]
     if all(R):
-        A=[flat(x,[]) for x in R]
-        if len({len(x) for x in A})==1:
-            for x,y,z in zip(*A):
-                if LT.search(z) and not re.match(r'(Sahih|Jami|Sunan|Musnad)',z):rel.append(('Ramadan',x,y,z))
+        # أحكام رمضان وأحاديثه: العربي بجانب الترجمة حيث يتطابق الترتيب
+        def tri(a,e,z):
+            if isinstance(z,dict):
+                for q in z:tri(a.get(q) if isinstance(a,dict) else None,e.get(q) if isinstance(e,dict) else None,z[q])
+            elif isinstance(z,list):
+                sa=isinstance(a,list) and len(a)==len(z);se=isinstance(e,list) and len(e)==len(z)
+                for i,q in enumerate(z):tri(a[i] if sa else None,e[i] if se else None,q)
+            elif isinstance(z,str) and len(z)>6 and LT.search(z) and not re.match(r'(Sahih|Jami|Sunan|Musnad|Al-Fiqh)',z):rel.append(('Ramadan',a if isinstance(a,str) else '',e if isinstance(e,str) else '',z))
+        tri(*R)
     for x,v in AD.items():
         if not isinstance(v,list):continue
         (rel if REL.search(x) and len(x)>25 else app).append(('',"",x,v[k]))
