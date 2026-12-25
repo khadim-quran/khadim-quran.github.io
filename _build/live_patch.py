@@ -25,6 +25,11 @@ if '/*lv*/' not in t:
     r('S=()=>{try{return JSON.parse(localStorage.getItem(ne)||"{}")||{}}catch{return{}}}','S=()=>{try{let s=JSON.parse(localStorage.getItem(ne)||"{}")||{};return s.la!=null&&s.r===void 0?{...s,r:!0}:s}catch{return{}}}/*lv*/')
     r('/Singapore|Kuala|Jakarta/','/Singapore|Kuala|Jakarta|Makassar|Jayapura|Pontianak|Brunei/')
     wr('tools/tools.js',t)
+t=rd('tools/tools.js')
+if '/*rm*/' not in t:      # رمضان: العشاء في تقويم أم القرى بعد المغرب بساعتين، ومواقيت أي يوم للإمساكية
+    for a,b in(("let n=xt[te[e.m??ee][0]]();","let n=xt[te[e.m??ee][0]]();/*rm*/try{if(te[e.m??ee][0]===\"UmmAlQura\"&&new Intl.DateTimeFormat(\"en-u-ca-islamic-umalqura-nu-latn\",{month:\"numeric\"}).formatToParts(t).find(i=>i.type===\"month\").value===\"9\")n.ishaInterval=120}catch{}"),("window.khTools={p:ge,","window.khTools={d:t=>jt(ft(t)),names:u.n,p:ge,")):
+        assert t.count(a)==1,a;t=t.replace(a,b)
+    wr('tools/tools.js',t)
 x=rd('index.html');i=x.index('.tlo{position');j=x.index('.dvp{margin');css=x[i:j]
 wr('tools/tools.css',':root{--card:var(--paper)}\n'+css)
 NW=json.load(open(D+'/news.json',encoding='utf-8'))['bell']
