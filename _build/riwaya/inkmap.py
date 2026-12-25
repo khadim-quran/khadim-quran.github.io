@@ -235,13 +235,17 @@ def run(S,r,extra=lambda *a:[]):
                             ids=min(cs)[1];used.add(ids[0]);q[1]=[[ids]] if lam else q[1]+[[ids]];st.setdefault('mdk',[]).append(key)
                         else: st.setdefault('nomd',[]).append(key)
                 if z[2]: j+=2
-        # مواضع قليلة حُددت بالعين على صفحة المجمع: {الموضع: {ترتيب الرمز: أرقام الأجزاء}}، و«+» زيادة على الموجود
+        # مواضع قليلة حُددت بالعين على صفحة المجمع: {الموضع: {ترتيب الرمز: أرقام الأجزاء}}، و«+» زيادة على الموجود، و«-» حذف منه
         gp={i[0]:i for _,i in pc}
         for k,v in (OV.items() if r=='warsh' else []):
             if k in O:
                 for n_,V in v.items():
                     if n_[0]=='+':
                         q=[q for q in O[k] if q[0]==n_[1:]][0];q[1]=q[1]+[[gp[z]] for z in V if [gp[z]] not in q[1]];continue
+                    if n_[0]=='-':
+                        for q in O[k]:
+                            if q[0]==n_[1:]: q[1]=[c for c in q[1] if c[0]=='o' or not {z for z in (c[0][1] if isinstance(c[0],tuple) else c[0])}&set(V)]
+                        continue
                     O[k][int(n_)][1]=[[gp[z]] if isinstance(z,int) else [gp[z[0]],z[1],z[2]] for z in V]
         for v in O.values():
             for _,R_,_c in v:
