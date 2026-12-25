@@ -4,6 +4,8 @@ set -e
 S=${1:-.};D=$S/_build
 node "$D/i18n/kids_i18n.js" "$S" --missing
 python3 "$D/i18n/lessons_patch.py" "$S"
+python3 "$D/ramadan/ramadan_build.py" "$S"
 python3 "$D/live_patch.py" "$S"
 python3 "$D/i18n/langs5.py" "$S"
+python3 "$D/card/card_patch.py" "$S"
 node "$D/i18n/adult_build.js" "$S"

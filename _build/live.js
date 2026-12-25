@@ -3,7 +3,7 @@
 const D=document,H=D.documentElement,lg=H.lang||'ar',KID=/kids/.test(location.pathname),app=D.getElementById('app');if(!app)return;
 const MAIL='eslam.wasfy2@gmail.com';
 const T={
-ar:{p:(n,t)=>`${n} بعد ${t}`,h:'س',m:'د',set:'مواقيت الصلاة في مدينتك',setk:'متى الصلاة القادمة؟',
+ar:{rc:['', 'خطوات عملية تبدأ بها من اليوم', 'رمضان في القرآن والسنة'],p:(n,t)=>`${n} بعد ${t}`,h:'س',m:'د',set:'مواقيت الصلاة في مدينتك',setk:'متى الصلاة القادمة؟',
  d:n=>n===1?'يوم واحد':n===2?'يومان':n<11?n+' أيام':n+' يومًا',left:(o,d)=>`باقٍ على ${o}: ${d}`,tmr:o=>`غدًا ${o}`,now:o=>`اليوم ${o}`,rd:n=>`رمضان مبارك · اليوم ${n}`,ready:'استعد من الآن',
  oc:'مناسبات قادمة',ocn:'التواريخ بحساب تقويم أم القرى، والمعتمد إعلان الرؤية في بلدك.',
  o:{ram:'رمضان',ten:'العشر الأواخر',fit:'عيد الفطر',arf:'يوم عرفة',adh:'عيد الأضحى',ash:'يوم عاشوراء',wht:'الأيام البيض'},
@@ -11,7 +11,7 @@ ar:{p:(n,t)=>`${n} بعد ${t}`,h:'س',m:'د',set:'مواقيت الصلاة ف�
  tip:{ram:'ابدأ وردًا يوميًّا من اليوم، ولو صفحة، لتدخل رمضان وأنت معتاد عليه.'},
  pf:['سُئل النبي ﷺ: أيّ العمل أحبّ إلى الله؟ قال: «الصلاة على وقتها»','صحيح البخاري 527'],pk:'الصلاة نور! نترك اللعب قليلًا، ونتوضأ، ونصلي في الوقت.',pd:'هيا نصلي',
  nw:'ما الجديد في البرنامج؟',sg:'اقتراحك يهمنا',sgs:'اقتراح لبرنامج خادم القرآن',sgt:'أرسل فكرة أو ملاحظة إلى الدعم الفني',cu:'تطوّر البرنامج',cn:n=>`${n} تحديثًا منشورًا حتى الآن`,wk:'هذا الأسبوع',wf:d=>`أسبوع ${d}`,x_:'إغلاق'},
-en:{p:(n,t)=>`${n} in ${t}`,h:'h',m:'min',set:'Prayer times in your town',setk:'When is the next prayer?',
+en:{rc:['', 'Practical steps to start today', 'Ramadan in the Quran and Sunnah'],p:(n,t)=>`${n} in ${t}`,h:'h',m:'min',set:'Prayer times in your town',setk:'When is the next prayer?',
  d:n=>n===1?'1 day':n+' days',left:(o,d)=>`${d} until ${o}`,tmr:o=>`Tomorrow: ${o}`,now:o=>`Today: ${o}`,rd:n=>`Ramadan Mubarak · day ${n}`,ready:'Get ready now',
  oc:'Coming occasions',ocn:'Dates follow the Umm al-Qura calendar. The moon sighting announced in your country is what counts.',
  o:{ram:'Ramadan',ten:'the last ten nights',fit:'Eid al-Fitr',arf:'the Day of Arafah',adh:'Eid al-Adha',ash:'the Day of Ashura',wht:'the White Days'},
@@ -19,7 +19,7 @@ en:{p:(n,t)=>`${n} in ${t}`,h:'h',m:'min',set:'Prayer times in your town',setk:'
  tip:{ram:'Start a daily portion today, even one page, so you enter Ramadan already used to it.'},
  pf:['The Prophet ﷺ was asked which deed Allah loves most. He said: prayer at its proper time.','Sahih al-Bukhari 527'],pk:'Prayer is light! Let’s leave the game for a while, make wudu and pray on time.',pd:'Let’s pray',
  nw:'What’s new in the app?',sg:'We value your ideas',sgs:'Suggestion for Khadim al-Quran',sgt:'Send an idea or a remark to technical support',cu:'How the app is growing',cn:n=>`${n} updates published so far`,wk:'This week',wf:d=>`Week of ${d}`,x_:'Close'},
-ur:{p:(n,t)=>`${n} میں ${t} باقی`,h:'گھنٹے',m:'منٹ',set:'آپ کے شہر کے اوقاتِ نماز',setk:'اگلی نماز کب ہے؟',
+ur:{rc:['', 'عملی اقدامات جو آج سے شروع کریں', 'رمضان قرآن و سنت میں'],p:(n,t)=>`${n} میں ${t} باقی`,h:'گھنٹے',m:'منٹ',set:'آپ کے شہر کے اوقاتِ نماز',setk:'اگلی نماز کب ہے؟',
  d:n=>n+' دن',left:(o,d)=>`${o} میں ${d} باقی`,tmr:o=>`کل ${o}`,now:o=>`آج ${o}`,rd:n=>`رمضان مبارک · دن ${n}`,ready:'ابھی سے تیاری کریں',
  oc:'آنے والے مواقع',ocn:'تاریخیں ام القریٰ کیلنڈر کے حساب سے ہیں۔ معتبر آپ کے ملک میں رؤیتِ ہلال کا اعلان ہے۔',
  o:{ram:'رمضان',ten:'آخری عشرہ',fit:'عید الفطر',arf:'یومِ عرفہ',adh:'عید الاضحیٰ',ash:'یومِ عاشوراء',wht:'ایامِ بیض'},
@@ -27,7 +27,7 @@ ur:{p:(n,t)=>`${n} میں ${t} باقی`,h:'گھنٹے',m:'منٹ',set:'آپ ک�
  tip:{ram:'آج ہی سے روزانہ کا ورد شروع کریں، چاہے ایک صفحہ ہو، تاکہ رمضان میں عادت پختہ ہو۔'},
  pf:['نبی ﷺ سے پوچھا گیا کہ اللہ کو کون سا عمل سب سے زیادہ پسند ہے؟ فرمایا: وقت پر نماز۔','صحیح بخاری 527'],pk:'نماز نور ہے! کھیل تھوڑی دیر روک کر وضو کرتے ہیں اور وقت پر نماز پڑھتے ہیں۔',pd:'چلیں نماز پڑھیں',
  nw:'ایپ میں نیا کیا ہے؟',sg:'آپ کی تجویز ہمارے لیے اہم ہے',sgs:'خادم القرآن کے لیے تجویز',sgt:'اپنی تجویز یا رائے تکنیکی مدد کو بھیجیں',cu:'ایپ کی ترقی',cn:n=>`اب تک ${n} اپ ڈیٹس شائع ہو چکی ہیں`,wk:'اس ہفتے',wf:d=>`ہفتہ ${d}`,x_:'بند کریں'},
-fr:{p:(n,t)=>`${n} dans ${t}`,h:'h',m:'min',set:'Les heures de prière dans ta ville',setk:'Quand est la prochaine prière ?',
+fr:{rc:['', 'Des gestes concrets à commencer aujourd’hui', 'Ramadan dans le Coran et la Sunna'],p:(n,t)=>`${n} dans ${t}`,h:'h',m:'min',set:'Les heures de prière dans ta ville',setk:'Quand est la prochaine prière ?',
  d:n=>n===1?'1 jour':n+' jours',left:(o,d)=>`${o} : dans ${d}`,tmr:o=>`Demain : ${o}`,now:o=>`Aujourd’hui : ${o}`,rd:n=>`Ramadan moubarak · jour ${n}`,ready:'Prépare-toi dès maintenant',
  oc:'Prochaines occasions',ocn:'Les dates suivent le calendrier Oumm al-Qoura. L’annonce officielle dans ton pays fait foi.',
  o:{ram:'Ramadan',ten:'Les dix dernières nuits',fit:'Aïd al-Fitr',arf:'Jour de Arafat',adh:'Aïd al-Adha',ash:'Jour de Achoura',wht:'Les jours blancs'},
@@ -35,7 +35,7 @@ fr:{p:(n,t)=>`${n} dans ${t}`,h:'h',m:'min',set:'Les heures de prière dans ta v
  tip:{ram:'Commence une lecture quotidienne dès aujourd’hui, même une page, pour entrer en Ramadan avec l’habitude.'},
  pf:['On demanda au Prophète ﷺ quelle œuvre Allah aime le plus. Il répondit : la prière à son heure.','Sahih al-Boukhari 527'],pk:'La prière est une lumière ! On laisse le jeu un moment, on fait les ablutions et on prie à l’heure.',pd:'Allons prier',
  nw:'Quoi de neuf dans l’application ?',sg:'Vos idées comptent',sgs:'Suggestion pour Khadim al-Quran',sgt:'Envoyer une idée ou une remarque au support technique',cu:'L’évolution de l’application',cn:n=>`${n} mises à jour publiées à ce jour`,wk:'Cette semaine',wf:d=>`Semaine du ${d}`,x_:'Fermer'},
-id:{p:(n,t)=>`${n} ${t} lagi`,h:'jam',m:'mnt',set:'Waktu salat di kotamu',setk:'Kapan salat berikutnya?',
+id:{rc:['', 'Langkah nyata mulai hari ini', 'Ramadan dalam Al-Quran dan Sunah'],p:(n,t)=>`${n} ${t} lagi`,h:'jam',m:'mnt',set:'Waktu salat di kotamu',setk:'Kapan salat berikutnya?',
  d:n=>n+' hari',left:(o,d)=>`${o}: ${d} lagi`,tmr:o=>`Besok ${o}`,now:o=>`Hari ini ${o}`,rd:n=>`Ramadan Mubarak · hari ke-${n}`,ready:'Bersiaplah dari sekarang',
  oc:'Hari-hari istimewa berikutnya',ocn:'Tanggal mengikuti kalender Ummul Qura. Yang berlaku adalah pengumuman resmi di negaramu.',
  o:{ram:'Ramadan',ten:'Sepuluh malam terakhir',fit:'Idulfitri',arf:'Hari Arafah',adh:'Iduladha',ash:'Hari Asyura',wht:'Ayyamul Bidh'},
@@ -52,6 +52,7 @@ const css=D.createElement('style');css.textContent=`.lvb{display:flex;flex-wrap:
 .lvg{width:100%;height:auto;margin:2px 0;direction:ltr}.lvg text{font:600 13px system-ui,sans-serif;fill:currentColor}
 .lvf{display:grid;gap:8px;margin-top:14px;padding-top:12px;border-top:1.5px solid #d3b27299}.lvf button,.lvf a{display:block;box-sizing:border-box;width:100%;min-height:50px;padding:9px 14px;border:1.5px solid #6a2a33;border-radius:18px;background:#6a2a33;color:#fdf1d3;font:inherit;font-weight:700;text-align:center;text-decoration:none;cursor:pointer}.lvf a{background:none;color:inherit;border-color:var(--gold,#b98a3c)}.lvf a small{display:block;font-weight:400;font-size:.8em}
 .lvc{margin:10px 0 0;padding:8px 12px;border-radius:14px;background:#6a2a33;color:#fdf1d3;text-align:center;font-weight:700;line-height:1.6}
+.lvc .rmt{margin-top:5px;padding-top:6px;border-top:1px solid #f0cd7c55;font-weight:400;font-size:.94em;line-height:1.7}.rmt span{display:block}.rmt .rq,.rml .rq{font-family:"QBrk","KhadimHafs","BaqQuran",serif;font-size:1.2em;line-height:2}.rmt small{display:block;color:#f0cd7c;font-size:.82em}.rml{margin-top:8px}.rml summary{cursor:pointer;min-height:40px;font-weight:700;color:var(--wine,#6a2a33)}:root[data-theme=dark] .rml summary,:root[data-theme=green] .rml summary{color:#f0cd7c}.rml li{margin:9px 0}.rml li span{display:block}
 .tlt .lvh{margin:8px 0 0;line-height:1.7;font-size:18px}.tlt .lvh small{display:block;opacity:.85}`;D.head.append(css);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /* ---- المناسبات: من تقويم أم القرى الموجود في المتصفح */
@@ -62,9 +63,16 @@ let occD='',occL=[];const occ=()=>{const n=new Date(),k=n.toDateString();if(k===
 const top1=()=>{if(!HF)return null;const L=occ(),[m,y]=hij(new Date()),z=o=>L.find(e=>e.o===o)||{i:999};
  if(m===9)return z('fit').i<=2?z('fit'):{t:T.rd(y),o:'ram'};for(const o of['fit','adh','arf','ash'])if(z(o).i<=5)return z(o);if(z('wht').i<=2)return z('wht');return L.filter(e=>e.o!=='wht'&&e.o!=='ten')[0]};
 const ocT=e=>e.t||(e.i===0?T.now(T.o[e.o]):e.i===1?T.tmr(T.o[e.o]):T.left(T.o[e.o],T.d(e.i)));
+/* ---- رمضان: مع كل فتح للبطاقة سطر جديد. حديث أو آية، ثم خطوة عملية، حسب الأيام الباقية */
+let rmP=null;const ramG=()=>rmP||(rmP=fetch('tools/ramadan-'+lg+'.json').then(r=>r.ok?r.json():Promise.reject()).catch(()=>{rmP=null;return{h:[],c:[]}}));
+const ramT=(x,s)=>x[4]?`<span class="rq" lang="ar" dir="rtl">﴿${esc(x[2])}﴾</span>${x[5]?`<span>${esc(x[5])}</span>`:''}${s?`<small>${esc(x[3])}</small>`:''}`:`<span>${esc(x[2])}</span>${s&&x[3]?`<small>${esc(x[3])}</small>`:''}`;
+const ramD=e=>e.t?-hij(new Date())[1]:e.i;
+function ramNext(j,d){let s={};try{s=JSON.parse(localStorage.getItem('khadim-ram')||'{}')||{}}catch(e){}const go=k=>{const A=j[k].filter(x=>d>=x[0]&&d<=x[1]);if(!A.length)return null;let n=(s[k]||[]).filter(i=>i<j[k].length),F=A.filter(x=>!n.includes(j[k].indexOf(x)));if(!F.length){n=n.slice(-1);F=A.filter(x=>!n.includes(j[k].indexOf(x)));if(!F.length)F=A}const x=F[Math.floor(Math.random()*F.length)];n.push(j[k].indexOf(x));s[k]=n;s.l=k;return x};const k=s.l==='h'?'c':'h',x=go(k)||go(k==='h'?'c':'h');try{localStorage.setItem('khadim-ram',JSON.stringify(s))}catch(e){}return x}
+function ramLine(p,e){ramG().then(j=>{const x=ramNext(j,ramD(e));if(!x||!p.isConnected)return;const q=D.createElement('div');q.className='rmt';q.innerHTML=ramT(x,1);p.append(q)})}
 /* ---- نافذة عامة */
 function win(t,b,on){D.querySelector('.lvo')?.remove();const f=D.activeElement,o=D.createElement('div');o.className='lvo';o.innerHTML=`<div class="lvp" role="dialog" aria-modal="true" aria-label="${esc(t)}"><button type="button" class="lvx" aria-label="${T.x_}">×</button><h2>${esc(t)}</h2>${b}</div>`;const x=()=>{o.remove();removeEventListener('keydown',k,true);f&&f.focus&&f.focus({preventScroll:true})},k=e=>{if(e.key==='Escape'){e.stopPropagation();x()}};addEventListener('keydown',k,true);o.onclick=e=>{if(e.target===o||e.target.closest('.lvx'))x()};D.body.append(o);o.querySelector('.lvx').focus();on&&on(o)}
-const occWin=()=>win(T.oc,occ().map((e,i)=>`<div class="lvi${i?'':' on'}"><em>${e.i?T.d(e.i):T.now('').trim()}</em><b>${T.o[e.o]}</b><small>${dt(e.d)}</small><p>${T.x[e.o][0]}</p>${T.x[e.o][1]?`<small>${T.x[e.o][1]}</small>`:''}${T.tip[e.o]?`<p>${T.tip[e.o]}</p>`:''}</div>`).join('')+`<p class="lvn">${T.ocn}</p>`);
+const occWin=()=>win(T.oc,occ().map((e,i)=>`<div class="lvi${i?'':' on'}"><em>${e.i?T.d(e.i):T.now('').trim()}</em><b>${T.o[e.o]}</b><small>${dt(e.d)}</small><p>${T.x[e.o][0]}</p>${T.x[e.o][1]?`<small>${T.x[e.o][1]}</small>`:''}${T.tip[e.o]?`<p>${T.tip[e.o]}</p>`:''}</div>`).join('')+`<p class="lvn">${T.ocn}</p>`,o=>{const i=occ().findIndex(e=>e.o==='ram'),b=o.querySelectorAll('.lvi')[i];if(!b||occ()[i].i>60&&hij(new Date())[0]!==9)return;ramG().then(j=>{if(!j.h.length)return;const d=hij(new Date())[0]===9?-hij(new Date())[1]:occ()[i].i,f=k=>j[k].filter(x=>d>=x[0]&&d<=x[1]).map(x=>`<li>${ramT(x,1)}</li>`).join('');
+ b.insertAdjacentHTML('beforeend',(f('c')?`<details class="rml"><summary>${T.rc[1]}</summary><ul>${f('c')}</ul></details>`:'')+`<details class="rml"><summary>${T.rc[2]}</summary><ul>${f('h')}</ul></details>`)})});
 /* ---- الصلاة: نفس حساب «أدوات المسلم» */
 let tP=null;const tools=()=>window.khTools?Promise.resolve(window.khTools):tP||(tP=new Promise((ok,no)=>{const s=D.createElement('script');s.src='tools/tools.js';s.onload=()=>ok(window.khTools);s.onerror=()=>{tP=null;s.remove();no()};D.head.append(s)}));
 const hasLoc=()=>{try{return JSON.parse(localStorage.getItem('khadim-tools')||'{}').la!=null}catch(e){return false}};
@@ -83,7 +91,7 @@ const foot=one=>`<div class="lvf">${one?'':`<button type="button" data-lvn>${T.n
 window.khNews=news;D.addEventListener('click',e=>{if(e.target.closest('[data-lvn]')){D.querySelector('.ntv .setx')?.click();news()}});
 /* ---- ما يظهر داخل الجرس وبطاقة الترحيب وتنبيه الأذان */
 new MutationObserver(()=>{if(!KID)draw();const s=D.querySelector('.ntv .setp');if(s&&!s.querySelector('.lvf'))s.insertAdjacentHTML('beforeend',foot());
- const c=D.querySelector('.cdov .cdbody');if(c&&!c.querySelector('.lvc')){const e=top1();if(e&&(e.t||e.i<=(e.o==='ram'?60:7))){const p=D.createElement('div');p.className='lvc';p.textContent=ocT(e)+(e.o==='ram'&&e.i?' · '+T.ready:'');c.append(p)}else{const p=D.createElement('i');p.className='lvc';p.hidden=true;c.append(p)}}
+ const c=D.querySelector('.cdov .cdbody');if(c&&!c.querySelector('.lvc')){const e=top1();if(e&&(e.t||e.i<=(e.o==='ram'?60:7))){const p=D.createElement('div');p.className='lvc';p.textContent=ocT(e);c.append(p);if(e.o==='ram')ramLine(p,e)}else{const p=D.createElement('i');p.className='lvc';p.hidden=true;c.append(p)}}
  const a=D.querySelector('.tlt');if(a&&!a.dataset.lv){a.dataset.lv=1;const p=D.createElement('p');p.className='lvh';p.innerHTML=KID?T.pk:`${T.pf[0]}<small>${T.pf[1]}</small>`;const b=a.querySelector('button');b?b.before(p):a.append(p)}
 }).observe(D.body,{childList:true,subtree:true});
 if(hasLoc())setTimeout(()=>tools().then(draw).catch(()=>{}),KID?400:1200);

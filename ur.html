@@ -698,7 +698,7 @@ html body .tjd,html body .acdt{border:1px solid color-mix(in srgb,var(--gold) 60
 html body .tjd>summary,html body .tjs>summary,html body .acdt>summary{list-style:none;cursor:pointer}
 html body .tjd>summary::-webkit-details-marker,html body .tjs>summary::-webkit-details-marker,html body .acdt>summary::-webkit-details-marker{display:none}
 html body .tjd>summary{display:flex;align-items:center;gap:10px;padding:10px 14px;font:700 19px/1.3 "SheikhText","Amiri",serif;color:var(--green)}
-html body .tjd>summary img{width:34px;height:34px;border-radius:50%;flex:none}
+html body .tjd>summary img{width:46px;height:46px;border-radius:50%;flex:none}
 html body .tjd>summary::after,html body .tjs>summary::after{content:"";margin-inline-start:auto;width:8px;height:8px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:translateY(-3px) rotate(45deg);transition:transform .2s;flex:none}
 html body .tjd[open]>summary::after,html body .tjs[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
 html body .tjd[open]>summary{border-bottom:1px solid var(--line)}
@@ -1558,10 +1558,10 @@ function cdPick(){const L=cdList();if(!L.length)return null;const st=cdState();
  // ترتيب عشوائي ثابت يتلف عليه البرنامج، فما تتكررش بطاقة قبل ما تخلص الباقي
  if(!Array.isArray(st.o)||st.o.length!==L.length){st.o=L.map((_,i)=>i);for(let i=st.o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[st.o[i],st.o[j]]=[st.o[j],st.o[i]]}st.i=0}
  const c=L[st.o[st.i%L.length]];st.i=(st.i+1)%L.length;cdSave(st);return c}
-function cdHTML(c){const tt={v:T.cdV,h:T.cdH,g:T.cdG,s:T.cdS}[c.k]||'';
+function cdHTML(c){window._cd=c;const tt={v:T.cdV,h:T.cdH,g:T.cdG,s:T.cdS}[c.k]||'';
  const ic={v:IC.book,h:IC.book,g:IC.lat,s:IC.lat}[c.k]||IC.book;
  const body=c.k==='v'?`<div class="cdq ay">﴿${esc(c.x)}﴾</div>`:`<div class="cdq${c.k==='h'?' cdh':''}">${c.t?`<b class="cdst">${esc(c.t)}</b>`:''}${esc(c.x)}</div>`;
- return `<div class="cdi${c.k==='s'||c.k==='g'?' cdsl':''}">${c.k==='s'||c.k==='g'?'<img src="seal.webp" alt="" width="64" height="64">':ic}</div><h3 class="cdt">۞ ${tt} ۞</h3>${body}${c.tr?`<div class="cdtr"><b>${T.cdTr}:</b> ${esc(c.tr)}</div>`:''}${c.r?`<div class="cdr">${esc(c.r)}</div>`:''}`}
+ return `<div class="cdi${c.k==='s'||c.k==='g'?' cdsl':''}">${c.k==='s'||c.k==='g'?'<img src="seal-m.webp" alt="" width="104" height="104">':ic}</div><h3 class="cdt">۞ ${tt} ۞</h3>${body}${c.tr?`<div class="cdtr"><b>${T.cdTr}:</b> ${esc(c.tr)}</div>`:''}${c.r?`<div class="cdr">${esc(c.r.replace(/\s*\(\s*\d+\D+\d+\s*\)\s*$/,''))}</div>`:''}`}
 function showCard(force){const st=cdState();if(st.off&&!force)return;const c=cdPick();if(!c)return;
  document.querySelector('.cdov')?.remove();
  const ov=document.createElement('div');ov.className='cdov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');
@@ -1572,11 +1572,11 @@ function showCard(force){const st=cdState();if(st.off&&!force)return;const c=cdP
  const close=()=>{ov.remove();document.removeEventListener('keydown',esck)},esck=e=>{if(e.key==='Escape')close()};
  document.addEventListener('keydown',esck);
  ov.querySelector('.cdx').onclick=close;ov.querySelector('.cdc').onclick=close;ov.onclick=e=>{if(e.target===ov)close()};
- ov.querySelector('.cdn').onclick=()=>{const n=cdPick();if(n)ov.querySelector('.cdbody').innerHTML=cdHTML(n)};
+ ov.querySelector('.cdn').onclick=()=>{const n=cdPick();if(n)ov.querySelector('.cdbody').innerHTML=cdHTML(n);window.khCard&&khCard(ov)};
  ov.querySelector('.cdoff:not(.cdsnd) input').onchange=e=>{const s=cdState();s.off=e.target.checked;cdSave(s);const h=document.querySelector('.cdauto input');if(h)h.checked=!s.off};
  const sb=ov.querySelector('.cdsnd input');if(sb)sb.onchange=e=>{const s=cdState();s.snd=e.target.checked;cdSave(s);if(s.snd)cdChirp()};
  cdChirp();
- setTimeout(()=>ov.querySelector('.cdc')?.focus(),50)}
+ window.khCard&&khCard(ov);setTimeout(()=>ov.querySelector('.cdc')?.focus({preventScroll:true}),50)}
 // زرار صغير في آخر الرئيسية يفتح البطاقة في أي وقت (ويرجّعها لو كانت مقفولة)
 (function(){const _h=home;home=function(){_h.apply(this,arguments);try{const ft=app.querySelector('.foot,footer')||app.lastElementChild;if(ft&&!app.querySelector('.cdopen')){const b=document.createElement('button');b.className='cdopen';b.type='button';b.textContent=T.cdShow;b.onclick=()=>showCard(true);ft.parentNode.insertBefore(b,ft);const l=document.createElement('label');l.className='cdauto';l.innerHTML=`<input type="checkbox"${cdState().off?'':' checked'}> <span>${T.cdAuto}</span>`;l.querySelector('input').onchange=e=>{const s=cdState();s.off=!e.target.checked;cdSave(s)};ft.parentNode.insertBefore(l,ft)}}catch(e){}}})();
 setTimeout(()=>{if(/import=/.test(location.hash))return;showCard(false)},700);
@@ -1641,7 +1641,7 @@ function p1Tidy(){try{
  const ms=app.querySelector('.mshome small'),w=p1Where();if(ms&&w&&!ms.dataset.p1){ms.dataset.p1='1';ms.textContent=T.msCont+': '+(w.s?w.s+' · ':'')+T.msPage+' '+AR(w.p)}
  // تعريف الشيخ تحت سهم
  const ab=app.querySelector('.about');if(ab&&!ab.dataset.p1){ab.dataset.p1='1';const sl=ab.querySelector('img.seal');
-  const d=document.createElement('details');d.className='abd';d.innerHTML=`<summary>${sl?`<img src="${sl.getAttribute('src')}" alt="" width="40" height="40">`:''}<span>${T.abT}</span></summary>`;
+  const d=document.createElement('details');d.className='abd';d.innerHTML=`<summary>${sl?`<img src="seal-s.webp" alt="" width="46" height="46">`:''}<span>${T.abT}</span></summary>`;
   [...ab.childNodes].forEach(n=>{if(n.nodeType===1&&n.classList.contains('ih'))n.remove();else d.appendChild(n)});ab.appendChild(d)}
  // توجيهات الشيخ في سطر واحد يُفتح
  const it=app.querySelector('.intro');if(it&&!it.dataset.p1){it.dataset.p1='1';const h=it.querySelector('.ih'),ol=it.querySelector('ol.ins');
@@ -1655,7 +1655,7 @@ function p1Guide(){if(!app.querySelector('.hbar')||app.querySelector('.tjw'))ret
  const li=c=>`<li${/\(/.test(c.r||'')?'':' class="tjend"'}>${c.t?`<b>${esc(c.t)}:</b> `:''}${esc(c.x)}</li>`;
  const sub=(t,body)=>`<details class="tjs"><summary>${t}</summary>${body}</details>`;
  const w=document.createElement('section');w.className='tjw';
- w.innerHTML=`<details class="tjd"><summary><img src="seal.webp" alt="" width="34" height="34"><span>${T.tjT}</span></summary><p class="tjh">${T.tjSub}</p>${G.length?sub(T.tjHifz,`<ol>${G.map(c=>`<li>${esc(c.x)}</li>`).join('')}</ol>`):''}${grp.map(g=>sub(esc(g.t),`<ul>${g.a.map(li).join('')}</ul>`)).join('')}</details>`;
+ w.innerHTML=`<details class="tjd"><summary><img src="seal-s.webp" alt="" width="46" height="46"><span>${T.tjT}</span></summary><p class="tjh">${T.tjSub}</p>${G.length?sub(T.tjHifz,`<ol>${G.map(c=>`<li>${esc(c.x)}</li>`).join('')}</ol>`):''}${grp.map(g=>sub(esc(g.t),`<ul>${g.a.map(li).join('')}</ul>`)).join('')}</details>`;
  sx.after(w)}
 function p1Back(){let f=null;try{f=JSON.parse(localStorage.getItem('khadim-from-mushaf')||'null')}catch(e){}
  const old=document.querySelector('.msback');if(!f||Date.now()-f.t>12*3600e3||!/^mushaf(-en|-ur)?\.html$/.test(f.f||'')){if(old)old.remove();return}if(old)return;
@@ -2513,5 +2513,5 @@ function put(){const h=app.querySelector('.head'),m=app.querySelector('a.hms'),o
  +`<section class="hxp">${BG}<a class="go" href="${KD.slice(0,-1)}" aria-label="${L.k}"><span class="t">${L.t}</span><span class="s">${L.s}</span><span class="kd"><img src="kids/who/b2.svg" alt=""><img src="kids/who/g2.svg" alt=""><img src="kids/who/y2.svg" alt=""></span></a><div class="ch"><a href="${KD}go=z">${L.c[0]}</a><a href="${KD}go=team">${L.c[1]}</a><a href="${KD.slice(0,-1)}">${L.c[2]}</a></div></section>`
  +`<div class="hxr"><a href="${RW}">${sv(I.w)}<span><b>${L.w[0]}</b><small>${L.w[1]}</small></span></a><button type="button" class="hxq">${sv(I.q)}<span><b>${L.q[0]}</b><small>${L.q[1]}</small></span></button></div>`;
  h.after(w);w.querySelector('.hxq').onclick=()=>{const b=app.querySelector('.secs [data-main=q]');b&&b.click()}}
-new MutationObserver(put).observe(app,{childList:true,subtree:true});put();addEventListener('pageshow',e=>{if(e.persisted){const w=app.querySelector('.hxw');w&&w.remove();put()}})})();</script><!--/homex--><!--live0--><script defer src="tools/live.js?v=20261225"></script><!--live1--></body>
+new MutationObserver(put).observe(app,{childList:true,subtree:true});put();addEventListener('pageshow',e=>{if(e.persisted){const w=app.querySelector('.hxw');w&&w.remove();put()}})})();</script><!--/homex--><!--live0--><script defer src="tools/live.js?v=202612254"></script><!--live1--><!--card0--><script defer src="tools/card.js?v=8c0ecf74"></script><!--card1--></body>
 </html>
