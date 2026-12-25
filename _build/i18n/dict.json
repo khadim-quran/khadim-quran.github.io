@@ -553,7 +553,7 @@
 ],
 "Continue": [
 "Continuer",
-"Lanjutkan"
+"Lanjut"
 ],
 "The Quran is a light for your heart": [
 "Le Coran est une lumière pour ton cœur",
@@ -2958,5 +2958,89 @@
 "Home page": [
 "Accueil",
 "Beranda"
+],
+"Which of these verses is from {s}?": [
+"Lequel de ces versets est de {s} ?",
+"Ayat mana yang dari {s}?"
+],
+"How many times do these words come in the whole Quran?": [
+"Combien de fois ces mots viennent-ils dans tout le Coran ?",
+"Berapa kali kata-kata ini muncul di seluruh Al-Qur’an?"
+],
+"These words come in {s}. Which other surah has them?": [
+"Ces mots sont dans {s}. Dans quelle autre sourate sont-ils ?",
+"Kata-kata ini ada di {s}. Di surah lain mana kata ini muncul?"
+],
+"{s}: match each verse’s beginning to its ending": [
+"{s} : relie le début de chaque verset à sa fin",
+"{s}: pasangkan awal ayat dengan akhirnya"
+],
+"Match each verse to its surah": [
+"Relie chaque verset à sa sourate",
+"Pasangkan setiap ayat dengan surahnya"
+],
+"{s}: put the verses in mushaf order": [
+"{s} : remets les versets dans l’ordre du mushaf",
+"{s}: urutkan ayat sesuai mushaf"
+],
+"{s}: complete the verse from memory, then reveal it": [
+"{s} : complète le verset de mémoire, puis découvre-le",
+"{s}: lengkapi ayat dari hafalan, lalu tampilkan"
+],
+"Reveal the verse": [
+"Découvrir le verset",
+"Tampilkan ayat"
+],
+"I got it right": [
+"C’était juste",
+"Aku benar"
+],
+"I made a mistake": [
+"Je me suis trompé",
+"Aku salah"
+],
+"Where it comes": [
+"Où ils viennent",
+"Tempatnya"
+],
+"What is the next verse?": [
+"Quel est le verset suivant ?",
+"Apa ayat berikutnya?"
+],
+"Complete the verse": [
+"Complète le verset",
+"Lengkapi ayat"
+],
+"Your score": [
+"Ton score",
+"Skormu"
+],
+"Your mistakes": [
+"Tes erreurs",
+"Kesalahanmu"
+],
+"Mistakes this round": [
+"Erreurs de cette partie",
+"Kesalahan babak ini"
+],
+"Retry my mistakes": [
+"Refaire mes erreurs",
+"Ulangi kesalahanku"
+],
+"You corrected all your mistakes": [
+"Tu as corrigé toutes tes erreurs",
+"Semua kesalahanmu sudah kamu perbaiki"
+],
+"My earlier mistakes": [
+"Mes erreurs passées",
+"Kesalahanku sebelumnya"
+],
+"What you missed before, until it is solid": [
+"Ce que tu as manqué, jusqu’à bien le savoir",
+"Yang dulu salah, sampai lancar"
+],
+"Correct answer": [
+"Bonne réponse",
+"Jawaban benar"
 ]
 }

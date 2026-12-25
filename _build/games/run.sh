@@ -1,8 +1,8 @@
 #!/bin/sh
-# يركّب الرئيسية والورد على آخر نسخة من الموقع: sh _build/games/run.sh .
+# يركّب الرئيسية والورد وتنويع الأسئلة على آخر نسخة من الموقع: sh _build/games/run.sh .
 set -e
 S=${1:-.};D=$(dirname "$0")
-python3 "$D/home_patch.py" "$S"; python3 "$D/wird_patch.py" "$S"
+python3 "$D/home_patch.py" "$S"; python3 "$D/wird_patch.py" "$S"; python3 "$D/bank_build.py" "$S"; python3 "$D/extra_patch.py" "$S"
 python3 - "$S" "$D" <<'P'
 import json,sys,glob
 p=sys.argv[1]+'/_build/i18n/dict.json';o=open(p,encoding='utf8').read();D=json.loads(o)
