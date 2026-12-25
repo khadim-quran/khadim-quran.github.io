@@ -59,6 +59,7 @@ for(const base of['index','mushaf','riwayat'])['fr','id'].forEach((lg,k)=>{
  h=h.replace(/html\[lang=en\]/g,'html[lang='+lg+']').replace(/\[lang=en\] \.hrc/g,'[lang='+lg+'] .hrc').replace('<\/style>','/*LCSS*/.hxd b{font-size:18px!important}.hxp .ch a{font-size:13.5px!important;white-space:normal!important}.hxp .t{font-size:32px!important}<\/style>');
  h=h.replace(/\u0001(\d+)\u0002/g,(m,i)=>{const x=keep[+i],d=x.match(/^(<script[^>]*id="data"[^>]*>)([\s\S]*)(<\/script>)$/);return d&&base!=='riwayat'?d[1]+data(d[2],k)+d[3]:x});
  if(!k)h=h.replace(/“([^”“«»<>]{2,400}?)[ \u00a0]»/g,'«\u00a0$1\u00a0»').replace(/«(?=[A-Za-zÀ-ÿ])/g,'«\u00a0');// علامات التنصيص الفرنسية
+ h=h.split("'privacy.html#'+me").join("'privacy.html#"+lg+"'").split('privacy.html#${me}').join('privacy.html#'+lg);//privacy.html#'+lg
  fs.writeFileSync(path.join(S,f(lg)),h);
  if(base==='index'){const m=JSON.parse(fs.readFileSync(path.join(S,'manifest-en.webmanifest'),'utf8').replace(/en\.html/g,lg+'.html').replace(/manifest-en/g,'manifest-'+lg));m.lang=lg;m.id='khadim-quran-'+lg;m.description=k?'Melayani Kitab Allah dan ilmu-ilmunya, dari sesi bersama Syekh Mustafa Fathi Saqr':'Au service du Livre d’Allah et de ses sciences, issu des séances avec le Cheikh Mustafa Fathi Saqr';fs.writeFileSync(path.join(S,'manifest-'+lg+'.webmanifest'),JSON.stringify(m,null,1))}
  console.log(f(lg),h.length)});
