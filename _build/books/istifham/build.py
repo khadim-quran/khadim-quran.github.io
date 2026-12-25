@@ -44,13 +44,17 @@ def rh(runs, drop_fn=True, strip_num=False):
 def ptxt(i): return ''.join(r[0] for r in B[i]['p'])
 def P(i, **k): return rh(B[i]['p'], **k)
 
+# الثلاث نقط بين الشطرين (نقطة فوق نقطتين) مرسومة SVG، فتظهر بنفس الشكل على كل جهاز وكل خط
+DOTS = '<svg viewBox="0 0 12 11" aria-hidden="true"><circle cx="6" cy="2.3" r="2"/><circle cx="2.4" cy="8.6" r="2"/><circle cx="9.6" cy="8.6" r="2"/></svg>'
+TRI = '<span class="tri" aria-hidden="true">' + DOTS + '</span>'
+TRIS = '<span class="tri sm" aria-hidden="true">' + DOTS + '</span>'
 def verse_rows(rows, foot=False):
     h = []
     for row in rows:
         num = rh(row[0][0])[0] if row[0] else ''
         h1 = rh(row[1][0])[0] if row[1] else ''
         h2 = rh(row[3][0])[0] if len(row) > 3 and row[3] else ''
-        h.append('<div class="vs"><span class="vn">%s</span><span class="h1">%s</span><span class="tri" aria-hidden="true"><i>•</i><i>••</i></span><span class="h2">%s</span></div>' % (num, h1, h2))
+        h.append(('<div class="vs"><span class="vn">%s</span><span class="h1">%s</span>' + TRI + '<span class="h2">%s</span></div>') % (num, h1, h2))
     return '<div class="verses%s">' % (' ft' if foot else '') + ''.join(h) + '</div>'
 
 def fn_html(n):
@@ -182,8 +186,8 @@ def verse_auto(vs, pr=0):
         same = [x['h2'] for x in full if x['p'] == v['p'] and x is not v]
         random.shuffle(same)
         if len(same) < 2: continue
-        qs.append(mq('أكمل البيت من %s (%s):<div class="qv">%s <span class="tri sm"><i>•</i><i>••</i></span> ……</div>' % (PN[v['p']], v['n'].strip('()'), v['h1']),
-                     ['<span class="vt">%s</span>' % x for x in [v['h2']] + same[:3]], 0, '%s %s: <span class="vt">%s</span> <span class="tri sm"><i>•</i><i>••</i></span> <span class="vt">%s</span>' % (PN[v['p']], v['n'], v['h1'], v['h2']), pr=pr))
+        qs.append(mq(('أكمل البيت من %s (%s):<div class="qv">%s ' + TRIS + ' ……</div>') % (PN[v['p']], v['n'].strip('()'), v['h1']),
+                     ['<span class="vt">%s</span>' % x for x in [v['h2']] + same[:3]], 0, ('%s %s: <span class="vt">%s</span> ' + TRIS + ' <span class="vt">%s</span>') % (PN[v['p']], v['n'], v['h1'], v['h2']), pr=pr))
     return qs
 
 random.seed(7)

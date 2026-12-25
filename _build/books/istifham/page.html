@@ -84,27 +84,22 @@ details.fn>summary{cursor:pointer;padding:8px 12px;font-weight:700;color:var(--i
 details.fn>summary::before{content:"+";width:22px;height:22px;flex:none;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);line-height:1}
 details.fn[open]>summary::before{content:"−"}
 details.fn>summary::-webkit-details-marker{display:none}
-details.fn>p,details.fn>.verses{margin:0 12px 10px}
-/* الأبيات: مثل الكتاب، الشطران متلاصقان وبينهما ثلاث نقط (نقطة فوق نقطتين)، والجدول على قدر أطول شطر */
-.verses{display:grid;grid-template-columns:max-content max-content max-content max-content;justify-content:safe center;margin:8px 0;max-width:100%;overflow:hidden}
+details.fn>p{margin:0 12px 10px}details.fn{overflow:hidden}
+/* الأبيات مثل صفحة الكتاب: جدول بخطين ذهبيين، الرقم في عمود بلون المنظومة، ثم الشطر الأول، ثم النقط الثلاث (نقطة فوق نقطتين) في عمود ضيق بفراغ من الجانبين، ثم الشطر الثاني. كل شطر على قدر أطول شطر، والخط يصغر ليبقى البيت جنب البيت على أي شاشة */
+.verses{display:grid;grid-template-columns:max-content max-content max-content max-content;justify-content:center;margin:10px auto;width:max-content;max-width:100%;background:#FBF7EE;border-top:3px double #C9A75A;border-bottom:3px double #C9A75A;font-size:calc(19px*var(--fz,1))}
 .vs{display:contents}
-.vs>*{display:block;padding:6px 0;border-bottom:1px solid #C9A75A;font-weight:700;line-height:1.75;white-space:nowrap}
-.vs:first-child>*{border-top:1px solid #C9A75A}
-.vs>.vn{display:flex;align-items:center;justify-content:center;padding-inline-end:10px!important;font-size:.85em}
-.vs .h1{text-align:left}.vs .h2{text-align:right}.vs>.tri{display:flex}
-.tri{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;font:400 13px/1 Arial,Helvetica,sans-serif;color:#1A1A1A;letter-spacing:-1px;padding:0 1px!important}
-.tri i{font-style:normal;display:block;height:.42em;line-height:.42em}
-.tri.sm{vertical-align:middle;margin:0 2px}
-.verses.ft .vn{font-size:.8em}
-.card>.verses,.card>.mem+.verses{margin-inline:-8px;max-width:calc(100% + 16px)}
-/* الشاشة الضيقة جدًا: لو البيت جنب البيت هيصغر عن حد القراءة، الشطر تحت الشطر متلاصقين والنقط بينهما */
-.verses.stk{display:flex;flex-direction:column}
-.stk .vs{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;border-bottom:1px solid #C9A75A;padding:5px 0}
-.stk .vs:first-child{border-top:1px solid #C9A75A}
-.stk .vs>*{border:0!important;padding:0!important;white-space:normal}
-.stk .vn{grid-row:1/4;padding-inline-end:8px!important}
-.stk .h1,.stk .tri,.stk .h2{grid-column:2;justify-content:center;text-align:center}
-.stk .tri{margin:0}
+.vs>*{padding:.42em 0;border-bottom:1px solid #EADFC4;font-weight:700;line-height:1.75;white-space:nowrap;color:#1A1A1A}
+.vs:last-child>*{border-bottom:0}
+.vs>.vn{display:flex;align-items:center;justify-content:center;padding-inline:.8em .9em;background:#FFFDF8;font-size:.86em}
+.vs>.vn .pS,.vs>.vn .pD,.vs>.vn .pT,.vs>.vn .ty{font-weight:700}
+.vs>.h1{text-align:left;padding-inline-start:.5em}
+.vs>.h2{text-align:right;padding-inline-end:.7em}
+.vs>.tri{display:flex;align-items:center;justify-content:center;padding-inline:.8em}
+.tri svg{display:block;width:.72em;height:.66em;fill:#1A1A1A}
+.tri.sm{display:inline-flex;vertical-align:middle;margin:0 .5em}
+.verses.ft{font-size:calc(16px*var(--fz,1))}
+details.fn>.verses{max-width:100%;margin:4px auto 0}
+@media(max-width:560px){.wrap{padding-inline:6px}.card{padding-inline:12px}.card>.verses,.card>.mem+.verses{max-width:calc(100% + 24px);margin-inline:-12px}details.fn>.verses{max-width:100%;margin-inline:auto}.vs>.vn{padding-inline:.5em .6em}}
 .hide2 .h2{filter:blur(6px);cursor:pointer;user-select:none;transition:filter .2s}.hide2 .h2.show{filter:none}
 .mem{display:flex;justify-content:flex-end;margin:-4px 0 2px}
 .mem button{border:1px solid var(--gold);background:var(--soft);border-radius:20px;padding:2px 12px;font-size:.82em;color:var(--green)}
@@ -196,7 +191,7 @@ const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="url(#gg)" stroke-widt
 document.body.insertAdjacentHTML('afterbegin','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1c4"/><stop offset=".55" stop-color="#e2c27a"/><stop offset="1" stop-color="#b8892b"/></linearGradient><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3c47c"/><stop offset="1" stop-color="#a8843c"/></linearGradient></defs></svg>');
 const FZS=[.88,1,1.12,1.25];const fz=d=>{let v=1;try{v=+localStorage.getItem('khadim-fz')||1}catch(e){}let i=FZS.findIndex(x=>Math.abs(x-v)<.01);if(i<0)i=1;i=Math.max(0,Math.min(FZS.length-1,i+(d>0?1:-1)));document.documentElement.style.setProperty('--fz',FZS[i]);try{localStorage.setItem('khadim-fz',FZS[i])}catch(e){}fitV()};
 // يصغّر خط الأبيات على الشاشة الضيقة حتى يبقى البيت جنب البيت في سطر واحد
-const fitV=()=>app.querySelectorAll('.verses').forEach(v=>{v.classList.remove('stk');v.style.fontSize='';let f=parseFloat(getComputedStyle(v).fontSize),n=0;while(v.scrollWidth>v.clientWidth+1&&n++<60){f-=.5;v.style.fontSize=f+'px';if(f<13.5){v.classList.add('stk');v.style.fontSize='';break}}});
+const fitV=()=>app.querySelectorAll('.verses').forEach(v=>{v.style.fontSize='';let f=parseFloat(getComputedStyle(v).fontSize),n=0;if(v.scrollWidth>v.clientWidth+1){f=f*v.clientWidth/v.scrollWidth;v.style.fontSize=f.toFixed(2)+'px';while(v.scrollWidth>v.clientWidth+1&&n++<40){f-=.25;v.style.fontSize=f.toFixed(2)+'px'}}});
 addEventListener('resize',()=>fitV());
 const FZB=`<span class="khfz" role="group" aria-label="حجم الخط"><button type="button" id="fzm" aria-label="تصغير الخط" title="تصغير الخط"><b class="s">أ</b><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.2"/><path d="M4.6 8h6.8"/></svg></button><i aria-hidden="true"></i><button type="button" id="fzp" aria-label="تكبير الخط" title="تكبير الخط"><b>أ</b><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.2"/><path d="M4.6 8h6.8M8 4.6v6.8"/></svg></button></span>`;
 const top=(t,back)=>`<div class="top"><button class="ib" id="bk" aria-label="رجوع">→</button><h2>${t}</h2>${FZB}</div>`;
@@ -249,7 +244,7 @@ function unitView(i){
  // وضع الحفظ: إخفاء الشطر الثاني
  app.querySelectorAll('.card .verses').forEach(v=>{if(v.closest('details'))return;const b=document.createElement('div');b.className='mem';b.innerHTML='<button aria-pressed="false">وضع الحفظ: أخفِ الشطر الثاني</button>';v.before(b);
   b.firstChild.onclick=e=>{const on=v.classList.toggle('hide2');e.currentTarget.setAttribute('aria-pressed',on);v.querySelectorAll('.h2').forEach(h=>h.classList.remove('show'))}});
- app.querySelectorAll('.verses .h2').forEach(h=>h.onclick=()=>h.classList.toggle('show'));fitV();if(document.fonts)document.fonts.ready.then(fitV);
+ app.querySelectorAll('.verses .h2').forEach(h=>h.onclick=()=>h.classList.toggle('show'));app.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',fitV));fitV();if(document.fonts)document.fonts.ready.then(fitV);
  app.querySelectorAll('.tj tbody th').forEach(t=>t.onclick=()=>{const r=t.parentNode,on=r.classList.contains('hl');app.querySelectorAll('.tj tr').forEach(x=>x.classList.remove('hl'));if(!on)r.classList.add('hl')});
  const qz=document.getElementById('qz');
  document.getElementById('qs').onclick=()=>{qz.innerHTML='<h3>اختبر نفسك في هذا الجزء</h3><div id="qb"></div>';
