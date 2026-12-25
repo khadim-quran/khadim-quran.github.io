@@ -38,6 +38,11 @@ for f in ('index.html','en.html','ur.html','fr.html','id.html','kids.html'):
         # التذكير يعمل من نفسه لمن حدد مدينته ولم يقفله
         x=x.replace("if(g.r&&g.la!=null)addEventListener('load'","if(g.r!==false&&g.la!=null)addEventListener('load'")
     k=x.rindex('</body>');wr(f,x[:k]+TAG+x[k:]);print('ok',f)
+# أول زيارة: لغة الموبايل نفسها. ومن اختار لغة أو فتح البرنامج قبل ذلك لا يتغير عليه شيء
+x=rd('index.html');a="v=localStorage.getItem(K),g='khadim-lang-go';"
+if '/*auto*/' not in x:
+    assert x.count(a)==1
+    x=x.replace(a,"g='khadim-lang-go';let v=localStorage.getItem(K);/*auto*/if(!v&&!navigator.webdriver&&!/bot|crawl|spider/i.test(navigator.userAgent)&&!Object.keys(localStorage).some(k=>/^(khadim|baqara)/.test(k)&&k!=='khadim-theme-v2')){const N=(navigator.languages||[navigator.language]).map(l=>String(l).slice(0,2).toLowerCase());v=N.includes('ar')?'ar':N.find(l=>P[l])||'en';localStorage.setItem(K,v);const F=N.map(l=>l==='in'||l==='ms'?'id':l).find(l=>['ar','en','ur','fr','id'].includes(l));if(v!=='ar'&&(F==='fr'||F==='id'))localStorage.setItem('khadim-lang-kids',F)}");wr('index.html',x)
 for f in os.listdir(S):
     if f.startswith(('mushaf','riwayat')) and f.endswith('.html'):
         x=rd(f);y=x.replace("if(g.r&&g.la!=null)addEventListener('load'","if(g.r!==false&&g.la!=null)addEventListener('load'")

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><!--seth--><script>/* اللغة المختارة تمشي على البرنامج كله: أي صفحة تُفتح بلغة أخرى تنتقل إلى الصفحة نفسها باللغة المحفوظة. وحجم الخط يُطبَّق من البداية */
 window.khFz=()=>{let l=1;try{l=+localStorage.getItem('khadim-fz')||1}catch(e){}const w=innerWidth,b=w>=1000?1.3:w>=700?1.15:1;document.documentElement.style.setProperty('--fz',(b*l).toFixed(3));document.documentElement.classList.toggle('fzbig',w<560&&l>1)};khFz();addEventListener('resize',khFz);
-(()=>{try{const K='khadim-lang',P={"ar":"index.html","en":"en.html","ur":"ur.html"},me='ar',v=localStorage.getItem(K),g='khadim-lang-go';if(!P[v]||v===me){sessionStorage.removeItem(g);return}
+(()=>{try{const K='khadim-lang',P={"ar":"index.html","en":"en.html","ur":"ur.html"},me='ar',g='khadim-lang-go';let v=localStorage.getItem(K);/*auto*/if(!v&&!navigator.webdriver&&!/bot|crawl|spider/i.test(navigator.userAgent)&&!Object.keys(localStorage).some(k=>/^(khadim|baqara)/.test(k)&&k!=='khadim-theme-v2')){const N=(navigator.languages||[navigator.language]).map(l=>String(l).slice(0,2).toLowerCase());v=N.includes('ar')?'ar':N.find(l=>P[l])||'en';localStorage.setItem(K,v);const F=N.map(l=>l==='in'||l==='ms'?'id':l).find(l=>['ar','en','ur','fr','id'].includes(l));if(v!=='ar'&&(F==='fr'||F==='id'))localStorage.setItem('khadim-lang-kids',F)}if(!P[v]||v===me){sessionStorage.removeItem(g);return}
 const t=+sessionStorage.getItem(g)||0;if(Date.now()-t<6000)return;sessionStorage.setItem(g,Date.now());
 location.replace(P[v]+location.search+location.hash)}catch(e){}})();</script><!--/seth-->
 <meta name="viewport" content="width=device-width,initial-scale=1">

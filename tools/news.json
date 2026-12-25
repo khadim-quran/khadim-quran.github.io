@@ -1,5 +1,5 @@
 {
-"v": "20261225a",
+"v": "20261225b",
 "d": [
 [
 "2026-12-19",
@@ -19,7 +19,7 @@
 ],
 [
 "2026-12-25",
-18
+19
 ]
 ],
 "w": [
@@ -27,6 +27,7 @@
 "t": "2026-12-19",
 "ar": [
 "مصاحف خمس روايات: شعبة وورش وقالون والدوري والسوسي، مع ألوان مواضع الخلاف والاستماع بكل رواية",
+"قسم الأطفال بالفرنسية والإندونيسية، مع العربية والإنجليزية بجانب كل لغة",
 "قسم الأطفال كاملًا: الحفظ والاستماع، والألعاب، وقصص الأنبياء، وتعليم الخط العربي",
 "مستوى الحفظ في الألعاب: كل لاعب يُسأل من محفوظه",
 "القلم والملاحظات في المصحف، مكتوبة وبالصوت وبخط اليد",
@@ -37,6 +38,7 @@
 ],
 "en": [
 "Mushafs of five riwayat: Shu‘bah, Warsh, Qalun, al-Duri and al-Susi, with the differences coloured and recitation in each",
+"The kids section in French and Indonesian, with Arabic and English beside every language",
 "The full kids section: memorising and listening, games, stories of the prophets and Arabic handwriting",
 "Memorisation level in the games: each player is asked from what they know",
 "Pen and notes in the Mushaf: typed, by voice or handwritten",
@@ -47,6 +49,7 @@
 ],
 "ur": [
 "پانچ روایات کے مصاحف: شعبہ، ورش، قالون، دوری اور سوسی، رنگین فرق اور ہر روایت میں تلاوت کے ساتھ",
+"بچوں کا حصہ فرانسیسی اور انڈونیشی میں، ہر زبان کے ساتھ عربی اور انگریزی",
 "بچوں کا مکمل حصہ: حفظ اور سماعت، کھیل، انبیاء کے قصے اور عربی خطاطی",
 "کھیلوں میں حفظ کا درجہ: ہر کھلاڑی سے اس کے حفظ میں سے سوال",
 "مصحف میں قلم اور نوٹس: لکھے ہوئے، آواز میں اور ہاتھ سے",
@@ -57,6 +60,7 @@
 ],
 "fr": [
 "Moushafs de cinq riwayat : Chouba, Warch, Qaloun, ad-Douri et as-Soussi, avec les différences en couleur et la récitation de chacune",
+"L’espace enfants en français et en indonésien, avec l’arabe et l’anglais à côté",
 "L’espace enfants complet : mémorisation et écoute, jeux, histoires des prophètes et écriture arabe",
 "Niveau de mémorisation dans les jeux : chaque joueur est interrogé sur ce qu’il connaît",
 "Stylet et notes dans le Moushaf : tapées, vocales ou manuscrites",
@@ -67,6 +71,7 @@
 ],
 "id": [
 "Mushaf lima riwayat: Syu‘bah, Warsy, Qalun, ad-Duri, dan as-Susi, dengan perbedaan berwarna dan tilawah tiap riwayat",
+"Bagian anak dalam bahasa Prancis dan Indonesia, didampingi bahasa Arab dan Inggris",
 "Bagian anak yang lengkap: hafalan dan simakan, permainan, kisah para nabi, dan menulis Arab",
 "Tingkat hafalan dalam permainan: setiap pemain ditanya dari hafalannya",
 "Pena dan catatan di mushaf: diketik, dengan suara, atau tulisan tangan",
