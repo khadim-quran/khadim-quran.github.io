@@ -1,5 +1,20 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-p="green"><head><meta charset="utf-8"><!--seth--><script>/* اللغة المختارة تمشي على البرنامج كله: أي صفحة تُفتح بلغة أخرى تنتقل إلى الصفحة نفسها باللغة المحفوظة. وحجم الخط يُطبَّق من البداية */
+<html lang="ar" dir="rtl" data-p="green"><head><meta charset="utf-8"><!--kp--><script>// حفظ كل شخص وملاحظاته وأسئلته باسمه: المفاتيح الجارية لصاحبها، وما لغيره محفوظ جانبًا باسمه
+window.KP=(()=>{const S=localStorage,g=k=>{try{return S.getItem(k)}catch(e){return null}},P=k=>k==='baqara-review-v1'||k==='khadim-read-v1'||k.startsWith('khadim-mushaf-'),X=i=>'khadim-p:'+i+':',J='khadim-swap',keys=()=>{const o=[];for(let i=0;i<S.length;i++)o.push(S.key(i));return o},K=()=>{try{return JSON.parse(g('khadim-kids')||'{}')||{}}catch(e){return{}}},own=()=>g('khadim-own'),live=()=>g('khadim-live')||own();
+// نقل مفتاح واحد: يُكتب في مكانه الجديد أولًا ثم يُحذف القديم، فلا يضيع شيء لو انقطع العمل
+const mv=(a,b)=>{const v=S.getItem(a);if(v===null)return;try{S.setItem(b,v)}catch(e){S.removeItem(a);try{S.setItem(b,v)}catch(e2){S.setItem(a,v);throw e2}return}S.removeItem(a)};
+const step=j=>{if(j.p===1){keys().filter(P).forEach(k=>mv(k,X(j.a)+k));j.p=2;S.setItem(J,JSON.stringify(j))}const x=X(j.b);keys().filter(k=>k.startsWith(x)).forEach(k=>mv(k,k.slice(x.length)));S.setItem('khadim-live',j.b);S.removeItem(J)};
+const resume=()=>{const r=g(J);if(r)step(JSON.parse(r))};
+const to=b=>{const a=live();if(!a||!b||a===b)return true;const j={a,b,p:1};S.setItem(J,JSON.stringify(j));step(j);return true};
+const key=(i,k)=>i&&live()&&i!==live()?X(i)+k:k;
+const first=i=>{const k=K();if(k['k:'+i]){k['k:'+i].ow=1;S.setItem('khadim-kids',JSON.stringify(k))}S.setItem('khadim-own',i);S.setItem('khadim-live',i);S.setItem('khadim-kid',i)};
+const has=()=>{const o=n=>{try{const v=JSON.parse(g(n)||'null');return v&&typeof v==='object'?Object.keys(v).length:0}catch(e){return 0}};let a={};try{a=JSON.parse(g('baqara-review-v1')||'{}')||{}}catch(e){}return!!(Object.keys(a.m||{}).length||Object.keys(a.w||{}).length||a.last||['notes','hl','ul','ink','mine','hand','voice'].some(k=>o('khadim-mushaf-'+k))||o('khadim-read-v1')||(()=>{try{const t=JSON.parse(g('khadim-mushaf-trk')||'{}');return t.h||t.m||t.r&&t.r.t}catch(e){}})())};
+// حذف شخص: تُحذف نسخته وحده. وصاحب الجهاز لا تُمس بياناته
+const del=i=>{if(live()===i&&own()!==i)to(own());if(own()===i){to(i);S.removeItem('khadim-own');S.removeItem('khadim-live');return}const x=X(i);keys().filter(k=>k.startsWith(x)).forEach(k=>S.removeItem(k))};
+const okSync=()=>!own()||live()===own();
+let me=null;try{resume();if(!window.KPL){const i=g('khadim-kid');if(own()&&i&&K()['k:'+i]&&i!==live())to(i);else if(own()&&live()!==own()&&!K()['k:'+live()])to(own());me=live();
+ const chk=()=>{if(live()!==me||own()&&g('khadim-kid')&&K()['k:'+g('khadim-kid')]&&g('khadim-kid')!==live())location.reload()};addEventListener('pageshow',e=>{if(e.persisted)chk()});addEventListener('storage',e=>{if(e.key==='khadim-live'&&e.newValue!==me&&me)location.reload()})}}catch(e){}
+return{own,live,to,key,first,has,del,okSync}})();</script><!--/kp--><!--seth--><script>/* اللغة المختارة تمشي على البرنامج كله: أي صفحة تُفتح بلغة أخرى تنتقل إلى الصفحة نفسها باللغة المحفوظة. وحجم الخط يُطبَّق من البداية */
 window.khFz=()=>{let l=1;try{l=+localStorage.getItem('khadim-fz')||1}catch(e){}const w=innerWidth,b=w>=1000?1.3:w>=700?1.15:1;document.documentElement.style.setProperty('--fz',(b*l).toFixed(3));document.documentElement.classList.toggle('fzbig',w<560&&l>1)};khFz();addEventListener('resize',khFz);
 (()=>{try{const K='khadim-lang',P={"ar":"mushaf.html","en":"mushaf-en.html","ur":"mushaf-ur.html"},me='ar',v=localStorage.getItem(K),g='khadim-lang-go';if(!P[v]||v===me){sessionStorage.removeItem(g);return}
 const t=+sessionStorage.getItem(g)||0;if(Date.now()-t<6000)return;sessionStorage.setItem(g,Date.now());
@@ -1259,7 +1274,7 @@ async function put(id,name,body,mime){const bd='kq'+Math.random().toString(36).s
 const editing=()=>/^(TEXTAREA|INPUT)$/.test((document.activeElement||{}).tagName||'')||!!(window.NTW&&NTW.isOpen&&NTW.isOpen());
 let running=null,last='',state='';
 const vids=o=>{const s=new Set();Object.keys(o.ms).filter(k=>/(^|~)voice$/.test(k)).forEach(k=>Object.values(o.ms[k]||{}).forEach(a=>a.forEach(v=>s.add(v.i))));return s};
-async function run(apply){const ac=acct();if(!ac)return;state='busy';ui();
+async function run(apply){const ac=acct();if(!ac)return;if(window.KP&&!KP.okSync()){state='own';ui();return true}state='busy';ui();
  const l=read(),F=await files(),ds=F.filter(f=>f.name==='data.json').sort((a,b)=>a.modifiedTime<b.modifiedTime?1:-1),b=known(await base.g(ac.e).catch(()=>null));
  // حُذفت النسخة من جهاز آخر: نخرج هنا ولا نعيد رفعها
  if(b&&!ds[0]){out();return}
@@ -1282,7 +1297,7 @@ function out(){ls.r(TK);const a=acct();if(a)ls.s('khadim-acct-last',a.e);ls.r(A)
 const say=t=>{let d=document.getElementById('kq-say');if(!d){d=document.createElement('div');d.id='kq-say';d.setAttribute('role','status');document.body.appendChild(d)}d.textContent=t;d.hidden=false;clearTimeout(say.t);say.t=setTimeout(()=>d.hidden=true,4500)};
 // ---- الواجهة
 const CL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.500a4.500 4.500 0 0 1-.6-8.960 6 6 0 0 1 11.500 1.600A3.700 3.700 0 0 1 17.500 18.500z"/></svg>',US='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c1-4 4-6 7.500-6s6.500 2 7.500 6"/></svg>';
-const stt=()=>({busy:T.busy,need:T.need,err:T.err}[state]||(!tok()&&dirty()?T.need:T.ok));let dq=null;const dirty=()=>dq;
+const stt=()=>({busy:T.busy,need:T.need,err:T.err,own:({ar:'المزامنة باسم صاحب الحساب على هذا الجهاز',en:'Sync works for the account owner on this device',ur:'مطابقت اس آلے پر اکاؤنٹ کے مالک کے نام سے ہوتی ہے'})[me]}[state]||(!tok()&&dirty()?T.need:T.ok));let dq=null;const dirty=()=>dq;
 const pic=(a,c)=>{const d=document.createElement('span');d.className='kqa '+(c||'');d.textContent=((a.n||a.e||'?').trim()[0]||'?').toUpperCase();if(a.p&&/^https:\/\/[^/]*\.googleusercontent\.com\//.test(a.p)){const i=new Image();i.alt='';i.referrerPolicy='no-referrer';i.onload=()=>{d.textContent='';d.appendChild(i)};i.src=a.p.replace(/=s\d+(-c)?$/,'=s192-c')}return d};
 function menu(){const o=document.createElement('div');o.className='setov kqm';o.innerHTML=`<div class="setp" role="dialog" aria-modal="true" aria-label="${T.h}"><button type="button" class="setx" aria-label="${T.x}">×</button><div class="kqs"></div></div>`;const x=()=>{o.remove();removeEventListener('keydown',k,true);const b=document.querySelector('.setacc');b&&b.focus()},k=e=>{if(e.key==='Escape'){e.stopPropagation();x()}};o.onclick=e=>{if(e.target===o||e.target.closest('.setx')||e.target.closest('[data-k=out]'))x()};document.body.appendChild(o);addEventListener('keydown',k,true);fill(o.querySelector('.kqs'));o.querySelector('.setx').focus()}
 const who=async()=>{const u=(await(await api('drive/v3/about?fields=user(emailAddress,displayName,photoLink)')).json()).user;return{e:u.emailAddress,n:u.displayName||'',p:u.photoLink||''}};
