@@ -8,5 +8,6 @@ if '/*go1*/' not in t:
     a='else kid()?home():who()}';assert t.count(a)==1
     # روابط مباشرة من الرئيسية: الحفظ، والتحدي، واللعب مع الغير
     t=t.replace(a,"else if(!kid())who();else{/*go1*/const q=new URLSearchParams(location.search).get('go'),f={hifz:[qhome],games:[games],z:[play,'z',0],team:[team]}[q];if(q)history.replaceState(null,'',location.pathname);if(f){pSet();if(hzHas(kid()))go(...f);else hz(()=>go(...f))}else home()}}");open(P,'w',encoding='utf8').write(t)
+os.makedirs(S+'/kids/who',exist_ok=True)
 i=t.index('const ART=(()=>{');js=t[i:t.index('module.exports=ART')]
 subprocess.run(['node','-e',js+"\nfor(const [w,p] of [['b','wave'],['g','cheer'],['y','like']])require('fs').writeFileSync(process.argv[1]+'/'+w+'2.svg',ART.kid(w,p).replace('<svg ','<svg xmlns=\"http://www.w3.org/2000/svg\" '))",S+'/kids/who'],check=True);print('home ok')
