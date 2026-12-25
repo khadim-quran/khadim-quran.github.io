@@ -2,6 +2,7 @@
 """أقسام الكتب الثمانية (طلب الشيخ، 25 ديسمبر 2026) جوه «الكتب» في الرئيسية.
 python3 _build/books/books_patch.py <مجلد الموقع>   (آمن لو اتكرر، ويشغّله finish.sh قبل adult_build)
 كتاب جديد = عنصر في books.json: {"s":"tw","t":{"ar":"…","en":"…","ur":"…"},"d":{"ar":"…","en":"…","ur":"…"},"url":"books/x.pdf"}
+«lesson»:true = الكتاب درس تفاعلي (صفحة في books/، مثل books/istifham.html يبنيها _build/books/istifham/build.py) يُفتح في نفس النافذة بزر «ابدأ الدرس».
 s: mt المتواترة، sh الشاذة، tw التوجيه، rs الرسم، db الضبط، fw الفواصل، tr التراجم، th التحريرات. القسم الفاضي يظهر «قريبًا» وحده."""
 import sys,os,re,json
 S=sys.argv[1];D=os.path.dirname(os.path.abspath(__file__));BK=json.load(open(D+'/books.json',encoding='utf-8'))
@@ -13,17 +14,17 @@ I=dict(mt='<path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1z
  fw='<circle cx="12" cy="12" r="5"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.600 5.600l2.900 2.900M15.500 15.500l2.900 2.900M18.400 5.600l-2.900 2.900M8.500 15.500l-2.900 2.900"/>',
  tr='<circle cx="12" cy="8" r="4"/><path d="M4 21c.6-5 3.700-7.500 8-7.500s7.400 2.500 8 7.500"/>',
  th='<path d="M6 3v7a4 4 0 0 0 4 4h8M6 10v11"/><path d="M15 11l3 3-3 3"/>')
-L={'index.html':('ar',dict(n='8 أقسام',soon='قريبًا',open='افتح الكتاب',intro='كل كتاب ينزل في قسمه أول بأول بإذن الله.'),
+L={'index.html':('ar',dict(n='8 أقسام',soon='قريبًا',open='افتح الكتاب',lesson='ابدأ الدرس',intro='كل كتاب ينزل في قسمه أول بأول بإذن الله.'),
  dict(mt=('القراءات المتواترة','القراءات العشر من الشاطبية والدرة والطيبة'),sh=('القراءات الشاذة','ما رُوي خارج القراءات العشر المتواترة'),
  tw=('التوجيه','وجه كل قراءة في اللغة والمعنى'),rs=('الرسم','كتابة كلمات المصحف بالرسم العثماني'),
  db=('الضبط','علامات المصحف: الحركات والسكون والشدّة والمد'),fw=('الفواصل','رؤوس الآي وعدّها'),
  tr=('التراجم','سِيَر القراء والرواة'),th=('التحريرات','تنقيح أوجه القراءات ونسبتها إلى طرقها')))
-,'en.html':('en',dict(n='8 sections',soon='Soon',open='Open the book',intro='Each book will be added to its section as it is completed, in sha Allah.'),
+,'en.html':('en',dict(n='8 sections',soon='Soon',open='Open the book',lesson='Start the lesson',intro='Each book will be added to its section as it is completed, in sha Allah.'),
  dict(mt=('Mutawatir Qira’at','The ten Qira’at through al-Shatibiyyah, al-Durrah and al-Tayyibah'),sh=('Shadh Qira’at','Readings transmitted outside the ten mutawatir Qira’at'),
  tw=('Tawjih','The basis of each reading in language and meaning'),rs=('Rasm','How the words of the Mushaf are written in the Uthmani script'),
  db=('Dabt','The signs of the Mushaf: vowels, sukun, shaddah and madd'),fw=('Fawasil','Verse endings and how they are counted'),
  tr=('Biographies','The lives of the reciters and transmitters'),th=('Tahrirat','Verifying the ways of recitation and tracing each to its route')))
-,'ur.html':('ur',dict(n='8 حصے',soon='جلد',open='کتاب کھولیں',intro='ہر کتاب مکمل ہوتے ہی اپنے حصے میں شامل ہوگی، ان شاء اللہ۔'),
+,'ur.html':('ur',dict(n='8 حصے',soon='جلد',open='کتاب کھولیں',lesson='سبق شروع کریں',intro='ہر کتاب مکمل ہوتے ہی اپنے حصے میں شامل ہوگی، ان شاء اللہ۔'),
  dict(mt=('قراءاتِ متواترہ','شاطبیہ، درہ اور طیبہ کے طریق سے دس قراءات'),sh=('قراءاتِ شاذہ','دس متواتر قراءات کے علاوہ مروی قراءات'),
  tw=('توجیہ','ہر قراءت کی لغوی اور معنوی وجہ'),rs=('رسم','رسمِ عثمانی میں مصحف کے کلمات کی کتابت'),
  db=('ضبط','مصحف کی علامات: حرکات، سکون، شد اور مد'),fw=('فواصل','آیات کے اختتام اور ان کی گنتی'),
@@ -37,15 +38,15 @@ button.bkt{cursor:pointer}.bkt.on{box-shadow:0 0 0 3px var(--gold)}.bkt i{displa
 def js(lg,u,sec):
     q=lambda s:json.dumps(s,ensure_ascii=False)
     A=','.join('{k:%s,t:%s,d:%s,i:%s}'%(q(k),q(v[0]),q(v[1]),q(I[k])) for k,v in sec.items())
-    B=','.join('{s:%s,t:%s,d:%s,u:%s}'%(q(b['s']),q(b['t'][lg]),q(b.get('d',{}).get(lg,'')),q(b['url'])) for b in BK)
-    return '''/*books0*/const BKU={n:%s,soon:%s,open:%s,intro:%s};const BKS=[%s],BKL=[%s];
+    B=','.join('{s:%s,t:%s,d:%s,u:%s,l:%d}'%(q(b['s']),q(b['t'][lg]),q(b.get('d',{}).get(lg,'')),q(b['url']),1 if b.get('lesson') else 0) for b in BK)
+    return '''/*books0*/const BKU={n:%s,soon:%s,open:%s,lesson:%s,intro:%s};const BKS=[%s],BKL=[%s];
 function booksHome(){app.innerHTML=`<div class="top"><button class="ib" id="bk" aria-label="${TX.back}">${TX.arrow}</button><h2>${TX.books}</h2></div>`+frame(`<p class="bkin">${BKU.intro}</p><div class="bkg">${BKS.map(s=>{const c=BKL.filter(b=>b.s===s.k).length,g=c?'button':'div';return `<${g} class="bkt" data-bs="${s.k}"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${s.i}</svg></i><b>${s.t}</b><p>${s.d}</p><small>${c?AR(c):BKU.soon}</small></${g}>`}).join('')}</div>`);
  document.getElementById('bk').onclick=home;app.querySelectorAll('button[data-bs]').forEach(b=>b.onclick=()=>booksSec(b.dataset.bs));scrollTo(0,0)}
-function booksSec(k){const s=BKS.find(x=>x.k===k);app.innerHTML=`<div class="top"><button class="ib" id="bk" aria-label="${TX.back}">${TX.arrow}</button><h2>${s.t}</h2></div>`+frame(BKL.filter(b=>b.s===k).map(b=>`<div class="bkt" style="margin-bottom:12px"><b>${b.t}</b><p>${b.d}</p><a class="btn" href="${b.u}" target="_blank" rel="noopener">${BKU.open}</a></div>`).join(''));
+function booksSec(k){const s=BKS.find(x=>x.k===k);app.innerHTML=`<div class="top"><button class="ib" id="bk" aria-label="${TX.back}">${TX.arrow}</button><h2>${s.t}</h2></div>`+frame(BKL.filter(b=>b.s===k).map(b=>`<div class="bkt" style="margin-bottom:12px"><b>${b.t}</b><p>${b.d}</p>${b.l?`<a class="btn" href="${b.u}">${BKU.lesson}</a>`:`<a class="btn" href="${b.u}" target="_blank" rel="noopener">${BKU.open}</a>`}</div>`).join(''));
  document.getElementById('bk').onclick=booksHome;scrollTo(0,0)}
 // من فروع البطاقة في الرئيسية: القسم الذي فيه كتب يُفتح، وغيره يُشار إليه في صفحة الأقسام
 window.khBooks={L:BKS,go:k=>{if(k&&BKL.some(b=>b.s===k))return booksSec(k);booksHome();const e=k&&app.querySelector(`[data-bs="${k}"]`);if(e){e.classList.add('on');e.scrollIntoView({block:'center'})}}};window.khSurs=i=>{if(i===undefined)return SURS;useSur(SURS[i]);surHome()};/*books1*/
-'''%(q(u['n']),q(u['soon']),q(u['open']),q(u['intro']),A,B)
+'''%(q(u['n']),q(u['soon']),q(u['open']),q(u['lesson']),q(u['intro']),A,B)
 for f,(lg,u,sec) in L.items():
     p=S+'/'+f;x=open(p,encoding='utf-8',newline='').read()
     def r(a,b):

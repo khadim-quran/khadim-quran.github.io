@@ -1,1 +1,17 @@
-[]
+[
+ {
+  "s": "mt",
+  "t": {
+   "ar": "باب الاستفهام المكرر",
+   "en": "The Chapter of the Repeated Question",
+   "ur": "باب الاستفہام المکرر"
+  },
+  "d": {
+   "ar": "من الشاطبية والدرة والطيبة: درس تفاعلي بأجزاء قصيرة، وأسئلة على كل جزء، واختبار شامل",
+   "en": "From al-Shatibiyyah, al-Durrah and al-Tayyibah: an interactive lesson in Arabic, with short parts, questions and a full test",
+   "ur": "شاطبیہ، درہ اور طیبہ سے: عربی میں تعاملی سبق، مختصر حصوں، سوالات اور جامع امتحان کے ساتھ"
+  },
+  "url": "books/istifham.html",
+  "lesson": true
+ }
+]
