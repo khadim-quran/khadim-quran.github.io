@@ -59,7 +59,8 @@ const css=D.createElement('style');css.textContent=`.lvb{display:flex;flex-wrap:
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /* ---- المناسبات: من تقويم أم القرى الموجود في المتصفح */
 const HF=(()=>{try{return new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric'})}catch(e){return null}})();
-const hij=d=>{const o={};HF.formatToParts(d).forEach(p=>o[p.type]=+p.value);return[o.month,o.day]};
+const adj=()=>{try{const v=+localStorage.getItem('khadim-hijri');return v===1||v===-1?v:0}catch(e){return 0}};   // فرق بداية الشهر في بلد القارئ عن أم القرى
+const hij=d=>{const o={};d=new Date(d.getTime()-adj()*864e5);HF.formatToParts(d).forEach(p=>o[p.type]=+p.value);return[o.month,o.day]};
 const KEY={'9-1':'ram','9-21':'ten','10-1':'fit','12-9':'arf','12-10':'adh','1-10':'ash'};
 let occD='',occL=[];const occ=()=>{const n=new Date(),k=n.toDateString();if(k===occD||!HF)return occL;occD=k;occL=[];const got=new Set();for(let i=0;i<385;i++){const d=new Date(n.getFullYear(),n.getMonth(),n.getDate()+i,12),[m,y]=hij(d);let o=KEY[m+'-'+y];if(!o&&y===13&&m!==9&&m!==12)o='wht';if(o&&!got.has(o)){got.add(o);occL.push({o,i,d})}}return occL};
 const top1=()=>{if(!HF)return null;const L=occ(),[m,y]=hij(new Date()),z=o=>L.find(e=>e.o===o)||{i:999};
@@ -73,7 +74,7 @@ function ramNext(j,d){let s={};try{s=JSON.parse(localStorage.getItem('khadim-ram
 function ramLine(p,e){ramG().then(j=>{const x=ramNext(j,ramD(e));if(!x||!p.isConnected)return;const q=D.createElement('div');q.className='rmt';q.innerHTML=ramT(x,1);p.append(q)})}
 /* ---- نافذة عامة */
 function win(t,b,on){D.querySelector('.lvo')?.remove();const f=D.activeElement,o=D.createElement('div');o.className='lvo';o.innerHTML=`<div class="lvp" role="dialog" aria-modal="true" aria-label="${esc(t)}"><button type="button" class="lvx" aria-label="${T.x_}">×</button><h2>${esc(t)}</h2>${b}</div>`;const x=()=>{o.remove();removeEventListener('keydown',k,true);f&&f.focus&&f.focus({preventScroll:true})},k=e=>{if(e.key==='Escape'){e.stopPropagation();x()}};addEventListener('keydown',k,true);o.onclick=e=>{if(e.target===o||e.target.closest('.lvx'))x()};D.body.append(o);o.querySelector('.lvx').focus();on&&on(o)}
-const occWin=()=>win(T.oc,occ().map((e,i)=>`<div class="lvi${i?'':' on'}"><em>${e.i?T.d(e.i):T.now('').trim()}</em><b>${T.o[e.o]}</b><small>${dt(e.d)}</small><p>${T.x[e.o][0]}</p>${T.x[e.o][1]?`<small>${T.x[e.o][1]}</small>`:''}${T.tip[e.o]?`<p>${T.tip[e.o]}</p>`:''}</div>`).join('')+`<p class="lvn">${T.ocn}</p>`,o=>{const i=occ().findIndex(e=>e.o==='ram'),b=o.querySelectorAll('.lvi')[i];if(!b)return;b.insertAdjacentHTML('beforeend',`<button type="button" class="rmo">${T.rm.o}</button>`);b.querySelector('.rmo').onclick=()=>ramWin()});
+const occWin=()=>win(T.oc,occ().map((e,i)=>`<div class="lvi${i?'':' on'}"><em>${e.i?T.d(e.i):T.now('').trim()}</em><b>${T.o[e.o]}</b><small>${dt(e.d)}</small><p>${T.x[e.o][0]}</p>${T.x[e.o][1]?`<small>${T.x[e.o][1]}</small>`:''}${T.tip[e.o]?`<p>${T.tip[e.o]}</p>`:''}</div>`).join('')+`<p class="lvn">${T.ocn}</p>`,o=>{const i=occ().findIndex(e=>e.o==='ram'),b=o.querySelectorAll('.lvi')[i];if(!b)return;b.insertAdjacentHTML('beforeend',`<button type="button" class="rmo">${T.rm.o}</button>`);b.querySelector('.rmo').onclick=()=>ramWin();window.khHijriBox&&khHijriBox().then(h=>{if(!h)return;o.querySelector('.lvp').insertAdjacentHTML('beforeend',h);o.querySelector('.ssh').onclick=e=>{const v=e.target.closest('[data-adj]');if(!v)return;try{localStorage.setItem('khadim-hijri',v.dataset.adj)}catch(x){}occD='';draw();window.khSeason&&khSeason();occWin()}})});
 /* ---- قسم رمضان: الإمساكية، والاستعداد، والفضائل، والأحكام */
 const inR=()=>!!HF&&hij(new Date())[0]===9;
 function ramWin(k){ramG().then(j=>{const e=inR()?{t:T.rd(hij(new Date())[1])}:occ().find(e=>e.o==='ram'),R=T.rm,d=e?ramD(e):60,act=x=>d>=x[0]&&d<=x[1];
@@ -86,7 +87,7 @@ function imsak(back,on){const R=T.rm,go=()=>tools().then(z=>{if(!hasLoc())return
   const n=new Date(),e=occ().find(e=>e.o==='ram'),st=inR()?1-hij(n)[1]:e?e.i:0,rows=[];for(let i=0;i<31;i++){const d=new Date(n.getFullYear(),n.getMonth(),n.getDate()+st+i,12),h=hij(d);if(h[0]!==9)break;rows.push([h[1],d,z.d(d)])}
   const f=t=>t.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}).replace(/\s?[AP]M/,''),N=z.names,C=[0,2,3,4,5];
   win(R.im,`<table class="rmi"><thead><tr><th>${T.o.ram}</th><th>${R.dt}</th>${C.map(c=>`<th>${N[c]}</th>`).join('')}</tr></thead><tbody>${rows.map(([h,d,t])=>`<tr${d.toDateString()===n.toDateString()?' class="on"':''}><td>${h}</td><td dir="ltr">${d.getDate()}/${d.getMonth()+1}</td>${C.map(c=>`<td${c===0||c===4?' class="b"':''} dir="ltr">${f(t[c])}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="lvn">${R.nt} ${T.ocn}</p>${back}`,o=>{on(o);o.querySelector('tr.on')?.scrollIntoView({block:'center'})})}).catch(()=>{});go()}
-window.khRamadan=ramWin;
+window.khLive=HF&&{hij,adj,win,esc,KID,lg,app,T,ram:ramWin};if(HF){const z=D.createElement('script');z.src='tools/season.js?v=__SV__';D.head.append(z)}
 /* ---- الصلاة: نفس حساب «أدوات المسلم» */
 let tP=null;const tools=()=>window.khTools?Promise.resolve(window.khTools):tP||(tP=new Promise((ok,no)=>{const s=D.createElement('script');s.src='tools/tools.js';s.onload=()=>ok(window.khTools);s.onerror=()=>{tP=null;s.remove();no()};D.head.append(s)}));
 const hasLoc=()=>{try{return JSON.parse(localStorage.getItem('khadim-tools')||'{}').la!=null}catch(e){return false}};

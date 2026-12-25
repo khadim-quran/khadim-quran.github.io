@@ -4,7 +4,7 @@
 import sys,os,shutil,re,json
 S=sys.argv[1];D=os.path.dirname(os.path.abspath(__file__));rd=lambda f:open(S+'/'+f,encoding='utf-8',newline='').read()
 def wr(f,t):open(S+'/'+f,'w',encoding='utf-8',newline='').write(t)
-shutil.copy(D+'/live.js',S+'/tools/live.js');shutil.copy(D+'/news.json',S+'/tools/news.json')
+import hashlib;wr('tools/live.js',open(D+'/live.js',encoding='utf-8',newline='').read().replace('__SV__',hashlib.md5(open(D+'/seasons/season.js','rb').read()).hexdigest()[:8]));shutil.copy(D+'/news.json',S+'/tools/news.json')
 V=re.sub(r'\D','',json.load(open(D+'/news.json',encoding='utf-8'))['v'])
 TAG=f'<!--live0--><script defer src="tools/live.js?v={V}"></script><!--live1-->'
 # أدوات المسلم: الفرنسية والإندونيسية، والأذان شغّال من نفسه بعد تحديد المدينة (ويتقفل من نفس المكان)
