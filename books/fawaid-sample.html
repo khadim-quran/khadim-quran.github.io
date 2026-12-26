@@ -192,7 +192,7 @@ body.noink .ik-dk{display:none}.inkh{margin:12px 0;padding:12px 14px;border:1.5p
 
 
 if(/[?&]w=(\d+)/.test(location.search))document.querySelector('.fw').style.maxWidth=RegExp.$1+'px';
-function fitV(){document.querySelectorAll('.verses').forEach(v=>{v.style.fontSize='19px';const P=v.parentElement,cs=getComputedStyle(P),box=P.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),n=v.scrollWidth;if(n>box)v.style.fontSize=(19*box/n*0.97).toFixed(2)+'px'})}
+function fitV(){document.querySelectorAll('.verses').forEach(v=>{v.style.fontSize='19px';v.style.maxWidth='none';v.style.width='max-content';const n=v.getBoundingClientRect().width;v.style.maxWidth='';v.style.width='';const P=v.parentElement,cs=getComputedStyle(P),box=P.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);if(n>box)v.style.fontSize=(19*box/n*0.97).toFixed(2)+'px'})}
 fitV();addEventListener('resize',fitV);addEventListener('orientationchange',()=>setTimeout(fitV,300));if(document.fonts)document.fonts.ready.then(fitV);addEventListener('load',fitV);
 const Q=[["مَن أول القراء الأربعة الذين زادهم الناظم على العشرة؟", ["ابن محيصن المكي", "الأعمش الكوفي", "الحسن البصري"], 0, "البيت (6): «فابن محيصن هو المكي أولهم»."], ["ما رمز الحسن البصري في النظم؟", ["الحاء", "الميم", "الجيم"], 0, "البيت (13): «والحا للحسن»."], ["هل جعل الناظم لليزيدي رمزًا؟", ["نعم", "لا"], 1, "البيت (14): «أما اليزيدي فبلا رمز وجد لقلة انفراده»."], ["على أي أصل جعل الناظم قراءة الأعمش؟", ["أصل حمزة", "أصل ابن كثير", "أصل أبي عمرو"], 0, "البيت (9): «والكوفي أصل حمزتا»."]];
 const qz=document.getElementById('qz');
