@@ -1,6 +1,0 @@
-<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><title>chk</title><pre id="o"></pre><script>
-(async()=>{const o=document.getElementById('o'),L=['https://everyayah.com/data/Husary_128kbps/','https://mirrors.quranicaudio.com/everyayah/Husary_128kbps/','https://everyayah.com/data/Minshawy_Murattal_128kbps/','https://everyayah.com/data/Abdul_Basit_Murattal_192kbps/','https://mirrors.quranicaudio.com/everyayah/Abdul_Basit_Murattal_192kbps/','https://verses.quran.com/Husary/mp3/'];
-for(const b of L)for(const f of ['002001','002007']){try{const t=performance.now(),r=await fetch(b+f+'.mp3'),u=new Uint8Array(await r.arrayBuffer());let i=0;if(u[0]===73&&u[1]===68)i=10+(u[6]<<21|u[7]<<14|u[8]<<7|u[9]);const h=[...u.slice(i,i+4)].map(x=>x.toString(16)).join(' ');const s=String.fromCharCode(...u.slice(i,i+200)).replace(/[^A-Za-z]/g,'');
-let d='';try{d=(await new OfflineAudioContext(1,1,44100).decodeAudioData(u.buffer.slice(0))).duration}catch(e){d='nodec'}
-o.textContent+=[b,f,r.status,u.length,'id3',i,h,/Xing|Info/.test(s)?'INFO':'-',d,Math.round(performance.now()-t)+'ms',r.headers.get('cache-control')].join(' ')+'\n'}catch(e){o.textContent+=b+f+' FAIL '+e.message+'\n'}}
-o.textContent+='mpeg:'+document.createElement('audio').canPlayType('audio/mpeg')+' END'})()</script>
