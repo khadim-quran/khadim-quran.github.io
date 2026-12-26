@@ -44,6 +44,7 @@ def geo(t,f):
     z("&&!FXm()?$('bb').offsetHeight:0)","&&!FXm()?$('bb').offsetHeight+(window.KM2&&document.documentElement.classList.contains('m2')&&!B.contains('smc')?20:0):0)")
     z("function setV(n,auto){B.classList","function setV(n,auto){const n0=B.classList.contains('nofr');B.classList")
     z("layout();arm()}","if(!FXm()||n0!==(n===2))layout();arm()}")
+    z("${khTurn.ui(sw)}","${khTurn.ui(sw)}${window.KMrb?KMrb.ui():''}");z("khTurn.wire();","khTurn.wire();window.KMrb&&KMrb.wire();")
     if f.startswith('mushaf'):
         z("${n>1?Math.round(i*100/(n-1)):0}% 96%/${100/n}% 3px no-repeat","${n>1?Math.round(i*100/(n-1)):0}% var(--ky,96%)/${100/n}% var(--ku,3px) no-repeat")
         z("color-mix(in srgb,var(--${top}) 21%,transparent),color-mix(in srgb,var(--${top}) 21%,transparent)) 0 78%/100% 82% no-repeat","color-mix(in srgb,var(--${top}) var(--km,21%),transparent),color-mix(in srgb,var(--${top}) var(--km,21%),transparent)) 0 70%/100% var(--kh,82%) no-repeat")

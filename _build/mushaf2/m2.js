@@ -2,6 +2,9 @@
 const me=document.documentElement.lang,X={ar:{m:'المزيد',cl:'الألوان',pn:'القلم',nt:'ملاحظاتي',ky:'شرح الألوان',fs:'ملء الشاشة',sh:'شكل الصفحة',st:'الضبط',gd:'دليل المستخدم',pg:'صفحة',hz:'الحزب',jz:'الجزء',q:['الربع الأول','الربع الثاني','الربع الثالث','الربع الرابع']},en:{m:'More',cl:'Colours',pn:'Pen',nt:'My notes',ky:'Colour key',fs:'Full screen',sh:'Page look',st:'Settings',gd:'User guide',pg:'Page',hz:'Hizb',jz:'Juz',q:['quarter 1','quarter 2','quarter 3','quarter 4']},ur:{m:'مزید',cl:'رنگ',pn:'قلم',nt:'میرے نوٹس',ky:'رنگوں کی وضاحت',fs:'پوری اسکرین',sh:'صفحے کا انداز',st:'ترتیبات',gd:'رہنما',pg:'صفحہ',hz:'حزب',jz:'پارہ',q:['پہلا ربع','دوسرا ربع','تیسرا ربع','چوتھا ربع']}}[me];
 // مرة واحدة: كل المصاحف تفتح بالألوان. وبعدها اختيار القارئ هو الباقي
 if(!LS.g('colv',0)){LS.s('colv',1);if(MU.plain())MU.setPl(0)}
+// علامة بداية الربع: الوسام والشريط الذهبي معًا، ظاهرة من الأصل، ويخفيها القارئ من الضبط. اختيار واحد لكل المصاحف
+{const K='khadim-mushaf-rubmark',W={ar:['علامة بداية الربع','وسام في هامش الصفحة، وشريط ذهبي عند أول كلمة','ربع','الحزب'],en:['Quarter marks','A medallion in the margin and a gold band at the first word','ربع','الحزب'],ur:['ربع کے آغاز کا نشان','صفحے کے حاشیے میں نشان، اور پہلے لفظ پر سنہری پٹی','ربع','الحزب']}[me],on=()=>{try{return localStorage.getItem(K)!=='0'}catch(e){return true}},ap=()=>R.classList.toggle('norb',!on());ap();
+window.KMrb={ui:()=>`<label class="setc m2pv"><input type="checkbox" id="s-rb"${on()?' checked':''}><span>${W[0]}<small>${W[1]}</small></span><i aria-hidden="true" dir="rtl"><b>${W[2]}<br>${W[3]}<u>3</u></b><s></s></i></label>`,wire:()=>{const c=g('s-rb');if(c)c.onchange=()=>{try{localStorage.setItem(K,c.checked?'1':'0')}catch(e){}ap()}}}}
 // السطر العلوي
 const ti=g('ti'),sr=g('b-sr'),tb=g('trb'),tm=g('tms');if(tb)bt.append(tb);if(tm)bt.append(tm);
 const pr=document.createElement('div');pr.id='m2p';pr.innerHTML='<i></i>';bt.append(pr);

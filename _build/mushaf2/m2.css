@@ -56,8 +56,8 @@ html[lang=ur].m2 :is(#bt,#bb,#sh,#to,#mn,#qs,#pl,#tra,#trb,#tms,#zx){font-family
 .m2 body:not(.draw):not(.smc) #book{margin:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 .m2 .ln.j{justify-content:space-between}
 /* رأس الصفحة: الجزء والحزب، والكتاب، والسورة */
-.m2h{position:absolute;top:0;inset-inline:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 9px;direction:rtl;font-size:14.5px;line-height:1;color:var(--wine);white-space:nowrap}[data-p=night] .m2h{color:var(--gold)}
-.m2h>span{flex:1 1 0;display:flex;align-items:center;gap:7px;min-width:0}.m2h>span:last-child{justify-content:flex-end}
+.m2h{position:absolute;top:0;inset-inline:0;display:flex;align-items:center;justify-content:space-between;gap:9px;padding:0 9px;direction:rtl;font-size:clamp(12px,3.4vw,14px);line-height:1;color:var(--wine);white-space:nowrap}[data-p=night] .m2h{color:var(--gold)}
+.m2h>span{flex:1 1 auto;display:flex;align-items:center;gap:6px}.m2h>span:last-child{justify-content:flex-end}
 .m2h .bk{position:relative!important;top:auto!important;left:auto!important;transform:none!important;flex:none;height:19px!important}
 .m2q{display:inline-grid;grid-auto-flow:column;gap:2px}.m2q i{width:9px;height:9px;border-radius:2.5px;box-shadow:inset 0 0 0 1.3px var(--gold)}.m2q i.o{background:var(--gold)}
 .page>.ct.m2n{left:50%!important;padding:2px 13px;border-radius:12px;background:var(--pn);box-shadow:0 0 0 1px var(--gold);font-size:14px!important;-webkit-text-stroke:0;color:var(--ink);z-index:2}
@@ -69,3 +69,8 @@ html[lang=ur].m2 :is(#bt,#bb,#sh,#to,#mn,#qs,#pl,#tra,#trb,#tms,#zx){font-family
 .cu .m2b{animation:m2b .9s .25s ease-out}@keyframes m2b{40%{transform:translateY(-50%) scale(1.16)}}@media(prefers-reduced-motion:reduce){.cu .m2b{animation:none}}
 .m2 body.nofr .m2h,.m2 body.nofr .page>.ct.m2n{display:flex}.m2 body.nofr .m2h .bk{display:flex}.m2 body.nofr .m2n{box-shadow:none;background:none}
 .m2 body.nofr .m2b{font-size:9.500px;border-inline-end-width:1px}
+.m2.norb :is(.m2b,.m2w){display:none!important}
+.m2pv span{flex:1;min-width:0}.m2pv small{display:block;font-size:.84em;line-height:1.5;color:var(--mut)}
+.m2pv>i{flex:none;position:relative;width:74px;height:50px;border:1px solid var(--ln);border-radius:9px;background:repeating-linear-gradient(180deg,transparent 0 11px,color-mix(in srgb,var(--mut) 32%,transparent) 11px 12px) 0 1px/46px 100% no-repeat,var(--pg);font-style:normal;transition:opacity .2s}
+.m2pv>i b{position:absolute;right:3px;top:7px;width:23px;padding:3px 0 2px;border:1px solid var(--gold);border-radius:6px;background:#fffaf0;color:#6a2a33;font:400 7px/1.25 KhUI,sans-serif;text-align:center}.m2pv>i u{display:block;font:700 10px/1.1 system-ui;text-decoration:none}.m2pv>i s{position:absolute;left:4px;top:18px;width:36px;height:13px;border-radius:3px;border-right:2px solid var(--gold);background:linear-gradient(270deg,color-mix(in srgb,var(--gold) 42%,transparent),transparent)}
+.m2pv input:not(:checked)~i :is(b,s){opacity:.18}
