@@ -34,9 +34,9 @@
    "ur": "وزن فعلی فی القرآن الکریم"
   },
   "d": {
-   "ar": "نظم في 19 بيتًا يجمع كلمات القرآن التي على وزن «فعلى»، بضم الفاء وفتحها وكسرها، من ذوات الراء وغيرها.",
-   "en": "A 19-verse poem gathering the words of the Quran on the pattern “fala”, with the first letter carrying damma, fatha or kasra. In Arabic.",
-   "ur": "19 اشعار کی نظم جس میں قرآن کے وہ کلمات جمع ہیں جو «فعلی» کے وزن پر ہیں، فا کے ضمہ، فتحہ اور کسرہ کے ساتھ۔ عربی میں۔"
+   "ar": "نظم في 19 بيتًا يجمع كلمات القرآن التي على وزن «فعلى»، بضم الفاء وفتحها وكسرها، من ذوات الراء وغيرها. وهو من المنظومات المهمة للطلبة. وفي البيت الثالث أن الناظم استفاده من شيخه طاهر بن سعيد.",
+   "en": "A 19-verse poem gathering the words of the Quran on the pattern “fala”, with the first letter carrying damma, fatha or kasra. An important poem for students. In its third verse the poet says he learned this from his teacher, Tahir ibn Said. In Arabic.",
+   "ur": "19 اشعار کی نظم جس میں قرآن کے وہ کلمات جمع ہیں جو «فعلی» کے وزن پر ہیں، فا کے ضمہ، فتحہ اور کسرہ کے ساتھ۔ یہ طلبہ کے لیے اہم نظم ہے۔ تیسرے شعر میں ناظم نے بتایا ہے کہ یہ انہوں نے اپنے شیخ طاہر بن سعید سے حاصل کیا۔ عربی میں۔"
   },
   "url": "books/wazn-fala.pdf",
   "new": "2026-12-26",
@@ -49,11 +49,6 @@
    "ar": "أن يحفظ الطالب كلمات وزن «فعلى» في القرآن، ويميز ذوات الراء من غيرها، وهو مما يُحتاج إليه في باب الإمالة والتقليل.",
    "en": "To help the student memorise the Quran’s words on the pattern “fala” and tell those with ra from the rest, which is needed in the chapter of imalah and taqlil.",
    "ur": "طالب قرآن میں «فعلی» کے وزن کے کلمات یاد کرے اور را والے کلمات کو دوسروں سے پہچانے، جس کی ضرورت امالہ و تقلیل کے باب میں پڑتی ہے۔"
-  },
-  "a": {
-   "ar": "تتم المراجعة من الشيخ",
-   "en": "Under review by the Sheikh",
-   "ur": "شیخ کی نظرِ ثانی جاری ہے"
   },
   "c": "wazn"
  },
