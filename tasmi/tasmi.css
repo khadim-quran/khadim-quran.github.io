@@ -57,3 +57,18 @@ body.smc:not(.land):not(.draw) #book{bottom:var(--smcbh,120px)!important}
 
 #smcs.off b{white-space:normal;padding:5px 12px;border-radius:14px;background:#fdf1d3;color:#8d1f18;font-size:17px;box-shadow:0 0 0 3px #e0453a}html.kd #smcs.off b{background:#c8403a;color:#fff;font-size:18px}
 body.smcpre .wd{color:transparent!important;background:linear-gradient(color-mix(in srgb,var(--gold) 55%,transparent),color-mix(in srgb,var(--gold) 55%,transparent)) 50% 84%/92% 2px no-repeat!important;text-shadow:none!important}body.smcpre .wd *{visibility:hidden}
+/* ملخص الجلسة: أخطائي، والتنقل بينها والرجوع (27 ديسمبر) */
+.smcg{display:grid;gap:4px}
+.smcg>button:first-child{width:100%}
+.smcl_ small b{color:var(--wine);font-weight:700}
+.smcl_ .smcg small{flex:1 1 auto;text-align:end;line-height:1.5}
+.smcto{justify-self:stretch;min-height:38px;padding:3px 14px;border:1.5px dashed #c9473c;border-radius:12px;background:transparent;color:#a3261d;font-size:15.5px;text-align:start}
+.wd.smcf{animation:smcf 1s ease-in-out 3;border-radius:6px}@keyframes smcf{50%{background:#f0cd7c!important;box-shadow:0 0 0 3px #f0cd7c}}
+@media(prefers-reduced-motion:reduce){.wd.smcf{animation:none;background:#f0cd7c88!important}}
+#smcrv{position:fixed;z-index:60;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 86px);display:flex;align-items:center;gap:4px;padding:5px;border-radius:22px;background:linear-gradient(170deg,#7a303b,#501d27);border:1.5px solid #d3b272;box-shadow:0 6px 22px #0006;color:#fdf1d3;max-width:calc(100vw - 20px)}
+#smcrv button{display:grid;place-items:center;min-width:42px;height:42px;border:0;border-radius:16px;background:transparent;color:inherit;cursor:pointer}
+#smcrv button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#smcrv span{display:grid;text-align:center;min-width:92px;padding:0 4px;line-height:1.25;font-size:15px}
+#smcrv span small{opacity:.8;font-size:13px}
+#smcrv .rb{display:flex;gap:6px;padding:0 13px;background:#fdf1d3;color:#5a1c26;font-weight:700;font-size:15.5px}
+#smcs.off{cursor:pointer}

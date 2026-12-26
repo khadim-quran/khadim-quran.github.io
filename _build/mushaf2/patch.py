@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""المصحف الهادئ (26 ديسمبر 2026): سطر علوي واحد، وخمسة أزرار أسفل، و«المزيد»، ووسام الربع في الهامش، ورأس صفحة واضح، والألوان من أول دخول.
+"""المصحف الهادئ (26 ديسمبر 2026؛ 27 ديسمبر: رمز الصفحة على الإطار في المنتصف، والرأس بنصف الجزء): سطر علوي واحد، وخمسة أزرار أسفل، و«المزيد»، ووسام الربع في الهامش، ورأس صفحة واضح، والألوان من أول دخول.
 python3 _build/mushaf2/patch.py <مجلد الموقع>   (آمن لو اتكرر. يشغّله finish.sh بعد flip وقبل adult_build). مصحف الأطفال (?kd=) لا يتغير."""
 import sys,os,re
 S=sys.argv[1];D=os.path.dirname(os.path.abspath(__file__));rd=lambda f:open(D+'/'+f,encoding='utf-8').read().strip()
@@ -8,7 +8,7 @@ HD='<!--m20--><style>'+rd('m2.css')+'</style><!--/m20-->'
 GEO='''/*m2g0*//[?&]kd=/.test(location.search)||document.documentElement.classList.add('m2');window.KM2=()=>document.documentElement.classList.contains('m2')&&!wide&&dim.w<560;
 window.FXm=()=>{const c=document.body.classList;return document.documentElement.classList.contains('m2')&&innerWidth<560&&!c.contains('smc')&&!c.contains('trm')&&!c.contains('smcpre')};
 window.KM2d=(slot,p,o)=>{const pg=slot.querySelector('.page'),ln=slot.querySelector('.lines');if(!pg||!ln)return;const c=pg.querySelectorAll(':scope>.ct'),bk=pg.querySelector('.bk'),rt=p%2,r=rubOf(...firstStart(p)),h=document.createElement('div');h.className='m2h';h.style.height=o.hd+o.hs+'px';
- h.innerHTML=`<span>الجزء ${A0(Math.floor(r/8)+1)} · الحزب ${A0(Math.floor(r/4)+1)}<i class="m2q">${[0,1,2,3].map(i=>`<i${i<=r%4?' class="o"':''}></i>`).join('')}</i></span><span>سورة ${esc(D.names[first(p)[0]-1].replace(/[\\u064b-\\u0652\\u06e1]/g,''))}</span>`;h.firstChild.after(bk);c[0].remove();c[1].remove();pg.prepend(h);
+ h.innerHTML=`<span>الجزء ${A0(Math.floor(r/8)+1)} · ${Math.floor(r/4)%2?'النصف الثاني':'النصف الأول'}<i class="m2q">${[0,1,2,3].map(i=>`<i${i<=r%4?' class="o"':''}></i>`).join('')}</i></span><span>سورة ${esc(D.names[first(p)[0]-1].replace(/[\\u064b-\\u0652\\u06e1]/g,''))}</span>`;c[0].remove();c[1].remove();pg.prepend(h);
  if(o.jw)ln.querySelectorAll('.ln').forEach(l=>{if(!l.querySelector('.wd'))return;let w=0;for(const e of l.children)w+=e.offsetWidth;if(w>ln.offsetWidth*.86&&w<=ln.offsetWidth)l.classList.add('j')});
  const n=c[2];n.classList.add('m2n');n.style.top=o.pageH-2*o.bt+(o.bt>6?o.bt*.5:-9)+'px';
  const L=ln.getBoundingClientRect(),z=L.width/(ln.offsetWidth||1)||1;

@@ -67,7 +67,7 @@ html[lang=ur].m2 :is(#bt,#bb,#sh,#to,#mn,#qs,#pl,#tra,#trb,#tms,#zx){font-family
 .m2b.h{background:#6a2a33;color:#fdf1d3}
 .m2w{position:absolute;left:0;pointer-events:none;border-radius:7px;border-right:3px solid var(--gold);background:linear-gradient(270deg,color-mix(in srgb,var(--gold) 26%,transparent),color-mix(in srgb,var(--gold) 10%,transparent) 55%,transparent)}
 .cu .m2b{animation:m2b .9s .25s ease-out}@keyframes m2b{40%{transform:translateY(-50%) scale(1.16)}}@media(prefers-reduced-motion:reduce){.cu .m2b{animation:none}}
-.m2 body.nofr .m2h,.m2 body.nofr .page>.ct.m2n{display:flex}.m2 body.nofr .m2h .bk{display:flex}.m2 body.nofr .m2n{box-shadow:none;background:none}
+.m2 body.nofr .m2h,.m2 body.nofr .page>.ct.m2n{display:flex}.m2 body.nofr .page>.bk{display:flex;top:11px!important}.m2 body.nofr .m2n{box-shadow:none;background:none}
 .m2 body.nofr .m2b{font-size:9.500px;border-inline-end-width:1px}
 .m2.norb :is(.m2b,.m2w){display:none!important}
 .m2pv span{flex:1;min-width:0}.m2pv small{display:block;font-size:.84em;line-height:1.5;color:var(--mut)}
