@@ -170,10 +170,13 @@ details.fn>.verses{max-width:100%;margin:4px auto 0}
 .hint{text-align:center;color:var(--mute);font-size:.85em}
 .pdfn{margin:10px 0 0;text-align:center;color:var(--mute);font-size:.85em}
 @media (prefers-reduced-motion:reduce){.flip .in{transition:none}}
+body.noink .ik-dk{display:none}.inkh{margin:12px 0;padding:12px 14px;border:1.5px solid var(--gold);border-radius:16px;background:var(--cream);text-align:center;line-height:1.7}.inkh b{display:block;color:var(--green);font-size:1.1em}
 </style>
+<link rel="stylesheet" href="../tools/ink.css">
 </head>
 <body>
 <div class="wrap" id="app"></div>
+<script src="../tools/ink.js"></script>
 <script>
 /*DATA*/
 (()=>{
@@ -203,6 +206,10 @@ const go=h=>{location.hash=h};
 const doneN=()=>U.filter((u,i)=>S.d[i]!=null).length;
 function ring(p){const r=34,c=2*Math.PI*r;return `<svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="${r}" fill="none" stroke="var(--line)" stroke-width="8"/><circle cx="42" cy="42" r="${r}" fill="none" stroke="var(--gold)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${c*p} ${c}" transform="rotate(-90 42 42)" ${p?'':'visibility="hidden"'}/><text x="42" y="49" text-anchor="middle" font-size="19" font-weight="700" fill="var(--ink)">${Math.round(p*100)}%</text></svg>`}
 
+// أدوات الكتابة والتظليل والملاحظات على شرح كل جزء (tools/ink.js)، وكل علامة مربوطة بالعنصر الذي تحتها فتبقى معه لو تغيّر حجم الخط
+let INK=null,INE=null;const AN='.card,.card>.ch,.card p,.card li,.card h4,.card td,.card th,.verses,.vs>*,.nbox,.ij,.key,details';
+const inkOff=()=>{if(INE){INK.detach(INE);INE=null}document.body.classList.toggle('noink',true)};
+const inkOn=i=>{inkOff();INE=document.getElementById('ink');if(!INE||!window.KhInk)return;INK=INK||KhInk({id:'istifham',lang:'ar',now:()=>location.hash.slice(2),name:k=>'الجزء '+(+k+1)+': '+U[+k].t,go:k=>go('#u'+k)});document.body.classList.remove('noink');INK.attach(INE,String(i),{anchors:e=>e._an=e._an||[...e.querySelectorAll(AN)],words:e=>{const L=[],w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.parentElement.closest('.mem,.ik-pins,summary'))continue;for(const m of n.data.matchAll(/\S+/g)){const r=document.createRange();r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);L.push(r)}}return L}})};
 function home(){
  const n=doneN(),nx=U.findIndex((u,i)=>S.d[i]==null),cont=nx<0?0:nx;
  const part=(a,b)=>U.slice(a,b).map((u,k)=>{const i=a+k,d=S.d[i];return `<li><button data-u="${i}" class="${d!=null?'ok':''}"><span class="n">${d!=null?'✓':i+1}</span><span style="flex:1"><b>${u.t}</b><small>${u.s}</small></span>${d!=null?`<span class="sc">${d}%</span>`:''}</button></li>`}).join('');
@@ -216,7 +223,7 @@ function home(){
  <button class="tool" data-g="#mist"><i>${svg('mist')}</i><b>أخطائي</b><small>${wrongIds().length?wrongIds().length+' سؤال لتعيده':'لا أخطاء محفوظة الآن'}</small></button>
  <button class="tool pdf" disabled aria-disabled="true"><i>${svg('pdf')}</i><b>الكتاب PDF</b><span class="soon">قريبًا</span></button></div>
  <div class="sect">۞ أجزاء الكتاب ۞</div>
- <ul class="map">${part(0,U.length)}</ul>`;
+ <ul class="map">${part(0,U.length)}</ul>`;app.querySelector(".tools").insertAdjacentHTML("beforebegin",`<div class="inkh"><b>اكتب على الدرس وأنت تذاكر</b>في كل جزء قلم وتظليل وخطوط وعلامات وملاحظات مكتوبة وصوتية، بالقلم أو بإصبعك، حسب المتاح لك. وكل ما تكتبه محفوظ على جهازك.</div>`);
  document.getElementById('cont').onclick=()=>go('#u'+(nx<0?0:cont));
  app.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>go('#u'+b.dataset.u));
  app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>go(b.dataset.g));
@@ -241,10 +248,10 @@ function pick(pool,n){const pr=sh(pool.filter(q=>q.p)),rest=sh(pool.filter(q=>!q
 
 function unitView(i){
  const u=U[i];S.last=i;save();
- app.innerHTML=top(`الجزء ${i+1} من ${U.length}`)+`<div class="prog"><i style="width:${(i+1)*100/U.length}%"></i></div><div class="uh"><small>الجزء ${i+1}</small><h1>${u.t}</h1><p>${u.s}</p></div>${u.h}
+ app.innerHTML=top(`الجزء ${i+1} من ${U.length}`)+`<div class="prog"><i style="width:${(i+1)*100/U.length}%"></i></div><div class="uh"><small>الجزء ${i+1}</small><h1>${u.t}</h1><p>${u.s}</p></div><div id="ink" class="ik-dt">${u.h}</div>
  <div class="quiz" id="qz"><h3>اختبر نفسك في هذا الجزء</h3><p class="hint">${Math.min(u.n,u.q.length)} أسئلة من الكتاب، وتُشرح كل إجابة.${S.d[i]!=null?` نتيجتك السابقة ${S.d[i]}%.`:''}</p><button class="go" id="qs">ابدأ الأسئلة</button>${wrongIds(i).length?`<button class="btn2" id="qw" style="width:100%;margin-top:8px">أخطائي في هذا الجزء: ${wrongIds(i).length}، أعدها</button>`:''}</div>
  <div class="row nextu">${i>0?`<button class="btn2" id="pv">الجزء السابق</button>`:''}${i+1<U.length?`<button class="btn2" id="nu">الجزء التالي</button>`:`<button class="btn2" id="ex">الاختبار الشامل</button>`}</div>`;
- wire(()=>go(''));
+ wire(()=>go(''));inkOn(i);
  // وضع الحفظ: إخفاء الشطر الثاني
  app.querySelectorAll('.card .verses').forEach(v=>{if(v.closest('details'))return;const b=document.createElement('div');b.className='mem';b.innerHTML='<button aria-pressed="false">وضع الحفظ: أخفِ الشطر الثاني</button>';v.before(b);
   b.firstChild.onclick=e=>{const on=v.classList.toggle('hide2');e.currentTarget.setAttribute('aria-pressed',on);v.querySelectorAll('.h2').forEach(h=>h.classList.remove('show'))}});
@@ -309,7 +316,7 @@ function mistQuiz(u){const L=sh(wrongIds(u).map(id=>QM[id]));if(!L.length)return
  app.innerHTML=top('أخطائي')+`<div class="quiz"><h3>${u==null?'أعد كل أخطائي':'أخطاء الجزء '+(u+1)+': '+U[u].t}</h3><div id="qb"></div></div>`;wire(route);
  quiz(document.getElementById('qb'),L,(p,r,wr)=>{const left=wrongIds(u).length;app.innerHTML=top('أخطائي')+`<div class="quiz res"><h3>النتيجة</h3><div class="big">${r} من ${L.length}</div><p>${left?`باقي ${left} سؤال في أخطائي، أعدها مرة أخرى.`:'صحّحت كل أخطائك، بارك الله فيك.'}</p><div class="row"><button class="btn2" id="bk2">أخطائي</button>${left?'<button class="go" id="ag" style="margin:0">أعدها</button>':''}</div></div>`;
   wire(route);document.getElementById('bk2').onclick=()=>mist();const g=document.getElementById('ag');if(g)g.onclick=()=>mistQuiz(u)})}
-function route(){const h=location.hash;let m;
+function route(){inkOff();const h=location.hash;let m;
  if((m=/^#u(\d+)$/.exec(h))&&U[+m[1]])unitView(+m[1]);else if(h==='#who')who();else if(h==='#cards')cards();else if(h==='#exam')exam();else if(h==='#mist')mist();else home()}
 addEventListener('hashchange',route);route();
 })();
