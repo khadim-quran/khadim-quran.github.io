@@ -187,10 +187,13 @@
    "ur": "امام القاسم بن فیرہ الشاطبی"
   },
   "d": {
-   "ar": "نظم القراءات السبع المتواترة.",
-   "en": "A poem on the seven mutawatir Qira’at. In Arabic.",
-   "ur": "سات متواتر قراءات کی نظم۔ عربی میں۔"
-  }
+   "ar": "نظم القراءات السبع المتواترة في 1173 بيتًا، بضبط علي بن سعد الغامدي المكي. في 95 صفحة.",
+   "en": "A poem of 1173 verses on the seven mutawatir Qira’at, edited by Ali ibn Saad al-Ghamdi al-Makki. 95 pages, in Arabic.",
+   "ur": "سات متواتر قراءات کی 1173 اشعار کی نظم، بضبط علی بن سعد الغامدی المکی۔ 95 صفحات، عربی میں۔"
+  },
+  "url": "books/shatibiyyah.pdf",
+  "new": "2026-12-26",
+  "c": "shatibiyyah"
  },
  {
   "s": "mt",
@@ -211,10 +214,13 @@
    "ur": "امام محمد بن محمد ابن الجزری"
   },
   "d": {
-   "ar": "نظم القراءات الثلاث التي تتم بها العشر.",
-   "en": "A poem on the three Qira’at that complete the ten. In Arabic.",
-   "ur": "ان تین قراءات کی نظم جن سے دس مکمل ہوتی ہیں۔ عربی میں۔"
-  }
+   "ar": "نظم القراءات الثلاث التي تتم بها العشر، في 241 بيتًا. في 30 صفحة.",
+   "en": "A poem of 241 verses on the three Qira’at that complete the ten. 30 pages, in Arabic.",
+   "ur": "ان تین قراءات کی 241 اشعار کی نظم جن سے دس مکمل ہوتی ہیں۔ 30 صفحات، عربی میں۔"
+  },
+  "url": "books/durrah.pdf",
+  "new": "2026-12-26",
+  "c": "durrah"
  },
  {
   "s": "sh",
@@ -291,7 +297,9 @@
    "en": "A study of why the scholars of tahrirat differ, and the solutions proposed. In Arabic.",
    "ur": "محررین کے اختلاف کے اسباب اور مجوزہ حل پر تحقیق۔ عربی میں۔"
   },
-  "c": "mushkila"
+  "c": "mushkila",
+  "url": "books/mushkila.pdf",
+  "new": "2026-12-26"
  },
  {
   "s": "th",
@@ -315,7 +323,9 @@
    "ar": "مقرر دراسي في علم التحريرات وعزو الطرق، كلية القرآن الكريم للقراءات وعلومها بطنطا، جامعة الأزهر.",
    "en": "A course book on tahrirat and tracing routes, Faculty of the Noble Quran in Tanta, al-Azhar University. In Arabic.",
    "ur": "تحریرات اور طرق کی نسبت پر درسی کتاب، کلیۃ القرآن الکریم طنطا، جامعہ ازہر۔ عربی میں۔"
-  }
+  },
+  "url": "books/muyassar.pdf",
+  "new": "2026-12-26"
  },
  {
   "s": "tj",
@@ -339,7 +349,8 @@
    "ar": "كتاب جامع في أحكام التجويد.",
    "en": "A comprehensive book on the rules of tajwid. In Arabic.",
    "ur": "احکامِ تجوید پر جامع کتاب۔ عربی میں۔"
-  }
+  },
+  "c": "hidayah"
  },
  {
   "s": "lg",
@@ -387,9 +398,12 @@
    "ur": "امام محمد بن عبد اللہ بن مالک"
   },
   "d": {
-   "ar": "نظم جامع لقواعد النحو والصرف.",
-   "en": "A poem gathering the rules of Arabic grammar and morphology. In Arabic.",
-   "ur": "نحو و صرف کے قواعد کی جامع نظم۔ عربی میں۔"
-  }
+   "ar": "نظم جامع لقواعد النحو والصرف في 1002 بيت، بتحقيق سليمان بن عبد العزيز العيوني. في 70 صفحة.",
+   "en": "A poem of 1002 verses gathering the rules of Arabic grammar and morphology, edited by Sulayman ibn Abd al-Aziz al-Uyuni. 70 pages, in Arabic.",
+   "ur": "نحو و صرف کے قواعد کی 1002 اشعار کی جامع نظم، تحقیق: سلیمان بن عبد العزیز العیونی۔ 70 صفحات، عربی میں۔"
+  },
+  "url": "books/alfiyyah.pdf",
+  "new": "2026-12-26",
+  "c": "alfiyyah"
  }
 ]
