@@ -18,7 +18,7 @@ for b in('mushaf','riwayat'):
         if i>=0:t=t[:i]+t[t.index('<!--flip1-->',i)+12:]
         # الصوت القديم كان من رابط خارجي لم يعد موجودًا
         t=cut(t," // صوت تقليب حقيقي (planish"," const lang=()=>`<div class=\"lgs\">")
-        t=one(t,"<h3>${LK0.t}</h3>${sw('s-dp',LK0.d,look().d)}${sw('s-fs',LK0.s,look().s)}","${khTurn.ui(sw)}<h3>${LK0.t}</h3>${sw('s-dp',LK0.d,look().d)}",p)
+        if '${khTurn.ui(sw)}' not in t:t=one(t,"<h3>${LK0.t}</h3>${sw('s-dp',LK0.d,look().d)}${sw('s-fs',LK0.s,look().s)}","${khTurn.ui(sw)}<h3>${LK0.t}</h3>${sw('s-dp',LK0.d,look().d)}",p)
         if 'khTurn.wire()' not in t.split('window.khTurn=')[0]:
             a="$('s-fs').onchange=e=>{lookS(";i=t.index(a);e="},100)}};";j=t.index(e,i)+len(e);t=t[:i]+'khTurn.wire();'+t[j:]
         # مصاحف الروايات تشغّل نصوصها بالترتيب بعد تحميل الرواية (rwx)

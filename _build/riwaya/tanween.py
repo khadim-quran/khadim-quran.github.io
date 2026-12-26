@@ -1,6 +1,6 @@
 """علامتا التنوين معًا: لو الرمز على تنوين ولُوّنت علامة واحدة (أو ولا واحدة) تُضاف الناقصة. وسكون ياء «خير» لا يُلوَّن مع الراء.
 fix(O, W, K, load, pieces): O ناتج inkmap (صفحات)، W كلمات الصفحات، K بيانات kh"""
-import re
+import re,json
 T='\u064b-\u064d\u0656\u0657\u065e'
 def twin(a,b):
     a,b=a[0],b[0];w,h=a[2]-a[0],a[3]-a[1]
@@ -8,8 +8,9 @@ def twin(a,b):
     dx,dy=abs(a[0]-b[0]),abs(a[1]-b[1])
     if w>h*1.3: return dx<1.3 and .9<dy<3 or dx<3.3 and .4<dy<1.7
     return 2.2<dx<4.6 and dy<.8 or dx<1.2 and 2.8<dy<5.6
-def fix(O,WH,K,load,pieces,bbox,code='hrf'):
+def fix(O,WH,K,load,pieces,bbox,code='hrfe'):
     G={};done=[];left=[]
+    K=json.loads(json.dumps(K,ensure_ascii=False).replace('{eء}{h','{hء'))
     for a,L in K.items():
         for x in L:
             k=f'{a}:{x[0]}'
@@ -63,3 +64,17 @@ def dagger(O,WH,load,pieces):
         O[pi][k]=[q for q in e if len(q)>1]
         if not O[pi][k]: del O[pi][k]
     return n
+def leen(O,WH,K,load,pieces):
+    """«شيءٍ» مع النقل: جسم الهمزة بلون اللين، وعلامتا التنوين بلون النقل"""
+    n=0;left=[]
+    for a,L in K.items():
+        for x in L:
+            k=f'{a}:{x[0]}'
+            if '{eء}{h' not in x[3] or k not in WH: continue
+            pi=WH[k][0];e=O[pi].get(k) or [];q=next((q for q in e if q[0][-1]=='h'),None)
+            if not q: left.append(k);continue
+            ids={z for c in q[1:] if c[0]!='o' for z in c[0]};P=[p for p in pieces(load(pi),pi) if set(p[1])&ids]
+            tw=[z for i,p in enumerate(P) for r in P[i+1:] if twin(p,r) for z in (*p[1],*r[1])];b=[p for p in P if not set(p[1])&set(tw)]
+            if not tw or not b: left.append(k);continue
+            q[1:]=[c for c in q[1:] if c[0]!='o' and set(c[0])&set(tw)];e.append(['e']+[[list(p[1])] for p in b]);n+=1
+    return n,left

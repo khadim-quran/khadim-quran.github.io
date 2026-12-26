@@ -114,7 +114,7 @@ def segs(mk):
     return t,o
 OV=json.load(open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/ink_fix.json'))
 def run(S,r,extra=lambda *a:[]):
-    R=f'{S}/riwayat/';D=json.load(open(R+r+'.json'));K=json.load(open(R+f'kh-{r}.json'));M={}
+    R=f'{S}/riwayat/';D=json.load(open(R+r+'.json'));K=json.loads(open(R+f'kh-{r}.json',encoding='utf-8').read().replace('{eء}{h','{hء'));M={}  # همزة اللين مع تنوين النقل: تُفصل بعدها في tanween.leen
     for a in K:
         for x in K[a]: M[f'{a}:{x[0]}']=x
     F=Font(R+r+'.woff2');out=[];st=dict(seg=0,bad=0,far=0);W=words(D)

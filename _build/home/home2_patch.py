@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """الصفحة الرئيسية المنظمة (طلب د. إسلام، 26 ديسمبر 2026).
-الترتيب: البسملة، «خادم القرآن الكريم» بخط أيقونة البرنامج (El Messiri)، اسم الشيخ وسطره، العدّادات، البحث، بطاقة الأطفال وفيها «أحفظ» و«أراجع» للطفل،
-ثم ستة مربعات في صفين (أقرأ، الجديد، المراجعة / الروايات، اختبر نفسك، الكتب بعدّادها)، ثم الأقسام التي تُفتح وتُغلق.
+الترتيب: البسملة، «خادم القرآن الكريم» بخط أيقونة البرنامج (El Messiri)، اسم الشيخ وسطره، العدّادات، البحث، ستة مربعات في صفين (أقرأ، الجديد، المراجعة / الروايات، اختبر نفسك، الكتب بعدّادها)،
+ثم بطاقة الأطفال وفيها «أحفظ» و«أراجع» للطفل (بعد المربعات برغبة الشيخ، 26 ديسمبر)، ثم الأقسام التي تُفتح وتُغلق.
 القائمة الجانبية (الشرطات الثلاث) فيها كل الأقسام وعن البرنامج والدعم الفني. تعريف الشيخ المطوّل مرفوع من البرنامج بطلبه، ويبقى الاسم والسطر.
 يشغّله finish.sh بعد zoom_patch وقبل adult_build:   python3 _build/home/home2_patch.py <site>   (آمن لو اتكرر)"""
 import sys,re,json
@@ -107,7 +107,7 @@ function menu(btn){const o=document.createElement('div');o.className='hdr';const
  tls=[...app.querySelectorAll('.htl .lvr,.htl [data-tl]')].map((e,z)=>`<button type="button" class="hi g1" data-z="${z}"><i>${(e.querySelector('svg')||{}).outerHTML||sv(I.tl)}</i><span>${e.querySelector('b').textContent}</span></button>`).join('');
  o.innerHTML=`<nav role="dialog" aria-modal="true" aria-label="${T.menu}"><div class="hh"><img src="icon-192.png" alt=""><b>${($('.head h1')||{}).textContent||''}</b><button type="button" class="hc" aria-label="${T.x}">×</button></div>${meh}
 <h3>${T.g[0]}</h3><div class="hgd">${it('rd','rd',L.rdT)}${it('hf','hf',T.new,'g1')}${it('rv','rv',T.rev,'g2')}${it('rw','rw',T.riw,'g3')}</div>
-<h3>${T.g[1]}</h3><div class="hgd">${it('kd','kd',T.kids,'g4')}${it('bk','bk',L.bkT,'',n?`<em>${T.nb} ${n}</em>`:'')}${it('ts','ts',T.test,'g2')}${$('.tjw')?it('tj','tj',T.tj,'g5'):''}${$('.acad')?it('nw','nw',T.ac,'g3'):''}</div>
+<h3>${T.g[1]}</h3><div class="hgd">${it('bk','bk',L.bkT,'',n?`<em>${T.nb} ${n}</em>`:'')}${it('ts','ts',T.test,'g2')}${it('kd','kd',T.kids,'g4')}${$('.tjw')?it('tj','tj',T.tj,'g5'):''}${$('.acad')?it('nw','nw',T.ac,'g3'):''}</div>
 ${tls?`<h3>${T.tools}</h3><div class="hgd">${tls}</div>`:''}
 <h3>${T.g[2]}</h3><div class="hgd">${$('.how')?it('go','go',T.how,'g5'):''}${it('q','q',T.help,'g5')}${it('lk','lk',T.look,'g5')}${$('#inst')?it('dn','dn',T.inst):''}${$('#shr')?it('sh','sh',T.share,'g1'):''}${it('ab','ab',T.about)}${ml?`<a class="hi g2" href="${ml.getAttribute('href')}"><i>${sv(I.sp)}</i><span>${T.sup}</span></a>`:''}${$('.kqp')?`<a class="hi g3" href="${$('.kqp').getAttribute('href')}"><i>${sv(I.pv)}</i><span>${T.pv}</span></a>`:''}</div><div class="hb" hidden>${abt}</div></nav>`;
  const x=()=>{o.remove();removeEventListener('keydown',k,true);document.documentElement.style.overflow='';btn.setAttribute('aria-expanded','false');btn.isConnected&&btn.focus({preventScroll:true})},k=e=>{if(e.key==='Escape'){e.stopPropagation();x()}};
@@ -124,7 +124,7 @@ function put(){const w=$('.hxw'),sr=$('.setrow');app.classList.toggle('h2',!!w);
  g.innerHTML=`<a class="a" href="${L.rd}">${sv(I.rd)}<b>${L.rdT}</b><small>${a[0].querySelector('small').textContent}</small></a><a class="b" href="${L.hf}">${sv(I.hf)}<b>${T.new}</b><small>${T.news}</small></a><a class="c" href="${L.rv}">${sv(I.rv)}<b>${T.rev}</b><small>${a[2].querySelector('small').textContent}</small></a><a class="d" href="${L.rw}">${sv(I.rw)}<b>${T.riw}</b><small>${T.riws}</small></a><button type="button" class="e">${sv(I.ts)}<b>${T.test}</b><small>${su?cnt(T.tests,su):''}</small></button><button type="button" class="f">${f?`<em>${T.nb} ${f}</em>`:''}${sv(I.bk)}<b>${L.bkT}</b><small>${n?cnt(T.books,n):''}</small></button>`;
  g.querySelector('.e').onclick=test;g.querySelector('.f').onclick=books;
  const P=w.querySelector('.hxp'),c=P&&P.querySelector('.ch');if(c){const z=c.children,u=k=>kh.replace('go=hifz','go='+k);c.innerHTML=[[u('qh'),'hf',T.km],[u('qm'),'rv',T.kr],[h(z[0]),'cp',T.kz],[h(z[1]),'tm',T.kt],[h(z[2]),'st',T.ks]].map(([x,i,t])=>`<a href="${x}">${sv(I[i])}${t}</a>`).join('')}
- P?P.after(g):w.append(g);tileP(g)}
+ P?P.before(g):w.append(g);tileP(g)}
 new MutationObserver(put).observe(document.body,{childList:true,subtree:true});put()})();</script>'''
 for f in T:
     p=f'{S}/{f}.html';x=open(p,encoding='utf-8',newline='').read();t=dict(T[f]);sub=t.pop('sub')

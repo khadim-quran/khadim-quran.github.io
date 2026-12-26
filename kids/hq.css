@@ -1,11 +1,11 @@
 /* القرآن في قسم الأطفال داخل مصحف حفص (‎html.kd‎) */
-html.kd{--kr:#ffeeb8;--kc:#ffd76a;--kg:#d3f0dc;--kb:#fff3dc;--kw:#8a3b56;--bg:#e3ede6}
-html.kd[data-kf=bst]{--bg:#eef8ec;--pn:#e4f3e2;--fr:#2f7d57;--fd:#1d5a3c;--ln:#cfe6d3}
-html.kd[data-kf=sma]{--bg:#e9f2fc;--pn:#e2eefa;--fr:#2f5f93;--fd:#234a75;--ln:#cddff2}
-html.kd[data-kf=nor]{--bg:#fbf0ee;--pn:#f7e6e6;--fr:#8a3b56;--fd:#6a2a40;--ln:#eed6d6}
+html.kd{--kr:#fff9e3;--kc:#ffe9a6;--kg:#e6f8ec;--kb:#fffdf8;--kw:#8a3b56;--bg:#f6fbf7}
+html.kd[data-kf=bst]{--bg:#f6fcf5;--pn:#e4f3e2;--fr:#2f7d57;--fd:#1d5a3c;--ln:#cfe6d3}
+html.kd[data-kf=sma]{--bg:#f5faff;--pn:#e2eefa;--fr:#2f5f93;--fd:#234a75;--ln:#cddff2}
+html.kd[data-kf=nor]{--bg:#fff8f7;--pn:#f7e6e6;--fr:#8a3b56;--fd:#6a2a40;--ln:#eed6d6}
 html.kd:not(.kdr) body>*{visibility:hidden}
 html.kd #bt>:not(.kdx),html.kd #bb>:not(.kdx):not(#smco):not(.smcx),html.kd #pn,html.kd #trb,html.kd #tms,html.kd #tra,html.kd #tl,html.kd #pbar,html.kd .plr,html.kd .nv,html.kd .cdov{display:none!important}
-html.kd .bar{background:var(--kb);color:#43293a;box-shadow:0 0 0 2px #f0dfbf}
+html.kd .bar{background:var(--kb);color:#43293a;box-shadow:0 0 0 1.5px #f3e8d0}
 html.kd #bt{gap:8px;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;justify-content:space-between}
 .kdb{flex:none;width:50px;height:50px;border-radius:50%;border:0;background:#fff;color:var(--kw);display:grid;place-items:center;box-shadow:0 3px 0 #0002}
 .kdb svg,.kda1 svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
@@ -26,11 +26,11 @@ html.kd #bb{overflow:visible}
 html.kd .an.kin{background:radial-gradient(closest-side,#fff 74%,transparent 78%) center/82% 1.02em no-repeat,linear-gradient(var(--kr),var(--kr)) 0 50%/101% 88% no-repeat}
 html.kd .an.kin.kdn{background:radial-gradient(closest-side,#fff 74%,transparent 78%) center/82% 1.02em no-repeat,linear-gradient(var(--kg),var(--kg)) 0 50%/101% 88% no-repeat}
 html.kd .an.kin.kcu{background:radial-gradient(closest-side,#fff 74%,transparent 78%) center/82% 1.02em no-repeat,linear-gradient(var(--kc),var(--kc)) 0 50%/101% 88% no-repeat}
-html.kd:not([data-kf=grn]) .page .ct{background:#fffef8;border-radius:1em;padding:.1em .6em;box-shadow:0 0 0 1.5px #cfa544}
+html.kd:not([data-kf=grn]) .page .ct{background:#fff;border-radius:1em;padding:.1em .6em;box-shadow:0 0 0 1.5px #cfa544}
 /* الآية وحدها */
 #kda{position:fixed;inset-inline:0;z-index:2;display:none;padding:10px;background:var(--bg);touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 body.kv1 #kda{display:block}body.kv1 #book{visibility:hidden}
-.kdf{box-sizing:border-box;width:min(1100px,100%);height:100%;margin:auto;border:26px solid transparent;background:#fffef8;background-clip:padding-box;display:flex;flex-direction:column}
+.kdf{box-sizing:border-box;width:min(1100px,100%);height:100%;margin:auto;border:26px solid transparent;background:#fff;background-clip:padding-box;display:flex;flex-direction:column}
 .kdh{flex:none;margin:4px 0 0;text-align:center;font-size:19px;font-weight:700;color:var(--kw);line-height:1.5}
 .kds{flex:1 1 0;min-height:0;overflow-y:auto;display:flex;flex-direction:column;padding:4px 12px 10px;scrollbar-width:thin}
 .kbs{margin:0 auto;font:.55em/1.7 "BSM";color:#111;-webkit-text-stroke:0}
@@ -47,3 +47,5 @@ body.smcl .kdp{padding-right:0;padding-left:18px}
 .kdm h2{text-align:center;color:#8a3b56}.kdm .kml{clear:both;display:flex;flex-wrap:wrap;gap:10px;padding:12px;border-radius:28px;background:#dff3ee;margin:8px 0 12px}.kmb{flex:1 1 180px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:62px;padding:6px 14px;border:0;border-radius:24px;background:#23877a;color:#fff;font:inherit;font-size:22px;box-shadow:0 5px 0 #17645a}.kmb svg{flex:none;width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.kmb.m{width:100%;background:#7a4fc0;box-shadow:0 5px 0 #59359a}.kmb[hidden]{display:none}
 .kmr{flex:1 0 156px;display:flex;gap:6px}.kmr button{flex:1;min-height:54px;border:3px solid #fff;border-radius:20px;background:#fff;color:#17645a;font:inherit;font-size:20px;font-weight:700;direction:ltr}.kmr [aria-pressed=true]{background:#ffc94a;color:#43293a;border-color:#d99a1d}
 #km-x section{padding:12px 16px;border-radius:26px;margin:10px 0}#km-x h3{margin:0 0 6px;font-size:21px;color:#43293a}.kmw{background:#fff0c4}.kmt{background:#ece2fa}#km-x p{margin:0;font-size:20px;line-height:1.85;color:#2b2320}.kmw p{display:flex;flex-wrap:wrap;gap:2px 10px;padding:5px 0;border-bottom:2px dotted #e6cd86}.kmw p .qa{color:#17645a;font-size:23px}#km-x small{display:block;margin-top:6px;font-size:14px;color:#5d4a55}
+/* ورق أبيض من غير ظل الكعب الغامق، ليبقى النص أوضح ما يكون للطفل (طلب د. إسلام، 26 ديسمبر) */
+html.kd body .page::before{width:12px!important;background:linear-gradient(90deg,#00000012,transparent)!important}html.kd body .l .page::before{background:linear-gradient(270deg,#00000012,transparent)!important}

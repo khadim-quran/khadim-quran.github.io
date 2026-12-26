@@ -12,4 +12,5 @@ else:
     r('${HFZ.each}</p>`:\'\'}<div class="gg tg">','${HFZ.each}</p>`:\'\'}<div class="gg tg">');r("<small>${X.tm[t][1]}</small></button>`).join('')}</div></main>`;$('#bk').onclick=()=>go(home);","<small>${X.tm[t][1]}</small></button>`).join('')}</div>${famB()}</main>`;$('#bk').onclick=()=>go(home);$('#cpb').onclick=()=>go(cup);")
     r('ok=m=>{SQ.push({q,m});o9(m)}','ok=m=>{SQ.push({q,m});if(!m)famAdd(q.id||me);o9(m)}')
     r("wird:[wird],","wird:[wird],cup:[cup],")
+t=t.replace('z:[play,\'z\',0]','z:[zAsk,0]').replace("wlF(k)?go(play,'z',0)",'wlF(k)?go(zAsk,0)').replace("$('#tz').onclick=()=>go(play,'z',sr())","$('#tz').onclick=()=>go(zAsk,sr())");assert t.count('zAsk')>=4
 open(P,'w',encoding='utf8').write(t);print('cup ok')
