@@ -16,6 +16,19 @@
   "new": "2026-12-25"
  },
  {
+  "s": "mt",
+  "t": {
+   "ar": "وزن فعلى في القرآن الكريم",
+   "en": "Wazn Fala fi al-Quran al-Karim",
+   "ur": "وزن فعلی فی القرآن الکریم"
+  },
+  "d": {
+   "ar": "نظم في 19 بيتًا يجمع كلمات القرآن التي على وزن «فعلى»، بضم الفاء وفتحها وكسرها، من ذوات الراء وغيرها.",
+   "en": "A 19-verse poem gathering the words of the Quran on the pattern “fala”, with the first letter carrying damma, fatha or kasra. In Arabic.",
+   "ur": "19 اشعار کی نظم جس میں قرآن کے وہ کلمات جمع ہیں جو «فعلی» کے وزن پر ہیں، فا کے ضمہ، فتحہ اور کسرہ کے ساتھ۔ عربی میں۔"
+  }
+ },
+ {
   "s": "th",
   "t": {
    "ar": "إتحاف البرية بتحريرات الشاطبية",
@@ -28,17 +41,19 @@
    "ur": "شیخ حسن بن خلف الحسینی"
   },
   "d": {
-   "ar": "منظومة في تحرير مسائل الشاطبية في القراءات السبع، على وزن الشاطبية نفسها.",
-   "en": "A poem verifying the issues of al-Shatibiyyah in the seven Qira’at, in the same metre as al-Shatibiyyah.",
-   "ur": "سات قراءات میں شاطبیہ کے مسائل کی تحریر پر منظومہ، شاطبیہ ہی کے وزن پر۔"
-  }
+   "ar": "منظومة في تحرير مسائل الشاطبية في القراءات السبع، على وزن الشاطبية نفسها. بخط مسعود ابن حافظ المكي، في 17 صفحة.",
+   "en": "A poem verifying the issues of al-Shatibiyyah in the seven Qira’at, in the same metre. Handwritten by Masud ibn Hafiz al-Makki, 17 pages, in Arabic.",
+   "ur": "سات قراءات میں شاطبیہ کے مسائل کی تحریر پر منظومہ، شاطبیہ ہی کے وزن پر۔ بخط مسعود ابن حافظ المکی، 17 صفحات، عربی میں۔"
+  },
+  "url": "books/ithaf-albariyyah.pdf",
+  "new": "2026-12-26"
  },
  {
   "s": "th",
   "t": {
-   "ar": "تحريرات ابن الجزري للقراءات العشر من طريق طيبة النشر",
-   "en": "Tahrirat Ibn al-Jazari lil-Qira’at al-Ashr min Tariq Tayyibat al-Nashr",
-   "ur": "تحریرات ابن الجزری للقراءات العشر من طریق طیبۃ النشر"
+   "ar": "تحريرات ابن الجزري للقراءات العشر من طريق طيبة النشر مع تبيينه مجملاتها وتقييده مطلقاتها",
+   "en": "Tahrirat Ibn al-Jazari lil-Qira’at al-Ashr min Tariq Tayyibat al-Nashr, maa Tabyinihi Mujmalatiha wa-Taqyidihi Mutlaqatiha",
+   "ur": "تحریرات ابن الجزری للقراءات العشر من طریق طیبۃ النشر مع تبیینہ مجملاتہا وتقییدہ مطلقاتہا"
   },
   "a": {
    "ar": "د. علي بن سعد الغامدي المكي",
