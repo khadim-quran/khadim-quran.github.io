@@ -1661,7 +1661,7 @@ body.pturn:not(.big) #book{overflow-x:hidden;touch-action:pan-y}
 #ptn .pt-bk1{box-shadow:0 0 26px 2px #0005}
 #ptn .pt-s1 i,#ptn .pt-s2 i{position:absolute;top:0;bottom:0;display:block}
 #ptn .pt-s1 i{right:0;width:100%;background:linear-gradient(to left,#0000005c,#0000002b 28%,#0000 100%)}
-#ptn .pt-s2 i{left:0;width:100%;background:linear-gradient(to right,#00000038 0,#0000000a 9%,#ffffff40 20%,#ffffff0d 42%,#00000014 74%,#0000 100%)}</style><script type="text/plain" class="rwx">// تقليب الصفحة كالورق (الوضع الافتراضي) أو بالسحب العادي، وصوت التقليب. الاختيار من الضبط، ويُحفظ على الجهاز
+#ptn .pt-s2 i{left:0;width:100%;background:linear-gradient(to right,#00000038 0,#0000000a 9%,#ffffff40 20%,#ffffff0d 42%,#00000014 74%,#0000 100%)}</style><script type="text/plain" class="rwx">// تقليب الصفحة كالورق (الوضع الافتراضي) أو بالسحب العادي. ومع الورق: الصفحة اليمنى واليسرى وجه واحد مفتوح، فالانتقال بينهما سحب، والورقة تُقلب بعد اليسرى فقط (طلب د. إسلام، 26 ديسمبر)، وصوت التقليب. الاختيار من الضبط، ويُحفظ على الجهاز
 (()=>{
 const me='en',X={ar:{h:'طريقة تقليب الصفحة',a:'مثل ورق المصحف',b:'سحب عادي',s:'صوت تقليب الصفحة'},en:{h:"Cara membalik halaman",a:"Seperti kertas mushaf",b:"Geser biasa",s:"Suara membalik halaman"},ur:{h:'صفحہ پلٹنے کا انداز',a:'کاغذ کے ورق کی طرح',b:'عام سرکنا',s:'صفحہ پلٹنے کی آواز'}}[me];
 const B=document.body,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,get=()=>({m:calm?0:1,s:0,...LS.g('turn',{})}),set=(k,v)=>{LS.s('turn',{...LS.g('turn',{}),[k]:v});B.classList.toggle('pturn',!!get().m)};
@@ -1686,7 +1686,14 @@ const base=p=>two?Math.floor((p-1)/2)*2+1:p;
 // مكان الصفحة داخل المصحف وهي معروضة
 const rect=p=>{const s=book.children[p-1],g=s&&s.querySelector('.page');if(!g)return null;const a=s.getBoundingClientRect(),b=g.getBoundingClientRect();return{x:b.left-a.left+(two&&p%2?book.clientWidth/2:0),y:b.top-a.top,w:b.width,h:b.height}};
 const face=(p,r,par,c)=>{const d=el('pt-pb '+(p%2?'r':'l')+(c?' '+c:''),par),q=rect(p)||r;d.style.cssText=`left:${q.x}px;top:${q.y}px;width:${q.w}px;height:${q.h}px`;const g=p&&book.children[p-1].querySelector('.page');if(g)d.append(g.cloneNode(true));else{d.classList.add('pt-pbl');if(p)d.dataset.w=p}d.R=q;return d};
+// من اليمنى إلى يسراها أو العكس: الصفحتان متجاورتان وتتحركان معًا
+const same=d=>!two&&(cur%2?d>0&&cur<NP:d<0);
+function slide(d){const n=cur+d;render(cur);render(n);const R=rect(cur);if(!R)return null;const k=book.getBoundingClientRect(),W=k.width,o=el('');o.id='ptn';o.className='pt-sl';o.style.cssText=`left:${k.left}px;top:${k.top}px;width:${W}px;height:${k.height}px`;
+ const bg=getComputedStyle(book).backgroundColor;if(bg!=='rgba(0, 0, 0, 0)')o.style.background=bg;else o.style.background=getComputedStyle(B).backgroundColor;
+ const w=el('pt-pi pt-tr',o);w.style.cssText=`width:${W}px;height:${k.height}px`;face(cur,R,w);const h=el('pt-pi',w);h.style.cssText=`left:${-d*W}px;width:${W}px;height:${k.height}px`;face(n,R,h);return{sl:1,d,n,o,R,W,w,x:0,t:0,low:true}}
+const move=(f,x)=>{f.x=x;f.t=Math.abs(x)/f.W;f.w.style.transform=`translateX(${x.toFixed(2)}px)`};
 function open(d){ // d=1 للأمام، -1 للخلف
+ if(same(d))return slide(d);
  const b=base(cur),n=b+d*(two?2:1);if(n<1||n>NP)return null;
  for(const p of two?[b,b+1,n,n+1]:[b,n])if(p<=NP)render(p);
  const fr=two?(d>0?b+1:b):(d>0?b:n),R=rect(fr)||rect(cur);if(!R)return null;
@@ -1711,16 +1718,18 @@ function draw(f,P){const{R,g,s,K}=f,cy=f.low?R.y+R.h:R.y,oy=f.low?R.y:R.y+R.h,C=
  f.s1.style.transform=css(mul([1,0,0,1,-R.x,-R.y],mul(M,[1,0,0,1,-f.sw,0])));
  f.s2.style.transform=css(mul([1,0,0,1,-f.q.x,-f.q.y],mul(inv(T),M)));
  const t=l/(2*R.w);f.s1.style.opacity=Math.min(1,t*6)*Math.min(1,(1.02-t)*4);f.t=t}
-const show=f=>{F=f;book.after(f.o);const c=[f.s+f.g*f.R.w,f.R.y+f.R.h];draw(f,f.rev?[2*f.s-c[0],c[1]]:c)};
+const show=f=>{F=f;book.after(f.o);if(f.sl)return move(f,0);const c=[f.s+f.g*f.R.w,f.R.y+f.R.h];draw(f,f.rev?[2*f.s-c[0],c[1]]:c)};
 const kill=()=>{if(!F)return;cancelAnimationFrame(F.raf);F.o.remove();F=null};
 // صفحة كانت لا تزال تُحمَّل: توضع في مكانها حين تصل
 const fill=f=>f.o.querySelectorAll('[data-w]').forEach(d=>{const p=+d.dataset.w,s=book.children[p-1],g=s&&s.querySelector('.page');if(!g)return;const q=rect(p);delete d.dataset.w;d.classList.remove('pt-pbl');d.append(g.cloneNode(true));d.style.left=q.x+'px';d.style.top=q.y+'px';d.style.width=q.w+'px';d.style.height=q.h+'px'});
-function run(ok){const f=F,{R,g,s}=f,cy=f.low?R.y+R.h:R.y,A=f.P,over=ok!==f.rev,E=[over?s-g*R.w:s+g*R.w,cy],far=Math.abs(E[0]-A[0])/(2*R.w),ms=Math.max(240,(two?820:640)*Math.pow(far,.7)),up=(f.low?-1:1)*R.h*.13*far;let t0=0,w=0;
+function runS(ok){const f=F,a=f.x,z=ok?f.d*f.W:0,ms=Math.max(160,(f.drag?340:420)*Math.pow(Math.abs(z-a)/f.W,.5));let t0=0,w=0;
+ const step=t=>{if(F!==f)return;if(!f.drag&&w++<2){f.raf=requestAnimationFrame(step);return}t0=t0||t;const u=Math.min(1,(t-t0)/ms),q=1-Math.pow(1-u,3);move(f,a+(z-a)*q);fill(f);if(u<1)f.raf=requestAnimationFrame(step);else kill()};f.raf=requestAnimationFrame(step)}
+function run(ok){if(F.sl)return runS(ok);const f=F,{R,g,s}=f,cy=f.low?R.y+R.h:R.y,A=f.P,over=ok!==f.rev,E=[over?s-g*R.w:s+g*R.w,cy],far=Math.abs(E[0]-A[0])/(2*R.w),ms=Math.max(240,(two?820:640)*Math.pow(far,.7)),up=(f.low?-1:1)*R.h*.13*far;let t0=0,w=0;
  const step=t=>{if(F!==f)return;if(!f.drag&&w++<2){f.raf=requestAnimationFrame(step);return}t0=t0||t;const u=Math.min(1,(t-t0)/ms),e=f.drag?1-Math.pow(1-u,2.4):u<.5?2.6*u*u*(1-u*.462):1-Math.pow(1-u,2.6)*1.0,q=f.drag?e:(1-Math.cos(Math.PI*Math.pow(u,.92)))/2;
   draw(f,[A[0]+(E[0]-A[0])*q,A[1]+(E[1]-A[1])*q+up*Math.sin(Math.PI*q)]);fill(f);if(u<1)f.raf=requestAnimationFrame(step);else kill()};
  f.raf=requestAnimationFrame(step)}
 const _go=go;go=function(p,sm){p=Math.max(1,Math.min(NP,p));const d=base(p)-base(cur),n=two?2:1;
- if(sm&&get().m&&!wide){if(F)kill();if(paper()&&Math.abs(d)===n){const f=open(Math.sign(d));if(f){show(f);_go.call(this,p,false);run(true);play();return}}return _go.call(this,p,false)}
+ if(sm&&get().m&&!wide){if(F)kill();if(paper()&&Math.abs(d)===n){const f=open(Math.sign(d));if(f){show(f);_go.call(this,p,false);run(true);if(!f.sl)play();return}}return _go.call(this,p,false)}
  kill();return _go.apply(this,arguments)};
 const _lay=layout;layout=function(){kill();return _lay.apply(this,arguments)};
 // ---- السحب بالإصبع أو القلم أو الماوس: الورقة تتبع اليد
@@ -1734,9 +1743,10 @@ book.addEventListener('pointermove',e=>{const c=D0;if(!c||c.id!==e.pointerId)ret
   kill();const f=open(dx>0?1:-1);if(!f){D0=null;mute=Date.now();return}const k=book.getBoundingClientRect();f.low=c.y-k.top>f.R.y+f.R.h*.35;f.drag=1;show(f);c.on=1;c.v=[[e.timeStamp,e.clientX]];try{book.setPointerCapture(e.pointerId)}catch(x){}
   const a=c.x-k.left,W=2*f.R.w,to=dx>0?k.width-a:a;c.f=Math.max(1,Math.min(2.2,W/Math.max(60,to)))}
  const f=F;if(!f||!f.drag){D0=null;return}c.v.push([e.timeStamp,e.clientX]);if(c.v.length>6)c.v.shift();
+ if(f.sl){move(f,Math.max(-f.W,Math.min(f.W,dx*f.d>0?dx:0)));fill(f);return}
  const cy=f.low?f.R.y+f.R.h:f.R.y,m=dx*f.d>0?dx*c.f:0,x0=f.rev?f.s-f.g*f.R.w:f.s+f.g*f.R.w;draw(f,[x0+m,cy+dy*.6+(f.low?-1:1)*Math.min(30,Math.abs(m)*.08)]);fill(f)});
 const up=e=>{const c=D0;if(!c||c.id!==e.pointerId)return;D0=null;if(!c.on||!F||!F.drag)return;mute=Date.now();const f=F,a=c.v[0],b=c.v[c.v.length-1],v=e.timeStamp-b[0]>90?0:(b[1]-a[1])/Math.max(1,b[0]-a[0])*f.d,t=f.rev?1-f.t:f.t,ok=e.type==='pointerup'&&(v>.25||t>.24&&v>-.2);
- if(ok){_go(two?f.n:f.n,false);paint();play()}run(ok)};
+ if(ok){_go(two?f.n:f.n,false);paint();if(!f.sl)play()}run(ok)};
 for(const t of['pointerup','pointercancel'])addEventListener(t,up,true);
 book.addEventListener('click',e=>{if(Date.now()-mute<350){mute=0;e.stopImmediatePropagation();e.preventDefault()}},true);
 // لوحة اللمس في الكمبيوتر: سحبة بإصبعين يمينًا أو شمالًا = صفحة واحدة

@@ -82,4 +82,6 @@ window.khCard=ov=>{const c=window._cd,r=ov&&ov.querySelector('.cdbtns');if(!c||!
  // الصورة تُجهَّز مع ظهور البطاقة، فتُفتح المشاركة فور الضغط (آيفون لا يسمح بالانتظار بعد الضغط)
  share(b,draw(c,t),words(c,t),cap(c,t))};
 window.khCardDraw=draw;
+// التطبيق المثبّت لا يُعاد فتحه من البداية: من رجع إليه بعد نصف ساعة وهو في الرئيسية يُرحَّب به من جديد
+{let h=0;D.addEventListener('visibilitychange',()=>{if(D.hidden){h=Date.now();return}if(h&&Date.now()-h>18e5&&D.querySelector('#app .hg')&&!D.querySelector('.cdov,.setov,.dlg,.wg0,.win,.lvo'))showCard(false);h=0})}
 const o=D.querySelector('.cdov');if(o)khCard(o)})();
