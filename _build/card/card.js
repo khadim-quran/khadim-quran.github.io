@@ -20,7 +20,7 @@ async function draw(c,title){
  const S=mine(c)?300:190,top=96,ty=top+S+(LG==='ur'?68:54),head=top+S+(LG==='ur'?122:94),foot=1350-252,tw=IW-2*150;
  const q=v?'﴿'+c.x+'﴾':c.x,lh=v?1.95:LG==='ur'?2.15:RT?1.62:1.42,sub=lab(c);
  let z=v?68:74,L,TL=[],TT=[],H;
- for(;z>=30;z-=2){const tz=Math.max(30,z*.56);TT=c.t?fit(c.t,`700 ${z*1.05}px ${B}`,tw):[];L=fit(q,`${wt} ${z}px ${QT}`,tw);TL=c.tr?fit(c.tr,`400 ${tz}px ${UI}`,tw):[];
+ for(;z>=30;z-=2){const tz=Math.max(30,z*.56);TT=c.t?fit(c.t,`700 ${z*1.05}px ${B}`,tw):[];L=q.split('\n').flatMap(s=>fit(s,`${wt} ${z}px ${QT}`,tw));TL=c.tr?fit(c.tr,`400 ${tz}px ${UI}`,tw):[];
   H=TT.length*z*lh+L.length*z*lh+(TL.length?26+TL.length*tz*(LG==='ur'?2:1.5):0);if(H<=foot-head-(sub?170:110))break}
  const tz=Math.max(30,z*.56),bg=g.createLinearGradient(0,0,0,1350);bg.addColorStop(0,'#fffdf6');bg.addColorStop(1,'#fbf3e2');g.fillStyle=bg;g.fillRect(0,0,IW,1350);
  const box=(x,y,w,h,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()};

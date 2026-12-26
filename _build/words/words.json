@@ -1,0 +1,30 @@
+[
+{
+ "key": "wird",
+ "ar": {
+  "t": "وردك اليومي",
+  "x": "لا تتنازل عنه\nحتى لو على حساب\nطعامك وشرابك ونومك",
+  "r": "من جواب الشيخ عن صعوبات الحفظ"
+ },
+ "en": {
+  "t": "Your daily portion",
+  "x": "Never give it up,\neven at the expense of your food, your drink and your sleep",
+  "r": "The Sheikh, on difficulties in memorising"
+ },
+ "ur": {
+  "t": "آپ کا روزانہ کا وِرد",
+  "x": "اسے ہرگز نہ چھوڑیں\nچاہے کھانے، پینے اور نیند کی قیمت پر ہی کیوں نہ ہو",
+  "r": "حفظ کی مشکلات پر شیخ کا جواب"
+ },
+ "fr": {
+  "t": "Votre portion quotidienne",
+  "x": "N’y renoncez jamais,\nmême au détriment de votre nourriture, de votre boisson et de votre sommeil",
+  "r": "Le Cheikh, sur les difficultés de mémorisation"
+ },
+ "id": {
+  "t": "Wirid harian Anda",
+  "x": "Jangan pernah meninggalkannya,\nmeskipun harus mengorbankan makan, minum, dan tidur Anda",
+  "r": "Jawaban Syekh tentang kesulitan menghafal"
+ }
+}
+]
