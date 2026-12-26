@@ -6,9 +6,9 @@
 import sys,os,re,json,datetime
 S=sys.argv[1];D=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BK=json.load(open(D+'/books/books.json',encoding='utf-8'))
-SEC={'ar':dict(mt='القراءات المتواترة',sh='القراءات الشاذة',tw='التوجيه',rs='الرسم',db='الضبط',fw='الفواصل',tr='التراجم',th='التحريرات'),
- 'en':dict(mt='Mutawatir Qira’at',sh='Shadh Qira’at',tw='Tawjih',rs='Rasm',db='Dabt',fw='Fawasil',tr='Biographies',th='Tahrirat'),
- 'ur':dict(mt='قراءاتِ متواترہ',sh='قراءاتِ شاذہ',tw='توجیہ',rs='رسم',db='ضبط',fw='فواصل',tr='تراجم',th='تحریرات')}
+SEC={'ar':dict(mt='القراءات المتواترة',sh='القراءات الشاذة',tw='التوجيه',rs='الرسم',db='الضبط',fw='الفواصل',tr='التراجم',th='التحريرات',tj='التجويد',lg='اللغة'),
+ 'en':dict(mt='Mutawatir Qira’at',sh='Shadh Qira’at',tw='Tawjih',rs='Rasm',db='Dabt',fw='Fawasil',tr='Biographies',th='Tahrirat',tj='Tajwid',lg='Arabic language'),
+ 'ur':dict(mt='قراءاتِ متواترہ',sh='قراءاتِ شاذہ',tw='توجیہ',rs='رسم',db='ضبط',fw='فواصل',tr='تراجم',th='تحریرات',tj='تجوید',lg='زبان')}
 TX={'ar':(lambda s,t,l:f'«{t}»: '+('درس تفاعلي جديد في' if l else 'كتاب جديد في')+f' «{s}». '+('اضغط لتبدأ.' if l else 'اضغط لتفتحه.')),
  'en':(lambda s,t,l:f'{t}: '+('a new interactive lesson in' if l else 'a new book in')+f' “{s}”. '+('Tap to start.' if l else 'Tap to open it.')),
  'ur':(lambda s,t,l:f'{t}، {s} میں '+('نیا تعاملی سبق۔ شروع کرنے کے لیے دبائیں۔' if l else 'نئی کتاب۔ کھولنے کے لیے دبائیں۔'))}
@@ -37,8 +37,8 @@ for f in ('index.html','en.html','ur.html'):
     open(p,'w',encoding='utf-8',newline='').write(x);print('news',f)
 # العبارات الإنجليزية تترجم للفرنسية والإندونيسية في adult.json
 A=D+'/i18n/adult.json';ad=json.load(open(A,encoding='utf-8'))
-FR=dict(mt='Qira’at mutawatir',sh='Qira’at shadh',tw='Tawjih',rs='Rasm',db='Dabt',fw='Fawasil',tr='Biographies',th='Tahrirat')
-ID=dict(mt='Qiraat mutawatir',sh='Qiraat syadz',tw='Tawjih',rs='Rasm',db='Dabt',fw='Fawasil',tr='Biografi',th='Tahrirat')
+FR=dict(mt='Qira’at mutawatir',sh='Qira’at shadh',tw='Tawjih',rs='Rasm',db='Dabt',fw='Fawasil',tr='Biographies',th='Tahrirat',tj='Tajwid',lg='Arabic language')
+ID=dict(mt='Qiraat mutawatir',sh='Qiraat syadz',tw='Tawjih',rs='Rasm',db='Dabt',fw='Fawasil',tr='Biografi',th='Tahrirat',tj='Tajwid',lg='Arabic language')
 ch=0
 for b in BK:
     if not b.get('new'):continue

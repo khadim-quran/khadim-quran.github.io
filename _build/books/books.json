@@ -24,7 +24,9 @@
    "en": "Shaykh Mustafa Fathi Saqr",
    "ur": "شیخ مصطفی فتحی صقر"
   },
-  "c": "istifham"
+  "c": "istifham",
+  "p": "m",
+  "mine": true
  },
  {
   "s": "mt",
@@ -50,7 +52,8 @@
    "en": "To help the student memorise the Quran’s words on the pattern “fala” and tell those with ra from the rest, which is needed in the chapter of imalah and taqlil.",
    "ur": "طالب قرآن میں «فعلی» کے وزن کے کلمات یاد کرے اور را والے کلمات کو دوسروں سے پہچانے، جس کی ضرورت امالہ و تقلیل کے باب میں پڑتی ہے۔"
   },
-  "c": "wazn"
+  "c": "wazn",
+  "p": "n"
  },
  {
   "s": "th",
@@ -86,7 +89,8 @@
    "en": "An Egyptian master of the Qira’at who studied under Shaykh Muhammad al-Mutawalli, head of Egypt’s reciters. Shaykh Ali Muhammad al-Dabba‘ explained this poem in Mukhtasar Bulugh al-Umniyyah. He died in 1342 AH.",
    "ur": "مصری مقرئ، مصر کے شیخ القراء شیخ محمد المتولی کے شاگرد۔ شیخ علی محمد الضباع نے اس نظم کی شرح «مختصر بلوغ الامنیہ» لکھی۔ وفات 1342ھ۔"
   },
-  "c": "ithaf"
+  "c": "ithaf",
+  "p": "n"
  },
  {
   "s": "th",
@@ -123,7 +127,8 @@
    "en": "To gather in one concise book the tahrirat soundly attributed to Imam Ibn al-Jazari, so that they are easy to benefit from, especially for beginners.",
    "ur": "امام ابن الجزری سے ثابت شدہ تحریرات کو ایک مختصر کتاب میں جمع کرنا، تاکہ فائدہ اٹھانا آسان ہو، خاص طور پر مبتدی طلبہ کے لیے۔"
   },
-  "c": "tahrirat"
+  "c": "tahrirat",
+  "p": "m"
  },
  {
   "s": "th",
@@ -160,6 +165,231 @@
    "en": "To make Imam Ibn al-Jazari’s tahrirat easier to memorise by putting them into verse.",
    "ur": "امام ابن الجزری کی تحریرات کو اشعار میں ڈھال کر طالب کے لیے یاد کرنا آسان بنانا۔"
   },
-  "c": "matla"
+  "c": "matla",
+  "p": "n"
+ },
+ {
+  "s": "mt",
+  "p": "n",
+  "t": {
+   "ar": "حرز الأماني ووجه التهاني في القراءات السبع (متن الشاطبية)",
+   "en": "Hirz al-Amani wa Wajh al-Tahani (Matn al-Shatibiyyah)",
+   "ur": "حرز الامانی ووجہ التہانی (متنِ شاطبیہ)"
+  },
+  "h": {
+   "ar": "متن الشاطبية",
+   "en": "Al-Shatibiyyah",
+   "ur": "متنِ شاطبیہ"
+  },
+  "a": {
+   "ar": "الإمام القاسم بن فيرُّه الشاطبي",
+   "en": "Imam al-Qasim ibn Firruh al-Shatibi",
+   "ur": "امام القاسم بن فیرہ الشاطبی"
+  },
+  "d": {
+   "ar": "نظم القراءات السبع المتواترة.",
+   "en": "A poem on the seven mutawatir Qira’at. In Arabic.",
+   "ur": "سات متواتر قراءات کی نظم۔ عربی میں۔"
+  }
+ },
+ {
+  "s": "mt",
+  "p": "n",
+  "t": {
+   "ar": "الدرة المضية في القراءات الثلاث المتممة للعشر (متن الدرة)",
+   "en": "Al-Durrah al-Mudiyyah (Matn al-Durrah)",
+   "ur": "الدرۃ المضیۃ (متنِ درہ)"
+  },
+  "h": {
+   "ar": "متن الدرة",
+   "en": "Al-Durrah",
+   "ur": "متنِ درہ"
+  },
+  "a": {
+   "ar": "الإمام محمد بن محمد ابن الجزري",
+   "en": "Imam Muhammad ibn Muhammad Ibn al-Jazari",
+   "ur": "امام محمد بن محمد ابن الجزری"
+  },
+  "d": {
+   "ar": "نظم القراءات الثلاث التي تتم بها العشر.",
+   "en": "A poem on the three Qira’at that complete the ten. In Arabic.",
+   "ur": "ان تین قراءات کی نظم جن سے دس مکمل ہوتی ہیں۔ عربی میں۔"
+  }
+ },
+ {
+  "s": "sh",
+  "p": "n",
+  "t": {
+   "ar": "الفوائد المعتبرة في الأحرف الأربعة الزائدة على العشرة",
+   "en": "Al-Fawaid al-Mutabarah fi al-Ahruf al-Arbaah al-Zaidah ala al-Asharah",
+   "ur": "الفوائد المعتبرۃ فی الاحرف الاربعۃ الزائدۃ علی العشرۃ"
+  },
+  "h": {
+   "ar": "الفوائد المعتبرة",
+   "en": "Al-Fawaid al-Mutabarah",
+   "ur": "الفوائد المعتبرۃ"
+  },
+  "a": {
+   "ar": "الإمام محمد بن أحمد المتولي",
+   "en": "Imam Muhammad ibn Ahmad al-Mutawalli",
+   "ur": "امام محمد بن احمد المتولی"
+  },
+  "d": {
+   "ar": "نظم القراءات الأربع الزائدة على العشر. تحقيق علي بن سعد الغامدي المكي.",
+   "en": "A poem on the four Qira’at beyond the ten. Edited by Ali ibn Saad al-Ghamdi al-Makki. In Arabic.",
+   "ur": "دس سے زائد چار قراءات کی نظم۔ تحقیق: علی بن سعد الغامدی المکی۔ عربی میں۔"
+  },
+  "c": "fawaid"
+ },
+ {
+  "s": "th",
+  "p": "n",
+  "t": {
+   "ar": "نظم الطرق الثمانين: الطرق الرئيسية لطيبة النشر في القراءات العشر",
+   "en": "Nazm al-Turuq al-Thamanin: the main routes of Tayyibat al-Nashr",
+   "ur": "نظم الطرق الثمانین: طیبۃ النشر کے بنیادی طرق"
+  },
+  "h": {
+   "ar": "الطرق الثمانون",
+   "en": "The Eighty Routes",
+   "ur": "الطرق الثمانون"
+  },
+  "a": {
+   "ar": "الشيخ عامر بن السيد بن عثمان",
+   "en": "Shaykh Amir ibn al-Sayyid ibn Uthman",
+   "ur": "شیخ عامر بن السید بن عثمان"
+  },
+  "d": {
+   "ar": "نظم في الطرق الثمانين التي عليها طيبة النشر، ومعه ملاحظات على الأبيات. إعداد الملف: رامي جمال عبد الملك.",
+   "en": "A poem on the eighty main routes of Tayyibat al-Nashr, with notes on its verses. File prepared by Ramy Gamal Abdelmalek. In Arabic.",
+   "ur": "طیبۃ النشر کے اسی طرق کی نظم، اشعار پر نوٹس کے ساتھ۔ فائل کی تیاری: رامی جمال عبد الملک۔ عربی میں۔"
+  },
+  "url": "books/turuq.pdf",
+  "c": "turuq",
+  "new": "2026-12-26"
+ },
+ {
+  "s": "th",
+  "p": "m",
+  "t": {
+   "ar": "مشكلة الخلاف في تحريرات القراءات والحلول المقترحة",
+   "en": "Mushkilat al-Khilaf fi Tahrirat al-Qiraat wal-Hulul al-Muqtarahah",
+   "ur": "مشکلۃ الخلاف فی تحریرات القراءات والحلول المقترحۃ"
+  },
+  "h": {
+   "ar": "مشكلة الخلاف في التحريرات",
+   "en": "Mushkilat al-Khilaf",
+   "ur": "مشکلۃ الخلاف"
+  },
+  "a": {
+   "ar": "الشيخ إيهاب أحمد فكري",
+   "en": "Shaykh Ihab Ahmad Fikri",
+   "ur": "شیخ ایہاب احمد فکری"
+  },
+  "d": {
+   "ar": "بحث في سبب الخلاف بين المحررين وما اقتُرح لحله.",
+   "en": "A study of why the scholars of tahrirat differ, and the solutions proposed. In Arabic.",
+   "ur": "محررین کے اختلاف کے اسباب اور مجوزہ حل پر تحقیق۔ عربی میں۔"
+  },
+  "c": "mushkila"
+ },
+ {
+  "s": "th",
+  "p": "m",
+  "t": {
+   "ar": "الميسر في علم التحرير والعزو",
+   "en": "Al-Muyassar fi Ilm al-Tahrir wal-Azw",
+   "ur": "المیسر فی علم التحریر والعزو"
+  },
+  "h": {
+   "ar": "الميسر في التحرير والعزو",
+   "en": "Al-Muyassar",
+   "ur": "المیسر فی التحریر والعزو"
+  },
+  "a": {
+   "ar": "د. مصطفى مصطفى الحلوس",
+   "en": "Dr. Mustafa Mustafa al-Hallus",
+   "ur": "ڈاکٹر مصطفی مصطفی الحلوس"
+  },
+  "d": {
+   "ar": "مقرر دراسي في علم التحريرات وعزو الطرق، كلية القرآن الكريم للقراءات وعلومها بطنطا، جامعة الأزهر.",
+   "en": "A course book on tahrirat and tracing routes, Faculty of the Noble Quran in Tanta, al-Azhar University. In Arabic.",
+   "ur": "تحریرات اور طرق کی نسبت پر درسی کتاب، کلیۃ القرآن الکریم طنطا، جامعہ ازہر۔ عربی میں۔"
+  }
+ },
+ {
+  "s": "tj",
+  "p": "m",
+  "t": {
+   "ar": "هداية القاري إلى تجويد كلام الباري",
+   "en": "Hidayat al-Qari ila Tajwid Kalam al-Bari",
+   "ur": "ہدایۃ القاری الی تجوید کلام الباری"
+  },
+  "h": {
+   "ar": "هداية القاري",
+   "en": "Hidayat al-Qari",
+   "ur": "ہدایۃ القاری"
+  },
+  "a": {
+   "ar": "الشيخ عبد الفتاح السيد عجمي المرصفي",
+   "en": "Shaykh Abd al-Fattah al-Sayyid Ajmi al-Marsafi",
+   "ur": "شیخ عبد الفتاح السید عجمی المرصفی"
+  },
+  "d": {
+   "ar": "كتاب جامع في أحكام التجويد.",
+   "en": "A comprehensive book on the rules of tajwid. In Arabic.",
+   "ur": "احکامِ تجوید پر جامع کتاب۔ عربی میں۔"
+  }
+ },
+ {
+  "s": "lg",
+  "p": "n",
+  "t": {
+   "ar": "نظم مثلث قطرب",
+   "en": "Nazm Muthallath Qutrub",
+   "ur": "نظم مثلثِ قطرب"
+  },
+  "h": {
+   "ar": "مثلث قطرب",
+   "en": "Muthallath Qutrub",
+   "ur": "مثلثِ قطرب"
+  },
+  "a": {
+   "ar": "عبد الرحمن بن أحمد بن سعيد شفان الأهجري",
+   "en": "Abd al-Rahman ibn Ahmad ibn Said Shaffan al-Ahjuri",
+   "ur": "عبد الرحمن بن احمد بن سعید شفان الاہجری"
+  },
+  "d": {
+   "ar": "نظم في الكلمات التي يتغير معناها بتغير حركة أولها. يُفتح من شبكة الألوكة، وهي ناشرته.",
+   "en": "A poem on words whose meaning changes with the vowel of their first letter. Opens on Alukah, its publisher. In Arabic.",
+   "ur": "ان کلمات کی نظم جن کے پہلے حرف کی حرکت بدلنے سے معنی بدل جاتا ہے۔ ناشر الالوکۃ کی سائٹ پر کھلتی ہے۔ عربی میں۔"
+  },
+  "url": "https://www.alukah.net/library/0/168969/",
+  "c": "qutrub",
+  "new": "2026-12-26"
+ },
+ {
+  "s": "lg",
+  "p": "n",
+  "t": {
+   "ar": "ألفية ابن مالك في النحو والتصريف",
+   "en": "Alfiyyat Ibn Malik fi al-Nahw wal-Tasrif",
+   "ur": "الفیۃ ابن مالک فی النحو والتصریف"
+  },
+  "h": {
+   "ar": "ألفية ابن مالك",
+   "en": "Alfiyyat Ibn Malik",
+   "ur": "الفیۃ ابن مالک"
+  },
+  "a": {
+   "ar": "الإمام محمد بن عبد الله بن مالك",
+   "en": "Imam Muhammad ibn Abd Allah ibn Malik",
+   "ur": "امام محمد بن عبد اللہ بن مالک"
+  },
+  "d": {
+   "ar": "نظم جامع لقواعد النحو والصرف.",
+   "en": "A poem gathering the rules of Arabic grammar and morphology. In Arabic.",
+   "ur": "نحو و صرف کے قواعد کی جامع نظم۔ عربی میں۔"
+  }
  }
 ]
