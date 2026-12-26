@@ -1,7 +1,7 @@
 // تقليب الصفحة كالورق (الوضع الافتراضي) أو بالسحب العادي، وصوت التقليب. الاختيار من الضبط، ويُحفظ على الجهاز
 (()=>{
 const me=document.documentElement.lang,X={ar:{h:'طريقة تقليب الصفحة',a:'مثل ورق المصحف',b:'سحب عادي',s:'صوت تقليب الصفحة'},en:{h:'How pages turn',a:'Like a paper page',b:'Simple slide',s:'Page-turning sound'},ur:{h:'صفحہ پلٹنے کا انداز',a:'کاغذ کے ورق کی طرح',b:'عام سرکنا',s:'صفحہ پلٹنے کی آواز'}}[me];
-const B=document.body,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,get=()=>({m:calm?0:1,s:1,...LS.g('turn',{})}),set=(k,v)=>{LS.s('turn',{...LS.g('turn',{}),[k]:v});B.classList.toggle('pturn',!!get().m)};
+const B=document.body,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,get=()=>({m:calm?0:1,s:0,...LS.g('turn',{})}),set=(k,v)=>{LS.s('turn',{...LS.g('turn',{}),[k]:v});B.classList.toggle('pturn',!!get().m)};
 B.classList.toggle('pturn',!!get().m);
 // ---- الصوت: تسجيلات حقيقية قصيرة، ولا تعمل إلا إذا قلّب القارئ بيده
 let fx=null,bufs=null,raw=null,last=0,nth=0;

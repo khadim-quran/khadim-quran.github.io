@@ -1,0 +1,71 @@
+@font-face{font-family:KhUI;src:url(fonts/noto-naskh-400.woff2);font-display:swap}
+/* المصحف الهادئ: خط الأزرار غير خط المصحف */
+.m2 :is(#bt,#bb,#sh,#to,#mn,#qs,#pl,#tra,#trb,#tms,#zx,.m2h,.m2n,.m2b){font-family:KhUI,"Noto Naskh Arabic UI",system-ui,sans-serif}
+html.m2:not([lang=ar]):not([lang=ur]) :is(#bt,#bb,#sh,#to,#mn,#qs,#pl,#tra,#trb,#tms,#zx){font-family:system-ui,KhUI,sans-serif}
+html[lang=ur].m2 :is(#bt,#bb,#sh,#to,#mn,#qs,#pl,#tra,#trb,#tms,#zx){font-family:inherit}
+/* الشريطان: ورق عاجي هادئ وخط ذهبي رفيع وأيقونات رفيعة. يطفوان فوق الصفحة ولا يضغطانها */
+.m2{--bb1:#fffcf4;--bi:#5f2530;--bs:#86715f;--bl:#c9a86a66;--bh1:#5f25300d}.m2[data-p=night]{--bb1:#1b221e;--bi:#ead9ae;--bs:#b5ab93;--bl:#cfae6e59;--bh1:#ffffff0f}
+.m2 body :is(#bt,#bb) svg{stroke-width:1.5!important}
+.m2 body #bt{flex-wrap:wrap!important;align-items:center;gap:0 4px!important;row-gap:0!important;padding:calc(6px + env(safe-area-inset-top)) 10px 9px!important;background:var(--bb1);color:var(--bi);border-bottom:1px solid var(--bl);border-radius:0 0 22px 22px;box-shadow:0 8px 24px -14px #3a201099}
+.m2 body #bt :is(#b-th,#b-st,#b-gd,#b-bg,#b-lg){display:none!important}
+.m2 body #bt .brk{display:block;order:5;margin:0;flex:0 0 100%;height:0}
+.m2 body #b-hm{order:1;flex:none;width:44px;min-width:0!important;min-height:44px;padding:0!important;color:var(--bi)!important}.m2 body #b-hm span{display:none}.m2 body #b-hm svg{width:24px;height:24px}
+.m2 body #bt .tis,.m2 body #bt .tis:hover{order:2;flex:1 1 0;min-width:0;text-align:start;padding:2px;font-size:18px;font-weight:400;line-height:1.35;white-space:nowrap;color:var(--bi);overflow:hidden}
+.m2 body #bt .tis small{font-size:12.5px;line-height:1.4;opacity:1;color:var(--bs);overflow:hidden;text-overflow:ellipsis}.m2 body #bt .tis::after{content:none}
+.m2 #ti .vv{display:inline-block;width:7px;height:7px;margin-inline-start:8px;border:solid var(--gold);border-width:0 1.5px 1.5px 0;transform:translateY(-3px) rotate(45deg)}
+.m2 body #bt .rwb{order:3;flex:none!important;min-height:36px;margin:0 2px;padding:0 13px;border-radius:18px;border:1px solid var(--bl);background:none;box-shadow:none;color:var(--bi);gap:7px}.m2 body #bt .rwb small,.m2 body #bt .rwb>svg:first-child{display:none!important}.m2 body #bt .rwb b{font-size:15px;font-weight:400}.m2 body #bt .rwb .rwv{width:11px;height:11px;color:var(--gold);stroke-width:2.4!important}
+.m2 body #b-sr{order:4;flex:none!important;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;justify-content:center;color:var(--bi)}.m2 body #b-sr span{display:none}.m2 body #b-sr i{width:auto;height:auto;background:none;box-shadow:none;color:inherit}.m2 body #b-sr svg{width:23px;height:23px}
+.m2 body #trb{position:static;order:6;flex:1 1 100%;width:auto;margin:6px 4px 0;padding:3px;gap:0;background:var(--bh1);box-shadow:none;border-radius:13px;justify-content:stretch}
+.m2 body #trb button{flex:1;justify-content:center;min-height:33px;padding:0 4px;border-radius:10px;font-size:14.5px;color:var(--bs);transition:background .2s}
+.m2 body #trb button[aria-pressed=true],.m2 body #trb .kh[aria-pressed=true],.m2 body #trb .km[aria-pressed=true]{background:var(--bb1);color:var(--bi);font-weight:400;box-shadow:0 1px 5px #3a20102b}.m2[data-p=night] body #trb button[aria-pressed=true]{background:#34403a}.m2 body #trb small{display:none}
+.m2 body #tms{position:static!important;order:7;flex:1 1 100%;margin:6px 4px 0!important;padding:3px!important;border:0!important;border-radius:13px!important;box-shadow:none!important;background:var(--bh1)!important}.m2 body #tms button{min-height:33px!important;border-radius:10px!important;color:var(--bs);background:none!important}.m2 body #tms button[aria-pressed=true]{background:var(--bb1)!important;color:var(--bi)!important;font-weight:400;box-shadow:0 1px 5px #3a20102b}
+.m2 #m2p{position:absolute;inset-inline:26px;bottom:-1px;height:2px;pointer-events:none}.m2 #m2p i{display:block;height:100%;border-radius:2px;background:var(--gold)}
+.m2 #tmv{padding-top:calc(var(--bth,98px) + 14px)!important}
+.m2 #hpp{display:none}
+/* الشريط السفلي: لوح عائم فيه خمسة أزرار فقط */
+.m2 body:not(.smc) #bb{inset-inline:12px!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;max-width:560px;margin:auto;gap:0;align-items:center!important;padding:6px 6px!important;background:var(--bb1);color:var(--bi);border:1px solid var(--bl);border-radius:24px;box-shadow:0 14px 30px -14px #3a2010b3,0 2px 8px -3px #3a201040}
+.m2 body.pl:not(.smc) #bb{bottom:72px!important}
+.m2 body:not(.smc):not(.ui) #bb{transform:translateY(160%)}
+.m2 body:not(.smc) #bb>:is(#b-ed,#b-ly,#b-nt){display:none!important}
+.m2 body:not(.smc) #bb .ic{flex:1 1 0!important;min-height:50px;padding:3px 0!important;border:0;border-radius:16px;background:none;box-shadow:none;font-size:12.5px!important;color:var(--bs);gap:4px}
+.m2 body:not(.smc) #bb .ic:active{transform:none;background:var(--bh1)}
+.m2 body:not(.smc) #bb .ic svg{width:24px;height:24px;color:var(--bi)}
+.m2 body:not(.smc) #bb .ic[aria-pressed=true]{background:none;color:var(--bs);font-weight:400;font-size:12.5px!important}
+.m2 body.smcw:not(.smc) #b-au{display:flex!important}
+.m2 body:not(.smc) #b-ix{order:1}.m2 body:not(.smc) #b-au{order:2}.m2 body:not(.smc) #smco{order:3}.m2 body:not(.smc) #b-pl{order:4}.m2 body:not(.smc) #b-mr{order:5}
+.m2 body:not(.smc) #smco{position:relative!important;right:auto!important;left:auto!important;bottom:auto!important;flex:1 1 0;width:auto;height:50px;margin:0;perspective:none}
+.m2 body:not(.smc) #smcom{inset:-13px 0 auto;margin:auto;width:46px;height:46px}
+.m2 body:not(.smc) #smcom .fc{border:0;background:#6a2a33;color:#fdf1d3;box-shadow:inset 0 0 0 1.5px #6a2a33,inset 0 0 0 2.5px #d9bd80,0 6px 12px -5px #3a1015cc}.m2 body:not(.smc) #smcom .fb{background:#2c5f49;box-shadow:inset 0 0 0 1.5px #2c5f49,inset 0 0 0 2.5px #d9bd80,0 6px 12px -5px #0009}
+.m2 body:not(.smc) #smco svg{width:23px;height:23px}.m2 body:not(.smc) #smcom b{position:absolute;top:calc(100% + 1px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12.5px!important;font-weight:400;line-height:1.2;color:var(--bs)}
+.m2 body:not(.smc) #smco::before,.m2 body:not(.smc) #smco::after,.m2 body:not(.smc) #smcof{display:none!important}
+.m2 body.smc #b-mr{display:none}
+.m2 body.land #trb{flex:0 0 auto;margin:0}.m2 body.land #trb button{padding:0 10px}.m2 body.land #bt .brk{display:none}.m2 body.land #smcom{inset:-4px 0 auto;width:34px;height:34px}.m2 body.land:not(.smc) #bb .ic{min-height:38px}.m2 body.land:not(.smc) #smco{height:38px}.m2 body.land #bt{padding-bottom:5px!important}
+/* أثناء التسميع: اللوح نفسه، وفيه أزرار التسميع وحدها */
+.m2 body.smc #bb{background:var(--bb1)!important;color:var(--bi)!important;border-top:1px solid var(--bl);border-radius:24px 24px 0 0;box-shadow:0 -8px 24px -14px #3a201099;padding-block:10px calc(14px + env(safe-area-inset-bottom))!important;gap:4px}
+.m2 body.smc #bb.smcb>:is(#b-ix,#b-ed,#b-ly,#b-nt,#b-pl,#b-au){display:none!important}
+.m2 body.smc #bb .ic{border:0;background:none;box-shadow:none;color:var(--bs);font-weight:400;border-radius:14px}.m2 body.smc #bb .ic svg{color:var(--bi)}.m2 body.smc #bb .ic:active{background:var(--bh1)}.m2 body.smc #bb .ic[aria-pressed=true]{background:var(--bh1);color:var(--bi);box-shadow:none}
+.m2 body.smc #bb #smcs,.m2 body.smc #bb #smcs *{color:var(--bi)!important;font-weight:400}
+.m2 body.smc #smco{width:66px;height:66px;right:18px;bottom:calc(16px + env(safe-area-inset-bottom))}.m2 body.smc #smco::before,.m2 body.smc #smco::after{display:none!important}.m2 body.smc #smcom .fc{border:0;background:#6a2a33;color:#fdf1d3;box-shadow:inset 0 0 0 1.5px #6a2a33,inset 0 0 0 2.5px #d9bd80,0 6px 12px -5px #3a1015cc}.m2 body.smc #smco svg{width:22px;height:22px}.m2 body.smc #smcom b{font-size:13px!important;font-weight:400}
+/* الألوان: ثلاث نقاط هادئة، وفارغة بدونها */
+.m2 #b-pl .dt{height:24px;gap:3.5px}.m2 #b-pl .dt i{width:8.5px;height:8.5px;border:0!important}.m2 #b-pl[aria-pressed=false] .dt i{border:1.3px solid var(--bs)!important}
+/* المزيد */
+.m2g{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 4px;margin:14px 0 8px}.m2g button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:0;border:0;background:none;color:var(--ink);font:inherit;font-size:13.5px;line-height:1.35}.m2g i{display:grid;place-items:center;width:54px;height:54px;border-radius:19px;background:color-mix(in srgb,var(--gold) 13%,var(--pg));color:var(--wine)}.m2g svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}[data-p=night] .m2g i{color:var(--gold)}.m2g [aria-pressed=true] i{background:var(--wine);color:#fdf1d3}.m2g em{font-style:normal;color:var(--mut)}
+.m2 body #sh .x{width:38px;height:38px;font-size:19px;background:color-mix(in srgb,var(--gold) 14%,var(--ui))!important;color:var(--wine)!important;box-shadow:none}.m2[data-p=night] body #sh .x{color:var(--gold)!important}.m2 #sh{border-top:0;border-radius:26px 26px 0 0;box-shadow:0 -10px 30px -12px #0006}.m2 #sh h2{font-weight:400;font-size:20px}
+/* الصفحة: ورق أدفأ، وظل المنتصف أخف، والحرف بسُمكه الطبيعي، وألوان الشيخ تحت الكلمة لا فوقها */
+@media(max-width:560px){.m2:is([data-p=green],[data-p=beige],[data-p=mad],[data-p=dig]){--pg:#fffdf6}.m2.mdeep .page::before{width:10%;opacity:.42}.m2:not(.mb1):not(.mb2) .lines{-webkit-text-stroke:0}.m2{--km:11%;--kh:62%;--ku:2px}}
+.m2 body:not(.draw):not(.smc) #book{margin:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.m2 .ln.j{justify-content:space-between}
+/* رأس الصفحة: الجزء والحزب، والكتاب، والسورة */
+.m2h{position:absolute;top:0;inset-inline:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 9px;direction:rtl;font-size:14.5px;line-height:1;color:var(--wine);white-space:nowrap}[data-p=night] .m2h{color:var(--gold)}
+.m2h>span{flex:1 1 0;display:flex;align-items:center;gap:7px;min-width:0}.m2h>span:last-child{justify-content:flex-end}
+.m2h .bk{position:relative!important;top:auto!important;left:auto!important;transform:none!important;flex:none;height:19px!important}
+.m2q{display:inline-grid;grid-auto-flow:column;gap:2px}.m2q i{width:9px;height:9px;border-radius:2.5px;box-shadow:inset 0 0 0 1.3px var(--gold)}.m2q i.o{background:var(--gold)}
+.page>.ct.m2n{left:50%!important;padding:2px 13px;border-radius:12px;background:var(--pn);box-shadow:0 0 0 1px var(--gold);font-size:14px!important;-webkit-text-stroke:0;color:var(--ink);z-index:2}
+/* علامة الربع: وسام كبير في الهامش الخارجي، وشريط ذهبي عند أول كلمة */
+.m2b{position:absolute;z-index:3;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:1px;box-sizing:border-box;padding:5px 0 4px;border-radius:10px;border:1px solid var(--gold);background:#fffaf0;color:#6a2a33;text-align:center;font-size:10.5px;line-height:1.3;box-shadow:0 2px 6px -3px #0005;-webkit-text-stroke:0;direction:rtl}
+.m2b b{font-size:16px;line-height:1.2;font-weight:700}.m2b::before,.m2b::after{content:"";position:absolute;left:50%;width:8px;height:8px;background:inherit;border:solid var(--gold);border-width:1px 0 0 1px;transform:translateX(-50%) rotate(45deg);top:-4.8px;z-index:-1}.m2b::after{top:auto;bottom:-4.8px;border-width:0 1px 1px 0}
+.m2b.h{background:#6a2a33;color:#fdf1d3}
+.m2w{position:absolute;left:0;pointer-events:none;border-radius:7px;border-right:3px solid var(--gold);background:linear-gradient(270deg,color-mix(in srgb,var(--gold) 26%,transparent),color-mix(in srgb,var(--gold) 10%,transparent) 55%,transparent)}
+.cu .m2b{animation:m2b .9s .25s ease-out}@keyframes m2b{40%{transform:translateY(-50%) scale(1.16)}}@media(prefers-reduced-motion:reduce){.cu .m2b{animation:none}}
+.m2 body.nofr .m2h,.m2 body.nofr .page>.ct.m2n{display:flex}.m2 body.nofr .m2h .bk{display:flex}.m2 body.nofr .m2n{box-shadow:none;background:none}
+.m2 body.nofr .m2b{font-size:9.500px;border-inline-end-width:1px}

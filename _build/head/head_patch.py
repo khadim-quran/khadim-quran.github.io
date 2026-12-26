@@ -4,7 +4,7 @@
 - الترس (الضبط) ثابت في نفس الركن فوق في كل شاشات البرنامج، مايتحركش مع النزول.
 - البسملة أول سطر في الصفحة نفسها، ثم «خادم القرآن الكريم» في النص بخط البرنامج وتحته سطر الشيخ، ثم «كيف أبدأ؟».
 - المواقيت ورمضان والزيارات في صف واحد.
-- مفيش زرار تكبير وتصغير: حجم الخط من الترس بس، والافتراضي «كبير» (1.12) لمن لم يختر.
+- مفيش زرار تكبير وتصغير: حجم الخط من الترس بس، والافتراضي «عادي» (1) لمن لم يختر.
 يشتغل بعد أي بناء (آمن لو اتكرر): python3 head_patch.py <site>"""
 import sys,re,os,glob
 S=sys.argv[1]
@@ -78,8 +78,8 @@ for f in ('index.html','en.html','ur.html'):
     x=re.sub(r'<style id="khhdcss">.*?</style>','',x,flags=re.S);x=re.sub(r'<script id="khhdjs">.*?</script>','',x,flags=re.S)
     x=x.replace('</head>',CSS+'</head>',1);k=x.rindex('</body>');x=x[:k]+JS+x[k:]
     open(p,'w',encoding='utf-8',newline='').write(x);print('head',f)
-# زرار تكبير وتصغير الخط اتشال من البرنامج كله، والحجم الافتراضي «كبير» لمن لم يختر حجمًا من الترس
+# زرار تكبير وتصغير الخط اتشال من البرنامج كله، والحجم الافتراضي «عادي» لمن لم يختر حجمًا من الترس
 for p in glob.glob(S+'/*.html')+glob.glob(S+'/books/*.html'):
     x=open(p,encoding='utf-8',newline='').read();y=re.sub(r'<style id="khfzcss">.*?</style>','',x,flags=re.S);y=re.sub(r'<script id="khfzjs">.*?</script>','',y,flags=re.S)
-    y=re.sub(r"localStorage\.getItem\('khadim-fz'\)\|\|1(?![.\d])","localStorage.getItem('khadim-fz')||1.12",y)
+    y=re.sub(r"localStorage\.getItem\('khadim-fz'\)\|\|1\.12","localStorage.getItem('khadim-fz')||1",y)
     if y!=x:open(p,'w',encoding='utf-8',newline='').write(y);print('fz',os.path.basename(p))
