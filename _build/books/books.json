@@ -23,7 +23,8 @@
    "ar": "الشيخ مصطفى فتحي صقر",
    "en": "Shaykh Mustafa Fathi Saqr",
    "ur": "شیخ مصطفی فتحی صقر"
-  }
+  },
+  "c": "istifham"
  },
  {
   "s": "mt",
@@ -53,7 +54,8 @@
    "ar": "تتم المراجعة من الشيخ",
    "en": "Under review by the Sheikh",
    "ur": "شیخ کی نظرِ ثانی جاری ہے"
-  }
+  },
+  "c": "wazn"
  },
  {
   "s": "th",
@@ -88,7 +90,8 @@
    "ar": "مقرئ مصري، قرأ على الشيخ محمد المتولي شيخ عموم المقارئ المصرية. وشرح الشيخ علي محمد الضباع نظمه هذا في «مختصر بلوغ الأمنية». تُوفي سنة 1342هـ.",
    "en": "An Egyptian master of the Qira’at who studied under Shaykh Muhammad al-Mutawalli, head of Egypt’s reciters. Shaykh Ali Muhammad al-Dabba‘ explained this poem in Mukhtasar Bulugh al-Umniyyah. He died in 1342 AH.",
    "ur": "مصری مقرئ، مصر کے شیخ القراء شیخ محمد المتولی کے شاگرد۔ شیخ علی محمد الضباع نے اس نظم کی شرح «مختصر بلوغ الامنیہ» لکھی۔ وفات 1342ھ۔"
-  }
+  },
+  "c": "ithaf"
  },
  {
   "s": "th",
@@ -124,7 +127,8 @@
    "ar": "جمع ما ثبتت نسبته إلى الإمام ابن الجزري من التحريرات في كتاب واحد مختصر، ليسهل الانتفاع به، ولا سيما للمبتدئين.",
    "en": "To gather in one concise book the tahrirat soundly attributed to Imam Ibn al-Jazari, so that they are easy to benefit from, especially for beginners.",
    "ur": "امام ابن الجزری سے ثابت شدہ تحریرات کو ایک مختصر کتاب میں جمع کرنا، تاکہ فائدہ اٹھانا آسان ہو، خاص طور پر مبتدی طلبہ کے لیے۔"
-  }
+  },
+  "c": "tahrirat"
  },
  {
   "s": "th",
@@ -160,6 +164,7 @@
    "ar": "تيسير حفظ تحريرات الإمام ابن الجزري على الطالب بنظمها في أبيات.",
    "en": "To make Imam Ibn al-Jazari’s tahrirat easier to memorise by putting them into verse.",
    "ur": "امام ابن الجزری کی تحریرات کو اشعار میں ڈھال کر طالب کے لیے یاد کرنا آسان بنانا۔"
-  }
+  },
+  "c": "matla"
  }
 ]
