@@ -1,5 +1,5 @@
 {
- "v": "20261226-1",
+ "v": "20261226-2",
  "d": [
   [
    "2026-12-19",
@@ -26,6 +26,7 @@
   {
    "t": "2026-12-19",
    "ar": [
+    "صفحة رئيسية جديدة أهدأ وأسهل: قائمة فيها كل الأقسام، واختصارات واضحة للكبار والأطفال، ونسبة استكمال في كل قسم تعود بك إلى آخر موضع",
     "الكتب: «إتحاف البرية» و«تحريرات ابن الجزري» و«مطلع الفجر» في التحريرات، و«وزن فعلى» في القراءات المتواترة، مع تعريف بكل كتاب وتحميل PDF، وتختار شكل المكتبة: مربعات أو قائمة أو بطاقات",
     "صفحات المصحف تُقلَب مثل الورق مع صوتها، ومن «الضبط» تختار السحب العادي أو توقف الصوت",
     "الكتب: «باب الاستفهام المكرر» درسًا تفاعليًّا في القراءات المتواترة، بأجزاء قصيرة وأسئلة واختبار شامل، و«أخطائي» لتعيد ما أخطأت فيه حتى تتقنه",
@@ -46,6 +47,7 @@
     "المزامنة بين أجهزتك بحساب جوجل"
    ],
    "en": [
+    "A new, calmer home page: one menu with every section, clear shortcuts for adults and children, and a progress figure in each section that takes you back to where you stopped",
     "Books: Ithaf al-Bariyyah, Tahrirat Ibn al-Jazari and Matla al-Fajr in Tahrirat, and Wazn Fala in the Mutawatir Qira’at, each with an introduction and a PDF. Choose how your library looks: tiles, list or cards",
     "Mushaf pages now turn like paper, with their sound. In Settings you can choose a simple slide or turn the sound off",
     "Books: “The Chapter of the Repeated Question” as an interactive lesson in the Mutawatir Qira’at, with short parts, questions, a final test, and “My mistakes” to redo what you got wrong until you master it",
@@ -66,6 +68,7 @@
     "Sync between your devices with a Google account"
    ],
    "ur": [
+    "نیا اور آسان صفحۂ اول: ایک فہرست میں تمام حصے، بڑوں اور بچوں کے لیے واضح شارٹ کٹ، اور ہر حصے میں پیش رفت کی شرح جو آپ کو آخری جگہ پر لے جاتی ہے",
     "کتابیں: تحریرات میں «اتحاف البریہ»، «تحریرات ابن الجزری» اور «مطلع الفجر»، اور قراءاتِ متواترہ میں «وزن فعلی»، ہر کتاب کے تعارف اور PDF کے ساتھ۔ لائبریری کی شکل خود چنیں: خانے، فہرست یا کارڈ",
     "مصحف کے صفحات اب کاغذ کی طرح آواز کے ساتھ پلٹتے ہیں، اور «ترتیبات» سے عام سرکنا چنیں یا آواز بند کریں",
     "کتابیں: «باب الاستفہام المکرر» قراءاتِ متواترہ میں تعاملی سبق کی صورت میں، مختصر حصوں، سوالات اور جامع امتحان کے ساتھ، اور «میری غلطیاں» تاکہ غلط جوابات پختہ ہونے تک دہرائیں",
@@ -86,6 +89,7 @@
     "گوگل اکاؤنٹ سے آپ کے آلات میں ہم آہنگی"
    ],
    "fr": [
+    "Une nouvelle page d’accueil plus claire : un menu avec toutes les sections, des raccourcis pour adultes et enfants, et dans chaque section un taux de progression qui vous ramène là où vous étiez",
     "Livres : Ithaf al-Bariyyah, Tahrirat Ibn al-Jazari et Matla al-Fajr dans les Tahrirat, et Wazn Fala dans les Qira’at mutawatir, chacun avec une présentation et un PDF. Choisissez l’aspect de votre bibliothèque : cases, liste ou cartes",
     "Les pages du Moushaf se tournent comme du papier, avec leur bruit. Dans les réglages, vous pouvez choisir un glissement simple ou couper le son",
     "Livres : « Le chapitre de l’interrogation répétée » en leçon interactive dans les Qira’at mutawatir, en courtes parties avec des questions, un test final et « Mes erreurs » pour refaire ce qui était faux jusqu’à le maîtriser",
@@ -106,6 +110,7 @@
     "Synchronisation entre vos appareils avec un compte Google"
    ],
    "id": [
+    "Halaman utama baru yang lebih rapi: satu menu berisi semua bagian, pintasan jelas untuk dewasa dan anak, serta persentase kemajuan di tiap bagian yang membawa Anda ke tempat terakhir",
     "Kitab: Ithaf al-Bariyyah, Tahrirat Ibn al-Jazari, dan Matla al-Fajr di bagian Tahrirat, serta Wazn Fala di Qiraat Mutawatir, masing-masing dengan pengantar dan PDF. Pilih tampilan perpustakaan: kotak, daftar, atau kartu",
     "Halaman mushaf kini dibalik seperti kertas, lengkap dengan suaranya. Di Pengaturan Anda bisa memilih geser biasa atau mematikan suara",
     "Buku: “Bab pertanyaan berulang” sebagai pelajaran interaktif dalam Qiraat mutawatir, dengan bagian singkat, soal, ujian akhir, dan “Kesalahanku” untuk mengulang yang salah sampai dikuasai",
@@ -156,12 +161,12 @@
   }
  ],
  "bell": {
-  "id": "Empat kitab baru di perpustakaan: Ithaf al-Bariyyah, Tahrirat Ibn al-Jazari, Matla al-Fajr, dan Wazn Fala. Ketuk untuk melihat yang baru.",
+  "id": "Halaman utama baru dengan menu semua bagian, dan empat kitab baru di perpustakaan. Ketuk untuk melihat yang baru.",
   "u": "2027-01-02",
   "go": "?new",
-  "ar": "أربعة كتب جديدة في المكتبة: إتحاف البرية، وتحريرات ابن الجزري، ومطلع الفجر، ووزن فعلى. اضغط لترى الجديد.",
-  "en": "Four new books in the library: Ithaf al-Bariyyah, Tahrirat Ibn al-Jazari, Matla al-Fajr and Wazn Fala. Tap to see what’s new.",
-  "ur": "لائبریری میں چار نئی کتابیں: اتحاف البریہ، تحریرات ابن الجزری، مطلع الفجر اور وزن فعلی۔ نیا دیکھنے کے لیے دبائیں۔",
-  "fr": "Quatre nouveaux livres dans la bibliothèque : Ithaf al-Bariyyah, Tahrirat Ibn al-Jazari, Matla al-Fajr et Wazn Fala. Touchez pour voir les nouveautés."
+  "ar": "صفحة رئيسية جديدة وقائمة بكل الأقسام، وأربعة كتب جديدة في المكتبة. اضغط لترى الجديد.",
+  "en": "A new home page with a menu of every section, and four new books in the library. Tap to see what’s new.",
+  "ur": "نیا صفحۂ اول، تمام حصوں کی فہرست، اور لائبریری میں چار نئی کتابیں۔ نیا دیکھنے کے لیے دبائیں۔",
+  "fr": "Une nouvelle page d’accueil, un menu de toutes les sections et quatre nouveaux livres. Touchez pour voir les nouveautés."
  }
 }
