@@ -13,7 +13,17 @@
   },
   "url": "books/istifham.html",
   "lesson": true,
-  "new": "2026-12-25"
+  "new": "2026-12-25",
+  "h": {
+   "ar": "الاستفهام المكرر",
+   "en": "The Repeated Question",
+   "ur": "الاستفہام المکرر"
+  },
+  "a": {
+   "ar": "الشيخ مصطفى فتحي صقر",
+   "en": "Shaykh Mustafa Fathi Saqr",
+   "ur": "شیخ مصطفی فتحی صقر"
+  }
  },
  {
   "s": "mt",
@@ -26,6 +36,23 @@
    "ar": "نظم في 19 بيتًا يجمع كلمات القرآن التي على وزن «فعلى»، بضم الفاء وفتحها وكسرها، من ذوات الراء وغيرها.",
    "en": "A 19-verse poem gathering the words of the Quran on the pattern “fala”, with the first letter carrying damma, fatha or kasra. In Arabic.",
    "ur": "19 اشعار کی نظم جس میں قرآن کے وہ کلمات جمع ہیں جو «فعلی» کے وزن پر ہیں، فا کے ضمہ، فتحہ اور کسرہ کے ساتھ۔ عربی میں۔"
+  },
+  "url": "books/wazn-fala.pdf",
+  "new": "2026-12-26",
+  "h": {
+   "ar": "وزن فعلى",
+   "en": "Wazn Fala",
+   "ur": "وزن فعلی"
+  },
+  "o": {
+   "ar": "أن يحفظ الطالب كلمات وزن «فعلى» في القرآن، ويميز ذوات الراء من غيرها، وهو مما يُحتاج إليه في باب الإمالة والتقليل.",
+   "en": "To help the student memorise the Quran’s words on the pattern “fala” and tell those with ra from the rest, which is needed in the chapter of imalah and taqlil.",
+   "ur": "طالب قرآن میں «فعلی» کے وزن کے کلمات یاد کرے اور را والے کلمات کو دوسروں سے پہچانے، جس کی ضرورت امالہ و تقلیل کے باب میں پڑتی ہے۔"
+  },
+  "w": {
+   "ar": "لم يُذكر اسم الناظم في هذه النسخة، وذكر في نظمه أنه أفاد هذه الكلمات من شيخه طاهر بن سعيد.",
+   "en": "The poet’s name is not given in this copy. He says in the poem that he learned these words from his teacher Tahir ibn Said.",
+   "ur": "اس نسخے میں ناظم کا نام مذکور نہیں۔ نظم میں ہے کہ یہ کلمات انہوں نے اپنے شیخ طاہر بن سعید سے حاصل کیے۔"
   }
  },
  {
@@ -46,7 +73,22 @@
    "ur": "سات قراءات میں شاطبیہ کے مسائل کی تحریر پر منظومہ، شاطبیہ ہی کے وزن پر۔ بخط مسعود ابن حافظ المکی، 17 صفحات، عربی میں۔"
   },
   "url": "books/ithaf-albariyyah.pdf",
-  "new": "2026-12-26"
+  "new": "2026-12-26",
+  "h": {
+   "ar": "إتحاف البرية",
+   "en": "Ithaf al-Bariyyah",
+   "ur": "اتحاف البریہ"
+  },
+  "o": {
+   "ar": "أن يحفظ الطالب تحرير أوجه الشاطبية في نظم على وزنها، من الاستعاذة إلى التكبير: ما يصح من الأوجه مجتمعًا وما يمتنع.",
+   "en": "To help the student memorise, in the metre of al-Shatibiyyah itself, which of its ways may be combined and which may not, from the isti‘adhah to the takbir.",
+   "ur": "طالب شاطبیہ ہی کے وزن پر یاد کرے کہ اس کی کون سی وجوہ جمع ہو سکتی ہیں اور کون سی نہیں، استعاذہ سے تکبیر تک۔"
+  },
+  "w": {
+   "ar": "مقرئ مصري، قرأ على الشيخ محمد المتولي شيخ عموم المقارئ المصرية. وشرح الشيخ علي محمد الضباع نظمه هذا في «مختصر بلوغ الأمنية». تُوفي سنة 1342هـ.",
+   "en": "An Egyptian master of the Qira’at who studied under Shaykh Muhammad al-Mutawalli, head of Egypt’s reciters. Shaykh Ali Muhammad al-Dabba‘ explained this poem in Mukhtasar Bulugh al-Umniyyah. He died in 1342 AH.",
+   "ur": "مصری مقرئ، مصر کے شیخ القراء شیخ محمد المتولی کے شاگرد۔ شیخ علی محمد الضباع نے اس نظم کی شرح «مختصر بلوغ الامنیہ» لکھی۔ وفات 1342ھ۔"
+  }
  },
  {
   "s": "th",
@@ -66,7 +108,23 @@
    "ur": "طیبۃ النشر کے طریق سے دس قراءات کی امام ابن الجزری کی تحریرات۔ مصنف کے چینل سے منظور شدہ الیکٹرانک نسخہ، عربی میں۔"
   },
   "url": "https://t.me/D_alghamdi/251",
-  "new": "2026-12-26"
+  "new": "2026-12-26",
+  "dl": true,
+  "w": {
+   "ar": "أستاذ القراءات بجامعة أم القرى بمكة المكرمة، ومقرئ بالقراءات العشر الصغرى والكبرى. من كتبه «اللحن في قراءة القرآن الكريم».",
+   "en": "Professor of Qira’at at Umm al-Qura University in Makkah, and a teacher of the ten Qira’at, minor and major. His books include al-Lahn fi Qira’at al-Quran al-Karim.",
+   "ur": "جامعہ ام القری مکہ مکرمہ میں قراءات کے استاد، اور قراءاتِ عشرہ صغری و کبری کے مقرئ۔ ان کی کتابوں میں «اللحن فی قراءۃ القرآن الکریم» شامل ہے۔"
+  },
+  "h": {
+   "ar": "تحريرات ابن الجزري",
+   "en": "Tahrirat Ibn al-Jazari",
+   "ur": "تحریرات ابن الجزری"
+  },
+  "o": {
+   "ar": "جمع ما ثبتت نسبته إلى الإمام ابن الجزري من التحريرات في كتاب واحد مختصر، ليسهل الانتفاع به، ولا سيما للمبتدئين.",
+   "en": "To gather in one concise book the tahrirat soundly attributed to Imam Ibn al-Jazari, so that they are easy to benefit from, especially for beginners.",
+   "ur": "امام ابن الجزری سے ثابت شدہ تحریرات کو ایک مختصر کتاب میں جمع کرنا، تاکہ فائدہ اٹھانا آسان ہو، خاص طور پر مبتدی طلبہ کے لیے۔"
+  }
  },
  {
   "s": "th",
@@ -86,6 +144,22 @@
    "ur": "مصنف کی اپنی کتاب «تحریرات ابن الجزری» کی نظم، اسی فائل کے آخر میں، مصنف کے چینل سے۔"
   },
   "url": "https://t.me/D_alghamdi/251?single",
-  "new": "2026-12-26"
+  "new": "2026-12-26",
+  "dl": true,
+  "w": {
+   "ar": "أستاذ القراءات بجامعة أم القرى بمكة المكرمة، ومقرئ بالقراءات العشر الصغرى والكبرى. من كتبه «اللحن في قراءة القرآن الكريم».",
+   "en": "Professor of Qira’at at Umm al-Qura University in Makkah, and a teacher of the ten Qira’at, minor and major. His books include al-Lahn fi Qira’at al-Quran al-Karim.",
+   "ur": "جامعہ ام القری مکہ مکرمہ میں قراءات کے استاد، اور قراءاتِ عشرہ صغری و کبری کے مقرئ۔ ان کی کتابوں میں «اللحن فی قراءۃ القرآن الکریم» شامل ہے۔"
+  },
+  "h": {
+   "ar": "مطلع الفجر",
+   "en": "Matla al-Fajr",
+   "ur": "مطلع الفجر"
+  },
+  "o": {
+   "ar": "تيسير حفظ تحريرات الإمام ابن الجزري على الطالب بنظمها في أبيات.",
+   "en": "To make Imam Ibn al-Jazari’s tahrirat easier to memorise by putting them into verse.",
+   "ur": "امام ابن الجزری کی تحریرات کو اشعار میں ڈھال کر طالب کے لیے یاد کرنا آسان بنانا۔"
+  }
  }
 ]
