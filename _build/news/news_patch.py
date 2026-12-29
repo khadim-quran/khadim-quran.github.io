@@ -6,9 +6,9 @@
 import sys,os,re,json,datetime
 S=sys.argv[1];D=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BK=json.load(open(D+'/books/books.json',encoding='utf-8'))
-SEC={'ar':dict(mt='القراءات المتواترة',sh='القراءات الشاذة',tw='التوجيه',rs='الرسم',db='الضبط',fw='الفواصل',tr='التراجم',th='التحريرات',tj='التجويد',lg='اللغة'),
- 'en':dict(mt='Mutawatir Qira’at',sh='Shadh Qira’at',tw='Tawjih',rs='Rasm',db='Dabt',fw='Fawasil',tr='Biographies',th='Tahrirat',tj='Tajwid',lg='Arabic language'),
- 'ur':dict(mt='قراءاتِ متواترہ',sh='قراءاتِ شاذہ',tw='توجیہ',rs='رسم',db='ضبط',fw='فواصل',tr='تراجم',th='تحریرات',tj='تجوید',lg='زبان')}
+SEC={'ar':dict(mt='القراءات المتواترة',sh='القراءات الشاذة',tw='التوجيه',rs='الرسم',db='الضبط',fw='الفواصل',tr='التراجم',th='التحريرات',tj='التجويد',lg='اللغة',tm='ترجمات المعاني'),
+ 'en':dict(mt='Mutawatir Qira’at',sh='Shadh Qira’at',tw='Tawjih',rs='Rasm',db='Dabt',fw='Fawasil',tr='Biographies',th='Tahrirat',tj='Tajwid',lg='Arabic language',tm='Translations of the meanings'),
+ 'ur':dict(mt='قراءاتِ متواترہ',sh='قراءاتِ شاذہ',tw='توجیہ',rs='رسم',db='ضبط',fw='فواصل',tr='تراجم',th='تحریرات',tj='تجوید',lg='زبان',tm='تراجمِ معانی')}
 TX={'ar':(lambda s,t,l:f'«{t}»: '+('درس تفاعلي جديد في' if l else 'كتاب جديد في')+f' «{s}». '+('اضغط لتبدأ.' if l else 'اضغط لتفتحه.')),
  'en':(lambda s,t,l:f'{t}: '+('a new interactive lesson in' if l else 'a new book in')+f' “{s}”. '+('Tap to start.' if l else 'Tap to open it.')),
  'ur':(lambda s,t,l:f'{t}، {s} میں '+('نیا تعاملی سبق۔ شروع کرنے کے لیے دبائیں۔' if l else 'نئی کتاب۔ کھولنے کے لیے دبائیں۔'))}
@@ -18,7 +18,7 @@ def items():
     for b in BK:
         if not b.get('new'):continue
         d=datetime.date.fromisoformat(b['new']);u=(d+datetime.timedelta(days=30)).isoformat()
-        it={'id':'bk:'+b['url'],'u':u,'go':b['url'],'bn':1,'bk':b['url']}
+        it={'id':'bk:'+b['url'],'u':u,'go':'book.html?b='+b['url'][6:-4] if b['url'].startswith('books/') and b['url'].endswith('.pdf') else b['url'],'bn':1,'bk':b['url']}
         for lg in ('ar','en','ur'):it[lg]=TX[lg](SEC[lg][b['s']],b['t'][lg],b.get('lesson'))
         out.append(it)
     return out
@@ -37,8 +37,8 @@ for f in ('index.html','en.html','ur.html'):
     open(p,'w',encoding='utf-8',newline='').write(x);print('news',f)
 # العبارات الإنجليزية تترجم للفرنسية والإندونيسية في adult.json
 A=D+'/i18n/adult.json';ad=json.load(open(A,encoding='utf-8'))
-FR=dict(mt='Qira’at mutawatir',sh='Qira’at shadh',tw='Tawjih',rs='Rasm',db='Dabt',fw='Fawasil',tr='Biographies',th='Tahrirat',tj='Tajwid',lg='Arabic language')
-ID=dict(mt='Qiraat mutawatir',sh='Qiraat syadz',tw='Tawjih',rs='Rasm',db='Dabt',fw='Fawasil',tr='Biografi',th='Tahrirat',tj='Tajwid',lg='Arabic language')
+FR=dict(mt='Qira’at mutawatir',sh='Qira’at shadh',tw='Tawjih',rs='Rasm',db='Dabt',fw='Fawasil',tr='Biographies',th='Tahrirat',tj='Tajwid',lg='Langue arabe',tm='Traductions du sens')
+ID=dict(mt='Qiraat mutawatir',sh='Qiraat syadz',tw='Tawjih',rs='Rasm',db='Dabt',fw='Fawasil',tr='Biografi',th='Tahrirat',tj='Tajwid',lg='Bahasa Arab',tm='Terjemahan makna')
 ch=0
 for b in BK:
     if not b.get('new'):continue

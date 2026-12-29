@@ -405,5 +405,45 @@
   "url": "books/alfiyyah.pdf",
   "new": "2026-12-26",
   "c": "alfiyyah"
+ },
+ {
+  "s": "tm",
+  "p": "m",
+  "t": {
+   "ar": "القرآن الكريم وترجمة معانيه وتفسيره إلى اللغة النيبالية",
+   "en": "The Noble Quran with a Nepali translation of its meanings",
+   "ur": "قرآن کریم مع نیپالی ترجمۂ معانی و تفسیر"
+  },
+  "h": {
+   "ar": "الترجمة النيبالية",
+   "en": "Nepali Translation",
+   "ur": "نیپالی ترجمہ"
+  },
+  "nl": "पवित्र कुरआनको नेपाली अनुवाद",
+  "e": {
+   "ar": "طبعة مجمع الملك فهد لطباعة المصحف الشريف بالمدينة المنورة، 1436هـ",
+   "en": "Published by the King Fahd Complex for the Printing of the Holy Quran, Madinah, 1436 AH",
+   "ur": "ناشر: شاہ فہد قرآن کریم پرنٹنگ کمپلیکس، مدینہ منورہ، 1436ھ"
+  },
+  "eb": {
+   "ar": "طبعة مجمع الملك فهد",
+   "en": "King Fahd Complex edition",
+   "ur": "شاہ فہد کمپلیکس ایڈیشن"
+  },
+  "en": "शाह फहद पवित्र कुरआन प्रिन्टिङ्ग कोम्पलेक्स",
+  "tr": true,
+  "a": {
+   "ar": "جمعية أهل الحديث المركزية بنيبال، ومراجعة الشيخ عتيق الرحمن محمد إدريس خان من قبل المجمع",
+   "en": "Central Ahl al-Hadith Society of Nepal, reviewed for the Complex by Shaykh Atiq al-Rahman Muhammad Idris Khan",
+   "ur": "مرکزی جمعیت اہل حدیث نیپال، کمپلیکس کی طرف سے نظرِ ثانی: شیخ عتیق الرحمن محمد ادریس خان"
+  },
+  "d": {
+   "ar": "نص القرآن بالعربية وأمامه ترجمة معانيه بالنيبالية آية آية، ومعه فهرس بالسور كلها. في 1266 صفحة.",
+   "en": "The Arabic text with the Nepali translation of its meanings beside it, verse by verse, and an index of all the surahs. 1266 pages.",
+   "ur": "عربی متن کے سامنے ہر آیت کا نیپالی ترجمۂ معانی، اور تمام سورتوں کی فہرست۔ 1266 صفحات۔"
+  },
+  "url": "books/nepali-quran.pdf",
+  "c": "nepali",
+  "new": "2026-12-29"
  }
 ]

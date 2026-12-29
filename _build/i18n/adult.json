@@ -5731,10 +5731,6 @@
 "Bibliothèque",
 "Perpustakaan"
 ],
-"10 sections": [
-"10 sections",
-"10 bagian"
-],
 "All sections": [
 "Toutes les sections",
 "Semua bagian"
@@ -5928,8 +5924,8 @@
 "Nazm al-Turuq al-Thamanin: jalur-jalur utama Tayyibat al-Nashr: buku baru di “Tahrirat”. Ketuk untuk membukanya."
 ],
 "Nazm Muthallath Qutrub: a new book in “Arabic language”. Tap to open it.": [
-"Nazm Muthallath Qutrub : nouveau livre dans « Arabic language ». Touchez pour l’ouvrir.",
-"Nazm Muthallath Qutrub: buku baru di “Arabic language”. Ketuk untuk membukanya."
+"Nazm Muthallath Qutrub : nouveau livre dans « Langue arabe ». Touchez pour l’ouvrir.",
+"Nazm Muthallath Qutrub: buku baru di “Bahasa Arab”. Ketuk untuk membukanya."
 ],
 "Your daily portion": [
 "Votre portion quotidienne",
@@ -5960,8 +5956,8 @@
 "Al-Muyassar fi Ilm al-Tahrir wal-Azw: buku baru di “Tahrirat”. Ketuk untuk membukanya."
 ],
 "Alfiyyat Ibn Malik fi al-Nahw wal-Tasrif: a new book in “Arabic language”. Tap to open it.": [
-"Alfiyyat Ibn Malik fi al-Nahw wal-Tasrif : nouveau livre dans « Arabic language ». Touchez pour l’ouvrir.",
-"Alfiyyat Ibn Malik fi al-Nahw wal-Tasrif: buku baru di “Arabic language”. Ketuk untuk membukanya."
+"Alfiyyat Ibn Malik fi al-Nahw wal-Tasrif : nouveau livre dans « Langue arabe ». Touchez pour l’ouvrir.",
+"Alfiyyat Ibn Malik fi al-Nahw wal-Tasrif: buku baru di “Bahasa Arab”. Ketuk untuk membukanya."
 ],
 "Read here": [
 "Lire ici",
@@ -6094,5 +6090,49 @@
 "May Allah bless your memorisation": [
 "Qu’Allah bénisse votre mémorisation",
 "Semoga Allah memberkahi hafalan Anda"
+],
+"11 sections": [
+"11 sections",
+"11 bagian"
+],
+"Translated by": [
+"Traduit par",
+"Diterjemahkan oleh"
+],
+"Translations of the meanings": [
+"Traductions du sens",
+"Terjemahan makna"
+],
+"The Noble Quran with its meanings in other languages": [
+"Le Noble Coran et la traduction de son sens dans d’autres langues",
+"Al-Qur’an dan terjemahan maknanya dalam bahasa lain"
+],
+"The Noble Quran with a Nepali translation of its meanings": [
+"Le Noble Coran et la traduction de son sens en népalais",
+"Al-Qur’an dan terjemahan maknanya dalam bahasa Nepal"
+],
+"Nepali Translation": [
+"Traduction népalaise",
+"Terjemahan Nepal"
+],
+"Published by the King Fahd Complex for the Printing of the Holy Quran, Madinah, 1436 AH": [
+"Édition du Complexe du Roi Fahd pour l’impression du Noble Coran, Médine, 1436 H",
+"Terbitan Kompleks Raja Fahd untuk Percetakan Al-Qur’an, Madinah, 1436 H"
+],
+"King Fahd Complex edition": [
+"Édition du Complexe du Roi Fahd",
+"Terbitan Kompleks Raja Fahd"
+],
+"Central Ahl al-Hadith Society of Nepal, reviewed for the Complex by Shaykh Atiq al-Rahman Muhammad Idris Khan": [
+"Association centrale Ahl al-Hadith du Népal, relue pour le Complexe par le Cheikh Atiq al-Rahman Muhammad Idris Khan",
+"Perhimpunan Pusat Ahlul Hadis Nepal, ditinjau untuk Kompleks oleh Syekh Atiq al-Rahman Muhammad Idris Khan"
+],
+"The Arabic text with the Nepali translation of its meanings beside it, verse by verse, and an index of all the surahs. 1266 pages.": [
+"Le texte arabe et, en regard, la traduction de son sens en népalais, verset par verset, avec un index de toutes les sourates. 1266 pages.",
+"Teks Arab dengan terjemahan maknanya dalam bahasa Nepal di sampingnya, ayat demi ayat, serta daftar semua surah. 1266 halaman."
+],
+"The Noble Quran with a Nepali translation of its meanings: a new book in “Translations of the meanings”. Tap to open it.": [
+"Le Noble Coran et la traduction de son sens en népalais : nouveau livre dans « Traductions du sens ». Touchez pour l’ouvrir.",
+"Al-Qur’an dan terjemahan maknanya dalam bahasa Nepal: buku baru di “Terjemahan makna”. Ketuk untuk membukanya."
 ]
 }
