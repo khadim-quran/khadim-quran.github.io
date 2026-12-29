@@ -27,3 +27,9 @@ html.pb2 #pn{z-index:59}html.pb2 body:not(.draw) #pn span:first-child{width:32px
 .pbk .ik-op-r{margin:0 6px 4px;padding:3px 0 6px;border-radius:0;border-bottom:1px solid var(--pbl);background:none;justify-content:center}.pbk .ik-mr{margin:0 6px 4px;padding:2px 0 6px;border-bottom:1px solid var(--pbl)}.pbk .ik-mr button{border:0;background:var(--pbs);color:var(--pbi)}.pbk .ik-mr svg{color:inherit}
 .ik-dk.mini{inset-inline:auto 14px;width:auto;margin:0;padding:0;border:0;background:none;box-shadow:none}.ik-dot{display:grid;place-items:center;width:50px;height:50px;padding:0;border:3px solid #fff;border-radius:50%;background:var(--k);color:#fff;box-shadow:0 3px 12px #0007}.ik-dot svg{width:23px;height:23px;filter:drop-shadow(0 0 1.5px #000a)}
 .ik-dk.off .ik-fab{background:#fffdf6e6;color:#5a2530;border:1px solid #d3b272;box-shadow:0 5px 16px -6px #0006}.ik-dk.off .ik-fab svg{color:#8a5a1e}
+/* مقبض السحب: خط واضح أعلى الشريط، والشريط كله يُسحب من أي مكان فيه */
+html.pb2 #tl #t-g,.pbk .pb-g{display:none!important}
+html.pb2 body.draw:not(.mini) #tl,.ik-dk.pbk{padding-top:17px!important;cursor:grab}
+html.pb2 body.draw:not(.mini) #tl::before,.ik-dk.pbk::before{content:"";position:absolute;top:6px;left:50%;width:54px;height:5px;margin-left:-27px;border-radius:5px;background:var(--pbm);opacity:.6}
+.ik-dk.pbk .ik-tl{touch-action:pan-x}
+
