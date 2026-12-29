@@ -70,4 +70,10 @@ for l,L in GM.items():
     for k,(n,x) in L.items():page('g-'+k+('' if l=='ar' else '-'+l),n,GD[l],f'g-{k}-{l}',f'kids.html?lg={l}&gm='+k,l)
 for f in os.listdir(O):
     if f.endswith('.html') and f not in seen:os.remove(O+'/'+f)
+# ملفات التذكير اليومي بالورد لتقويم آيفون: ملف لكل نصف ساعة ولغة، والوقت محلي حيث كان صاحبه (wird.js)
+RT={'ar':'وردك من المراجعة','en':'Your daily revision','ur':'آپ کی روزانہ دہرائی','fr':'Votre révision du jour','id':'Murajaah harianmu'}
+for l,x in RT.items():
+    for i in range(48):
+        k=f'{i//2:02d}{30*(i%2):02d}';f=f'{O}/rem-{l}-{k}.ics';b='\r\n'.join(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Khadim al-Quran//Wird//AR','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT',f'UID:wird@khadim-quran.github.io','DTSTAMP:20261230T000000Z',f'DTSTART:20261230T{k}00','DURATION:PT15M','RRULE:FREQ=DAILY',f'SUMMARY:{x}',f'URL:{U}kids.html?go=wird',f'DESCRIPTION:{U}kids.html?go=wird','TRANSP:TRANSPARENT','BEGIN:VALARM','ACTION:DISPLAY',f'DESCRIPTION:{x}','TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR',''])
+        if not os.path.exists(f) or open(f,'rb').read()!=b.encode():open(f,'wb').write(b.encode())
 print('share ok',len(seen))
