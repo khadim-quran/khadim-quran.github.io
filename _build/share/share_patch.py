@@ -1,0 +1,73 @@
+# -*- coding: utf-8 -*-
+"""زر المشاركة (طلب د. إسلام، 30 ديسمبر 2026): الكتب وصفحاتها، والأسئلة، والألعاب.
+python3 _build/share/share_patch.py <مجلد الموقع>   (آمن لو اتكرر، ويشغّله finish.sh قبل adult_build)
+يبني صفحات s/: لكل كتاب وصفحة وسؤال ولعبة صفحة صغيرة تحمل عنوان المعاينة وصورتها في واتساب، ثم تنقل إلى المكان نفسه في البرنامج.
+صور المعاينة في s/img/ يولدها og.py (مرة عند إضافة كتاب أو لعبة). وأرقام الأبيات في verses.json مقروءة من صفحات المتون نفسها."""
+import sys,re,json,os,hashlib,html,shutil
+S=sys.argv[1];D=os.path.dirname(os.path.abspath(__file__));U='https://khadim-quran.github.io/'
+rd=lambda p:open(p,encoding='utf-8',newline='').read()
+def wr(p,t):
+    if not os.path.exists(p) or rd(p)!=t:open(p,'w',encoding='utf-8',newline='').write(t)
+V='<!--shr--><script src="tools/share.js?v=%s"></script><!--/shr-->'%hashlib.md5(open(S+'/tools/share.js','rb').read()).hexdigest()[:8]
+def inc(t):
+    t=re.sub(r'<!--shr-->.*?<!--/shr-->','',t,flags=re.S);k=t.index('<script',t.index('<body'));return t[:k]+V+t[k:]
+def once(t,a,b,p):
+    if b in t:return t
+    assert t.count(a)==1,(p,t.count(a),a[:80]);return t.replace(a,b)
+VS=json.load(open(D+'/verses.json'));wr(S+'/books/verses.json',json.dumps(VS,separators=(',',':')))
+SB='<button type="button" class="shrb" data-kh="%s" %saria-label="${(window.khShareT||{}).h}" title="${(window.khShareT||{}).h}">${window.khShareIcon||\'\'}</button>'
+for f in('index','en','ur'):
+    p=f'{S}/{f}.html';t=inc(rd(p))
+    t=t.replace(SB%('q:${q.id}','')+"</div><div class=\"q\">","</div><div class=\"q\">")
+    t=once(t,'<div class="frame card"><div class="in"><div class="tags">${q.loc','<div class="frame card"><div class="in">'+SB%('q:${q.id}','')+'<div class="tags">${q.loc',p)
+    t=once(t,"n=R.list.length,cards=S.mode==='cards';","n=R.list.length,cards=S.mode==='cards'&&!R.ctx.sh;",p)
+    t=once(t,"</div>`:''}${bkBtn(b)}</div>`","</div>`:''}${bkBtn(b)}${b.r||b.l?`"+(SB%("b:${b.u.replace(/^.*\\/|\\.\\w+$/g,'')}",'data-t="${b.t}" data-a="${b.a||\'\'}" data-c="${b.c||\'\'}" ')).replace('class="shrb"','class="shrb khw"').replace("''}</button>","''}<span>${(window.khShareT||{}).h}</span></button>")+"`:''}</div>`",p)
+    a="// روابط من صفحة الكتاب: #lib"
+    q="""/*shq0*/{const f=()=>{const m=location.hash.match(/^#q=([\\w-]+)$/);if(!m||!QI[m[1]])return;history.replaceState(null,'',location.pathname+location.search);window.khDeep=window.khSh=1;const q=QI[m[1]],T=window.khShareT||{},b=()=>{const g=window.khGate;window.khSh=0;window.khGate=null;quranHome();g&&g()};setTimeout(()=>{useSur(SURS[SURS[1]&&SURS[1].q.includes(q)?1:0]);start([q],{title:T.qt||'',back:b,next:b,nextLabel:T.qn,sh:1});const z=app.querySelector('.qbar');z&&z.remove();scrollTo(0,0)},80)};if(/^#q=/.test(location.hash))window.khDeep=window.khSh=1;addEventListener('hashchange',f);setTimeout(f,0)}/*shq1*/"""
+    if '/*shq0*/' in t:t=re.sub(r'/\*shq0\*/.*?/\*shq1\*/',lambda m:q,t,flags=re.S)
+    else:
+        assert t.count(a)==1,(p,'lib');t=t.replace(a,q+'\n'+a)
+    C='<style id="shc">.frame.card>.in{position:relative}.frame.card>.in>.shrb{position:absolute;top:10px;inset-inline-end:10px;z-index:2}.frame.card>.in>.shrb+.tags{padding-inline-end:50px;min-height:44px}.shrb.shrb.khw{display:inline-flex!important;width:auto!important;gap:9px;padding:0 22px!important;border-radius:24px!important;font:700 17px/1 "SheikhText","Amiri",serif}</style>'
+    t=re.sub(r'<style id="shc">.*?</style>','',t);k=t.index('</head>');t=t[:k]+C+t[k:]
+    wr(p,t)
+p=S+'/kids.html';t=inc(rd(p))
+g=lambda k:'<button type="button" class="shrb" data-kh="g:'+k+'" aria-label="${(window.khShareT||{}).h}">${window.khShareIcon||\'\'}</button>'
+def tile(t,a,z,k):
+    i=t.index(a);j=t.index(z,i)+len(z);s=t[i:j]
+    return t if 'ggw' in t[i-24:i] else t[:i]+'<div class="ggw">'+s+g(k)+'</div>'+t[j:]
+t=tile(t,'<button class="t${[2,3,1,0,4,5,2][i]}" data-arc="${k}">','</button>','${k}')
+t=tile(t,'<button class="t${i%6}" data-g="${k}">','</button>','x${k}')
+t=once(t,"function home(){view='home';const k=kid();if(!k)return who();","function home(){view='home';const k=kid();if(!k)return who();if(KGO){const f=KGO;KGO=null;pSet();if(!hzHas(k)){K['k:'+me].hm='0';sv()}return go(...f)}",p)
+t=once(t,"function home(){view='home';","let KGO=null;\nfunction home(){view='home';",p)
+t=once(t,"else if(!kid())who();else{/*go1*/","else if((KGO=(m=>m&&(/^x/.test(m)?GT.includes(m[1])&&[play,m[1],0]:Z.ag[m]&&[arc,m]))(new URLSearchParams(location.search).get('gm')))&&(history.replaceState(null,'',location.pathname),1))home();else if(!kid())who();else{/*go1*/",p)
+C='<style id="shc">.ggw{position:relative;display:grid;min-width:0}.gg .ggw>button:first-child{width:100%;height:100%}.gg .ggw>.shrb{position:absolute;top:7px;inset-inline-end:7px;width:40px;height:40px;min-height:0;padding:0;border:1.5px solid #d3b272;border-radius:50%;background:#fffaf0;display:grid;justify-content:center;box-shadow:0 2px 6px #0002}.shrb svg{width:21px;height:21px}</style>'
+t=re.sub(r'<style id="shc">.*?</style>','',t);k=t.index('</head>');t=t[:k]+C+t[k:];wr(p,t)
+p=S+'/book.html';wr(p,inc(rd(p)))
+# ---- صفحات المعاينة
+O=S+'/s';os.makedirs(O,exist_ok=True);E=lambda s:html.escape(s,quote=True);seen=set()
+NM={'ar':'خادم القرآن الكريم','en':'Khadim al-Quran','ur':'خادم القرآن الکریم','fr':'Khadim al-Quran','id':'Khadim al-Quran'}
+def page(n,t,d,img,to,lg='ar',js=None):
+    seen.add(n+'.html');rtl=lg in('ar','ur');url=U+'s/'+n+'.html'
+    wr(f'{O}/{n}.html',f'<!DOCTYPE html><html lang="{lg}" dir="{"rtl" if rtl else "ltr"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{E(t)} · {NM[lg]}</title><meta name="robots" content="noindex"><meta name="description" content="{E(d)}"><meta property="og:type" content="article"><meta property="og:site_name" content="{NM[lg]}"><meta property="og:title" content="{E(t)}"><meta property="og:description" content="{E(d)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{U}s/img/{img}.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../favicon-64.png"><script>location.replace({js or json.dumps("../"+to)})</script></head><body style="font:20px/1.8 system-ui;text-align:center;padding:40px;background:#fffaf0;color:#6b1a2c"><a href="../{E(to)}" style="color:inherit">{E(t)}</a></body></html>')
+BL=json.load(open(S+'/books/list.json'));NP=json.load(open(D+'/pages.json'))
+sec='برنامج خادم القرآن الكريم · المكتبة'
+for b,m in BL.items():
+    h=m.get('h',m['t'])['ar'];t=m['t']['ar'];a=m.get('a',{}).get('ar','')
+    page(b,t,(a+' · ' if a else '')+sec,'b-'+b,f'book.html?b={b}&s=1')
+    for i in range(1,NP[b]+1):
+        v=VS.get(b,{}).get(str(i));w=f'الأبيات {v[0]} إلى {v[1]}' if v else f'صفحة {i}'
+        page(f'{b}-{i}',f'{h} · {w}',(f'صفحة {i} · ' if v else '')+(a+' · ' if a else '')+sec,'b-'+b,f'book.html?b={b}&p={i}&s=1')
+page('istifham','باب الاستفهام المكرر','درس تفاعلي للشيخ مصطفى فتحي صقر · '+sec,'b-istifham','books/istifham.html')
+d=json.loads(rd(S+'/index.html').split('<script id="data" type="application/json">')[1].split('</script>')[0])
+cl=lambda s:re.sub(r'\s+',' ',re.sub(r'[⟦⟧]|<[^>]*>','',s)).strip()
+for q in d['q']+d['ai']['q']:
+    t=f"الآية {q['an']}، فما أول الآية {q['an']+1}؟" if q['sec']=='a' else cl(q['q'])
+    page('q-'+q['id'],t,('سؤال من '+q['loc'].split(' · ')[0]+' · ' if q.get('loc') else '')+'أجب، واعرف الصواب وسببه · برنامج خادم القرآن الكريم · قسم الأسئلة','q-ar','index.html#q='+q['id'])
+QG={'en':('A question for you from the Quran','Answer it, and see what is right and why · Khadim al-Quran · Questions'),'ur':('آپ کے لیے قرآن سے ایک سوال','جواب دیں، اور درست جواب اور اس کی وجہ جانیں · خادم القرآن الکریم · سوالات'),'fr':('Une question sur le Coran pour vous','Répondez, puis découvrez la bonne réponse et pourquoi · Khadim al-Quran · Questions'),'id':('Satu soal Al-Quran untukmu','Jawab, lalu lihat jawaban yang benar beserta alasannya · Khadim al-Quran · Soal')}
+for l,(t,x) in QG.items():page('q-'+l,t,x,'q-'+l,l+'.html',l,"'../"+l+".html#q='+((location.search.match(/i=([\\w-]+)/)||[])[1]||'')")
+GM=json.load(open(D+'/games.json'));GD={'ar':'صاحبك يدعوك إلى اللعب · برنامج خادم القرآن الكريم · ألعاب القرآن','en':'Your friend invites you to play · Khadim al-Quran · Quran games','ur':'آپ کا دوست آپ کو کھیلنے کی دعوت دیتا ہے · خادم القرآن الکریم · قرآنی کھیل','fr':'Votre ami vous invite à jouer · Khadim al-Quran · Jeux du Coran','id':'Temanmu mengajakmu bermain · Khadim al-Quran · Permainan Al-Quran'}
+for l,L in GM.items():
+    for k,(n,x) in L.items():page('g-'+k+('' if l=='ar' else '-'+l),n,GD[l],f'g-{k}-{l}',f'kids.html?lg={l}&gm='+k,l)
+for f in os.listdir(O):
+    if f.endswith('.html') and f not in seen:os.remove(O+'/'+f)
+print('share ok',len(seen))

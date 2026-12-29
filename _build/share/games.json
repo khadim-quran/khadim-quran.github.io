@@ -1,0 +1,332 @@
+{
+"ar": {
+"m": [
+"مباراة كرة القدم",
+"مع أخيك على جهاز واحد، أو بطولة وحدك"
+],
+"w": [
+"البولينج",
+"من لاعب إلى أربعة بالدور، وخمسة ممرات"
+],
+"c": [
+"رحلة السيارة",
+"تفادَ العوائق، واملأ الخزان بالإجابة"
+],
+"s": [
+"الثعبان",
+"يطول ويمرّ بستة عوالم، وعلى كل باب سؤال"
+],
+"v": [
+"الكرة لا تقع",
+"مرّرها مع غيرك ولا تدعها تقع"
+],
+"f": [
+"ركلة الجزاء",
+"سدّد بعيدًا عن الحارس"
+],
+"b": [
+"كرة السلة",
+"اضغط مطولًا ثم ارمِ في السلة"
+],
+"xb": [
+"بالونات الكلمات",
+"فجّر البالونات بترتيب الآية"
+],
+"xw": [
+"الكلمة الناقصة",
+"اختر الكلمة التي تكمل الآية"
+],
+"xo": [
+"رتّب الكلمات",
+"اضغط على الكلمات بترتيبها"
+],
+"xn": [
+"الآية التالية",
+"ماذا يأتي بعد هذه الآية؟"
+],
+"xs": [
+"من أي سورة؟",
+"اعرف السورة من آيتها"
+],
+"xl": [
+"اسمع واختر",
+"أي آية سمعت؟"
+],
+"xt": [
+"صح أم خطأ",
+"هل هذه هي الآية التالية؟"
+],
+"xp": [
+"اكشف الصورة",
+"كل إجابة تكشف قطعة"
+],
+"xm": [
+"لعبة الذاكرة",
+"ابحث عن الكلمتين المتشابهتين"
+]
+},
+"en": {
+"m": [
+"Football match",
+"With your brother on one device, or a cup on your own"
+],
+"w": [
+"Bowling",
+"One to four players in turn, over five lanes"
+],
+"c": [
+"Car trip",
+"Dodge the obstacles, fill the tank with an answer"
+],
+"s": [
+"Snake",
+"It grows through six worlds, with a question at each gate"
+],
+"v": [
+"Keep the ball up",
+"Pass it together and don’t let it fall"
+],
+"f": [
+"Penalty kick",
+"Shoot away from the keeper"
+],
+"b": [
+"Basketball",
+"Hold, then throw into the basket"
+],
+"xb": [
+"Word balloons",
+"Pop the balloons in verse order"
+],
+"xw": [
+"Missing word",
+"Choose the word that completes the verse"
+],
+"xo": [
+"Word order",
+"Tap the words in order"
+],
+"xn": [
+"Next verse",
+"What comes after this verse?"
+],
+"xs": [
+"Which surah?",
+"Know the surah from its verse"
+],
+"xl": [
+"Listen and choose",
+"Which verse did you hear?"
+],
+"xt": [
+"True or false",
+"Is this the next verse?"
+],
+"xp": [
+"Reveal the picture",
+"Each answer reveals a piece"
+],
+"xm": [
+"Memory game",
+"Find the two matching words"
+]
+},
+"ur": {
+"m": [
+"فٹ بال میچ",
+"بھائی کے ساتھ ایک ہی آلے پر، یا اکیلے ٹورنامنٹ"
+],
+"w": [
+"باؤلنگ",
+"ایک سے چار کھلاڑی باری باری، پانچ راستے"
+],
+"c": [
+"گاڑی کا سفر",
+"رکاوٹوں سے بچیں، جواب دے کر ٹینک بھریں"
+],
+"s": [
+"سانپ",
+"چھ دنیاؤں میں بڑھتا جاتا ہے، ہر دروازے پر سوال"
+],
+"v": [
+"گیند نہ گرے",
+"مل کر پاس کریں اور گرنے نہ دیں"
+],
+"f": [
+"پنالٹی کک",
+"گول کیپر سے دور ماریں"
+],
+"b": [
+"باسکٹ بال",
+"دبا کر رکھیں، پھر ٹوکری میں پھینکیں"
+],
+"xb": [
+"الفاظ کے غبارے",
+"غبارے آیت کی ترتیب سے پھوڑیں"
+],
+"xw": [
+"غائب لفظ",
+"وہ لفظ چنیں جو آیت مکمل کرے"
+],
+"xo": [
+"الفاظ کی ترتیب",
+"الفاظ کو ترتیب سے دبائیں"
+],
+"xn": [
+"اگلی آیت",
+"اس آیت کے بعد کیا آتا ہے؟"
+],
+"xs": [
+"کون سی سورت؟",
+"آیت سے سورت پہچانیں"
+],
+"xl": [
+"سنیں اور چنیں",
+"آپ نے کون سی آیت سنی؟"
+],
+"xt": [
+"صحیح یا غلط",
+"کیا یہی اگلی آیت ہے؟"
+],
+"xp": [
+"تصویر کھولیں",
+"ہر جواب ایک ٹکڑا کھولتا ہے"
+],
+"xm": [
+"یادداشت کا کھیل",
+"ایک جیسے دو الفاظ تلاش کریں"
+]
+},
+"fr": {
+"m": [
+"Match de football",
+"Avec ton frère sur un seul appareil, ou un tournoi en solo"
+],
+"w": [
+"Bowling",
+"De un à quatre joueurs à tour de rôle, sur cinq pistes"
+],
+"c": [
+"Voyage en voiture",
+"Évite les obstacles, remplis le réservoir avec une réponse"
+],
+"s": [
+"Serpent",
+"Il grandit dans six mondes, avec une question à chaque porte"
+],
+"v": [
+"Le ballon ne tombe pas",
+"Faites des passes sans le laisser tomber"
+],
+"f": [
+"Le penalty",
+"Tire loin du gardien"
+],
+"b": [
+"Le basket",
+"Maintiens, puis lance dans le panier"
+],
+"xb": [
+"Les ballons de mots",
+"Éclate les ballons dans l’ordre du verset"
+],
+"xw": [
+"Le mot manquant",
+"Choisis le mot qui complète le verset"
+],
+"xo": [
+"L’ordre des mots",
+"Touche les mots dans l’ordre"
+],
+"xn": [
+"Le verset suivant",
+"Que vient-il après ce verset ?"
+],
+"xs": [
+"Quelle sourate ?",
+"Reconnais la sourate à son verset"
+],
+"xl": [
+"Écoute et choisis",
+"Quel verset as-tu entendu ?"
+],
+"xt": [
+"Vrai ou faux",
+"Est-ce le verset suivant ?"
+],
+"xp": [
+"Découvre l’image",
+"Chaque réponse découvre un morceau"
+],
+"xm": [
+"Jeu de mémoire",
+"Trouve les deux mots pareils"
+]
+},
+"id": {
+"m": [
+"Pertandingan sepak bola",
+"Bersama saudaramu di satu perangkat, atau turnamen sendiri"
+],
+"w": [
+"Boling",
+"Satu sampai empat pemain bergiliran, di lima lintasan"
+],
+"c": [
+"Perjalanan mobil",
+"Hindari rintangan, isi tangki dengan jawaban"
+],
+"s": [
+"Ular",
+"Ia memanjang melewati enam dunia, dengan soal di setiap pintu"
+],
+"v": [
+"Bola jangan jatuh",
+"Oper bersama dan jangan sampai jatuh"
+],
+"f": [
+"Tendangan penalti",
+"Tendang jauh dari kiper"
+],
+"b": [
+"Bola basket",
+"Tahan, lalu lempar ke keranjang"
+],
+"xb": [
+"Balon kata",
+"Pecahkan balon sesuai urutan ayat"
+],
+"xw": [
+"Kata yang hilang",
+"Pilih kata yang melengkapi ayat"
+],
+"xo": [
+"Susunan kata",
+"Ketuk kata-kata secara berurutan"
+],
+"xn": [
+"Ayat berikutnya",
+"Apa yang datang setelah ayat ini?"
+],
+"xs": [
+"Surah apa?",
+"Kenali surah dari ayatnya"
+],
+"xl": [
+"Dengar dan pilih",
+"Ayat mana yang kamu dengar?"
+],
+"xt": [
+"Benar atau salah",
+"Apakah ini ayat berikutnya?"
+],
+"xp": [
+"Ungkap gambarnya",
+"Setiap jawaban membuka satu bagian"
+],
+"xm": [
+"Permainan memori",
+"Temukan dua kata yang sama"
+]
+}
+}
