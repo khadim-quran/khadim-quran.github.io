@@ -5795,7 +5795,19 @@
     "Enregistrer et commencer",
     "Simpan dan mulai"
   ],
-  "Quarter marks": [
+  "Daily revision": [
+"Révision du jour",
+"Murajaah harian"
+],
+"What you revised longest ago comes first": [
+"Le plus anciennement révisé vient en premier",
+"Yang paling lama tidak dimurajaah didahulukan"
+],
+"Daily revision, from the «Revision» tile on the home page: when you have marked your quarters on the hifz map, it brings you the oldest ones first and updates their colour as you finish.": [
+"La révision quotidienne, depuis la case « Révision » de l’accueil : une fois vos quarts marqués sur la carte de hifz, elle vous présente d’abord les plus anciens et met à jour leur couleur quand vous les terminez.",
+"Murajaah harian, dari kotak «Murajaah» di beranda: setelah rubu‘ Anda ditandai di peta hafalan, yang paling lama didahulukan, dan warnanya diperbarui saat Anda menyelesaikannya."
+],
+"Quarter marks": [
     "Repères des quarts",
     "Tanda rubu‘"
   ],
