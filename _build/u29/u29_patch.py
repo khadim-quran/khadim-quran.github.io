@@ -21,6 +21,9 @@ for f in ['index','en','ur','kids','mushaf','mushaf-en','mushaf-ur','riwayat','r
     MH=f.startswith('mushaf');RH=f.startswith('riwayat');IH=f in('index','en','ur')
     # البحث والمتشابهات والرجوع (tools/find.js)
     if MH or RH:
+        # التكبير بإصبعين على الآيفون: لمسة الإصبع فيه عريضة، فكانت تُحسب راحة يد. لا تُحسب إلا لمن استعمل قلمًا، وبعرض أكبر على أجهزة أبل
+        t=once(t,"big_=e=>Math.max(e.width||0,e.height||0)>45","IOS_=/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1,big_=e=>!!LS.g('pens',0)&&Math.max(e.width||0,e.height||0)>(IOS_?100:45)",'IOS_=/iP(hone')
+        t=once(t,"for(const t of['gesturestart','gesturechange'])book.addEventListener(t,e=>e.preventDefault());","{let gz=0;for(const t of['gesturestart','gesturechange','gestureend'])book.addEventListener(t,e=>{e.preventDefault();if(t==='gesturestart')gz=pz||near()?0:z;else if(t==='gestureend')gz=0;else if(gz&&!pz)zAt(gz*e.scale,e.clientX,e.clientY)},{passive:false})}",'let gz=0')
         t=once(t,"const find=q=>{","const find0=q=>{",'const find0=q=>{')
         t=once(t,"// المواضع التي تشترك مع الآية","const find=q=>{const r=window.khQ?khQ.find(q,IX):[];return r.length||!RV&&window.khQ?r:find0(q)};\n// المواضع التي تشترك مع الآية",'const find=q=>{const r=')
         t=once(t,"function jump(ay,p){const q=ov.querySelector('input').value;if(!sim)keep(q);shut_();if(ay)goA(ay);else{go(p,false);paint()}}",
@@ -34,7 +37,22 @@ for f in ['index','en','ur','kids','mushaf','mushaf-en','mushaf-ur','riwayat','r
         t=once(t,"const msB=u=>","const mtB=u=>`<button class=\"mslk mtb\" data-u=\"${u}\">'+LB[f]+'</button>`;\nconst msB=u=>".replace("'+LB[f]+'",LB[f]),'const mtB=')
     k=t.index('</head>');t=t[:k]+'<!--u29h-->'+head+'<!--/u29h-->'+t[k:]
     if MH or RH or IH:
-        k=t.rindex('</body>');t=t[:k]+'<!--u29f-->'+css('tools/find.css')+js('tools/find.js')+'<!--/u29f-->'+t[k:]
+        k=t.rindex('</body>');t=t[:k]+'<!--u29f-->'+css('tools/find.css')+js('tools/find.js')+(css('tools/penbar.css')+(js('tools/penbar.js') if MH else '') if not IH else js('tools/head3.js'))+'<!--/u29f-->'+t[k:]
+    if RH: # نصوص مصاحف الروايات تُشغَّل بعد تحميل ملف الرواية، بالترتيب
+        a='(async()=>{const bk=document.getElementById("book")';k=t.rindex('<script',0,t.index(a));t=t[:k]+'<!--u29p--><script type="text/plain" class="rwx">'+rd(f'{S}/tools/penbar.js')+'</script><!--/u29p-->'+t[k:]
     if MH:
         k=t.rindex('</body>');t=t[:k]+'<!--u29b-->'+css('mushaf/wt.css')+js('mushaf/wt.js')+'<!--/u29b-->'+t[k:]
+    if f=='kids':
+        # الاستماع للآية في أسئلة الألعاب، ويعمل على الهواتف: عنصر الصوت يُفتح مع أول لمسة، والرسالة تطلب الضغط بدل «يحتاج إلى الإنترنت»
+        t=once(t,"setTimeout(()=>el.isConnected&&ok(miss),q.nt?4200:1500)","hzGo(q,el,()=>el.isConnected&&ok(miss))",'hzGo(q,el,()=>')
+        t=once(t,"const pl=()=>say(q.u).catch(()=>{const p=el.querySelector('p.ph');if(p)p.textContent=T.net})","const pl=()=>say(q.u).catch(e=>{const p=el.querySelector('p.ph');if(p)p.textContent=e&&e.name==='NotAllowedError'?HZL.p:T.net;if(e&&e.name==='NotAllowedError')el.querySelector('#ls').classList.add('hzpu')})","e.name==='NotAllowedError'?HZL.p")
+        t=re.sub(r'/\*hzl0\*/.*?/\*hzl1\*/\n?','',t,flags=re.S)
+        a='function ask(q,ok){const d=document.createElement';assert t.count(a)==1;t=t.replace(a,'/*hzl0*/'+rd(f'{S}/_build/u29/hzl.js').strip()+'/*hzl1*/\n'+a)
     wr(p,t);print('u29 ok',f)
+
+# فى الكتب: الشريط القصير نفسه، والسحب
+for f,r in(('book.html',''),('books/istifham.html','../'),('books/fawaid-sample.html','../')):
+    p=f'{S}/{f}'
+    if not os.path.exists(p):continue
+    t=rd(p);t=re.sub(r'<!--u29k-->.*?<!--/u29k-->','',t,flags=re.S);t=re.sub(r'(tools/ink\.(?:js|css))(\?v=\w+)?"',lambda m:f'{m[1]}?v={h(m[1])}"',t)
+    a=f'<script src="{r}tools/ink.js?v=';assert t.count(a)==1,(f,t.count(a));t=t.replace(a,'<!--u29k-->'+f'<link rel="stylesheet" href="{r}tools/penbar.css?v={h("tools/penbar.css")}"><script src="{r}tools/drag.js?v={h("tools/drag.js")}"></script>'+'<!--/u29k-->'+a);wr(p,t);print('u29 ok',f)

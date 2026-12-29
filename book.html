@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>المكتبة · خادم القرآن الكريم</title><meta name="robots" content="noindex"><link rel="icon" href="favicon-64.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#561f29">
-<link rel="stylesheet" href="tools/ink.css"><style>
+<link rel="stylesheet" href="tools/ink.css?v=ec6f22ad"><style>
 @font-face{font-family:"SheikhText";src:local("Traditional Arabic"),local("TraditionalArabic"),url(fonts/scheherazade-400.woff2) format("woff2");font-weight:400;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF;font-display:swap}
 @font-face{font-family:"SheikhText";src:local("Traditional Arabic Bold"),local("TraditionalArabic-Bold"),url(fonts/scheherazade-700.woff2) format("woff2");font-weight:700;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF;font-display:swap}
 html,body{margin:0;height:100%;overflow:hidden;background:#e9e1d0;font-family:"SheikhText","Amiri",system-ui,sans-serif;color:#2b2320}
@@ -22,7 +22,7 @@ body[data-pp=c]{background:#efe3c4}body[data-pp=c] .pp canvas{filter:sepia(.35) 
 </style></head><body>
 <header class="bt"><a id="bk"></a><h1 id="tt"></h1><button id="pg" class="pg"></button><button id="bm" aria-pressed="false"></button><button id="mb"></button></header>
 <main id="sc" tabindex="0"><div id="in"></div></main><div class="zz"><button id="zi">+</button><button id="zo">−</button></div>
-<script src="tools/pdf/pdf.min.js"></script><script src="tools/ink.js"></script><script>
+<script src="tools/pdf/pdf.min.js"></script><!--u29k--><link rel="stylesheet" href="tools/penbar.css?v=41d32076"><script src="tools/drag.js?v=691ae01f"></script><!--/u29k--><script src="tools/ink.js?v=7811a062"></script><script>
 (async()=>{const q=new URLSearchParams(location.search),id=(q.get('b')||'').replace(/[^a-z0-9-]/g,''),$=i=>document.getElementById(i);
 let LG='ar';try{LG=localStorage.getItem('khadim-lang')||'ar'}catch(e){}if(!['ar','en','fr','id','ur'].includes(LG))LG='ar';document.documentElement.lang=LG;document.documentElement.dir=LG==='ar'||LG==='ur'?'rtl':'ltr';
 const T={ar:{b:'الرجوع إلى المكتبة',m:'القائمة',p:'صفحة',go:'اذهب',gp:'الذهاب إلى صفحة',bm:'علامة على هذه الصفحة',bms:'علاماتي',toc:'فهرس الكتاب',nt:'ملاحظاتي',lib:'المكتبة',tst:'اختبر نفسك',mus:'المصحف',hm:'الرئيسية',dl:'حمّل PDF',pp:'لون الورق',w:'أبيض',c:'كريمي',n:'ليلي',in:'تكبير',out:'تصغير',er:'تعذّر فتح الكتاب. تأكد من الاتصال بالإنترنت ثم أعد المحاولة.',re:'أعد المحاولة',bk:'هذا الكتاب',ap:'البرنامج',nb:'لم تضع علامة بعد. اضغط على شكل العلامة أعلى الصفحة.'},
