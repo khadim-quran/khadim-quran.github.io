@@ -83,6 +83,12 @@ for f,w in(('index.html','الدليل'),('en.html','Guide'),('ur.html','رہن�
     p=S+'/'+f;t=open(p,encoding='utf-8',newline='').read();t=re.sub(r'<style id="m2app">.*?</style>','',t,flags=re.S)
     i=t.index('function p1Back(){');j=t.index('new MutationObserver(p1Tidy)',i);t=t[:i]+MB+t[j:]
     k=t.rindex('</body>');t=t[:k]+IC.replace('__G__',w)+t[k:];open(p,'w',encoding='utf-8',newline='').write(t);print('mini ok',f)
+# لكل رواية أرباعها المحفوظة: المفتاح يحمل اسم الرواية
+import glob
+for p in sorted(glob.glob(S+'/riwayat*.html')):
+    t=open(p,encoding='utf-8',newline='').read()
+    if '|rubd|' not in t:
+        assert t.count('^(page|trk|ink|')==1,p;t=t.replace('^(page|trk|ink|','^(page|trk|rubd|ink|');open(p,'w',encoding='utf-8',newline='').write(t);print('riwaya rubd ok',os.path.basename(p))
 # الأرباع المحفوظة تنتقل مع حساب القارئ، ونسخة أقدم لا تعرفها لا تُعد حذفًا
 import glob
 for p in sorted(glob.glob(S+'/*.html')):

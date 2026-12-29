@@ -11,7 +11,7 @@ const done=()=>LS.g('rubd',{}),N=D.rub.length,end=i=>{const e=D.rub[i+1];return 
 const seal=()=>{const d=done();document.querySelectorAll('.m2b[data-rb]').forEach(b=>KMsl(b,d))};
 // آخر مراجعة للربع: أحدث الاثنين، ما علّمه القارئ أو جلسة تسميع غطّت الربع كله
 const DY=864e5,day=t=>{const d=new Date(t);return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/DY)},ago=t=>Math.max(0,day(Date.now())-day(t)),cmp=(a,b)=>a[0]-b[0]||a[1]-b[1];
-const last=()=>{const d={...done()},h=Object.values(LS.g('smch',{}));for(const i in d){const a=D.rub[i],e=a&&end(+i);if(!a){delete d[i];continue}for(const x of h)if(x&&x.t>d[i]&&(x.g||[]).some(q=>cmp(q[0],a)<=0&&cmp(q[1],e)>=0))d[i]=x.t}return d};
+const last=()=>{const d={...done()},h=HF?Object.values(LS.g('smch',{})):[];for(const i in d){const a=D.rub[i],e=a&&end(+i);if(!a){delete d[i];continue}for(const x of h)if(x&&x.t>d[i]&&(x.g||[]).some(q=>cmp(q[0],a)<=0&&cmp(q[1],e)>=0))d[i]=x.t}return d};
 const rel=n=>{try{return new Intl.RelativeTimeFormat(R.lang==='ar'?'ar-u-nu-latn':R.lang,{numeric:'auto'}).format(-n,'day')}catch(e){return AR(n)}},tier=n=>n<=7?1:n<=30?2:3;
 const back=i=>`<button type="button" class="b" data-bk="1">${X.bk}</button>`;
 function sheet(i){const r=D.rub[i],e=end(i),d=done(),q=HF&&typeof pick==='function'?pick('q',r[0],r[1],'r').length:0,row=(k,t,s)=>`<button type="button" data-a="${k}"><i>${sv(IC[k])}</i><span>${t}<small>${s}</small></span></button>`;

@@ -139,7 +139,7 @@ const RWN={ar:{hafs:['حفص','عن عاصم'],shubah:['شعبة','عن عاصم
 const RHU={ar:'الشيخ الحصري',en:'Sheikh al-Husary',ur:'شیخ الحصری'},RDS={warsh:[120,'mahmoud-husary/r3',RHU],qalun:[270,'mahmoud-husary/r5',RHU],duri:[269,'mahmoud-husary/r4',RHU],susi:[65,'abdulrasheed-sufi/r2',{ar:'الشيخ عبد الرشيد صوفي',en:'Sheikh Abdulrashid Sufi',ur:'شیخ عبد الرشید صوفی'}],shubah:[305,'ali-hudhaifi/r3',{ar:'الشيخ علي الحذيفي',en:'Sheikh Ali al-Hudhaifi',ur:'شیخ علی الحذیفی'}]};
 const RIW=(()=>{let s={};try{s=JSON.parse(localStorage.getItem('khadim-mushaf-riw')||'{}')||{}}catch(e){}const q=new URLSearchParams(location.search),r=q.get('r');let R=RDS[r]?r:RDS[s.r]?s.r:'warsh';if(r||q.has('l')){q.delete('r');q.delete('l');const x=q.toString();history.replaceState(null,'',location.pathname+(x?'?'+x:'')+location.hash)}
  const k='khadim-mushaf-'+R+'~page';try{if(localStorage.getItem(k)===null)localStorage.setItem(k,JSON.stringify(s.r===R&&+s.p?+s.p:1));localStorage.setItem('khadim-mushaf-riw',JSON.stringify({r:R,p:+localStorage.getItem(k)||1,t:s.t||0}))}catch(e){}return R})();
-const RDR=RDS[RIW],RNM=RDR[2]['ur'],LP=k=>'khadim-mushaf-'+(/^(page|trk|ink|hl|ul|mine|notes|hand|voice|where-..)$/.test(k)?RIW+'~':'')+k;
+const RDR=RDS[RIW],RNM=RDR[2]['ur'],LP=k=>'khadim-mushaf-'+(/^(page|trk|rubd|ink|hl|ul|mine|notes|hand|voice|where-..)$/.test(k)?RIW+'~':'')+k;
 let RD=null;const RWF=(async()=>{const f=new FontFace('RW',`url(riwayat/${RIW}.woff2)`);await f.load();document.fonts.add(f)})();
 // بيانات الرواية بالشكل الذي يقرؤه المصحف
 function rwData(D){RD=D;const nw=w=>/[\u0621-\u064a\u0671]/.test(w);const c={};
@@ -1619,7 +1619,7 @@ const done=()=>LS.g('rubd',{}),N=D.rub.length,end=i=>{const e=D.rub[i+1];return 
 const seal=()=>{const d=done();document.querySelectorAll('.m2b[data-rb]').forEach(b=>KMsl(b,d))};
 // آخر مراجعة للربع: أحدث الاثنين، ما علّمه القارئ أو جلسة تسميع غطّت الربع كله
 const DY=864e5,day=t=>{const d=new Date(t);return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/DY)},ago=t=>Math.max(0,day(Date.now())-day(t)),cmp=(a,b)=>a[0]-b[0]||a[1]-b[1];
-const last=()=>{const d={...done()},h=Object.values(LS.g('smch',{}));for(const i in d){const a=D.rub[i],e=a&&end(+i);if(!a){delete d[i];continue}for(const x of h)if(x&&x.t>d[i]&&(x.g||[]).some(q=>cmp(q[0],a)<=0&&cmp(q[1],e)>=0))d[i]=x.t}return d};
+const last=()=>{const d={...done()},h=HF?Object.values(LS.g('smch',{})):[];for(const i in d){const a=D.rub[i],e=a&&end(+i);if(!a){delete d[i];continue}for(const x of h)if(x&&x.t>d[i]&&(x.g||[]).some(q=>cmp(q[0],a)<=0&&cmp(q[1],e)>=0))d[i]=x.t}return d};
 const rel=n=>{try{return new Intl.RelativeTimeFormat(R.lang==='ar'?'ar-u-nu-latn':R.lang,{numeric:'auto'}).format(-n,'day')}catch(e){return AR(n)}},tier=n=>n<=7?1:n<=30?2:3;
 const back=i=>`<button type="button" class="b" data-bk="1">${X.bk}</button>`;
 function sheet(i){const r=D.rub[i],e=end(i),d=done(),q=HF&&typeof pick==='function'?pick('q',r[0],r[1],'r').length:0,row=(k,t,s)=>`<button type="button" data-a="${k}"><i>${sv(IC[k])}</i><span>${t}<small>${s}</small></span></button>`;
