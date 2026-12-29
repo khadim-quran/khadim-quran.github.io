@@ -1,0 +1,5 @@
+<!DOCTYPE html><meta charset=utf-8><title>t</title><pre id=o>..</pre><script>
+const p=n=>String(n).padStart(3,0),L=[[1,1],[1,7],[2,5],[2,102],[2,282],[3,7],[3,154],[4,11],[7,40],[12,30],[18,28],[24,35],[36,20],[55,33],[67,8],[78,20],[89,15],[112,1],[114,6]];
+const d=u=>new Promise(r=>{const a=new Audio();a.preload='metadata';a.onloadedmetadata=()=>r(a.duration);a.onerror=()=>r(-1);setTimeout(()=>r(-2),15000);a.src=u});
+(async()=>{for(const [x,y] of [['Husary_128kbps','Husary_64kbps'],['Abdul_Basit_Murattal_192kbps','Abdul_Basit_Murattal_64kbps'],['Minshawy_Murattal_128kbps','Minshawy_Murattal_128kbps']]){let s=x+': ';const R=await Promise.all(L.map(async([a,b])=>{const f='https://everyayah.com/data/';const q=await Promise.all([d(f+x+'/'+p(a)+p(b)+'.mp3'),d(f+y+'/'+p(a)+p(b)+'.mp3')]);return a+':'+b+' '+q.map(z=>z.toFixed(2)).join('/')}));o.textContent+='\n'+s+R.join(' | ')}
+try{const r=await fetch('https://everyayah.com/data/Husary_128kbps/001001.mp3');o.textContent+='\nCORS '+r.status}catch(e){o.textContent+='\nCORS no'}o.textContent+='\nDONE'})()</script>
