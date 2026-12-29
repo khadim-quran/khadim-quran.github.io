@@ -6,6 +6,9 @@ S=sys.argv[1];h=lambda f:hashlib.md5(open(f'{S}/{f}','rb').read()).hexdigest()[:
 js=lambda f:f'<script src="{f}?v={h(f)}"></script>';css=lambda f:f'<link rel="stylesheet" href="{f}?v={h(f)}">'
 LM={'index':'في المصحف','en':'In the Mushaf','ur':'مصحف میں'}
 LB={'index':'المتشابهات','en':'Similar verses','ur':'متشابہات'}
+GD=[('ثم «أين وردت؟»، فتظهر المواضع التي تتفق معها في ثلاث كلمات متتالية أو أكثر.','ثم «المتشابهات» (وفي الروايات «أين وردت؟»)، فتظهر المواضع المتفقة معها في اللفظ، وما يرتبط بها من الأسئلة واللطائف. وزر «رجوع» يعيدك إلى مكانك.'),
+ ('then tap “Similar”.','then tap “Similar verses” (“Similar” in the other narrations). “Back” returns you to your place.'),
+ ('تصغر لوحة القلم وحدها بعد 10 ثوانٍ','يصغر شريط القلم وحده بعد 6 ثوانٍ'),('The pen panel shrinks by itself after 10 seconds','The pen bar shrinks by itself after 6 seconds'),('قلم کا پینل 10 سیکنڈ بعد خود چھوٹا ہو جائے گا','قلم کی پٹی 6 سیکنڈ بعد خود چھوٹی ہو جائے گی')]
 def once(t,a,b,mark):
     if mark in t:return t
     assert t.count(a)==1,(a[:60],t.count(a));return t.replace(a,b)
@@ -17,6 +20,7 @@ for f in ['index','en','ur','kids','mushaf','mushaf-en','mushaf-ur','riwayat','r
         t,n=re.subn(r"(MK=xr\(\['hl','ul','mine','notes'[^\]]*\]\))",r"\1.concat('smch')",t);assert n==1,(f,'MK',n)
     if "k==='smch'" not in t:
         t,n=re.subn(r"k in r\.ms\?r\.ms\[k\]:k\.includes\('~'\)",r"\g<0>||k==='smch'",t);assert n==1,(f,'rm',n)
+    for a,b in GD:t=t.replace(a,b)
     head=js('tools/drag.js')
     MH=f.startswith('mushaf');RH=f.startswith('riwayat');IH=f in('index','en','ur')
     # البحث والمتشابهات والرجوع (tools/find.js)
