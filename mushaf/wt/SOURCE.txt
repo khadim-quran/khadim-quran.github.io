@@ -1,0 +1,1 @@
+Word timings: quran-align by Colin Fair (github.com/cpfair/quran-align), CC BY 4.0. Converted to per-word start times.

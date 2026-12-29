@@ -72,3 +72,18 @@ body.smcpre .wd{color:transparent!important;background:linear-gradient(color-mix
 #smcrv span small{opacity:.8;font-size:13px}
 #smcrv .rb{display:flex;gap:6px;padding:0 13px;background:#fdf1d3;color:#5a1c26;font-weight:700;font-size:15.5px}
 #smcs.off{cursor:pointer}
+
+/* الكلمة نفسها تتلوّن، بلا تظليل خلفها */
+body.smc .wd.smcc{background:none!important;color:#0b8a4b!important;-webkit-text-stroke:.45px currentColor}
+body.smc .wd.smce{background:none!important;color:#d02a20!important}
+body.smc .wd.smck_{background:none!important;color:#b86400!important}
+body.smc .wd.smcc.smce{color:#d02a20!important}
+.wd.mer{color:#d02a20!important}
+[data-p=night] body.smc .wd.smcc{color:#5fe0a0!important}[data-p=night] body.smc .wd.smce,[data-p=night] .wd.mer{color:#ff8a7f!important}[data-p=night] body.smc .wd.smck_{color:#ffc06a!important}
+.wd.smcf{animation:smcf2 1s ease-in-out 3}@keyframes smcf2{50%{color:#0b8a4b;transform:scale(1.08)}}
+@media(prefers-reduced-motion:reduce){.wd.smcf{animation:none;background:none!important;color:#0b8a4b}}
+#smcb{flex:none;min-height:38px;padding:2px 14px;border:0;border-radius:19px;background:#fdf1d3;color:#5a1c26;font:inherit;font-size:16px;font-weight:700}#smcb[hidden]{display:none}
+#smcrv{touch-action:none;cursor:grab}#smcrv.up{bottom:auto}
+.smcrw{display:flex;gap:6px;align-items:stretch}.smcrw>button:first-child{flex:1;min-width:0}#sh .smcl_ .smcx_{flex:none;display:grid;place-items:center;justify-content:center;width:46px;min-height:46px;padding:0;color:#b3261e}.smcx_ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+#sh .smcg{position:relative}#sh .smcg>.smcx_{position:absolute;top:0;inset-inline-end:0;border:0;background:none}#sh .smcg>button[data-ti]:first-child{padding-inline-end:48px;width:100%}
+[data-p=night] #sh .smcx_{color:#ff9d94}

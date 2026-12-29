@@ -1,0 +1,6 @@
+/* مع القارئ: لون الكلمة نفسها، بلا تظليل */
+.wd{transition:color .12s}.wd.now{background:none!important;color:#0a7a45}
+html.wtn .wd.now{color:inherit}.wd.wn,html.wtn .wd.now.wn{color:#0a8a4a!important;-webkit-text-stroke:.5px currentColor;transform:scale(1.045)}
+.an.now{background:radial-gradient(closest-side,#bfe8cf 78%,transparent 82%) center/82% 1.02em no-repeat!important}
+[data-p=night] .wd.now{color:#5fe0a0}html.wtn[data-p=night] .wd.now{color:inherit}[data-p=night] .wd.wn,html.wtn[data-p=night] .wd.now.wn{color:#5fe0a0!important}
+@media(prefers-reduced-motion:reduce){.wd.wn{transform:none!important}}
