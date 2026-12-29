@@ -1,0 +1,1100 @@
+{
+"ail21": {
+"ar": {
+"q": "كيف رُسمت «كي» مع «لا» في مواضعها السبعة في المصحف؟",
+"o": [
+"4 موصولة و3 مقطوعة",
+"3 موصولة و4 مقطوعة",
+"7 كلها موصولة"
+],
+"n": "الموصولة 4: آل عمران 153، والحج 5، والأحزاب 50، والحديد 23. والمقطوعة 3: النحل 70، والأحزاب 37، والحشر 7. ففي الأحزاب: الموضع الأول مقطوع والثاني موصول.",
+"sh": "عدّها الشيخ عند [3:153:13-14]: سبعة مواضع، أربعة موصولة وثلاثة مقطوعة.",
+"all": [
+"موصولة: 4 مواضع",
+"مقطوعة: 3 مواضع"
+]
+},
+"en": {
+"q": "How is \"kay\" written with \"la\" in its seven places in the Mushaf?",
+"o": [
+"4 joined and 3 separated",
+"3 joined and 4 separated",
+"All 7 joined"
+],
+"n": "Joined, 4: Al 'Imran 153, al-Hajj 5, al-Ahzab 50 and al-Hadid 23. Separated, 3: an-Nahl 70, al-Ahzab 37 and al-Hashr 7. So in al-Ahzab the first is separated and the second is joined.",
+"sh": "The Sheikh listed them at [3:153:13-14]: seven places, four joined and three separated.",
+"all": [
+"Joined: 4 places",
+"Separated: 3 places"
+]
+},
+"ur": {
+"q": "مصحف کے سات مقامات میں «کی» اور «لا» کیسے لکھے گئے ہیں؟",
+"o": [
+"4 موصول اور 3 مقطوع",
+"3 موصول اور 4 مقطوع",
+"ساتوں موصول"
+],
+"n": "موصول 4: آل عمران 153، الحج 5، الأحزاب 50 اور الحديد 23۔ مقطوع 3: النحل 70، الأحزاب 37 اور الحشر 7۔ یعنی الأحزاب میں پہلا مقام مقطوع اور دوسرا موصول ہے۔",
+"sh": "شیخ نے [3:153:13-14] پر انہیں گنوایا: سات مقامات، چار موصول اور تین مقطوع۔",
+"all": [
+"موصول: 4 مقامات",
+"مقطوع: 3 مقامات"
+]
+},
+"fr": {
+"q": "Comment « kay » est-il écrit avec « la » dans ses sept emplacements du Moushaf ?",
+"o": [
+"4 joints et 3 séparés",
+"3 joints et 4 séparés",
+"Les 7 sont joints"
+],
+"n": "Joints, 4 : Al Imran 153, al-Hajj 5, al-Ahzab 50 et al-Hadid 23. Séparés, 3 : an-Nahl 70, al-Ahzab 37 et al-Hashr 7. Dans al-Ahzab, le premier est donc séparé et le second joint.",
+"sh": "Le Cheikh les a énumérés à [3:153:13-14] : sept emplacements, quatre joints et trois séparés.",
+"all": [
+"Joints : 4 emplacements",
+"Séparés : 3 emplacements"
+]
+},
+"id": {
+"q": "Bagaimana \"kay\" ditulis bersama \"la\" di tujuh tempatnya dalam mushaf?",
+"o": [
+"4 disambung dan 3 dipisah",
+"3 disambung dan 4 dipisah",
+"Ketujuhnya disambung"
+],
+"n": "Disambung, 4: Ali Imran 153, Al-Hajj 5, Al-Ahzab 50 dan Al-Hadid 23. Dipisah, 3: An-Nahl 70, Al-Ahzab 37 dan Al-Hasyr 7. Jadi dalam Al-Ahzab yang pertama dipisah dan yang kedua disambung.",
+"sh": "Syekh menghitungnya pada [3:153:13-14]: tujuh tempat, empat disambung dan tiga dipisah.",
+"all": [
+"Disambung: 4 tempat",
+"Dipisah: 3 tempat"
+]
+}
+},
+"ail22": {
+"ar": {
+"q": "اجتماع واوين كما في ﴿تَلۡوُۥنَ﴾، أو ياءين كما في ﴿ٱلنَّبِيِّـۧنَ﴾: ما اسم هذا المد؟",
+"o": [
+"مد التمكين",
+"مد اللين",
+"مد العوض"
+],
+"n": "يُمكَّن الحرف الثاني حتى لا يسقط ولا يُدغم في الأول. ومنه بالواو ﴿يَلۡوُۥنَ﴾ و﴿دَاوُۥدُ﴾، وبالياء ﴿يُحۡيِيكُمۡ﴾ و﴿وَٱلۡأُمِّيِّـۧنَ﴾.",
+"sh": "ذكر الشيخ أنه سُمي مد تمكين لتمكين الواو أو الياء خشية الإسقاط أو الإدغام.",
+"all": [
+"واوان",
+"ياءان"
+]
+},
+"en": {
+"q": "Two waws meeting, as in ﴿تَلۡوُۥنَ﴾, or two yas, as in ﴿ٱلنَّبِيِّـۧنَ﴾: what is this madd called?",
+"o": [
+"Madd at-Tamkin",
+"Madd al-Lin",
+"Madd al-'Iwad"
+],
+"n": "The second letter is given its full place so that it is neither dropped nor merged into the first. With waw: ﴿يَلۡوُۥنَ﴾ and ﴿دَاوُۥدُ﴾. With ya: ﴿يُحۡيِيكُمۡ﴾ and ﴿وَٱلۡأُمِّيِّـۧنَ﴾.",
+"sh": "The Sheikh said it is called tamkin because the waw or ya is made firm, for fear of dropping or merging it.",
+"all": [
+"Two waws",
+"Two yas"
+]
+},
+"ur": {
+"q": "دو واؤ کا اکٹھا ہونا جیسے ﴿تَلۡوُۥنَ﴾، یا دو یا کا جیسے ﴿ٱلنَّبِيِّـۧنَ﴾: اس مد کا نام کیا ہے؟",
+"o": [
+"مد التمکین",
+"مد اللین",
+"مد العوض"
+],
+"n": "دوسرے حرف کو پورا ادا کیا جاتا ہے تاکہ وہ نہ گرے اور نہ پہلے میں مدغم ہو۔ واؤ کے ساتھ: ﴿يَلۡوُۥنَ﴾ اور ﴿دَاوُۥدُ﴾۔ یا کے ساتھ: ﴿يُحۡيِيكُمۡ﴾ اور ﴿وَٱلۡأُمِّيِّـۧنَ﴾۔",
+"sh": "شیخ نے بتایا کہ اسے مد تمکین اس لیے کہتے ہیں کہ واؤ یا یا کو گرنے یا مدغم ہونے کے اندیشے سے ادا میں جما دیا جاتا ہے۔",
+"all": [
+"دو واؤ",
+"دو یا"
+]
+},
+"fr": {
+"q": "Deux waws qui se rencontrent, comme dans ﴿تَلۡوُۥنَ﴾, ou deux yas, comme dans ﴿ٱلنَّبِيِّـۧنَ﴾ : comment s’appelle ce madd ?",
+"o": [
+"Madd at-Tamkîn",
+"Madd al-Lîn",
+"Madd al-'Iwad"
+],
+"n": "On donne à la seconde lettre toute sa place, pour qu’elle ne soit ni omise ni fondue dans la première. Avec le waw : ﴿يَلۡوُۥنَ﴾ et ﴿دَاوُۥدُ﴾. Avec le ya : ﴿يُحۡيِيكُمۡ﴾ et ﴿وَٱلۡأُمِّيِّـۧنَ﴾.",
+"sh": "Le Cheikh a expliqué qu’on l’appelle tamkîn parce qu’on affermit le waw ou le ya, de peur de l’omettre ou de le fondre.",
+"all": [
+"Deux waws",
+"Deux yas"
+]
+},
+"id": {
+"q": "Bertemunya dua wawu seperti pada ﴿تَلۡوُۥنَ﴾, atau dua ya seperti pada ﴿ٱلنَّبِيِّـۧنَ﴾: apa nama mad ini?",
+"o": [
+"Mad tamkin",
+"Mad lin",
+"Mad iwad"
+],
+"n": "Huruf kedua diberi haknya agar tidak gugur dan tidak melebur ke huruf pertama. Dengan wawu: ﴿يَلۡوُۥنَ﴾ dan ﴿دَاوُۥدُ﴾. Dengan ya: ﴿يُحۡيِيكُمۡ﴾ dan ﴿وَٱلۡأُمِّيِّـۧنَ﴾.",
+"sh": "Syekh menjelaskan bahwa ia disebut tamkin karena wawu atau ya dimantapkan, agar tidak gugur atau melebur.",
+"all": [
+"Dua wawu",
+"Dua ya"
+]
+}
+},
+"ail23": {
+"ar": {
+"q": "آيتان جمعت كل واحدة منهما حروف الهجاء كلها، ما هما؟",
+"o": [
+"آل عمران 154 والفتح 29",
+"البقرة 282 وآل عمران 154",
+"البقرة 282 والفتح 29"
+],
+"n": "آل عمران 154 [3:154:0-4]، والفتح 29 [48:29:0-2]. ولا ثالث لهما، حتى آية الدَّين في البقرة 282 مع طولها.",
+"sh": "ذكرها الشيخ عن الإمام السيوطي في «الإتقان»."
+},
+"en": {
+"q": "Two verses each contain every letter of the Arabic alphabet. Which are they?",
+"o": [
+"Al 'Imran 154 and al-Fath 29",
+"Al-Baqarah 282 and Al 'Imran 154",
+"Al-Baqarah 282 and al-Fath 29"
+],
+"n": "Al 'Imran 154 [3:154:0-4] and al-Fath 29 [48:29:0-2]. There is no third, not even the verse of debt, al-Baqarah 282, for all its length.",
+"sh": "The Sheikh cited this from Imam as-Suyuti in \"al-Itqan\"."
+},
+"ur": {
+"q": "دو آیتیں ایسی ہیں کہ ہر ایک میں عربی کے تمام حروفِ تہجی جمع ہیں، وہ کون سی ہیں؟",
+"o": [
+"آل عمران 154 اور الفتح 29",
+"البقرة 282 اور آل عمران 154",
+"البقرة 282 اور الفتح 29"
+],
+"n": "آل عمران 154 [3:154:0-4] اور الفتح 29 [48:29:0-2]۔ کوئی تیسری نہیں، یہاں تک کہ آیتِ دَین البقرة 282 بھی نہیں، باوجود اس کی طوالت کے۔",
+"sh": "شیخ نے یہ بات امام سیوطی کی «الاتقان» کے حوالے سے بیان کی۔"
+},
+"fr": {
+"q": "Deux versets contiennent chacun toutes les lettres de l’alphabet arabe. Lesquels ?",
+"o": [
+"Al Imran 154 et al-Fath 29",
+"Al-Baqara 282 et Al Imran 154",
+"Al-Baqara 282 et al-Fath 29"
+],
+"n": "Al Imran 154 [3:154:0-4] et al-Fath 29 [48:29:0-2]. Il n’y en a pas de troisième, pas même le verset de la dette, al-Baqara 282, malgré sa longueur.",
+"sh": "Le Cheikh l’a cité de l’imam as-Suyuti, dans « al-Itqan »."
+},
+"id": {
+"q": "Dua ayat masing-masing memuat seluruh huruf hijaiyah. Ayat manakah itu?",
+"o": [
+"Ali Imran 154 dan Al-Fath 29",
+"Al-Baqarah 282 dan Ali Imran 154",
+"Al-Baqarah 282 dan Al-Fath 29"
+],
+"n": "Ali Imran 154 [3:154:0-4] dan Al-Fath 29 [48:29:0-2]. Tidak ada yang ketiga, bahkan ayat utang Al-Baqarah 282 yang panjang pun tidak.",
+"sh": "Syekh menukilnya dari Imam as-Suyuthi dalam \"Al-Itqan\"."
+}
+},
+"ail24": {
+"ar": {
+"q": "ما ختام آية آل عمران 155 بعد [3:155:13-16]؟",
+"o": [
+"[3:155:17-20]",
+"[2:225:11-13]"
+],
+"n": "[3:155:17-20] بكسر الهمزة موضع وحيد: آل عمران 155. و[2:225:11-13] موضعان: البقرة 225 والمائدة 101. و[2:235:43-46] بفتح الهمزة: البقرة 235.",
+"sh": "عدّها الشيخ: [3:155:17-20] موضع آل عمران، و[2:225:11-13] موضعان، في البقرة والمائدة.",
+"all": [
+"﴿إِنَّ﴾: موضع واحد",
+"﴿وَٱللَّهُ﴾: موضعان",
+"﴿أَنَّ﴾: موضع واحد"
+]
+},
+"en": {
+"q": "How does Al 'Imran 155 end after [3:155:13-16]?",
+"o": [
+"[3:155:17-20]",
+"[2:225:11-13]"
+],
+"n": "[3:155:17-20] with kasra on the hamza is a single place: Al 'Imran 155. [2:225:11-13] is in two places: al-Baqarah 225 and al-Ma'idah 101. [2:235:43-46] with fatha on the hamza: al-Baqarah 235.",
+"sh": "The Sheikh listed them: [3:155:17-20] in Al 'Imran, and [2:225:11-13] in two places, al-Baqarah and al-Ma'idah.",
+"all": [
+"﴿إِنَّ﴾: one place",
+"﴿وَٱللَّهُ﴾: two places",
+"﴿أَنَّ﴾: one place"
+]
+},
+"ur": {
+"q": "[3:155:13-16] کے بعد آل عمران 155 کا اختتام کیا ہے؟",
+"o": [
+"[3:155:17-20]",
+"[2:225:11-13]"
+],
+"n": "[3:155:17-20] ہمزہ کے کسرہ کے ساتھ ایک ہی مقام ہے: آل عمران 155۔ [2:225:11-13] دو مقامات پر ہے: البقرة 225 اور المائدة 101۔ اور [2:235:43-46] ہمزہ کے فتحہ کے ساتھ: البقرة 235۔",
+"sh": "شیخ نے گنوایا: [3:155:17-20] آل عمران میں، اور [2:225:11-13] دو مقامات پر، البقرة اور المائدة میں۔",
+"all": [
+"﴿إِنَّ﴾: ایک مقام",
+"﴿وَٱللَّهُ﴾: دو مقامات",
+"﴿أَنَّ﴾: ایک مقام"
+]
+},
+"fr": {
+"q": "Comment se termine Al Imran 155 après [3:155:13-16] ?",
+"o": [
+"[3:155:17-20]",
+"[2:225:11-13]"
+],
+"n": "[3:155:17-20], avec kasra sur la hamza, est un endroit unique : Al Imran 155. [2:225:11-13] est à deux endroits : al-Baqara 225 et al-Ma’ida 101. [2:235:43-46], avec fatha sur la hamza : al-Baqara 235.",
+"sh": "Le Cheikh les a énumérés : [3:155:17-20] dans Al Imran, et [2:225:11-13] à deux endroits, dans al-Baqara et al-Ma’ida.",
+"all": [
+"﴿إِنَّ﴾ : un seul endroit",
+"﴿وَٱللَّهُ﴾ : deux endroits",
+"﴿أَنَّ﴾ : un seul endroit"
+]
+},
+"id": {
+"q": "Bagaimana akhir Ali Imran 155 setelah [3:155:13-16]?",
+"o": [
+"[3:155:17-20]",
+"[2:225:11-13]"
+],
+"n": "[3:155:17-20] dengan kasrah pada hamzah hanya satu tempat: Ali Imran 155. [2:225:11-13] ada di dua tempat: Al-Baqarah 225 dan Al-Ma'idah 101. [2:235:43-46] dengan fathah pada hamzah: Al-Baqarah 235.",
+"sh": "Syekh menghitungnya: [3:155:17-20] di Ali Imran, dan [2:225:11-13] di dua tempat, Al-Baqarah dan Al-Ma'idah.",
+"all": [
+"﴿إِنَّ﴾: satu tempat",
+"﴿وَٱللَّهُ﴾: dua tempat",
+"﴿أَنَّ﴾: satu tempat"
+]
+}
+},
+"ail25": {
+"ar": {
+"q": "كل القرآن [3:160:14-17]، إلا موضعًا واحدًا ﴿ٱلۡمُتَوَكِّلُونَ﴾. أين هو؟",
+"o": [
+"إبراهيم 12",
+"إبراهيم 11",
+"آل عمران 160"
+],
+"n": "﴿ٱلۡمُتَوَكِّلُونَ﴾ في إبراهيم 12 وحدها. و﴿ٱلۡمُؤۡمِنُونَ﴾ 7 مواضع: آل عمران 122 و160، والمائدة 11، والتوبة 51، وإبراهيم 11، والمجادلة 10، والتغابن 13.",
+"sh": "ذكر الشيخ أن كل القرآن ﴿ٱلۡمُؤۡمِنُونَ﴾ إلا موضع إبراهيم ﴿ٱلۡمُتَوَكِّلُونَ﴾.",
+"all": [
+"﴿ٱلۡمُتَوَكِّلُونَ﴾: موضع واحد",
+"﴿ٱلۡمُؤۡمِنُونَ﴾: 7 مواضع"
+]
+},
+"en": {
+"q": "The whole Quran has [3:160:14-17], except one place with ﴿ٱلۡمُتَوَكِّلُونَ﴾. Where is it?",
+"o": [
+"Ibrahim 12",
+"Ibrahim 11",
+"Al 'Imran 160"
+],
+"n": "﴿ٱلۡمُتَوَكِّلُونَ﴾ is only in Ibrahim 12. ﴿ٱلۡمُؤۡمِنُونَ﴾ is in 7 places: Al 'Imran 122 and 160, al-Ma'idah 11, at-Tawbah 51, Ibrahim 11, al-Mujadilah 10 and at-Taghabun 13.",
+"sh": "The Sheikh said the whole Quran has ﴿ٱلۡمُؤۡمِنُونَ﴾ except the place in Ibrahim, ﴿ٱلۡمُتَوَكِّلُونَ﴾.",
+"all": [
+"﴿ٱلۡمُتَوَكِّلُونَ﴾: one place",
+"﴿ٱلۡمُؤۡمِنُونَ﴾: 7 places"
+]
+},
+"ur": {
+"q": "پورے قرآن میں [3:160:14-17] ہے، سوائے ایک مقام کے جہاں ﴿ٱلۡمُتَوَكِّلُونَ﴾ ہے۔ وہ کہاں ہے؟",
+"o": [
+"إبراهيم 12",
+"إبراهيم 11",
+"آل عمران 160"
+],
+"n": "﴿ٱلۡمُتَوَكِّلُونَ﴾ صرف إبراهيم 12 میں ہے۔ اور ﴿ٱلۡمُؤۡمِنُونَ﴾ 7 مقامات پر: آل عمران 122 اور 160، المائدة 11، التوبة 51، إبراهيم 11، المجادلة 10 اور التغابن 13۔",
+"sh": "شیخ نے بتایا کہ پورے قرآن میں ﴿ٱلۡمُؤۡمِنُونَ﴾ ہے سوائے إبراهيم کے مقام ﴿ٱلۡمُتَوَكِّلُونَ﴾ کے۔",
+"all": [
+"﴿ٱلۡمُتَوَكِّلُونَ﴾: ایک مقام",
+"﴿ٱلۡمُؤۡمِنُونَ﴾: 7 مقامات"
+]
+},
+"fr": {
+"q": "Tout le Coran a [3:160:14-17], sauf un endroit avec ﴿ٱلۡمُتَوَكِّلُونَ﴾. Où est-il ?",
+"o": [
+"Ibrahim 12",
+"Ibrahim 11",
+"Al Imran 160"
+],
+"n": "﴿ٱلۡمُتَوَكِّلُونَ﴾ n’est que dans Ibrahim 12. ﴿ٱلۡمُؤۡمِنُونَ﴾ est à 7 endroits : Al Imran 122 et 160, al-Ma’ida 11, at-Tawba 51, Ibrahim 11, al-Mujadala 10 et at-Taghabun 13.",
+"sh": "Le Cheikh a dit que tout le Coran a ﴿ٱلۡمُؤۡمِنُونَ﴾, sauf l’endroit d’Ibrahim, ﴿ٱلۡمُتَوَكِّلُونَ﴾.",
+"all": [
+"﴿ٱلۡمُتَوَكِّلُونَ﴾ : un seul endroit",
+"﴿ٱلۡمُؤۡمِنُونَ﴾ : 7 endroits"
+]
+},
+"id": {
+"q": "Seluruh Al-Qur'an memakai [3:160:14-17], kecuali satu tempat dengan ﴿ٱلۡمُتَوَكِّلُونَ﴾. Di mana?",
+"o": [
+"Ibrahim 12",
+"Ibrahim 11",
+"Ali Imran 160"
+],
+"n": "﴿ٱلۡمُتَوَكِّلُونَ﴾ hanya di Ibrahim 12. ﴿ٱلۡمُؤۡمِنُونَ﴾ ada di 7 tempat: Ali Imran 122 dan 160, Al-Ma'idah 11, At-Taubah 51, Ibrahim 11, Al-Mujadilah 10 dan At-Taghabun 13.",
+"sh": "Syekh menyebutkan bahwa seluruh Al-Qur'an memakai ﴿ٱلۡمُؤۡمِنُونَ﴾ kecuali di Ibrahim, ﴿ٱلۡمُتَوَكِّلُونَ﴾.",
+"all": [
+"﴿ٱلۡمُتَوَكِّلُونَ﴾: satu tempat",
+"﴿ٱلۡمُؤۡمِنُونَ﴾: 7 tempat"
+]
+}
+},
+"aih55": {
+"ar": {
+"q": "بعد [3:163:4-7] (آل عمران 163)، الآية التالية تبدأ بـ:",
+"o": [
+"[3:164:0-4]",
+"[3:152:0-3]"
+],
+"n": "ضابط: 163 درجات المؤمنين عند الله، وبعدها أعظم منّة عليهم [3:164:0-2] (164)، بلا واو. أما [3:152:0-3] بالواو فهي الآية 152، في أول الحديث عن أُحُد.",
+"sh": "بعد [3:163:4-7] جاءت [3:152:0-1] من الآية 152، ثم قُرئت [3:164:0-4]."
+},
+"en": {
+"q": "After [3:163:4-7] (Al 'Imran 163), the next verse begins with:",
+"o": [
+"[3:164:0-4]",
+"[3:152:0-3]"
+],
+"n": "Key: 163 is the ranks with Allah, then the greatest favour to the believers [3:164:0-2] (164), without waw. As for [3:152:0-3] with waw, it is verse 152, at the start of the account of Uhud.",
+"sh": "After [3:163:4-7] came [3:152:0-1] from verse 152, then [3:164:0-4] was read."
+},
+"ur": {
+"q": "[3:163:4-7] (آل عمران 163) کے بعد اگلی آیت شروع ہوتی ہے:",
+"o": [
+"[3:164:0-4]",
+"[3:152:0-3]"
+],
+"n": "ضابطہ: 163 میں اللہ کے ہاں درجات، پھر مومنوں پر سب سے بڑا احسان [3:164:0-2] (164)، بغیر واؤ۔ اور [3:152:0-3] واؤ کے ساتھ آیت 152 ہے، احد کے ذکر کے آغاز میں۔",
+"sh": "[3:163:4-7] کے بعد آیت 152 کا [3:152:0-1] آ گیا، پھر [3:164:0-4] پڑھا گیا۔"
+},
+"fr": {
+"q": "Après [3:163:4-7] (Al Imran 163), le verset suivant commence par :",
+"o": [
+"[3:164:0-4]",
+"[3:152:0-3]"
+],
+"n": "Repère : 163 parle des degrés auprès d’Allah, puis vient la plus grande faveur faite aux croyants [3:164:0-2] (164), sans waw. Quant à [3:152:0-3], avec waw, c’est le verset 152, au début du récit d’Ouhoud.",
+"sh": "Après [3:163:4-7] est venu [3:152:0-1] du verset 152, puis [3:164:0-4] a été lu."
+},
+"id": {
+"q": "Setelah [3:163:4-7] (Ali Imran 163), ayat berikutnya dimulai dengan:",
+"o": [
+"[3:164:0-4]",
+"[3:152:0-3]"
+],
+"n": "Kunci: 163 tentang derajat di sisi Allah, lalu karunia terbesar bagi orang beriman [3:164:0-2] (164), tanpa wawu. Adapun [3:152:0-3] dengan wawu adalah ayat 152, di awal kisah Uhud.",
+"sh": "Setelah [3:163:4-7] terbaca [3:152:0-1] dari ayat 152, lalu dibaca [3:164:0-4]."
+}
+},
+"aih56": {
+"ar": {
+"q": "بعد [3:167:29-32] (آل عمران 167)، الآية التالية تبدأ بـ:",
+"o": [
+"[3:168:0-7]",
+"[3:183:0-5]"
+],
+"n": "ضابط: الكلام في 167 عن المنافقين الذين تخلّفوا، فبعدها قولهم [3:168:1-3] (168). أما [3:183:0-5] فهي الآية 183. والآيتان تنتهيان بـ[3:168:13-15].",
+"sh": "بعد [3:167:29-32] قُرئت الآية 183 كاملة مكان الآية 168، ثم [3:169:0-2] (169)، فسقطت الآية 168."
+},
+"en": {
+"q": "After [3:167:29-32] (Al 'Imran 167), the next verse begins with:",
+"o": [
+"[3:168:0-7]",
+"[3:183:0-5]"
+],
+"n": "Key: 167 speaks of the hypocrites who stayed behind, so what follows is their saying [3:168:1-3] (168). As for [3:183:0-5], it is verse 183. Both verses end with [3:168:13-15].",
+"sh": "After [3:167:29-32], verse 183 was read in full in place of verse 168, then [3:169:0-2] (169), so verse 168 was dropped."
+},
+"ur": {
+"q": "[3:167:29-32] (آل عمران 167) کے بعد اگلی آیت شروع ہوتی ہے:",
+"o": [
+"[3:168:0-7]",
+"[3:183:0-5]"
+],
+"n": "ضابطہ: 167 میں پیچھے رہ جانے والے منافقوں کا ذکر ہے، اس لیے اس کے بعد ان کا قول [3:168:1-3] (168) ہے۔ اور [3:183:0-5] آیت 183 ہے۔ دونوں آیتیں [3:168:13-15] پر ختم ہوتی ہیں۔",
+"sh": "[3:167:29-32] کے بعد آیت 168 کی جگہ پوری آیت 183 پڑھی گئی، پھر [3:169:0-2] (169)، یوں آیت 168 چھوٹ گئی۔"
+},
+"fr": {
+"q": "Après [3:167:29-32] (Al Imran 167), le verset suivant commence par :",
+"o": [
+"[3:168:0-7]",
+"[3:183:0-5]"
+],
+"n": "Repère : 167 parle des hypocrites restés en arrière ; vient donc leur parole [3:168:1-3] (168). Quant à [3:183:0-5], c’est le verset 183. Les deux versets se terminent par [3:168:13-15].",
+"sh": "Après [3:167:29-32], le verset 183 a été lu en entier à la place du verset 168, puis [3:169:0-2] (169) : le verset 168 a donc été omis."
+},
+"id": {
+"q": "Setelah [3:167:29-32] (Ali Imran 167), ayat berikutnya dimulai dengan:",
+"o": [
+"[3:168:0-7]",
+"[3:183:0-5]"
+],
+"n": "Kunci: 167 berbicara tentang orang munafik yang tinggal di belakang, maka setelahnya ucapan mereka [3:168:1-3] (168). Adapun [3:183:0-5] adalah ayat 183. Kedua ayat berakhir dengan [3:168:13-15].",
+"sh": "Setelah [3:167:29-32], ayat 183 dibaca lengkap di tempat ayat 168, lalu [3:169:0-2] (169), sehingga ayat 168 terlewat."
+}
+},
+"ail26": {
+"ar": {
+"q": "ما ختام آية آل عمران 174 بعد [3:174:8-10]؟",
+"o": [
+"[3:174:11-14]",
+"[2:105:21-24]"
+],
+"n": "[3:174:11-14] بلا «ال» موضع وحيد: آل عمران 174. و[2:105:22-24] 6 مواضع: البقرة 105، وآل عمران 74، والأنفال 29، والحديد 21 و29، والجمعة 4.",
+"sh": "ذكر الشيخ أن [3:174:11-14] موضع وحيد، وأن [2:105:21-24] ستة مواضع.",
+"all": [
+"بلا «ال»: موضع واحد",
+"بـ«ال»: 6 مواضع"
+]
+},
+"en": {
+"q": "How does Al 'Imran 174 end after [3:174:8-10]?",
+"o": [
+"[3:174:11-14]",
+"[2:105:21-24]"
+],
+"n": "[3:174:11-14] without \"al\" is a single place: Al 'Imran 174. [2:105:22-24] is in 6 places: al-Baqarah 105, Al 'Imran 74, al-Anfal 29, al-Hadid 21 and 29, and al-Jumu'ah 4.",
+"sh": "The Sheikh said that [3:174:11-14] is a single place and that [2:105:21-24] is in six places.",
+"all": [
+"Without \"al\": one place",
+"With \"al\": 6 places"
+]
+},
+"ur": {
+"q": "[3:174:8-10] کے بعد آل عمران 174 کا اختتام کیا ہے؟",
+"o": [
+"[3:174:11-14]",
+"[2:105:21-24]"
+],
+"n": "[3:174:11-14] بغیر «ال» ایک ہی مقام ہے: آل عمران 174۔ اور [2:105:22-24] 6 مقامات پر ہے: البقرة 105، آل عمران 74، الأنفال 29، الحديد 21 اور 29، اور الجمعة 4۔",
+"sh": "شیخ نے بتایا کہ [3:174:11-14] ایک ہی مقام ہے اور [2:105:21-24] چھ مقامات پر ہے۔",
+"all": [
+"بغیر «ال»: ایک مقام",
+"«ال» کے ساتھ: 6 مقامات"
+]
+},
+"fr": {
+"q": "Comment se termine Al Imran 174 après [3:174:8-10] ?",
+"o": [
+"[3:174:11-14]",
+"[2:105:21-24]"
+],
+"n": "[3:174:11-14], sans « al », est un endroit unique : Al Imran 174. [2:105:22-24] est à 6 endroits : al-Baqara 105, Al Imran 74, al-Anfal 29, al-Hadid 21 et 29, et al-Jumu’a 4.",
+"sh": "Le Cheikh a dit que [3:174:11-14] est un endroit unique et que [2:105:21-24] est à six endroits.",
+"all": [
+"Sans « al » : un seul endroit",
+"Avec « al » : 6 endroits"
+]
+},
+"id": {
+"q": "Bagaimana akhir Ali Imran 174 setelah [3:174:8-10]?",
+"o": [
+"[3:174:11-14]",
+"[2:105:21-24]"
+],
+"n": "[3:174:11-14] tanpa \"al\" hanya satu tempat: Ali Imran 174. [2:105:22-24] ada di 6 tempat: Al-Baqarah 105, Ali Imran 74, Al-Anfal 29, Al-Hadid 21 dan 29, serta Al-Jumu'ah 4.",
+"sh": "Syekh menyebutkan bahwa [3:174:11-14] hanya satu tempat dan [2:105:21-24] ada di enam tempat.",
+"all": [
+"Tanpa \"al\": satu tempat",
+"Dengan \"al\": 6 tempat"
+]
+}
+},
+"aih57": {
+"ar": {
+"q": "أكمل الآية 176 من آل عمران بعد [3:176:0-5]:",
+"o": [
+"[3:176:6-10]",
+"[5:41:8-12]"
+],
+"n": "ضابط: آية آل عمران تبدأ [3:176:0-2]، وبعدها [3:176:6-10]. وآية المائدة 41 تبدأ [5:41:0-3]، وبعدها [5:41:8-12].",
+"sh": "قُرئت [5:41:8-11] من المائدة مرتين، ونبّه الشيخ إلى أنها موضع المائدة، ثم قُرئت [3:176:6-10]."
+},
+"en": {
+"q": "Complete Al 'Imran 176 after [3:176:0-5]:",
+"o": [
+"[3:176:6-10]",
+"[5:41:8-12]"
+],
+"n": "Key: the verse in Al 'Imran begins [3:176:0-2], followed by [3:176:6-10]. Al-Ma'idah 41 begins [5:41:0-3], followed by [5:41:8-12].",
+"sh": "[5:41:8-11] from al-Ma'idah was read twice; the Sheikh pointed out that it belongs to al-Ma'idah, then [3:176:6-10] was read."
+},
+"ur": {
+"q": "آل عمران 176 کو [3:176:0-5] کے بعد مکمل کریں:",
+"o": [
+"[3:176:6-10]",
+"[5:41:8-12]"
+],
+"n": "ضابطہ: آل عمران کی آیت [3:176:0-2] سے شروع ہوتی ہے، پھر [3:176:6-10]۔ المائدة 41 [5:41:0-3] سے شروع ہوتی ہے، پھر [5:41:8-12]۔",
+"sh": "المائدة کا [5:41:8-11] دو بار پڑھا گیا، شیخ نے توجہ دلائی کہ یہ المائدة کا مقام ہے، پھر [3:176:6-10] پڑھا گیا۔"
+},
+"fr": {
+"q": "Complétez Al Imran 176 après [3:176:0-5] :",
+"o": [
+"[3:176:6-10]",
+"[5:41:8-12]"
+],
+"n": "Repère : le verset d’Al Imran commence par [3:176:0-2], suivi de [3:176:6-10]. Al-Ma’ida 41 commence par [5:41:0-3], suivi de [5:41:8-12].",
+"sh": "[5:41:8-11], d’al-Ma’ida, a été lu deux fois ; le Cheikh a signalé que cela est dans al-Ma’ida, puis [3:176:6-10] a été lu."
+},
+"id": {
+"q": "Lengkapi Ali Imran 176 setelah [3:176:0-5]:",
+"o": [
+"[3:176:6-10]",
+"[5:41:8-12]"
+],
+"n": "Kunci: ayat Ali Imran dimulai dengan [3:176:0-2], lalu [3:176:6-10]. Al-Ma'idah 41 dimulai dengan [5:41:0-3], lalu [5:41:8-12].",
+"sh": "[5:41:8-11] dari Al-Ma'idah terbaca dua kali; Syekh mengingatkan bahwa itu ada di Al-Ma'idah, lalu dibaca [3:176:6-10]."
+}
+},
+"aih58": {
+"ar": {
+"q": "أكمل الآية 179 من آل عمران بعد [3:179:20-26]:",
+"o": [
+"[3:179:27-29]",
+"[3:73:29-31]"
+],
+"n": "ضابط: الآية عن الغيب والرسل [3:179:22-24]، فجاء الأمر بالإيمان بهم [3:179:27-29]. أما [3:73:29-31] بعد ﴿مَن يَشَآءُۗ﴾ ففي الآية 73، عن الفضل.",
+"sh": "بعد [3:179:20-26] جاء ختام [3:73:30-31]، ثم قُرئت [3:179:27-29]."
+},
+"en": {
+"q": "Complete Al 'Imran 179 after [3:179:20-26]:",
+"o": [
+"[3:179:27-29]",
+"[3:73:29-31]"
+],
+"n": "Key: the verse is about the unseen and the messengers [3:179:22-24], so the command to believe in them follows [3:179:27-29]. As for [3:73:29-31] after ﴿مَن يَشَآءُۗ﴾, it is in verse 73, about bounty.",
+"sh": "After [3:179:20-26] came the ending [3:73:30-31], then [3:179:27-29] was read."
+},
+"ur": {
+"q": "آل عمران 179 کو [3:179:20-26] کے بعد مکمل کریں:",
+"o": [
+"[3:179:27-29]",
+"[3:73:29-31]"
+],
+"n": "ضابطہ: آیت غیب اور رسولوں کے بارے میں ہے [3:179:22-24]، اس لیے ان پر ایمان کا حکم آیا [3:179:27-29]۔ اور ﴿مَن يَشَآءُۗ﴾ کے بعد [3:73:29-31] آیت 73 میں ہے، فضل کے بارے میں۔",
+"sh": "[3:179:20-26] کے بعد [3:73:30-31] والا اختتام آ گیا، پھر [3:179:27-29] پڑھا گیا۔"
+},
+"fr": {
+"q": "Complétez Al Imran 179 après [3:179:20-26] :",
+"o": [
+"[3:179:27-29]",
+"[3:73:29-31]"
+],
+"n": "Repère : le verset parle de l’invisible et des messagers [3:179:22-24] ; vient donc l’ordre de croire en eux [3:179:27-29]. Quant à [3:73:29-31] après ﴿مَن يَشَآءُۗ﴾, c’est au verset 73, à propos de la grâce.",
+"sh": "Après [3:179:20-26] est venue la fin [3:73:30-31], puis [3:179:27-29] a été lu."
+},
+"id": {
+"q": "Lengkapi Ali Imran 179 setelah [3:179:20-26]:",
+"o": [
+"[3:179:27-29]",
+"[3:73:29-31]"
+],
+"n": "Kunci: ayat ini tentang yang gaib dan para rasul [3:179:22-24], maka datang perintah beriman kepada mereka [3:179:27-29]. Adapun [3:73:29-31] setelah ﴿مَن يَشَآءُۗ﴾ ada di ayat 73, tentang karunia.",
+"sh": "Setelah [3:179:20-26] terbaca akhiran [3:73:30-31], lalu dibaca [3:179:27-29]."
+}
+},
+"ail27": {
+"ar": {
+"q": "أيهما بالجمع في آل عمران 179: ﴿وَرُسُلِهِۦۚ﴾ أم ﴿وَرَسُولِهِۦ﴾؟",
+"o": [
+"[3:179:27-29]",
+"[64:8:0-2]"
+],
+"n": "بالجمع بعد [3:179:27-28] موضعان: آل عمران 179 والنساء 171. وبالإفراد موضعان: الأعراف 158 والتغابن 8.",
+"sh": "عدّها الشيخ: الجمع موضعان، آل عمران والنساء، والإفراد موضعان، الأعراف والتغابن.",
+"all": [
+"بالجمع: موضعان",
+"بالإفراد: موضعان"
+]
+},
+"en": {
+"q": "Which is in Al 'Imran 179: the plural ﴿وَرُسُلِهِۦۚ﴾ or the singular ﴿وَرَسُولِهِۦ﴾?",
+"o": [
+"[3:179:27-29]",
+"[64:8:0-2]"
+],
+"n": "The plural after [3:179:27-28] is in two places: Al 'Imran 179 and an-Nisa' 171. The singular is in two places: al-A'raf 158 and at-Taghabun 8.",
+"sh": "The Sheikh listed them: the plural in two places, Al 'Imran and an-Nisa', and the singular in two, al-A'raf and at-Taghabun.",
+"all": [
+"Plural: two places",
+"Singular: two places"
+]
+},
+"ur": {
+"q": "آل عمران 179 میں کون سا ہے: جمع ﴿وَرُسُلِهِۦۚ﴾ یا واحد ﴿وَرَسُولِهِۦ﴾؟",
+"o": [
+"[3:179:27-29]",
+"[64:8:0-2]"
+],
+"n": "[3:179:27-28] کے بعد جمع دو مقامات پر ہے: آل عمران 179 اور النساء 171۔ اور واحد دو مقامات پر: الأعراف 158 اور التغابن 8۔",
+"sh": "شیخ نے گنوایا: جمع دو مقامات پر، آل عمران اور النساء، اور واحد دو مقامات پر، الأعراف اور التغابن۔",
+"all": [
+"جمع: دو مقامات",
+"واحد: دو مقامات"
+]
+},
+"fr": {
+"q": "Qu’y a-t-il dans Al Imran 179 : le pluriel ﴿وَرُسُلِهِۦۚ﴾ ou le singulier ﴿وَرَسُولِهِۦ﴾ ?",
+"o": [
+"[3:179:27-29]",
+"[64:8:0-2]"
+],
+"n": "Le pluriel après [3:179:27-28] est à deux endroits : Al Imran 179 et an-Nisa 171. Le singulier est à deux endroits : al-A’raf 158 et at-Taghabun 8.",
+"sh": "Le Cheikh les a énumérés : le pluriel à deux endroits, Al Imran et an-Nisa, et le singulier à deux endroits, al-A’raf et at-Taghabun.",
+"all": [
+"Pluriel : deux endroits",
+"Singulier : deux endroits"
+]
+},
+"id": {
+"q": "Mana yang ada di Ali Imran 179: jamak ﴿وَرُسُلِهِۦۚ﴾ atau tunggal ﴿وَرَسُولِهِۦ﴾?",
+"o": [
+"[3:179:27-29]",
+"[64:8:0-2]"
+],
+"n": "Bentuk jamak setelah [3:179:27-28] ada di dua tempat: Ali Imran 179 dan An-Nisa' 171. Bentuk tunggal di dua tempat: Al-A'raf 158 dan At-Taghabun 8.",
+"sh": "Syekh menghitungnya: jamak di dua tempat, Ali Imran dan An-Nisa', dan tunggal di dua tempat, Al-A'raf dan At-Taghabun.",
+"all": [
+"Jamak: dua tempat",
+"Tunggal: dua tempat"
+]
+}
+},
+"aih59": {
+"ar": {
+"q": "أكمل الآية 180 من آل عمران بعد [3:180:22-25]:",
+"o": [
+"[3:180:26-29]",
+"[3:189:4-8]"
+],
+"n": "ضابط: 180 عن البخل، وهو عمل، فختمت بالعمل [3:180:26-29]. و189 [3:189:0-3] مُلك، فختمت بالقدرة [3:189:4-8].",
+"sh": "قُرئت أولًا [3:189:4-8]، ثم صُححت إلى [3:180:26-29]."
+},
+"en": {
+"q": "Complete Al 'Imran 180 after [3:180:22-25]:",
+"o": [
+"[3:180:26-29]",
+"[3:189:4-8]"
+],
+"n": "Key: 180 is about withholding, which is a deed, so it ends with deeds [3:180:26-29]. 189, [3:189:0-3], is about dominion, so it ends with power [3:189:4-8].",
+"sh": "[3:189:4-8] was read first, then corrected to [3:180:26-29]."
+},
+"ur": {
+"q": "آل عمران 180 کو [3:180:22-25] کے بعد مکمل کریں:",
+"o": [
+"[3:180:26-29]",
+"[3:189:4-8]"
+],
+"n": "ضابطہ: 180 بخل کے بارے میں ہے جو ایک عمل ہے، اس لیے اختتام عمل پر ہے [3:180:26-29]۔ اور 189 [3:189:0-3] بادشاہی کے بارے میں ہے، اس لیے اختتام قدرت پر ہے [3:189:4-8]۔",
+"sh": "پہلے [3:189:4-8] پڑھا گیا، پھر [3:180:26-29] سے درست کیا گیا۔"
+},
+"fr": {
+"q": "Complétez Al Imran 180 après [3:180:22-25] :",
+"o": [
+"[3:180:26-29]",
+"[3:189:4-8]"
+],
+"n": "Repère : 180 parle de l’avarice, qui est un acte ; il se termine donc par les actes [3:180:26-29]. 189, [3:189:0-3], parle de la royauté ; il se termine par la puissance [3:189:4-8].",
+"sh": "[3:189:4-8] a d’abord été lu, puis corrigé en [3:180:26-29]."
+},
+"id": {
+"q": "Lengkapi Ali Imran 180 setelah [3:180:22-25]:",
+"o": [
+"[3:180:26-29]",
+"[3:189:4-8]"
+],
+"n": "Kunci: 180 tentang kikir, yaitu perbuatan, maka ditutup dengan perbuatan [3:180:26-29]. 189, [3:189:0-3], tentang kerajaan, maka ditutup dengan kekuasaan [3:189:4-8].",
+"sh": "Mula-mula terbaca [3:189:4-8], lalu diperbaiki menjadi [3:180:26-29]."
+}
+},
+"aih60": {
+"ar": {
+"q": "بعد [3:182:4-8] (آل عمران 182)، الآية التالية تبدأ بـ:",
+"o": [
+"[3:183:0-5]",
+"[3:173:0-5]",
+"[3:168:0-3]"
+],
+"n": "ضابط: ثلاث آيات متشابهة في أولها: 168 [3:168:0-3]، ثم 173 [3:173:0-3]، ثم 183 [3:183:0-5]. والآية 181 تذكر قول من قال [3:181:4-9]، فتبعه قولهم الآخر في 183.",
+"sh": "بعد [3:182:4-8] قُرئت الآية 173 كاملة، ثم أُعيدت [3:183:0-5]. وكلمة [3:183:8-8] باللام لا بالباء.",
+"all": [
+"ثلاث آيات متشابهة في أولها"
+]
+},
+"en": {
+"q": "After [3:182:4-8] (Al 'Imran 182), the next verse begins with:",
+"o": [
+"[3:183:0-5]",
+"[3:173:0-5]",
+"[3:168:0-3]"
+],
+"n": "Key: three verses begin alike: 168 [3:168:0-3], then 173 [3:173:0-3], then 183 [3:183:0-5]. Verse 181 quotes those who said [3:181:4-9], so their other saying follows in 183.",
+"sh": "After [3:182:4-8], verse 173 was read in full, then [3:183:0-5] was resumed. The word [3:183:8-8] is with lam, not ba.",
+"all": [
+"Three verses that begin alike"
+]
+},
+"ur": {
+"q": "[3:182:4-8] (آل عمران 182) کے بعد اگلی آیت شروع ہوتی ہے:",
+"o": [
+"[3:183:0-5]",
+"[3:173:0-5]",
+"[3:168:0-3]"
+],
+"n": "ضابطہ: تین آیتوں کا آغاز ملتا جلتا ہے: 168 [3:168:0-3]، پھر 173 [3:173:0-3]، پھر 183 [3:183:0-5]۔ آیت 181 میں ان کا قول ہے جنہوں نے کہا [3:181:4-9]، اس لیے 183 میں ان کا دوسرا قول آیا۔",
+"sh": "[3:182:4-8] کے بعد پوری آیت 173 پڑھی گئی، پھر [3:183:0-5] پڑھا گیا۔ اور لفظ [3:183:8-8] لام کے ساتھ ہے، با کے ساتھ نہیں۔",
+"all": [
+"آغاز میں ملتی جلتی تین آیتیں"
+]
+},
+"fr": {
+"q": "Après [3:182:4-8] (Al Imran 182), le verset suivant commence par :",
+"o": [
+"[3:183:0-5]",
+"[3:173:0-5]",
+"[3:168:0-3]"
+],
+"n": "Repère : trois versets commencent de façon semblable : 168 [3:168:0-3], puis 173 [3:173:0-3], puis 183 [3:183:0-5]. Le verset 181 cite ceux qui ont dit [3:181:4-9] ; leur autre parole suit donc en 183.",
+"sh": "Après [3:182:4-8], le verset 173 a été lu en entier, puis [3:183:0-5] a été repris. Le mot [3:183:8-8] est avec lam, et non ba.",
+"all": [
+"Trois versets au début semblable"
+]
+},
+"id": {
+"q": "Setelah [3:182:4-8] (Ali Imran 182), ayat berikutnya dimulai dengan:",
+"o": [
+"[3:183:0-5]",
+"[3:173:0-5]",
+"[3:168:0-3]"
+],
+"n": "Kunci: tiga ayat berawalan mirip: 168 [3:168:0-3], lalu 173 [3:173:0-3], lalu 183 [3:183:0-5]. Ayat 181 menyebut orang yang berkata [3:181:4-9], maka ucapan mereka yang lain menyusul di 183.",
+"sh": "Setelah [3:182:4-8], ayat 173 dibaca lengkap, lalu kembali ke [3:183:0-5]. Kata [3:183:8-8] dengan lam, bukan ba.",
+"all": [
+"Tiga ayat berawalan mirip"
+]
+}
+},
+"aih61": {
+"ar": {
+"q": "أكمل الآية 184 من آل عمران بعد [3:184:3-7]:",
+"o": [
+"[3:184:8-11]",
+"[35:25:9-12]"
+],
+"n": "ضابط: في آل عمران باء واحدة في الأولى [3:184:8-11]، وفي فاطر 25 ثلاث باءات [35:25:9-12].",
+"sh": "قُرئت [35:25:10-12] بالباء كما في فاطر، والصواب في آل عمران [3:184:9-11]."
+},
+"en": {
+"q": "Complete Al 'Imran 184 after [3:184:3-7]:",
+"o": [
+"[3:184:8-11]",
+"[35:25:9-12]"
+],
+"n": "Key: in Al 'Imran there is one ba, on the first word only [3:184:8-11]; in Fatir 25 there are three [35:25:9-12].",
+"sh": "[35:25:10-12] was read with ba as in Fatir; the correct reading in Al 'Imran is [3:184:9-11]."
+},
+"ur": {
+"q": "آل عمران 184 کو [3:184:3-7] کے بعد مکمل کریں:",
+"o": [
+"[3:184:8-11]",
+"[35:25:9-12]"
+],
+"n": "ضابطہ: آل عمران میں صرف پہلے لفظ پر ایک با ہے [3:184:8-11]، اور فاطر 25 میں تین با ہیں [35:25:9-12]۔",
+"sh": "فاطر کی طرح با کے ساتھ [35:25:10-12] پڑھا گیا، اور آل عمران میں درست [3:184:9-11] ہے۔"
+},
+"fr": {
+"q": "Complétez Al Imran 184 après [3:184:3-7] :",
+"o": [
+"[3:184:8-11]",
+"[35:25:9-12]"
+],
+"n": "Repère : dans Al Imran, il y a un seul ba, sur le premier mot [3:184:8-11] ; dans Fatir 25, il y en a trois [35:25:9-12].",
+"sh": "[35:25:10-12] a été lu avec ba comme dans Fatir ; ce qui est correct dans Al Imran est [3:184:9-11]."
+},
+"id": {
+"q": "Lengkapi Ali Imran 184 setelah [3:184:3-7]:",
+"o": [
+"[3:184:8-11]",
+"[35:25:9-12]"
+],
+"n": "Kunci: di Ali Imran hanya satu ba, pada kata pertama [3:184:8-11]; di Fathir 25 ada tiga ba [35:25:9-12].",
+"sh": "Terbaca [35:25:10-12] dengan ba seperti di Fathir; yang benar di Ali Imran adalah [3:184:9-11]."
+}
+},
+"aih62": {
+"ar": {
+"q": "أكمل الآية 186 من آل عمران بعد [3:186:11-15]:",
+"o": [
+"[3:186:16-23]",
+"[3:30:20-25]"
+],
+"n": "ضابط: بعد البلاء والأذى يأتي الصبر [3:186:16-18]. أما [3:30:20-22] ففي الآيتين 28 و30.",
+"sh": "بعد [3:186:14-15] جاءت [3:30:20-22]، ثم قُرئت [3:186:16-18]."
+},
+"en": {
+"q": "Complete Al 'Imran 186 after [3:186:11-15]:",
+"o": [
+"[3:186:16-23]",
+"[3:30:20-25]"
+],
+"n": "Key: after trial and hurt comes patience [3:186:16-18]. As for [3:30:20-22], it is in verses 28 and 30.",
+"sh": "After [3:186:14-15] came [3:30:20-22], then [3:186:16-18] was read."
+},
+"ur": {
+"q": "آل عمران 186 کو [3:186:11-15] کے بعد مکمل کریں:",
+"o": [
+"[3:186:16-23]",
+"[3:30:20-25]"
+],
+"n": "ضابطہ: آزمائش اور ایذا کے بعد صبر آتا ہے [3:186:16-18]۔ اور [3:30:20-22] آیات 28 اور 30 میں ہے۔",
+"sh": "[3:186:14-15] کے بعد [3:30:20-22] آ گیا، پھر [3:186:16-18] پڑھا گیا۔"
+},
+"fr": {
+"q": "Complétez Al Imran 186 après [3:186:11-15] :",
+"o": [
+"[3:186:16-23]",
+"[3:30:20-25]"
+],
+"n": "Repère : après l’épreuve et le tort vient la patience [3:186:16-18]. Quant à [3:30:20-22], c’est aux versets 28 et 30.",
+"sh": "Après [3:186:14-15] est venu [3:30:20-22], puis [3:186:16-18] a été lu."
+},
+"id": {
+"q": "Lengkapi Ali Imran 186 setelah [3:186:11-15]:",
+"o": [
+"[3:186:16-23]",
+"[3:30:20-25]"
+],
+"n": "Kunci: setelah ujian dan gangguan datang kesabaran [3:186:16-18]. Adapun [3:30:20-22] ada di ayat 28 dan 30.",
+"sh": "Setelah [3:186:14-15] terbaca [3:30:20-22], lalu dibaca [3:186:16-18]."
+}
+},
+"ail28": {
+"ar": {
+"q": "أين جاءت [42:43:5-7] باللام؟",
+"o": [
+"الشورى 43",
+"لقمان 17",
+"آل عمران 186"
+],
+"n": "باللام في الشورى 43 وحدها، وفي أول الآية لام أيضًا ﴿وَلَمَن صَبَرَ﴾. وبلا لام موضعان: آل عمران 186 ولقمان 17.",
+"sh": "ذكر الشيخ المواضع الثلاثة، وربط اللام في الشورى باللام في أول الآية نفسها.",
+"all": [
+"باللام: موضع واحد",
+"بلا لام: موضعان"
+]
+},
+"en": {
+"q": "Where does [42:43:5-7] come with lam?",
+"o": [
+"Ash-Shura 43",
+"Luqman 17",
+"Al 'Imran 186"
+],
+"n": "With lam only in ash-Shura 43, whose opening also has a lam ﴿وَلَمَن صَبَرَ﴾. Without lam in two places: Al 'Imran 186 and Luqman 17.",
+"sh": "The Sheikh mentioned the three places, and linked the lam in ash-Shura to the lam at the start of the same verse.",
+"all": [
+"With lam: one place",
+"Without lam: two places"
+]
+},
+"ur": {
+"q": "[42:43:5-7] لام کے ساتھ کہاں آیا؟",
+"o": [
+"الشورى 43",
+"لقمان 17",
+"آل عمران 186"
+],
+"n": "لام کے ساتھ صرف الشورى 43 میں، اور اس آیت کے شروع میں بھی لام ہے ﴿وَلَمَن صَبَرَ﴾۔ بغیر لام دو مقامات: آل عمران 186 اور لقمان 17۔",
+"sh": "شیخ نے تینوں مقامات بتائے اور الشورى کے لام کو اسی آیت کے شروع کے لام سے جوڑا۔",
+"all": [
+"لام کے ساتھ: ایک مقام",
+"بغیر لام: دو مقامات"
+]
+},
+"fr": {
+"q": "Où trouve-t-on [42:43:5-7] avec lam ?",
+"o": [
+"Ash-Shura 43",
+"Luqman 17",
+"Al Imran 186"
+],
+"n": "Avec lam uniquement dans ash-Shura 43, dont le début a aussi un lam ﴿وَلَمَن صَبَرَ﴾. Sans lam à deux endroits : Al Imran 186 et Luqman 17.",
+"sh": "Le Cheikh a mentionné les trois endroits et a relié le lam d’ash-Shura au lam du début du même verset.",
+"all": [
+"Avec lam : un seul endroit",
+"Sans lam : deux endroits"
+]
+},
+"id": {
+"q": "Di mana [42:43:5-7] datang dengan lam?",
+"o": [
+"Asy-Syura 43",
+"Luqman 17",
+"Ali Imran 186"
+],
+"n": "Dengan lam hanya di Asy-Syura 43, yang awalnya juga memuat lam ﴿وَلَمَن صَبَرَ﴾. Tanpa lam di dua tempat: Ali Imran 186 dan Luqman 17.",
+"sh": "Syekh menyebutkan ketiga tempat itu dan mengaitkan lam di Asy-Syura dengan lam di awal ayat yang sama.",
+"all": [
+"Dengan lam: satu tempat",
+"Tanpa lam: dua tempat"
+]
+}
+},
+"aih63": {
+"ar": {
+"q": "في آل عمران 188، كيف تصل [3:188:5-6]؟",
+"o": [
+"بإدغام الواو في الواو، بلا إطالة",
+"بمدّ الواو الأولى، ثم نطق الثانية"
+],
+"n": "واو ﴿أَتَواْ﴾ ساكنة قبلها فتحة، فهي حرف لين، وبعدها واو متحركة، فتُدغم فيها: مثلان صغير، بلا غنة. والتشديد على الواو في المصحف علامة على ذلك.",
+"sh": "نبّه الشيخ إلى عدم الإطالة على الواو هنا."
+},
+"en": {
+"q": "In Al 'Imran 188, how do you join [3:188:5-6]?",
+"o": [
+"Merge waw into waw, without prolonging",
+"Prolong the first waw, then pronounce the second"
+],
+"n": "The waw of ﴿أَتَواْ﴾ is silent after a fatha, so it is a letter of lin, and a voweled waw follows, so it merges into it: two like letters, without ghunnah. The shaddah on the waw in the Mushaf marks this.",
+"sh": "The Sheikh pointed out that the waw is not to be prolonged here."
+},
+"ur": {
+"q": "آل عمران 188 میں [3:188:5-6] کو کیسے ملائیں گے؟",
+"o": [
+"واؤ کو واؤ میں مدغم کر کے، بغیر لمبا کیے",
+"پہلی واؤ کو لمبا کر کے، پھر دوسری ادا کر کے"
+],
+"n": "﴿أَتَواْ﴾ کی واؤ ساکن ہے اور اس سے پہلے فتحہ، یعنی حرفِ لین، اور اس کے بعد متحرک واؤ ہے، اس لیے ادغام ہوتا ہے: مثلین صغیر، بغیر غنہ۔ مصحف میں واؤ پر تشدید اسی کی علامت ہے۔",
+"sh": "شیخ نے توجہ دلائی کہ یہاں واؤ کو لمبا نہ کیا جائے۔"
+},
+"fr": {
+"q": "Dans Al Imran 188, comment enchaînez-vous [3:188:5-6] ?",
+"o": [
+"En fondant le waw dans le waw, sans allonger",
+"En allongeant le premier waw, puis en prononçant le second"
+],
+"n": "Le waw de ﴿أَتَواْ﴾ est quiescent après une fatha : c’est une lettre de lîn. Un waw voyellé le suit, il s’y fond donc : deux lettres identiques, sans ghunna. La chadda sur le waw dans le Moushaf l’indique.",
+"sh": "Le Cheikh a signalé de ne pas allonger le waw ici."
+},
+"id": {
+"q": "Dalam Ali Imran 188, bagaimana menyambung [3:188:5-6]?",
+"o": [
+"Mengidghamkan wawu ke wawu, tanpa memanjangkan",
+"Memanjangkan wawu pertama, lalu mengucapkan yang kedua"
+],
+"n": "Wawu pada ﴿أَتَواْ﴾ sukun setelah fathah, jadi huruf lin, dan setelahnya wawu berharakat, maka diidghamkan: mutamatsilain shaghir, tanpa ghunnah. Tasydid pada wawu dalam mushaf menandainya.",
+"sh": "Syekh mengingatkan agar wawu di sini tidak dipanjangkan."
+}
+},
+"aih64": {
+"ar": {
+"q": "أكمل الآية 195 من آل عمران بعد [3:195:0-2]:",
+"o": [
+"[3:195:3-8]",
+"[8:9:5-9]"
+],
+"n": "ضابط: في آل عمران دعاء المؤمنين وعملهم [3:195:5-7]، وفي الأنفال 9 استغاثة يوم بدر، فجاء المدد [8:9:5-6]. والثالثة يوسف 34 [12:34:0-5].",
+"sh": "توقفت القراءة بعد [3:195:0-3] وأُعيدت ثلاث مرات، ثم قُرئت الآية.",
+"all": [
+"﴿فَٱسۡتَجَابَ﴾: 3 مواضع"
+]
+},
+"en": {
+"q": "Complete Al 'Imran 195 after [3:195:0-2]:",
+"o": [
+"[3:195:3-8]",
+"[8:9:5-9]"
+],
+"n": "Key: Al 'Imran has the supplication and deeds of the believers [3:195:5-7]; al-Anfal 9 is the call for help at Badr, so reinforcement comes [8:9:5-6]. The third is Yusuf 34 [12:34:0-5].",
+"sh": "The reading stopped after [3:195:0-3] and was repeated three times, then the verse was read.",
+"all": [
+"﴿فَٱسۡتَجَابَ﴾: 3 places"
+]
+},
+"ur": {
+"q": "آل عمران 195 کو [3:195:0-2] کے بعد مکمل کریں:",
+"o": [
+"[3:195:3-8]",
+"[8:9:5-9]"
+],
+"n": "ضابطہ: آل عمران میں مومنوں کی دعا اور ان کا عمل ہے [3:195:5-7]، اور الأنفال 9 میں بدر کے دن کی فریاد ہے، اس لیے مدد آئی [8:9:5-6]۔ تیسرا مقام يوسف 34 ہے [12:34:0-5]۔",
+"sh": "[3:195:0-3] کے بعد قراءت رک گئی اور تین بار دہرائی گئی، پھر آیت پڑھی گئی۔",
+"all": [
+"﴿فَٱسۡتَجَابَ﴾: 3 مقامات"
+]
+},
+"fr": {
+"q": "Complétez Al Imran 195 après [3:195:0-2] :",
+"o": [
+"[3:195:3-8]",
+"[8:9:5-9]"
+],
+"n": "Repère : dans Al Imran, il s’agit de l’invocation et des œuvres des croyants [3:195:5-7] ; al-Anfal 9 est l’appel au secours à Badr, d’où le renfort [8:9:5-6]. Le troisième est Yusuf 34 [12:34:0-5].",
+"sh": "La lecture s’est arrêtée après [3:195:0-3] et a été reprise trois fois, puis le verset a été lu.",
+"all": [
+"﴿فَٱسۡتَجَابَ﴾ : 3 endroits"
+]
+},
+"id": {
+"q": "Lengkapi Ali Imran 195 setelah [3:195:0-2]:",
+"o": [
+"[3:195:3-8]",
+"[8:9:5-9]"
+],
+"n": "Kunci: di Ali Imran doa dan amal orang beriman [3:195:5-7]; di Al-Anfal 9 permohonan bantuan saat Badar, maka datang bala bantuan [8:9:5-6]. Yang ketiga Yusuf 34 [12:34:0-5].",
+"sh": "Bacaan terhenti setelah [3:195:0-3] dan diulang tiga kali, lalu ayat dibaca.",
+"all": [
+"﴿فَٱسۡتَجَابَ﴾: 3 tempat"
+]
+}
+},
+"aih65": {
+"ar": {
+"q": "أكمل الآية 198 من آل عمران بعد [3:198:12-15]:",
+"o": [
+"[3:198:16-20]",
+"[3:15:21-23]"
+],
+"n": "ضابط: 198 [3:198:12-15] عند الله، فتبعها ما عند الله [3:198:16-20]. و15 ختمت [3:15:18-20] ثم [3:15:21-23].",
+"sh": "تكرر [3:15:21-23] من الآية 15 بعد [3:198:12-15]، ثم قُرئت [3:198:16-20]."
+},
+"en": {
+"q": "Complete Al 'Imran 198 after [3:198:12-15]:",
+"o": [
+"[3:198:16-20]",
+"[3:15:21-23]"
+],
+"n": "Key: 198 has [3:198:12-15], from Allah, so what is with Allah follows [3:198:16-20]. Verse 15 has [3:15:18-20], then [3:15:21-23].",
+"sh": "[3:15:21-23] from verse 15 was repeated after [3:198:12-15], then [3:198:16-20] was read."
+},
+"ur": {
+"q": "آل عمران 198 کو [3:198:12-15] کے بعد مکمل کریں:",
+"o": [
+"[3:198:16-20]",
+"[3:15:21-23]"
+],
+"n": "ضابطہ: 198 میں [3:198:12-15] اللہ کی طرف سے، پھر جو اللہ کے پاس ہے [3:198:16-20]۔ اور آیت 15 میں [3:15:18-20] پھر [3:15:21-23]۔",
+"sh": "[3:198:12-15] کے بعد آیت 15 کا [3:15:21-23] بار بار آیا، پھر [3:198:16-20] پڑھا گیا۔"
+},
+"fr": {
+"q": "Complétez Al Imran 198 après [3:198:12-15] :",
+"o": [
+"[3:198:16-20]",
+"[3:15:21-23]"
+],
+"n": "Repère : 198 a [3:198:12-15], de la part d’Allah, puis vient ce qui est auprès d’Allah [3:198:16-20]. Le verset 15 a [3:15:18-20], puis [3:15:21-23].",
+"sh": "[3:15:21-23], du verset 15, est revenu plusieurs fois après [3:198:12-15], puis [3:198:16-20] a été lu."
+},
+"id": {
+"q": "Lengkapi Ali Imran 198 setelah [3:198:12-15]:",
+"o": [
+"[3:198:16-20]",
+"[3:15:21-23]"
+],
+"n": "Kunci: 198 memuat [3:198:12-15], dari sisi Allah, lalu apa yang ada di sisi Allah [3:198:16-20]. Ayat 15 memuat [3:15:18-20], lalu [3:15:21-23].",
+"sh": "[3:15:21-23] dari ayat 15 terulang setelah [3:198:12-15], lalu dibaca [3:198:16-20]."
+}
+}
+}

@@ -2100,7 +2100,7 @@
 "{1}: 6 tempat"
 ],
 "{1}: one place": [
-"{1} : un endroit",
+"{1} : un seul endroit",
 "{1}: satu tempat"
 ],
 "{1}: how often, and where?": [
@@ -4694,5 +4694,353 @@
 "Join the condition to its answer {1}": [
 "En joignant la condition à sa réponse {1}",
 "Menyambung syarat dengan jawabnya {1}"
+],
+"How is \"kay\" written with \"la\" in its seven places in the Mushaf?": [
+"Comment « kay » est-il écrit avec « la » dans ses sept emplacements du Moushaf ?",
+"Bagaimana \"kay\" ditulis bersama \"la\" di tujuh tempatnya dalam mushaf?"
+],
+"Joined, 4: Al 'Imran 153, al-Hajj 5, al-Ahzab 50 and al-Hadid 23. Separated, 3: an-Nahl 70, al-Ahzab 37 and al-Hashr 7. So in al-Ahzab the first is separated and the second is joined.": [
+"Joints, 4 : Al Imran 153, al-Hajj 5, al-Ahzab 50 et al-Hadid 23. Séparés, 3 : an-Nahl 70, al-Ahzab 37 et al-Hashr 7. Dans al-Ahzab, le premier est donc séparé et le second joint.",
+"Disambung, 4: Ali Imran 153, Al-Hajj 5, Al-Ahzab 50 dan Al-Hadid 23. Dipisah, 3: An-Nahl 70, Al-Ahzab 37 dan Al-Hasyr 7. Jadi dalam Al-Ahzab yang pertama dipisah dan yang kedua disambung."
+],
+"The Sheikh listed them at {1}: seven places, four joined and three separated.": [
+"Le Cheikh les a énumérés à {1} : sept emplacements, quatre joints et trois séparés.",
+"Syekh menghitungnya pada {1}: tujuh tempat, empat disambung dan tiga dipisah."
+],
+"Joined: 4 places": [
+"Joints : 4 emplacements",
+"Disambung: 4 tempat"
+],
+"Separated: 3 places": [
+"Séparés : 3 emplacements",
+"Dipisah: 3 tempat"
+],
+"4 joined and 3 separated": [
+"4 joints et 3 séparés",
+"4 disambung dan 3 dipisah"
+],
+"3 joined and 4 separated": [
+"3 joints et 4 séparés",
+"3 disambung dan 4 dipisah"
+],
+"All 7 joined": [
+"Les 7 sont joints",
+"Ketujuhnya disambung"
+],
+"Two waws meeting, as in {1}, or two yas, as in {2}: what is this madd called?": [
+"Deux waws qui se rencontrent, comme dans {1}, ou deux yas, comme dans {2} : comment s’appelle ce madd ?",
+"Bertemunya dua wawu seperti pada {1}, atau dua ya seperti pada {2}: apa nama mad ini?"
+],
+"The second letter is given its full place so that it is neither dropped nor merged into the first. With waw: {1} and {2}. With ya: {3} and {4}.": [
+"On donne à la seconde lettre toute sa place, pour qu’elle ne soit ni omise ni fondue dans la première. Avec le waw : {1} et {2}. Avec le ya : {3} et {4}.",
+"Huruf kedua diberi haknya agar tidak gugur dan tidak melebur ke huruf pertama. Dengan wawu: {1} dan {2}. Dengan ya: {3} dan {4}."
+],
+"The Sheikh said it is called tamkin because the waw or ya is made firm, for fear of dropping or merging it.": [
+"Le Cheikh a expliqué qu’on l’appelle tamkîn parce qu’on affermit le waw ou le ya, de peur de l’omettre ou de le fondre.",
+"Syekh menjelaskan bahwa ia disebut tamkin karena wawu atau ya dimantapkan, agar tidak gugur atau melebur."
+],
+"Two waws": [
+"Deux waws",
+"Dua wawu"
+],
+"Two yas": [
+"Deux yas",
+"Dua ya"
+],
+"Madd at-Tamkin": [
+"Madd at-Tamkîn",
+"Mad tamkin"
+],
+"Madd al-Lin": [
+"Madd al-Lîn",
+"Mad lin"
+],
+"Madd al-'Iwad": [
+"Madd al-'Iwad",
+"Mad iwad"
+],
+"Two verses each contain every letter of the Arabic alphabet. Which are they?": [
+"Deux versets contiennent chacun toutes les lettres de l’alphabet arabe. Lesquels ?",
+"Dua ayat masing-masing memuat seluruh huruf hijaiyah. Ayat manakah itu?"
+],
+"Al 'Imran 154 {1} and al-Fath 29 {2}. There is no third, not even the verse of debt, al-Baqarah 282, for all its length.": [
+"Al Imran 154 {1} et al-Fath 29 {2}. Il n’y en a pas de troisième, pas même le verset de la dette, al-Baqara 282, malgré sa longueur.",
+"Ali Imran 154 {1} dan Al-Fath 29 {2}. Tidak ada yang ketiga, bahkan ayat utang Al-Baqarah 282 yang panjang pun tidak."
+],
+"The Sheikh cited this from Imam as-Suyuti in \"al-Itqan\".": [
+"Le Cheikh l’a cité de l’imam as-Suyuti, dans « al-Itqan ».",
+"Syekh menukilnya dari Imam as-Suyuthi dalam \"Al-Itqan\"."
+],
+"Al 'Imran 154 and al-Fath 29": [
+"Al Imran 154 et al-Fath 29",
+"Ali Imran 154 dan Al-Fath 29"
+],
+"Al-Baqarah 282 and Al 'Imran 154": [
+"Al-Baqara 282 et Al Imran 154",
+"Al-Baqarah 282 dan Ali Imran 154"
+],
+"Al-Baqarah 282 and al-Fath 29": [
+"Al-Baqara 282 et al-Fath 29",
+"Al-Baqarah 282 dan Al-Fath 29"
+],
+"How does Al 'Imran 155 end after {1}?": [
+"Comment se termine Al Imran 155 après {1} ?",
+"Bagaimana akhir Ali Imran 155 setelah {1}?"
+],
+"{1} with kasra on the hamza is a single place: Al 'Imran 155. {2} is in two places: al-Baqarah 225 and al-Ma'idah 101. {3} with fatha on the hamza: al-Baqarah 235.": [
+"{1}, avec kasra sur la hamza, est un endroit unique : Al Imran 155. {2} est à deux endroits : al-Baqara 225 et al-Ma’ida 101. {3}, avec fatha sur la hamza : al-Baqara 235.",
+"{1} dengan kasrah pada hamzah hanya satu tempat: Ali Imran 155. {2} ada di dua tempat: Al-Baqarah 225 dan Al-Ma'idah 101. {3} dengan fathah pada hamzah: Al-Baqarah 235."
+],
+"The Sheikh listed them: {1} in Al 'Imran, and {2} in two places, al-Baqarah and al-Ma'idah.": [
+"Le Cheikh les a énumérés : {1} dans Al Imran, et {2} à deux endroits, dans al-Baqara et al-Ma’ida.",
+"Syekh menghitungnya: {1} di Ali Imran, dan {2} di dua tempat, Al-Baqarah dan Al-Ma'idah."
+],
+"The whole Quran has {1}, except one place with {2}. Where is it?": [
+"Tout le Coran a {1}, sauf un endroit avec {2}. Où est-il ?",
+"Seluruh Al-Qur'an memakai {1}, kecuali satu tempat dengan {2}. Di mana?"
+],
+"{1} is only in Ibrahim 12. {2} is in 7 places: Al 'Imran 122 and 160, al-Ma'idah 11, at-Tawbah 51, Ibrahim 11, al-Mujadilah 10 and at-Taghabun 13.": [
+"{1} n’est que dans Ibrahim 12. {2} est à 7 endroits : Al Imran 122 et 160, al-Ma’ida 11, at-Tawba 51, Ibrahim 11, al-Mujadala 10 et at-Taghabun 13.",
+"{1} hanya di Ibrahim 12. {2} ada di 7 tempat: Ali Imran 122 dan 160, Al-Ma'idah 11, At-Taubah 51, Ibrahim 11, Al-Mujadilah 10 dan At-Taghabun 13."
+],
+"The Sheikh said the whole Quran has {1} except the place in Ibrahim, {2}.": [
+"Le Cheikh a dit que tout le Coran a {1}, sauf l’endroit d’Ibrahim, {2}.",
+"Syekh menyebutkan bahwa seluruh Al-Qur'an memakai {1} kecuali di Ibrahim, {2}."
+],
+"{1}: 7 places": [
+"{1} : 7 endroits",
+"{1}: 7 tempat"
+],
+"Ibrahim 12": [
+"Ibrahim 12",
+"Ibrahim 12"
+],
+"Ibrahim 11": [
+"Ibrahim 11",
+"Ibrahim 11"
+],
+"Al 'Imran 160": [
+"Al Imran 160",
+"Ali Imran 160"
+],
+"After {1} (Al 'Imran 163), the next verse begins with:": [
+"Après {1} (Al Imran 163), le verset suivant commence par :",
+"Setelah {1} (Ali Imran 163), ayat berikutnya dimulai dengan:"
+],
+"Key: 163 is the ranks with Allah, then the greatest favour to the believers {1} (164), without waw. As for {2} with waw, it is verse 152, at the start of the account of Uhud.": [
+"Repère : 163 parle des degrés auprès d’Allah, puis vient la plus grande faveur faite aux croyants {1} (164), sans waw. Quant à {2}, avec waw, c’est le verset 152, au début du récit d’Ouhoud.",
+"Kunci: 163 tentang derajat di sisi Allah, lalu karunia terbesar bagi orang beriman {1} (164), tanpa wawu. Adapun {2} dengan wawu adalah ayat 152, di awal kisah Uhud."
+],
+"After {1} came {2} from verse 152, then {3} was read.": [
+"Après {1} est venu {2} du verset 152, puis {3} a été lu.",
+"Setelah {1} terbaca {2} dari ayat 152, lalu dibaca {3}."
+],
+"After {1} (Al 'Imran 167), the next verse begins with:": [
+"Après {1} (Al Imran 167), le verset suivant commence par :",
+"Setelah {1} (Ali Imran 167), ayat berikutnya dimulai dengan:"
+],
+"Key: 167 speaks of the hypocrites who stayed behind, so what follows is their saying {1} (168). As for {2}, it is verse 183. Both verses end with {3}.": [
+"Repère : 167 parle des hypocrites restés en arrière ; vient donc leur parole {1} (168). Quant à {2}, c’est le verset 183. Les deux versets se terminent par {3}.",
+"Kunci: 167 berbicara tentang orang munafik yang tinggal di belakang, maka setelahnya ucapan mereka {1} (168). Adapun {2} adalah ayat 183. Kedua ayat berakhir dengan {3}."
+],
+"After {1}, verse 183 was read in full in place of verse 168, then {2} (169), so verse 168 was dropped.": [
+"Après {1}, le verset 183 a été lu en entier à la place du verset 168, puis {2} (169) : le verset 168 a donc été omis.",
+"Setelah {1}, ayat 183 dibaca lengkap di tempat ayat 168, lalu {2} (169), sehingga ayat 168 terlewat."
+],
+"How does Al 'Imran 174 end after {1}?": [
+"Comment se termine Al Imran 174 après {1} ?",
+"Bagaimana akhir Ali Imran 174 setelah {1}?"
+],
+"{1} without \"al\" is a single place: Al 'Imran 174. {2} is in 6 places: al-Baqarah 105, Al 'Imran 74, al-Anfal 29, al-Hadid 21 and 29, and al-Jumu'ah 4.": [
+"{1}, sans « al », est un endroit unique : Al Imran 174. {2} est à 6 endroits : al-Baqara 105, Al Imran 74, al-Anfal 29, al-Hadid 21 et 29, et al-Jumu’a 4.",
+"{1} tanpa \"al\" hanya satu tempat: Ali Imran 174. {2} ada di 6 tempat: Al-Baqarah 105, Ali Imran 74, Al-Anfal 29, Al-Hadid 21 dan 29, serta Al-Jumu'ah 4."
+],
+"The Sheikh said that {1} is a single place and that {2} is in six places.": [
+"Le Cheikh a dit que {1} est un endroit unique et que {2} est à six endroits.",
+"Syekh menyebutkan bahwa {1} hanya satu tempat dan {2} ada di enam tempat."
+],
+"Without \"al\": one place": [
+"Sans « al » : un seul endroit",
+"Tanpa \"al\": satu tempat"
+],
+"With \"al\": 6 places": [
+"Avec « al » : 6 endroits",
+"Dengan \"al\": 6 tempat"
+],
+"Complete Al 'Imran 176 after {1}:": [
+"Complétez Al Imran 176 après {1} :",
+"Lengkapi Ali Imran 176 setelah {1}:"
+],
+"Key: the verse in Al 'Imran begins {1}, followed by {2}. Al-Ma'idah 41 begins {3}, followed by {4}.": [
+"Repère : le verset d’Al Imran commence par {1}, suivi de {2}. Al-Ma’ida 41 commence par {3}, suivi de {4}.",
+"Kunci: ayat Ali Imran dimulai dengan {1}, lalu {2}. Al-Ma'idah 41 dimulai dengan {3}, lalu {4}."
+],
+"{1} from al-Ma'idah was read twice; the Sheikh pointed out that it belongs to al-Ma'idah, then {2} was read.": [
+"{1}, d’al-Ma’ida, a été lu deux fois ; le Cheikh a signalé que cela est dans al-Ma’ida, puis {2} a été lu.",
+"{1} dari Al-Ma'idah terbaca dua kali; Syekh mengingatkan bahwa itu ada di Al-Ma'idah, lalu dibaca {2}."
+],
+"Complete Al 'Imran 179 after {1}:": [
+"Complétez Al Imran 179 après {1} :",
+"Lengkapi Ali Imran 179 setelah {1}:"
+],
+"Key: the verse is about the unseen and the messengers {1}, so the command to believe in them follows {2}. As for {3} after {4}, it is in verse 73, about bounty.": [
+"Repère : le verset parle de l’invisible et des messagers {1} ; vient donc l’ordre de croire en eux {2}. Quant à {3} après {4}, c’est au verset 73, à propos de la grâce.",
+"Kunci: ayat ini tentang yang gaib dan para rasul {1}, maka datang perintah beriman kepada mereka {2}. Adapun {3} setelah {4} ada di ayat 73, tentang karunia."
+],
+"After {1} came the ending {2}, then {3} was read.": [
+"Après {1} est venue la fin {2}, puis {3} a été lu.",
+"Setelah {1} terbaca akhiran {2}, lalu dibaca {3}."
+],
+"Which is in Al 'Imran 179: the plural {1} or the singular {2}?": [
+"Qu’y a-t-il dans Al Imran 179 : le pluriel {1} ou le singulier {2} ?",
+"Mana yang ada di Ali Imran 179: jamak {1} atau tunggal {2}?"
+],
+"The plural after {1} is in two places: Al 'Imran 179 and an-Nisa' 171. The singular is in two places: al-A'raf 158 and at-Taghabun 8.": [
+"Le pluriel après {1} est à deux endroits : Al Imran 179 et an-Nisa 171. Le singulier est à deux endroits : al-A’raf 158 et at-Taghabun 8.",
+"Bentuk jamak setelah {1} ada di dua tempat: Ali Imran 179 dan An-Nisa' 171. Bentuk tunggal di dua tempat: Al-A'raf 158 dan At-Taghabun 8."
+],
+"The Sheikh listed them: the plural in two places, Al 'Imran and an-Nisa', and the singular in two, al-A'raf and at-Taghabun.": [
+"Le Cheikh les a énumérés : le pluriel à deux endroits, Al Imran et an-Nisa, et le singulier à deux endroits, al-A’raf et at-Taghabun.",
+"Syekh menghitungnya: jamak di dua tempat, Ali Imran dan An-Nisa', dan tunggal di dua tempat, Al-A'raf dan At-Taghabun."
+],
+"Plural: two places": [
+"Pluriel : deux endroits",
+"Jamak: dua tempat"
+],
+"Singular: two places": [
+"Singulier : deux endroits",
+"Tunggal: dua tempat"
+],
+"Complete Al 'Imran 180 after {1}:": [
+"Complétez Al Imran 180 après {1} :",
+"Lengkapi Ali Imran 180 setelah {1}:"
+],
+"Key: 180 is about withholding, which is a deed, so it ends with deeds {1}. 189, {2}, is about dominion, so it ends with power {3}.": [
+"Repère : 180 parle de l’avarice, qui est un acte ; il se termine donc par les actes {1}. 189, {2}, parle de la royauté ; il se termine par la puissance {3}.",
+"Kunci: 180 tentang kikir, yaitu perbuatan, maka ditutup dengan perbuatan {1}. 189, {2}, tentang kerajaan, maka ditutup dengan kekuasaan {3}."
+],
+"{1} was read first, then corrected to {2}.": [
+"{1} a d’abord été lu, puis corrigé en {2}.",
+"Mula-mula terbaca {1}, lalu diperbaiki menjadi {2}."
+],
+"After {1} (Al 'Imran 182), the next verse begins with:": [
+"Après {1} (Al Imran 182), le verset suivant commence par :",
+"Setelah {1} (Ali Imran 182), ayat berikutnya dimulai dengan:"
+],
+"Key: three verses begin alike: 168 {1}, then 173 {2}, then 183 {3}. Verse 181 quotes those who said {4}, so their other saying follows in 183.": [
+"Repère : trois versets commencent de façon semblable : 168 {1}, puis 173 {2}, puis 183 {3}. Le verset 181 cite ceux qui ont dit {4} ; leur autre parole suit donc en 183.",
+"Kunci: tiga ayat berawalan mirip: 168 {1}, lalu 173 {2}, lalu 183 {3}. Ayat 181 menyebut orang yang berkata {4}, maka ucapan mereka yang lain menyusul di 183."
+],
+"After {1}, verse 173 was read in full, then {2} was resumed. The word {3} is with lam, not ba.": [
+"Après {1}, le verset 173 a été lu en entier, puis {2} a été repris. Le mot {3} est avec lam, et non ba.",
+"Setelah {1}, ayat 173 dibaca lengkap, lalu kembali ke {2}. Kata {3} dengan lam, bukan ba."
+],
+"Three verses that begin alike": [
+"Trois versets au début semblable",
+"Tiga ayat berawalan mirip"
+],
+"Complete Al 'Imran 184 after {1}:": [
+"Complétez Al Imran 184 après {1} :",
+"Lengkapi Ali Imran 184 setelah {1}:"
+],
+"Key: in Al 'Imran there is one ba, on the first word only {1}; in Fatir 25 there are three {2}.": [
+"Repère : dans Al Imran, il y a un seul ba, sur le premier mot {1} ; dans Fatir 25, il y en a trois {2}.",
+"Kunci: di Ali Imran hanya satu ba, pada kata pertama {1}; di Fathir 25 ada tiga ba {2}."
+],
+"{1} was read with ba as in Fatir; the correct reading in Al 'Imran is {2}.": [
+"{1} a été lu avec ba comme dans Fatir ; ce qui est correct dans Al Imran est {2}.",
+"Terbaca {1} dengan ba seperti di Fathir; yang benar di Ali Imran adalah {2}."
+],
+"Complete Al 'Imran 186 after {1}:": [
+"Complétez Al Imran 186 après {1} :",
+"Lengkapi Ali Imran 186 setelah {1}:"
+],
+"Key: after trial and hurt comes patience {1}. As for {2}, it is in verses 28 and 30.": [
+"Repère : après l’épreuve et le tort vient la patience {1}. Quant à {2}, c’est aux versets 28 et 30.",
+"Kunci: setelah ujian dan gangguan datang kesabaran {1}. Adapun {2} ada di ayat 28 dan 30."
+],
+"After {1} came {2}, then {3} was read.": [
+"Après {1} est venu {2}, puis {3} a été lu.",
+"Setelah {1} terbaca {2}, lalu dibaca {3}."
+],
+"Where does {1} come with lam?": [
+"Où trouve-t-on {1} avec lam ?",
+"Di mana {1} datang dengan lam?"
+],
+"With lam only in ash-Shura 43, whose opening also has a lam {1}. Without lam in two places: Al 'Imran 186 and Luqman 17.": [
+"Avec lam uniquement dans ash-Shura 43, dont le début a aussi un lam {1}. Sans lam à deux endroits : Al Imran 186 et Luqman 17.",
+"Dengan lam hanya di Asy-Syura 43, yang awalnya juga memuat lam {1}. Tanpa lam di dua tempat: Ali Imran 186 dan Luqman 17."
+],
+"The Sheikh mentioned the three places, and linked the lam in ash-Shura to the lam at the start of the same verse.": [
+"Le Cheikh a mentionné les trois endroits et a relié le lam d’ash-Shura au lam du début du même verset.",
+"Syekh menyebutkan ketiga tempat itu dan mengaitkan lam di Asy-Syura dengan lam di awal ayat yang sama."
+],
+"With lam: one place": [
+"Avec lam : un seul endroit",
+"Dengan lam: satu tempat"
+],
+"Without lam: two places": [
+"Sans lam : deux endroits",
+"Tanpa lam: dua tempat"
+],
+"Ash-Shura 43": [
+"Ash-Shura 43",
+"Asy-Syura 43"
+],
+"Luqman 17": [
+"Luqman 17",
+"Luqman 17"
+],
+"Al 'Imran 186": [
+"Al Imran 186",
+"Ali Imran 186"
+],
+"In Al 'Imran 188, how do you join {1}?": [
+"Dans Al Imran 188, comment enchaînez-vous {1} ?",
+"Dalam Ali Imran 188, bagaimana menyambung {1}?"
+],
+"The waw of {1} is silent after a fatha, so it is a letter of lin, and a voweled waw follows, so it merges into it: two like letters, without ghunnah. The shaddah on the waw in the Mushaf marks this.": [
+"Le waw de {1} est quiescent après une fatha : c’est une lettre de lîn. Un waw voyellé le suit, il s’y fond donc : deux lettres identiques, sans ghunna. La chadda sur le waw dans le Moushaf l’indique.",
+"Wawu pada {1} sukun setelah fathah, jadi huruf lin, dan setelahnya wawu berharakat, maka diidghamkan: mutamatsilain shaghir, tanpa ghunnah. Tasydid pada wawu dalam mushaf menandainya."
+],
+"The Sheikh pointed out that the waw is not to be prolonged here.": [
+"Le Cheikh a signalé de ne pas allonger le waw ici.",
+"Syekh mengingatkan agar wawu di sini tidak dipanjangkan."
+],
+"Merge waw into waw, without prolonging": [
+"En fondant le waw dans le waw, sans allonger",
+"Mengidghamkan wawu ke wawu, tanpa memanjangkan"
+],
+"Prolong the first waw, then pronounce the second": [
+"En allongeant le premier waw, puis en prononçant le second",
+"Memanjangkan wawu pertama, lalu mengucapkan yang kedua"
+],
+"Complete Al 'Imran 195 after {1}:": [
+"Complétez Al Imran 195 après {1} :",
+"Lengkapi Ali Imran 195 setelah {1}:"
+],
+"Key: Al 'Imran has the supplication and deeds of the believers {1}; al-Anfal 9 is the call for help at Badr, so reinforcement comes {2}. The third is Yusuf 34 {3}.": [
+"Repère : dans Al Imran, il s’agit de l’invocation et des œuvres des croyants {1} ; al-Anfal 9 est l’appel au secours à Badr, d’où le renfort {2}. Le troisième est Yusuf 34 {3}.",
+"Kunci: di Ali Imran doa dan amal orang beriman {1}; di Al-Anfal 9 permohonan bantuan saat Badar, maka datang bala bantuan {2}. Yang ketiga Yusuf 34 {3}."
+],
+"The reading stopped after {1} and was repeated three times, then the verse was read.": [
+"La lecture s’est arrêtée après {1} et a été reprise trois fois, puis le verset a été lu.",
+"Bacaan terhenti setelah {1} dan diulang tiga kali, lalu ayat dibaca."
+],
+"{1}: 3 places": [
+"{1} : 3 endroits",
+"{1}: 3 tempat"
+],
+"Complete Al 'Imran 198 after {1}:": [
+"Complétez Al Imran 198 après {1} :",
+"Lengkapi Ali Imran 198 setelah {1}:"
+],
+"Key: 198 has {1}, from Allah, so what is with Allah follows {2}. Verse 15 has {3}, then {4}.": [
+"Repère : 198 a {1}, de la part d’Allah, puis vient ce qui est auprès d’Allah {2}. Le verset 15 a {3}, puis {4}.",
+"Kunci: 198 memuat {1}, dari sisi Allah, lalu apa yang ada di sisi Allah {2}. Ayat 15 memuat {3}, lalu {4}."
+],
+"{1} from verse 15 was repeated after {2}, then {3} was read.": [
+"{1}, du verset 15, est revenu plusieurs fois après {2}, puis {3} a été lu.",
+"{1} dari ayat 15 terulang setelah {2}, lalu dibaca {3}."
 ]
 }

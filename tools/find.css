@@ -28,3 +28,5 @@ button.mtb{min-height:38px;padding:0 4px;border:0;background:none;font:inherit;f
 /* للعرض فقط */
 html.ro #bt,html.ro #bb,html.ro #tms,html.ro .m2h,html.ro .toast,html.ro #to,html.ro #tra,html.ro #trb,body.kfp_ #tra,body.kfp_ #trb{display:none!important}
 @media(min-width:760px){.kfo{align-items:center}.kfp{border-radius:24px;max-height:86vh}}
+/* من مجالس الشيخ أولًا، وما عداها مطوي */
+.kfm_{border-color:#b08d45;border-inline-start:5px solid #6a2a33}.kfsh{display:block;margin:4px 0;color:var(--km)}.kfx_{border-inline-start:5px solid #b3402e}.kfz{margin-top:18px!important}.kfz>summary b{flex:1;font-size:17px}.kfz>.kfs,.kfz>h3{margin-inline:12px}.kfz>.kfr,.kfz>details{margin-inline:8px}a.kfni{text-decoration:none;color:inherit}
