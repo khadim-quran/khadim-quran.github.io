@@ -53,7 +53,7 @@ a{color:var(--nv)}
 .tool i svg{filter:drop-shadow(0 1px 1px rgba(0,0,0,.45))}
 :root[data-theme=green] .tool i,:root[data-theme=dark] .tool i{color:#1b2a22}
 .tool i svg{width:28px;height:28px}.tool b{color:var(--green)}.tool small{color:var(--mute);font-size:.8em}
-.tool[disabled]{opacity:.7;cursor:default}.tool.pdf{grid-column:1/-1;flex-direction:row;justify-content:center;gap:12px;padding:10px}.tool.pdf i{width:40px;height:40px}.tool.pdf i svg{width:22px;height:22px}@media(min-width:640px){.tools{grid-template-columns:repeat(5,minmax(0,1fr))}.tool.pdf{grid-column:auto;flex-direction:column}}
+.tool[disabled]{opacity:.7;cursor:default}.tool.pdf{text-decoration:none;box-sizing:border-box;grid-column:1/-1;flex-direction:row;justify-content:center;gap:12px;padding:10px}.tool.pdf i{width:40px;height:40px}.tool.pdf i svg{width:22px;height:22px}@media(min-width:640px){.tools{grid-template-columns:repeat(5,minmax(0,1fr))}.tool.pdf{grid-column:auto;flex-direction:column}}
 .mrow{display:flex;align-items:center;gap:10px;padding:10px 12px;margin:8px 0;border:1px solid var(--line);border-radius:14px;background:var(--cream)}.mrow b{flex:1;color:var(--green)}.mrow .c{color:var(--hz);font-weight:700;white-space:nowrap}.mrow .btn2{flex:none;padding:6px 14px}.tool .soon{color:var(--gold);border:1px solid var(--gold);border-radius:20px;padding:0 12px;font-weight:700;font-size:.8em}
 .map{list-style:none;margin:8px 0;padding:0;display:flex;flex-direction:column;gap:8px}
 .map button{width:100%;display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--paper);text-align:start;line-height:1.45}
@@ -221,7 +221,7 @@ function home(){
  <button class="tool" data-g="#cards"><i>${svg('cards')}</i><b>بطاقات الحفظ</b><small>الأبيات والمواضع والرموز</small></button>
  <button class="tool" data-g="#exam"><i>${svg('exam')}</i><b>الاختبار الشامل</b><small>على المواضع الأحد عشر</small></button>
  <button class="tool" data-g="#mist"><i>${svg('mist')}</i><b>أخطائي</b><small>${wrongIds().length?wrongIds().length+' سؤال لتعيده':'لا أخطاء محفوظة الآن'}</small></button>
- <button class="tool pdf" disabled aria-disabled="true"><i>${svg('pdf')}</i><b>الكتاب PDF</b><span class="soon">قريبًا</span></button></div>
+ <a class="tool pdf" href="istifham-mukarrar.pdf" download><i>${svg('pdf')}</i><b>الكتاب PDF</b><small>حمّل الكتاب كاملًا</small></a></div>
  <div class="sect">۞ أجزاء الكتاب ۞</div>
  <ul class="map">${part(0,U.length)}</ul>`;app.querySelector(".tools").insertAdjacentHTML("beforebegin",`<div class="inkh"><b>اكتب على الدرس وأنت تذاكر</b>في كل جزء قلم وتظليل وخطوط وعلامات وملاحظات مكتوبة وصوتية، بالقلم أو بإصبعك، حسب المتاح لك. وكل ما تكتبه محفوظ على جهازك.</div>`);
  document.getElementById('cont').onclick=()=>go('#u'+(nx<0?0:cont));
