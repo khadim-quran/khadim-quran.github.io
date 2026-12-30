@@ -128,6 +128,7 @@ open(S+'/matn/tasmi.js','w',encoding='utf-8',newline='').write(k)
 t=sub(t,'tasmi.js?v=@@','tasmi.js?v='+hashlib.md5(k.encode()).hexdigest()[:8])
 # ---- شكل الكتاب الأصلي هو الافتراضي، والبداية من الصفحة اليسرى كالمطبوع، وأمامها صفحة الافتتاح (page/open.js)
 t=sub(t,"paper=LS.g('paper','green')","paper=LS.g('mpaper',LS.g('paper','')==='night'?'night':'kt')");t=sub(t,"LS.s('paper',paper)","LS.s('mpaper',paper)")
+t=sub(t,"big=LS.g('big',0)","big=LS.g('mbig',matchMedia('(hover:hover) and (pointer:fine)').matches?1:0)");t=sub(t,"LS.s('big',big)","LS.s('mbig',big)") # الكمبيوتر يفتح على صفحتين ولو كانت الشاشة قصيرة
 t=sub(t,'<script src="riwayat/img.js','<script>window.LKM=1</script><script src="riwayat/img.js')
 t=sub(t,"const i=two?Math.floor((p-1)/2)*2:p-1,w=","const i=two?Math.floor(p/2)*2:p-1,w=")
 t=sub(t,"i=Math.round(-book.scrollLeft/w)+1;if(two?Math.floor((i-1)/2)!==Math.floor((cur-1)/2):i!==cur)","i=Math.round(-book.scrollLeft/w)+(two?0:1);if(two?Math.floor(i/2)!==Math.floor(cur/2):i!==cur)")
