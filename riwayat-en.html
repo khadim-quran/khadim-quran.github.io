@@ -1634,12 +1634,12 @@ function listenQ(i){let n=1;const O=[[1,'1'],[3,'3'],[5,'5'],[10,'10']];open_(`<
 function rec(i){shut();anc=null;go(D.rub[i][3],false);paint();khTasmi.mode('t');g('smcom').click()}
 // ---- الاختبار: الآية التالية. من نص المصحف نفسه، بلا أسئلة مؤلَّفة
 let PT=null;const plain=async()=>{if(!HF)return null;return PT||(PT=fetch('kids/text.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{PT=null;throw e}))};
-const wrd=(()=>{let M=null;return(s,a)=>{if(!M){M={};for(const p of PN)for(const l of D.pages[p])if(Array.isArray(l))for(const w of l)if(w[0])(M[w[1]+':'+w[2]]=M[w[1]+':'+w[2]]||[]).push([w[0],w[4]||'',p,w[3]])}return M[s+':'+a]||[]}})();
+const wrd=(()=>{let M=null;return(s,a)=>{if(!M){M={};for(const p of PN)for(const l of D.pages[p])if(Array.isArray(l))for(const w of l)if(w[0])(M[w[1]+':'+w[2]]=M[w[1]+':'+w[2]]||[]).push([w[0],w[4]||'',w[5]||p,w[3]])}return M[s+':'+a]||[]}})();
 const pic=(W,a)=>W.map(w=>`<span style="font-family:${HF?'P'+w[2]:'RW'}">${esc(w[0].replace(/^۞\s*/,''))}${w[1]?(HF?'':' ')+esc(w[1]):''}</span>`).join(HF?'<wbr>':' ');
 const shf=L=>{L=L.slice();for(let i=L.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[L[i],L[j]]=[L[j],L[i]]}return L};
 async function quiz(i){open_(`<div class="rbs"><h2>${X.ts}</h2><p class="rbf">${X.ld}</p></div>`);
  const L=list([D.rub[i][0],D.rub[i][1]],end(i)).filter(x=>x[1]);let T=null;
- try{T=await plain();await Promise.all([...new Set(L.flatMap(x=>wrd(...x).map(w=>w[2])))].map(p=>font(p)))}catch(e){shut();toast('⚠');return}
+ try{T=await plain();await Promise.all([...new Set(L.flatMap(x=>wrd(...x).map(w=>w[2])))].map(typeof font0==='function'?font0:font))}catch(e){shut();toast('⚠');return}
  const tx=x=>HF?T[x[0]-1][x[1]-1]:wrd(...x).map(w=>w[0].replace(/^۞\s*/,'')).join(' '),hd=x=>tx(x).split(' ').slice(0,4).join(' '),Tx=L.map(tx),Hd=L.map(hd);
  // لا يُسأل عن آية تكررت في الربع، ولا يتشابه خياران في أولهما
  const P=shf(L.map((x,k)=>k).filter(k=>k<L.length-1&&L[k+1][0]===L[k][0]&&Tx.indexOf(Tx[k])===Tx.lastIndexOf(Tx[k]))).slice(0,5),Q=P.map(k=>{const o=[k+1],seen=new Set([Hd[k+1],Hd[k]]);for(const j of shf(L.map((x,j)=>j)))if(o.length<3&&j!==k&&!seen.has(Hd[j])){seen.add(Hd[j]);o.push(j)}return{k,o:shf(o)}}).filter(q=>q.o.length>1);

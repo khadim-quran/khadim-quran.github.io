@@ -7,7 +7,7 @@ ar:{du:"لم تُسمع بوضوح، راجعها",vw:'اعرضه',da:'مسح ا
 const BASE=new URL('tasmi/',location.href).href,ico=d=>`<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`,MIC='M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21M8.500 21h7';
 const V=()=>LS.g('smcm',{}),SV=v=>LS.s('smcm',v),HG=()=>LS.g('smch',{}),HS=o=>LS.s('smch',o),HL=()=>Object.values(HG()).sort((a,b)=>b.t-a.t);{const v=V();if(v.h){const o=HG();v.h.forEach(x=>o[x.t]=o[x.t]||x);HS(o);delete v.h;SV(v)}}const nm=(s,a)=>'البيت '+AR(a),rng=(x,y)=>x[1]===y[1]?nm(...x):'الأبيات '+AR(x[1])+' – '+AR(y[1]);
 // كلمات المصحف بالترتيب، وترقيم المحرك يزيد كلمة في أربعة مواضع كُتبت فيها كلمتان معًا في صفحات المصحف
-const WL=[],WI={},WG={};PN.forEach(p=>D.pages[p].forEach(l=>Array.isArray(l)&&l.forEach(w=>{if(!w[0])return;const k=w[1]+':'+w[2]+':'+w[3];if(k in WI)return;WI[k]=WL.length;WL.push([w[1],w[2],w[3],p]);WG[k]=[w[0],p]})));
+const WL=[],WI={},WG={};PN.forEach(p=>D.pages[p].forEach(l=>Array.isArray(l)&&l.forEach(w=>{if(!w[0])return;const k=w[1]+':'+w[2]+':'+w[3];if(k in WI)return;WI[k]=WL.length;WL.push([w[1],w[2],w[3],p,w[5]||p]);WG[k]=[w[0],p]})));
 const SPL={'2:181':3,'8:6':4,'13:37':8,'37:130':3},ix=w=>{const j=SPL[w.surah+':'+w.ayah];return WI[w.surah+':'+w.ayah+':'+(j&&w.word>j?w.word-1:w.word)]};
 const ax=(s,a)=>WI[s+':'+a+':1'],lastOf=(s,a)=>{let i=ax(s,a);while(WL[i+1]&&WL[i+1][0]===s&&WL[i+1][1]===a)i++;return i};
 const SPK='M4 9v6h4l5 4V5L8 9zM16.500 8.500a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12';

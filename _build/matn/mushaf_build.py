@@ -116,7 +116,7 @@ for a,b in(("h:'تسميع القرآن',pg:'هذه الصفحة',rb:'هذا ا�
  ("const rng_=()=>{const K=window.khKid&&khKid.rng&&khKid.rng();return","const rng_=()=>{const K=window.MTR;return"),("const G2=()=>{const K=window.khKid&&khKid.rng&&khKid.rng();return","const G2=()=>{const K=window.MTR;return"),
  ("{const K=x.cu>=0&&rng_();if(K&&","{const K=x.cu>=0&&(rng_()||[0,WL.length-1]);if(K&&"),
  ("function close(){const x=X;X=null;","function close(){const x=X;X=null;x.cu>=0&&rng_()&&x.cu>=rng_()[1]-2?khMatn.done():window.MTR=null;"),
- ("font-family:P${WL[g.i][3]};font-size:25px","font-family:RW;font-size:22px"),
+ ("font-family:P${WL[g.i][4]};font-size:25px","font-family:RW;font-size:22px"),
  ("const pre=v=>document.body.classList.toggle('smcpre',v);","const hid=v=>{document.body.classList.toggle('mhid',!!v);if(v)document.querySelectorAll('.mib[data-b]').forEach(e=>{e.src=e.dataset.b;delete e.dataset.b})},pre=v=>{document.body.classList.toggle('smcpre',v);hid(v||X&&X.hide)};"),
  ("const redo=()=>{decoAll();","const redo=()=>{hid(X&&X.hide);decoAll();"),("if(X)dress(r)};","if(X){hid(X.hide);dress(r)}};"),("document.body.classList.remove('smc');orb","document.body.classList.remove('smc','mhid');orb"),
  ("window.khTasmi={","window.khTasmi={open:openT,")): k=sub(k,a,b)
