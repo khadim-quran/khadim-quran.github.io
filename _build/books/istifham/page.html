@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>باب الاستفهام المكرر · خادم القرآن الكريم</title>
-<meta name="description" content="باب الاستفهام المكرر من الشاطبية والدرة والطيبة لفضيلة الشيخ مصطفى فتحي صقر: درس تفاعلي بأجزاء قصيرة وأسئلة واختبار شامل">
+<meta name="description" content="باب الاستفهام المكرر من الشاطبية والدرة والطيبة للشيخ مصطفى فتحي صقر: درس تفاعلي بأجزاء قصيرة وأسئلة واختبار شامل">
 <link rel="icon" href="../favicon-64.png">
 <link rel="preload" href="../fonts/kfgqpc-hafs-v2.woff2" as="font" type="font/woff2" crossorigin>
 <script>/* صفحة الكتاب دائمًا على الورق الفاتح، لتبقى ألوان الهمزات والقراء وأرقام الأبيات هي نفس ألوان الكتاب المطبوع */document.documentElement.dataset.theme='light';
@@ -214,7 +214,7 @@ function home(){
  const n=doneN(),nx=U.findIndex((u,i)=>S.d[i]==null),cont=nx<0?0:nx;
  const part=(a,b)=>U.slice(a,b).map((u,k)=>{const i=a+k,d=S.d[i];return `<li><button data-u="${i}" class="${d!=null?'ok':''}"><span class="n">${d!=null?'✓':i+1}</span><span style="flex:1"><b>${u.t}</b><small>${u.s}</small></span>${d!=null?`<span class="sc">${d}%</span>`:''}</button></li>`}).join('');
  app.innerHTML=`<div class="top"><a class="ib" href="../index.html" aria-label="خادم القرآن الكريم">→</a><h2>الكتب · القراءات المتواترة</h2>${FZB}</div>
- <div class="cover"><div><div class="orn">۞ ۞ ۞</div><h1>باب الاستفهام المكرر</h1><div class="st">من الشاطبية والدرة والطيبة</div><div class="by">إعداد فضيلة الشيخ <b>مصطفى فتحي صقر</b></div>
+ <div class="cover"><div><div class="orn">۞ ۞ ۞</div><h1>باب الاستفهام المكرر</h1><div class="st">من الشاطبية والدرة والطيبة</div><div class="by">إعداد الشيخ <b>مصطفى فتحي صقر</b></div>
  <div class="ring">${ring(n/U.length)}<div class="t"><b>${n?(n===U.length?'أتممت الأجزاء كلها':'تقدّمك في الكتاب'):'ابدأ من أول جزء'}</b>${n} من ${U.length} جزءًا${S.best!=null?` · أفضل نتيجة في الاختبار الشامل ${S.best}%`:''}</div></div>
  <button class="go" id="cont">${n?(nx<0?'راجع من البداية':'تابع: '+U[cont].t):'ابدأ الدرس'}</button></div></div>
  <div class="tools"><button class="tool" data-g="#who"><i>${svg('who')}</i><b>قارئ وموضع</b><small>قراءة أي قارئ في المواضع كلها</small></button>

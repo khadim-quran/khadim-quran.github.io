@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""كلمات الشيخ القصيرة: بطاقة في الترحيب، وعنوان في «من توجيهات فضيلة الشيخ». النصوص في words.json بالخمس لغات.
+"""كلمات الشيخ القصيرة: بطاقة في الترحيب، وعنوان في «من توجيهات الشيخ». النصوص في words.json بالخمس لغات.
 كلمة جديدة = عنصر جديد في words.json، بنص الشيخ كما هو. python3 _build/words/words_patch.py <مجلد الموقع>   (آمن لو اتكرر، ويشغّله finish.sh)"""
 import sys,os,json,re
 S=sys.argv[1];D=os.path.dirname(os.path.abspath(__file__));W=json.load(open(D+'/words.json',encoding='utf-8'))
