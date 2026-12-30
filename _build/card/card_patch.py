@@ -27,6 +27,8 @@ for f in ('index.html','en.html','ur.html'):
             m=re.search(l+r":\{one:",x);assert m,(f,l);x=x[:m.end()-4]+f"cl:'{t}',"+x[m.end()-4:]
         if b not in x:
             assert x.count(a)==1,(f,l,x.count(a));x=x.replace(a,b+"','"+a)
+    # رابط بطاقة: يفتح بلغة البطاقة المرسلة، لا بلغة جهاز من يفتحه (رقم البطاقة من نصها، فلا يوجد في لغة أخرى)
+    r("try{const K='khadim-lang',P=","try{if(/^#card=/.test(location.hash))return;const K='khadim-lang',P=")
     r("function cdList(){return (","window.khCT=()=>T;function cdList(){return (")
     r("const TLI={z:","const TLI={c:sv('<rect x=\"7\" y=\"3.500\" width=\"13\" height=\"15\" rx=\"2.500\"/><path d=\"M4 7.500v11A2.500 2.500 0 0 0 6.500 21H16M10.500 8.500h6M10.500 12.500h4\"/>'),z:")
     r("['s',HM.s],...(me===","['s',HM.s],['c',HM.cl],...(me===")
