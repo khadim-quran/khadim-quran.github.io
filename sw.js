@@ -1,6 +1,6 @@
 // خادم القرآن: يشتغل من غير إنترنت بعد أول فتح. الشبكة أولًا دائمًا، فالتحديثات توصل على طول.
 const C='khadim-v16',WAIT=2000;let lag=0;
-const L=['./','index.html','mushaf.html','mushaf/muyassar.json','fonts/kfgqpc-hafs-v2.woff2','fonts/scheherazade-400.woff2','fonts/scheherazade-700.woff2','seal.webp','seal-m.webp','seal-s.webp','tools/card.js','tools/kh.js','tools/tsk.js','tools/cards.js','apple-touch-icon.png','favicon-64.png','en.html','fonts/atkinson-next.woff2','ur.html','fonts/nastaliq-urdu.woff2'];
+const L=['./','index.html','mushaf.html','mushaf/muyassar.json','fonts/kfgqpc-hafs-v2.woff2','fonts/scheherazade-400.woff2','fonts/scheherazade-700.woff2','seal.webp','seal-m.webp','seal-s.webp','tools/card.js','tools/kh.js','tools/cards.js','apple-touch-icon.png','favicon-64.png','en.html','fonts/atkinson-next.woff2','ur.html','fonts/nastaliq-urdu.woff2'];
 // التثبيت لا ينتظر تحميل شيء، فيعمل الإصلاح فورًا. والملفات تُحفظ بعد فتح الصفحة، واحدًا واحدًا، ولا تُحذف النسخة القديمة إلا بعد اكتمال الجديدة
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
