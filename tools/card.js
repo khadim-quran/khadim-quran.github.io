@@ -89,5 +89,4 @@ window.khCard=ov=>{const c=window._cd,r=ov&&ov.querySelector('.cdbtns');if(!c||!
 window.khC={draw,share,words,cap,lab,id:cid,url:curl,W,get IC(){return IC}};
 window.khCardDraw=draw;
 // التطبيق المثبّت لا يُعاد فتحه من البداية: من رجع إليه بعد نصف ساعة وهو في الرئيسية يُرحَّب به من جديد
-{let h=0;D.addEventListener('visibilitychange',()=>{if(D.hidden){h=Date.now();return}if(h&&Date.now()-h>18e5&&D.querySelector('#app .hg')&&!D.querySelector('.cdov,.setov,.dlg,.wg0,.win,.lvo'))showCard(false);h=0})}
 const o=D.querySelector('.cdov');if(o)khCard(o)})();

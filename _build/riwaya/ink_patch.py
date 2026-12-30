@@ -9,5 +9,5 @@ for f in sorted(glob.glob(S+'/*.html')):
         for k in('ink','hl','ul'): s=s.replace(f"localStorage.setItem('khadim-mushaf-{k}',",f"localStorage.setItem(LP('{k}'),")
         s=re.sub(r'src="riwayat/img\.js(\?v=\w+)?"',f'src="riwayat/img.js?v={V}"',s)
         assert "setItem('khadim-mushaf-ink'" not in s
-    s=s.replace("RWS=['shubah','warsh','qalun','duri','susi'],","RWS=['shubah','warsh','qalun','duri','susi','durrah','shatibiyyah'],").replace(".concat('smch'),LK=",".concat('smch','durrah~smch','shatibiyyah~smch'),LK=")
+    s=s.replace("RWS=['shubah','warsh','qalun','duri','susi'],","RWS=['shubah','warsh','qalun','duri','susi','durrah','shatibiyyah','tayyibah'],").replace("'susi','durrah','shatibiyyah'],","'susi','durrah','shatibiyyah','tayyibah'],").replace(".concat('smch'),LK=",".concat('smch','durrah~smch','shatibiyyah~smch','tayyibah~smch'),LK=").replace("'durrah~smch','shatibiyyah~smch'),LK=","'durrah~smch','shatibiyyah~smch','tayyibah~smch'),LK=")
     if s!=o: open(f,'w',encoding='utf-8',newline='').write(s);print('ink/sync',f)

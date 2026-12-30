@@ -11,7 +11,8 @@
    "en": "From al-Shatibiyyah, al-Durrah and al-Tayyibah: an interactive lesson in Arabic, with short parts, questions and a full test",
    "ur": "شاطبیہ، درہ اور طیبہ سے: عربی میں تعاملی سبق، مختصر حصوں، سوالات اور جامع امتحان کے ساتھ"
   },
-  "url": "books/istifham.html", "pdf": "books/istifham-mukarrar.pdf",
+  "url": "books/istifham.html",
+  "pdf": "books/istifham-mukarrar.pdf",
   "lesson": true,
   "new": "2026-12-25",
   "h": {
@@ -221,6 +222,31 @@
   "url": "books/durrah.pdf",
   "new": "2026-12-26",
   "c": "durrah"
+ },
+ {
+  "s": "mt",
+  "p": "n",
+  "t": {
+   "ar": "طيبة النشر في القراءات العشر (متن الطيبة)",
+   "en": "Tayyibat al-Nashr (Matn al-Tayyibah)",
+   "ur": "طیبۃ النشر (متنِ طیبہ)"
+  },
+  "h": {
+   "ar": "متن الطيبة",
+   "en": "Al-Tayyibah",
+   "ur": "متنِ طیبہ"
+  },
+  "a": {
+   "ar": "الإمام محمد بن محمد ابن الجزري",
+   "en": "Imam Muhammad ibn Muhammad Ibn al-Jazari",
+   "ur": "امام محمد بن محمد ابن الجزری"
+  },
+  "d": {
+   "ar": "نظم القراءات العشر من طريق الطيبة في 1015 بيتًا. تحت المراجعة. المصدر: دار الإسلام islamhouse.com، عن برنامج مشكاة علوم القرآن.",
+   "en": "A poem of 1015 verses on the ten Qira’at, in Arabic. Under review. Source: islamhouse.com, from the Mishkat Ulum al-Quran program.",
+   "ur": "دس قراءات کی 1015 اشعار کی نظم، عربی میں۔ زیرِ نظر ثانی۔ ماخذ: دار الاسلام islamhouse.com، بحوالہ پروگرام مشکاۃ علوم القرآن۔"
+  },
+  "c": "tayyibah"
  },
  {
   "s": "sh",

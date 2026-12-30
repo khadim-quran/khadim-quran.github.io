@@ -12,9 +12,19 @@ def cut(s,a,b,r=''):
 t=re.sub(r'<!--og2-->.*?<!--/og2-->','',t,flags=re.S);t=sub(t,'<title>مصاحف الروايات · خادم القرآن الكريم</title>','<title>المتون · خادم القرآن الكريم</title>')
 t=cut(t,"(()=>{try{const K='khadim-lang'",'</script>')
 # ---- البيانات
-t=cut(t,'// مصاحف الروايات: نفس مصحف حفص','</script>',rd(H+'data.js'))
+t=cut(t,'// مصاحف الروايات: نفس مصحف حفص','</script>',rd(H+'data.js').replace('/*mcol*/\n',rd(H+'colors.js')))
 t=re.sub(r'(<script type="text/plain" class="rwx" id="rw1">).*?</script>',lambda m:m[1]+rd(H+'layer.js')+rd(H+'open.js')+'</script>',t,count=1,flags=re.S)
 t=re.sub(r'\n/\* ألوان الخلاف مع حفص \*/.*?(?=</style>)','',t,flags=re.S)
+# ---- الصوت: لا صوت للمصحف هنا ولا خياراته. الزر يفتح listen في layer.js
+t=cut(t,"const url=x=>'https://everyayah.com","function play(","const url=()=>'';\n")
+t=cut(t," if('mediaSession'in navigator&&window.MediaMetadata)","\nA.onended","}")
+t=cut(t,"if('mediaSession'in navigator)for(const[k,f]of","$('b-au').onclick=listen;","");t=sub(t,"$('b-au').onclick=listen;","$('b-au').onclick=()=>listen();")
+t=re.sub(r"function listenQ\(i\)\{.*?\n(?=function rec)","const listenQ=()=>listen();\n",t,count=1,flags=re.S)
+t=sub(t,"زر الصوت تحت الآية: الشيخ الحصري (يحتاج إلى الإنترنت).","التسجيل الصوتي للمتن قريبًا.");t=sub(t,"وضغطة مطولة = الحصري","وضغطة مطولة = الخيارات")
+t=sub(t,"من زر «استماع» اختر: الصفحة، أو ربعًا، أو أكثر، أو السورة كاملة، وكم مرة تتكرر.","التسجيل الصوتي قريبًا.")
+t=cut(t,"['زر الألوان يعرض المصحف بالألوان أو بدونها.'","]],","['زر «الألوان» يفتح ألوان المتن: القراء ورموزهم بالأحمر كالمطبوع، أو ألوان الشيخ، وكل لون تشغّله أو توقفه وحده.','«ألوان العلامات» من زر «المزيد» لإظهار علاماتك وأخطائك أو إخفائها.'")
+# ---- زر الألوان: ألوان المتن. وعلامات الطالب من «المزيد» ثم «ألوان العلامات»
+t=sub(t,"pb.setAttribute('aria-pressed',!plain);$('pbl').textContent=plain?L.c0:L.c1;","$('pbl').textContent='الألوان';");t=sub(t,"pb.onclick=()=>setPl(!plain,1);","pb.onclick=()=>khMC();mcDots();")
 # ---- الصفحة
 t=re.sub(r'const FO=\[\[0,40956\].*?\n(?=async function pageFont)','const FO=null;\n',t,count=1,flags=re.S)
 t=sub(t,"SN=n=>'سورة '+NM[n-1];","SN=n=>MNM;")
@@ -42,7 +52,7 @@ t=cut(t,"let ixT='s';function index(){","$('b-ix').onclick=index;",r"""let ixT='
  $('pg').oninput=e=>fill(toN(e.target.value)>0?'':e.target.value.trim());$('pgo').onclick=()=>{const n=toN($('pg').value);if(n>=1&&n<=D.cnt[0]){shut();goA('1:'+n)}else{const f=S.querySelector('#il [data-y]');f&&f.click()}};$('pg').onkeydown=e=>{if(e.key==='Enter')$('pgo').click()}}
 """)
 t=sub(t,"${[...'em'].map(t=>","${[...'e'].map(t=>")
-t=sub(t,"خطأ الحفظ والتجويد والوقف تظهر بتظليل خفيف وخط تحت الكلمة، والمعنى بخط أزرق فقط، ليبقى نص المصحف واضحًا كما هو.","الكلمة التي أخطأت فيها تظهر بتظليل أحمر خفيف. وألوان المتن نفسها من نسخة الشيخ لا تتغير.")
+t=sub(t,"خطأ الحفظ والتجويد والوقف تظهر بتظليل خفيف وخط تحت الكلمة، والمعنى بخط أزرق فقط، ليبقى نص المصحف واضحًا كما هو.","الكلمة التي أخطأت فيها تظهر بتظليل أحمر خفيف. وألوان المتن نفسه من زر «الألوان».")
 t=sub(t,"<h2>شكل المصحف</h2>","<h2>شكل الصفحة</h2>")
 t=cut(t,'<p class="sm" style="text-align:center">الإطارات من طبعات',"`);\n $('sh').querySelectorAll('[data-pp]')",'<p class="sm" style="text-align:center">الإطار وحده يتغيّر، والصفحة نسخة الشيخ كما هي.</p>')
 t=t.replace("'ملاحظاتي على المصحف.json'","'ملاحظاتي على '+MNM+'.json'");n=t.count('JSON.stringify({khadim:1,');assert n==2;t=t.replace('JSON.stringify({khadim:1,','JSON.stringify({khadim:1,matn:RIW,')
@@ -82,7 +92,7 @@ r=sub(r,"let o=-1;K.forEach(","const vk=K.reduce((n,i)=>n+babV(i),0);let o=-1;K.
 r=cut(r,"// ---- الضبط: علامة السجدة","window.KMrub=sheet")
 t=t[:i]+r+t[j:]
 # ---- البحث
-for a,b in(("t:'البحث في المصحف',ph:'آية أو سورة أو صفحة'","t:'البحث في المتن',ph:'كلمات من البيت، أو رقمه، أو اسم باب'"),("a:'آية',go:'انتقل إلى'","a:'بيت',go:'انتقل إلى'"),("eg4:'اصبروا وصابروا',c:['الكل','هذه السورة','هذا الجزء']","eg4:{durrah:'وبالسين طب',shatibiyyah:'بدأت ببسم الله'}[RIW],c:['الكل','هذا الباب']"),("n:n=>n===1?'في آية واحدة':n===2?'في آيتين':n<11?'في '+n+' آيات':'في '+n+' آية'","n:n=>'في '+(n===1?'بيت واحد':n===2?'بيتين':byt(n))"),("w1:'مواضع تشبه هذه الآية'","w1:'أبيات تشبه هذا البيت'"),("w0:'لا يشبهها موضع آخر","w0:'لا يشبهه بيت آخر"),
+for a,b in(("t:'البحث في المصحف',ph:'آية أو سورة أو صفحة'","t:'البحث في المتن',ph:'كلمات من البيت، أو رقمه، أو اسم باب'"),("a:'آية',go:'انتقل إلى'","a:'بيت',go:'انتقل إلى'"),("eg4:'اصبروا وصابروا',c:['الكل','هذه السورة','هذا الجزء']","eg4:{durrah:'وبالسين طب',shatibiyyah:'بدأت ببسم الله',tayyibah:'بسمل بين السورتين'}[RIW],c:['الكل','هذا الباب']"),("n:n=>n===1?'في آية واحدة':n===2?'في آيتين':n<11?'في '+n+' آيات':'في '+n+' آية'","n:n=>'في '+(n===1?'بيت واحد':n===2?'بيتين':byt(n))"),("w1:'مواضع تشبه هذه الآية'","w1:'أبيات تشبه هذا البيت'"),("w0:'لا يشبهها موضع آخر","w0:'لا يشبهه بيت آخر"),
  ("const place=(s,a)=>NM[s-1]+(a?' · '+T.a+' '+a:'')","const place=(s,a)=>'البيت '+a"),
  ("c:SN(first(n)[0])})","c:babN(rubOf(...firstStart(n)))})"),
  ("const n=+m[1];P(n);Z(n,8,30,T.j);Z(n,4,60,T.h);Y(cs,n)}","const n=+m[1];Y(1,n);P(n)}"),
@@ -91,7 +101,7 @@ for a,b in(("t:'البحث في المصحف',ph:'آية أو سورة أو صف
  ("NM.map((x,i)=>[nz(x),i+1]).filter(([x])=>x.startsWith(s)||f(x).startsWith(s)||f(x).startsWith(f(s))&&f(s).length>1);A.sort((x,y)=>(nz(NM[y[1]-1])===s)-(nz(NM[x[1]-1])===s));A.slice(0,m?3:4).forEach(([,i])=>m?Y(i,+m[2]):o.push({ay:i+':1',b:SN(i),c:T.p+' '+ap[i+':1']}))","D.rub.map((x,i)=>[nz(x[2]),i]).filter(([x])=>x.includes(s)||x.includes(f(s))&&f(s).length>2);A.slice(0,6).forEach(([,i])=>o.push({ay:'1:'+D.rub[i][1],b:babN(i),c:babR(i)}))"),
  ("<small><b>${es(NM[v.s-1])}</b> · ${T.a} ${v.a} · ${T.p} ${v.p}","<small><b>البيت ${v.a}</b> · ${es(babN(v.r))} · ${T.p} ${v.p}"),
  ("const cs=first(cur)[0],cj=Math.floor(J(cur)/8);return[()=>1,x=>x.v.s===cs,x=>Math.floor(x.v.r/8)===cj]","const cj=J(cur);return[()=>1,x=>x.v.r===cj]"),
- ("[NM[cs-1]+' '+Math.min(D.cnt[cs-1],5),T.p+' 50',T.j+' 30',T.eg4]","['بيت 50','صفحة 10',{durrah:'النساء',shatibiyyah:'الراءات'}[RIW],T.eg4]"),
+ ("[NM[cs-1]+' '+Math.min(D.cnt[cs-1],5),T.p+' 50',T.j+' 30',T.eg4]","['بيت 50','صفحة 10',{durrah:'النساء',shatibiyyah:'الراءات',tayyibah:'الراءات'}[RIW],T.eg4]"),
  ("T.p+' '+p+' · '+T.j+' '+(Math.floor(r/8)+1)","T.p+' '+p+' · '+babN(r)")): t=sub(t,a,b)
 t=t.replace('﴿${W}﴾','${W}').replace("﴿${v.w.slice(0,24).map(es).join(' ')}${v.w.length>24?' …':''}﴾","${v.w.map(es).join(' ')}")
 # ---- الحساب والعدّاد وشريط التقدم
