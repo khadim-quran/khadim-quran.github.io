@@ -26,6 +26,9 @@ for f in ['index','en','ur','kids','mushaf','mushaf-en','mushaf-ur','riwayat','r
     # البحث والمتشابهات والرجوع (tools/find.js)
     if MH or RH:
         # التكبير بإصبعين على الآيفون: لمسة الإصبع فيه عريضة، فكانت تُحسب راحة يد. لا تُحسب إلا لمن استعمل قلمًا، وبعرض أكبر على أجهزة أبل
+        # درجة التظليل: #rrggbb = الدرجة القديمة (40%)، و#rrggbbaa = درجة مختارة، وتخفّ في الورق الليلي ليبقى النص مقروءًا
+        t=t.replace("${hl[k]}66,${hl[k]}66)","${HLC(hl[k])},${HLC(hl[k])})");assert '${HLC(hl[k])}' in t,(f,'HLC')
+        t=once(t,"function bgOf(k){","const HLC=c=>c.length<8?c+'66':c.slice(0,7)+Math.round(parseInt(c.slice(7),16)*(document.documentElement.dataset.p==='night'?.6:1)).toString(16).padStart(2,'0');\nfunction bgOf(k){",'const HLC=')
         t=once(t,"big_=e=>Math.max(e.width||0,e.height||0)>45","IOS_=/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1,big_=e=>!!LS.g('pens',0)&&Math.max(e.width||0,e.height||0)>(IOS_?100:45)",'IOS_=/iP(hone')
         t=once(t,"for(const t of['gesturestart','gesturechange'])book.addEventListener(t,e=>e.preventDefault());","{let gz=0;for(const t of['gesturestart','gesturechange','gestureend'])book.addEventListener(t,e=>{e.preventDefault();if(t==='gesturestart')gz=pz||near()?0:z;else if(t==='gestureend')gz=0;else if(gz&&!pz)zAt(gz*e.scale,e.clientX,e.clientY)},{passive:false})}",'let gz=0')
         t=once(t,"const find=q=>{","const find0=q=>{",'const find0=q=>{')

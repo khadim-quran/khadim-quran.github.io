@@ -1,8 +1,8 @@
-/* شريط القلم الهادئ: صف واحد قصير فوق الصفحة، يُسحب، ويصغر وحده إلى دائرة بلون القلم. للمصحف وللكتب */
+/* شريط القلم الهادئ: صف واحد قصير فوق الصفحة، يُسحب، ويصغر إلى خط رفيع ثابت أسفل الشاشة. للمصحف وللكتب */
 html.pb2{--pbb:#fffdf6ee;--pbi:#5a2530;--pbl:#e2d3ab;--pbs:#f3e6c4;--pbm:#7a6a58}html.pb2 body[data-p=night],html.pb2[data-p=night]{--pbb:#1d2421f2;--pbi:#ead9ae;--pbl:#cfae6e59;--pbs:#4a3a22;--pbm:#b5ab93}
-html.pb2 body.draw:not(.mini) #tl{position:fixed!important;inset-inline:0!important;left:0;right:0;top:auto;bottom:calc(10px + env(safe-area-inset-bottom));transform:none;margin:0 auto;display:flex!important;flex-direction:column-reverse;flex-wrap:nowrap;align-items:stretch;gap:0!important;width:min(calc(100vw - 16px),470px)!important;max-width:none;max-height:none;padding:5px!important;overflow:visible;border:1px solid var(--pbl);border-radius:26px;background:var(--pbb);color:var(--pbi);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 6px 22px -6px #0006;z-index:60;touch-action:none}
-html.pb2 body.draw:not(.mini) #tl.kdp{inset-inline:auto!important;margin:0}
-html.pb2 body.pl.draw:not(.mini) #tl:not(.kdp){bottom:74px}
+html.pb2 body.draw #tl{position:fixed!important;inset-inline:0!important;left:0;right:0;top:auto;bottom:calc(10px + env(safe-area-inset-bottom));transform:none;margin:0 auto;display:flex!important;flex-direction:column-reverse;flex-wrap:nowrap;align-items:stretch;gap:0!important;width:min(calc(100vw - 16px),470px)!important;max-width:none;max-height:none;padding:5px!important;overflow:visible;border:1px solid var(--pbl);border-radius:26px;background:var(--pbb);color:var(--pbi);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 6px 22px -6px #0006;z-index:60;touch-action:none}
+html.pb2 body.draw #tl.kdp{inset-inline:auto!important;margin:0}
+html.pb2 body.pl.draw #tl:not(.kdp){bottom:74px}
 html.pb2 #tl .pbr{display:flex;flex-wrap:nowrap!important;align-items:center;gap:2px;border:0!important;padding:0!important;justify-content:flex-start;max-width:none}
 html.pb2 #tl .pbr .pbt{display:flex;flex:1;min-width:0;flex-wrap:nowrap!important;justify-content:flex-start!important;gap:2px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;border:0!important;padding:0!important;touch-action:pan-x;-webkit-mask:linear-gradient(90deg,#0000,#000 8px calc(100% - 8px),#0000);mask:linear-gradient(90deg,#0000,#000 8px calc(100% - 8px),#0000);padding-inline:8px!important}
 html.pb2 #tl .pbt::-webkit-scrollbar{display:none}
@@ -16,8 +16,8 @@ html.pb2 #tl .pbo #cls{display:flex;flex-wrap:nowrap;gap:0;border:0!important;pa
 html.pb2 #tl .pbo #t-w{font-size:14px!important;padding:0 6px!important}html.pb2 #tl .pbx{display:none;flex-wrap:wrap;justify-content:center;gap:4px;border-top:0!important;padding:4px!important;border-bottom:1px solid var(--pbl)!important;margin:0 6px 4px!important;max-width:none}html.pb2 #tl.more .pbx{display:flex}
 html.pb2 #tl:is([data-t=i],[data-t=n],[data-t=e],[data-t=x]) .pbo{display:none}
 html.pb2 #tl .pbm svg circle{fill:currentColor;stroke:none}
-/* القلم وحده: خافت وقت القراءة، وبعد التصغير دائرة بلون القلم المختار */
-html.pb2 #pn{z-index:59}html.pb2 body:not(.draw) #pn span:first-child{width:32px;height:32px;opacity:.42;margin:-8px -8px 0 0}html.pb2 body.draw.mini #pn>span:first-child{width:44px;height:44px;border:3px solid #fff;background:var(--k,#6a2a33);color:#fff;box-shadow:0 3px 12px #0007;opacity:.96}html.pb2 body.draw.mini #pn>span:first-child svg{filter:drop-shadow(0 0 1.5px #000a)}
+/* القلم وحده: خافت وقت القراءة */
+html.pb2 #pn{z-index:59}html.pb2 body:not(.draw) #pn span:first-child{width:32px;height:32px;opacity:.42;margin:-8px -8px 0 0}html.pb2 body.draw.mini #pn{display:none}
 /* الكتب */
 .ik-dk.pbk{--pbb:#fffdf6f0;--pbi:#5a2530;--pbl:#e2d3ab;--pbs:#f3e6c4;--pbm:#7a6a58;width:min(calc(100vw - 16px),500px);padding:5px;border:1px solid var(--pbl);border-radius:26px;background:var(--pbb);color:var(--pbi);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 6px 22px -6px #0006}
 .ik-dk.kdp{inset-inline:auto;margin:0}.pbk .pb-r{display:flex;align-items:center;gap:2px}.pbk .pb-g{flex:none;display:grid;place-items:center;width:22px;height:44px;cursor:grab;touch-action:none}.pbk .pb-g::after{content:"";width:4px;height:24px;border-radius:4px;background:var(--pbl)}
@@ -25,11 +25,32 @@ html.pb2 #pn{z-index:59}html.pb2 body:not(.draw) #pn span:first-child{width:32px
 .pbk .ik-tl{display:flex;flex:1;min-width:0;gap:2px;padding-inline:8px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:pan-x;-webkit-mask:linear-gradient(90deg,#0000,#000 8px calc(100% - 8px),#0000);mask:linear-gradient(90deg,#0000,#000 8px calc(100% - 8px),#0000)}.pbk .ik-tl::-webkit-scrollbar{display:none}
 .pbk .ik-tl button{flex:none;flex-direction:row;gap:6px;min-width:44px;min-height:44px;padding:0 9px;border-radius:22px;color:var(--pbi)}.pbk .ik-tl button span{display:none}.pbk .ik-tl [aria-pressed=true]{background:var(--pbi);color:#fffdf6}.pbk .ik-tl [aria-pressed=true] span{display:inline;overflow:visible;font-size:15px!important;letter-spacing:0!important}
 .pbk .ik-op-r{margin:0 6px 4px;padding:3px 0 6px;border-radius:0;border-bottom:1px solid var(--pbl);background:none;justify-content:center}.pbk .ik-mr{margin:0 6px 4px;padding:2px 0 6px;border-bottom:1px solid var(--pbl)}.pbk .ik-mr button{border:0;background:var(--pbs);color:var(--pbi)}.pbk .ik-mr svg{color:inherit}
-.ik-dk.mini{inset-inline:auto 14px;width:auto;margin:0;padding:0;border:0;background:none;box-shadow:none}.ik-dot{display:grid;place-items:center;width:50px;height:50px;padding:0;border:3px solid #fff;border-radius:50%;background:var(--k);color:#fff;box-shadow:0 3px 12px #0007}.ik-dot svg{width:23px;height:23px;filter:drop-shadow(0 0 1.5px #000a)}
 .ik-dk.off .ik-fab{background:#fffdf6e6;color:#5a2530;border:1px solid #d3b272;box-shadow:0 5px 16px -6px #0006}.ik-dk.off .ik-fab svg{color:#8a5a1e}
 /* مقبض السحب: خط واضح أعلى الشريط، والشريط كله يُسحب من أي مكان فيه */
 html.pb2 #tl #t-g,.pbk .pb-g{display:none!important}
-html.pb2 body.draw:not(.mini) #tl,.ik-dk.pbk{padding-top:17px!important;cursor:grab}
-html.pb2 body.draw:not(.mini) #tl::before,.ik-dk.pbk::before{content:"";position:absolute;top:6px;left:50%;width:54px;height:5px;margin-left:-27px;border-radius:5px;background:var(--pbm);opacity:.6}
+html.pb2 body.draw #tl,.ik-dk.pbk{padding-top:17px!important;cursor:grab}
+html.pb2 body.draw #tl::before,.ik-dk.pbk::before{content:"";position:absolute;top:6px;left:50%;width:54px;height:5px;margin-left:-27px;border-radius:5px;background:var(--pbm);opacity:.6}
 .ik-dk.pbk .ik-tl{touch-action:pan-x}
 
+
+/* الخط الرفيع الثابت أسفل الشاشة، ولونه لون الأداة. ومساحة لمسه أكبر من شكله */
+html.pb2 body.draw #tl,.ik-dk.pbk{transition:opacity .16s,translate .18s cubic-bezier(.2,.8,.3,1),visibility 0s}
+html.pb2 body.draw.mini #tl,.ik-dk.pbk.min{opacity:0;translate:0 26px;visibility:hidden;pointer-events:none;transition:opacity .13s,translate .15s ease-in,visibility 0s .15s}
+.pbs-l{position:fixed;z-index:60;inset-inline:0;bottom:env(safe-area-inset-bottom,0px);display:none;width:min(100vw,470px);height:30px;margin:0 auto;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.pbs-l::before{content:"";position:absolute;inset:auto 0 0;height:14px;border:1px solid #d3b272;border-bottom:0;border-radius:12px 12px 0 0;background:#fffdf6f2;box-shadow:0 -2px 8px -3px #0004}
+.pbs-l i{position:absolute;bottom:4px;left:50%;width:76px;height:6px;margin-left:-38px;border-radius:6px;background:var(--k,#7a6a58);box-shadow:0 0 0 1px #0003}
+.pbs-l:focus-visible{outline:3px solid #cfae6e;outline-offset:-3px}
+:is(html.pb2 body.draw.mini:not(.dui)>.pbs-l,.pbs-l.on){display:block;animation:pbsin .18s ease-out}
+html.pb2 body.pl .pbs-l{bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+[data-p=night] .pbs-l::before{background:#1d2421f2;border-color:#cfae6e80}
+@keyframes pbsin{from{opacity:0;translate:0 14px}}
+/* درجات التظليل */
+.pbs{display:flex;flex-wrap:nowrap!important;align-items:center;justify-content:center;gap:2px;margin:0 6px 4px!important;padding:2px 0 5px!important;border:0!important;border-bottom:1px solid var(--pbl)!important;max-width:none}.pbs[hidden]{display:none!important}
+.pbs small{padding:0 5px;white-space:nowrap;font-size:14px;color:var(--pbm)}.pbs button{display:grid;place-items:center;flex:0 1 46px;min-width:0;height:44px;padding:0;border:0;border-radius:14px;background:none;cursor:pointer}
+.pbs i{width:min(34px,78%);height:30px;border-radius:10px;background:var(--k);box-shadow:0 0 0 1px #0003}.pbs [aria-pressed=true] i{box-shadow:0 0 0 2px var(--pbb),0 0 0 4.5px var(--pbi)}
+html.pb2 #tl[data-t=h] #t-w{display:none!important}
+/* علامة صغيرة: لهذا الزر اختيارات بالضغط المطوّل */
+html.pb2 #tl [data-tool=h],.pbk [data-b=h]{position:relative;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+html.pb2 #tl [data-tool=h]::after,.pbk [data-b=h]::after{content:"";position:absolute;bottom:6px;inset-inline-end:7px;border:4px solid transparent;border-bottom-color:currentColor;border-inline-end-color:currentColor;opacity:.65}
+@media(prefers-reduced-motion:reduce){html.pb2 body.draw #tl,.ik-dk.pbk,.pbs-l{transition:none!important;animation:none!important}}
+@media print{.pbs-l{display:none!important}}
