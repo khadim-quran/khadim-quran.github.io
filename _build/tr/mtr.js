@@ -10,18 +10,18 @@ const B=document.body,K='khadim-mtr',st=(()=>{try{return JSON.parse(localStorage
 const lang=()=>LS_.find(x=>x.id===st.l)||LS_.find(x=>x.id===LG)||LS_[0],C={},Y=(l,s)=>H(l.dir==='rtl'?String(s).replace(/[\uFB50-\uFBFF\uFE70-\uFEFC]/g,c=>c.normalize('NFKC')):s);
 // النص كما هو في الملف: مرة واحدة لكل سورة، ويبقى للقراءة بلا إنترنت
 const sura=s=>{const l=lang(),k=l.id+s;return C[k]||(C[k]=fetch(`mushaf/tr/${l.id}/${s}.json?v=${l.v}`).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete C[k];throw e}))};
-let P=null,big=0,sel='',key='',tk=0;const live=()=>!!P;
+let P=null,big=0,sel='',want='',key='',tk=0;const live=()=>!!P;
 const rest=()=>Math.round(Math.max(118,Math.min(210,innerHeight*.2)));
 const slots=()=>two?[cur-(cur-1)%2,cur-(cur-1)%2+1]:[cur],ayat=()=>{const o=[];slots().forEach(p=>{const e=book.children[p-1];e&&e.querySelectorAll('[data-a]').forEach(x=>{if(!o.includes(x.dataset.a))o.push(x.dataset.a)})});return o};
 const bar=()=>{if(!P)return;let b=0;const f=id=>{const e=document.getElementById(id);if(!e||getComputedStyle(e).display==='none'||getComputedStyle(e).visibility==='hidden')return 0;const r=e.getBoundingClientRect();return r.width>300&&r.height&&r.height<innerHeight*.4&&r.bottom>innerHeight-130?innerHeight-r.top:0};
  if(B.classList.contains('ui')||B.classList.contains('smc'))b=f('bb');if(typeof edit!=='undefined'&&edit)b=Math.max(b,f('tl'));if(B.classList.contains('pl'))b=Math.max(b,f('pl'));P.style.bottom=(b>0?b+6:0)+'px';P.classList.toggle('up',b>0)};
 const mark=()=>{book.querySelectorAll('.mtrs').forEach(e=>e.classList.remove('mtrs'));if(!P)return;if(sel)book.querySelectorAll(`[data-a="${sel}"]`).forEach(e=>e.classList.add('mtrs'));P.querySelectorAll('.mtra').forEach(e=>e.classList.toggle('on',e.dataset.y===sel));const e=sel&&P.querySelector(`[data-y="${sel}"]`),b=P.querySelector('.mtrb');if(e)b.scrollTop=e.offsetTop-4};
-async function fill(f){if(!P)return;const A=ayat(),l=lang(),k=l.id+A.join();if(!A.length||k===key&&!f)return;key=k;if(!A.includes(sel))sel='';const t=++tk,b=P.querySelector('.mtrb');if(!b.children.length||f)b.innerHTML=`<p class="mtrm">${X.l}</p>`;
+async function fill(f){if(!P)return;const A=ayat(),l=lang(),k=l.id+A.join();if(!A.length||k===key&&!f)return;key=k;if(want&&A.includes(want)){sel=want;want=''}else if(!A.includes(sel))sel='';const t=++tk,b=P.querySelector('.mtrb');if(!b.children.length||f)b.innerHTML=`<p class="mtrm">${X.l}</p>`;
  try{const N=[...new Set(A.map(x=>+x.split(':')[0]))],R=Object.fromEntries(await Promise.all(N.map(async s=>[s,await sura(s)])));if(t!==tk||!P)return;
   b.innerHTML=A.map(y=>{const[s,a]=y.split(':').map(Number),v=R[s][a-1],T=Array.isArray(v)?v:[v,''];return`<div class="mtra" role="button" tabindex="0" data-y="${y}"><b>${H(NM[s-1])} ${a}</b><p lang="${l.id}" dir="${l.dir}">${Y(l,T[0])}</p>${T[1]?`<details class="mtrf"><summary>${X.f}</summary><p lang="${l.id}" dir="${l.dir}">${Y(l,T[1])}</p></details>`:''}</div>`}).join('')+`<div class="mtrc"><p>${X.s} · <span lang="${l.id}">${l.name}</span></p><p>${[LG==='ar'?l.byar:LG===l.id?'':LG==='ur'?l.byar:l.byen].filter(Boolean).map(x=>x+' · ').join('')}<span lang="${l.id}" dir="${l.dir}">${l.by}</span></p><p>${X.p}: <a href="https://quranenc.com/en/browse/${l.key}" target="_blank" rel="noopener" dir="ltr">QuranEnc.com</a> · ${X.v} <bdi>V${l.v}</bdi> (<bdi>${l.d.split('-').reverse().join('/')}</bdi>)</p><p><a class="mtrd mtrn2" href="#">${X.n}</a></p>${l.pdf?`<p><a class="mtrd" href="${l.pdf}" download>${X.d}</a></p>`:''}</div>`;b.scrollTop=0;b.querySelector('.mtrn2').onclick=function(){this.href='mailto:eslam.wasfy2@gmail.com?subject='+encodeURIComponent(`QuranEnc ${l.key} V${l.v} · ${sel||A[0]}`)};mark();
   // السورة التالية جاهزة قبل قلب الصفحة
   const z=Math.max(...N);if(z<114)sura(z+1).catch(()=>{})}
- catch(e){if(t!==tk||!P)return;key='';b.innerHTML=`<p class="mtrm">${X.e} <button type="button" class="mtrr">${X.a}</button></p>`;b.querySelector('.mtrr').onclick=()=>fill(1)}}
+ catch(e){if(t!==tk||!P)return;b.innerHTML=`<p class="mtrm">${X.e} <button type="button" class="mtrr">${X.a}</button></p>`;b.querySelector('.mtrr').onclick=()=>fill(1)}}
 const size=v=>{big=v;P.classList.toggle('big',!!v);const z=P.querySelector('.mtrz');z.setAttribute('aria-label',v?X.z:X.m);z.setAttribute('aria-expanded',!!v);setTimeout(mark,260)};
 function on(y){st.on=st.u=1;sv();if(y)sel=y;if(!P){P=document.createElement('section');P.id='mtr';P.setAttribute('aria-label',X.t);
   P.innerHTML=`<header><button type="button" class="mtrz" aria-label="${X.m}" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg><b>${X.t}</b><span lang="${lang().id}">${lang().name}</span><small>${X.h}</small></button>${LS_.length>1?`<select aria-label="${X.g}">${LS_.map(l=>`<option value="${l.id}"${l===lang()?' selected':''}>${l.name}</option>`).join('')}</select>`:''}<button type="button" class="mtrx" aria-label="${X.x}">×</button></header><div class="mtrb"></div>`;
@@ -37,6 +37,8 @@ addEventListener('click',e=>{if(!P||long||drawing()||edit||!document.getElementB
 const _p=paint;paint=function(){const r=_p.apply(this,arguments);if(P)setTimeout(()=>{fill();if(sel)book.querySelectorAll(`[data-a="${sel}"]`).forEach(e=>e.classList.add('mtrs'))},0);return r};
 const _n=nowMark;nowMark=function(){const r=_n.apply(this,arguments),e=P&&book.querySelector('.now[data-a]');if(e&&e.dataset.a!==sel){sel=e.dataset.a;mark()}return r};
 addEventListener('resize',()=>{if(P){window.KTRh=rest();setTimeout(bar,200)}});new MutationObserver(()=>{if(P){bar();setTimeout(bar,350)}}).observe(B,{attributes:true,attributeFilter:['class']});
-btn();if(st.on)on((location.hash.match(/^#(\d+:\d+)$/)||[])[1]);
+btn();if(st.on){want=(location.hash.match(/^#(\d+:\d+)$/)||[])[1]||'';on(want)}
+// قد تُرسم الصفحة بعد فتح اللوحة (أول فتح والشبكة أبطأ): نراجعها حتى تظهر آياتها
+setInterval(()=>{if(P&&!document.hidden)fill()},500);
 // صف «قراءة وحفظ ومراجعة» يُبنى بعدنا أحيانًا ويُعاد بناؤه: يرجع الزر معه
 new MutationObserver(()=>{if(!document.getElementById('b-mtr'))btn()}).observe(document.getElementById('bt'),{childList:true,subtree:true})})();
