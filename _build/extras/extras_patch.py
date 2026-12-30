@@ -23,6 +23,6 @@ for f in F:
         t=re.sub(r"const l=document\.createElement\('label'\);l\.className='cdauto';.*?ft\.parentNode\.insertBefore\(l,ft\)",'',t);assert 'cdauto\';' not in t and "querySelector('.cdauto" not in t
     k=t.rindex('</body>');u='../' if '/' in f else '';t=t[:k]+f'<!--khx--><script defer src="{u}tools/kh.js?v={V}"></script><!--/khx-->'+t[k:]
     if t!=o:wr(p,t)
-p=S+'/sw.js';t=rd(p);t=re.sub(r"const C='khadim-v\d+'","const C='khadim-v12'",t)
+p=S+'/sw.js';t=rd(p);t=re.sub(r"const C='khadim-v\d+'","const C='khadim-v13'",t)
 if "'tools/kh.js'" not in t:t=t.replace("'tools/card.js',","'tools/card.js','tools/kh.js',",1)
 wr(p,t);print('extras ok')
