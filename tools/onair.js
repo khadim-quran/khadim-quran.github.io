@@ -3,18 +3,19 @@
 // المصدر جدول الأكاديمية: ورقة «البث» (اليوم، التاريخ، الحالة، من، إلى، ملاحظة) صف لكل درس بتاريخه، وإن لم يوجد صف اليوم
 // فصفوف «جدول» في «الأخبار» لمدة DUR دقيقة، وإن تعذّر كله فالسبت والاثنين والأربعاء 9 مساءً. وصف «اعتذار» في «الأخبار» يعمل أيضًا.
 // الرابط من زر «غرفة المحاضرات» في الصفحة، فلا يُكتب هنا.
+// والمشاركة: khLesson() تعطي درس اليوم، أو القادم إن لم يكن اليوم درس، فترسمه share.js بطاقة جاهزة. ورابط index.html#dars يفتح البطاقة مباشرة.
 (()=>{
 const D=document,app=D.getElementById('app');if(!app)return;
 const DUR=60,SOON=120,DOOR=10,KEY='khadim-air-v1',URL_='https://docs.google.com/spreadsheets/d/1UOTVDp-ASNbqGtqVAJTlrPNtAlVRUWTp8QRJ-_l5ABU/export?format=csv&gid=730001001';
 const lg=(D.documentElement.lang||'ar').slice(0,2);
 const X={
-ar:{n:'الآن بث مباشر',s:'درس الشيخ مصطفى صقر',a:'درس الشيخ مصطفى صقر بعد',o:'اعتذر الشيخ مصطفى صقر عن درس اليوم',c:'موعد جديد لدرس اليوم',t:(a,b)=>`من ${a} إلى ${b} بتوقيت القاهرة`,am:'صباحًا',pm:'مساءً',g:'ادخل',sh:'شرح الشاطبية والدُّرَّة',ty:'شرح طيبة النشر'},
-en:{n:'Live now',s:'Sheikh Mustafa Saqr’s lesson',a:'Sheikh Mustafa Saqr’s lesson starts in',o:'Sheikh Mustafa Saqr has excused himself from today’s lesson',c:'New time for today’s lesson',t:(a,b)=>`${a} to ${b}, Cairo time`,am:'AM',pm:'PM',g:'Join',sh:'Explanation of al-Shatibiyyah and al-Durrah',ty:'Explanation of Tayyibat al-Nashr'},
-ur:{n:'ابھی براہِ راست',s:'شیخ مصطفیٰ صقر کا درس',a:'شیخ مصطفیٰ صقر کا درس شروع ہونے میں',o:'شیخ مصطفیٰ صقر نے آج کے درس سے معذرت کی ہے',c:'آج کے درس کا نیا وقت',t:(a,b)=>`${a} سے ${b} تک، قاہرہ کے وقت کے مطابق`,am:'صبح',pm:'رات',g:'شامل ہوں',sh:'شاطبیہ اور درّہ کی شرح',ty:'طیبۃ النشر کی شرح'},
-fr:{n:'En direct',s:'Cours du Cheikh Mustafa Saqr',a:'Cours du Cheikh Mustafa Saqr dans',o:'Le Cheikh Mustafa Saqr s’excuse pour le cours d’aujourd’hui',c:'Nouvel horaire du cours d’aujourd’hui',t:(a,b)=>`de ${a} à ${b}, heure du Caire`,g:'Rejoindre',sh:'Explication d’ach-Chatibiyya et d’ad-Dourra',ty:'Explication de Tayyibat an-Nachr'},
-id:{n:'Sedang siaran langsung',s:'Pelajaran Syekh Mustafa Saqr',a:'Pelajaran Syekh Mustafa Saqr dimulai dalam',o:'Syekh Mustafa Saqr berhalangan mengajar hari ini',c:'Waktu baru pelajaran hari ini',t:(a,b)=>`pukul ${a} sampai ${b} waktu Kairo`,g:'Masuk',sh:'Syarah asy-Syathibiyyah dan ad-Durrah',ty:'Syarah Thayyibatun Nasyr'}};
+ar:{n:'الآن بث مباشر',s:'درس الشيخ مصطفى صقر',a:'درس الشيخ مصطفى صقر بعد',o:'اعتذر الشيخ مصطفى صقر عن درس اليوم',c:'موعد جديد لدرس اليوم',t:(a,b)=>`من ${a} إلى ${b} بتوقيت القاهرة`,am:'صباحًا',pm:'مساءً',g:'ادخل',sh:'شرح الشاطبية والدُّرَّة',ty:'شرح طيبة النشر',N:'الشيخ مصطفى فتحي صقر',d:['درس اليوم','درس الغد','الدرس القادم','اعتذار عن درس اليوم'],S:['شارك درس اليوم','شارك الاعتذار'],e:'للدخول إلى الدرس مباشرة'},
+en:{n:'Live now',s:'Sheikh Mustafa Saqr’s lesson',a:'Sheikh Mustafa Saqr’s lesson starts in',o:'Sheikh Mustafa Saqr has excused himself from today’s lesson',c:'New time for today’s lesson',t:(a,b)=>`${a} to ${b}, Cairo time`,am:'AM',pm:'PM',g:'Join',sh:'Explanation of al-Shatibiyyah and al-Durrah',ty:'Explanation of Tayyibat al-Nashr',N:'Sheikh Mustafa Fathi Saqr',d:['Today’s lesson','Tomorrow’s lesson','Next lesson','No lesson today'],S:['Share today’s lesson','Share this notice'],e:'Join the lesson directly'},
+ur:{n:'ابھی براہِ راست',s:'شیخ مصطفیٰ صقر کا درس',a:'شیخ مصطفیٰ صقر کا درس شروع ہونے میں',o:'شیخ مصطفیٰ صقر نے آج کے درس سے معذرت کی ہے',c:'آج کے درس کا نیا وقت',t:(a,b)=>`${a} سے ${b} تک، قاہرہ کے وقت کے مطابق`,am:'صبح',pm:'رات',g:'شامل ہوں',sh:'شاطبیہ اور درّہ کی شرح',ty:'طیبۃ النشر کی شرح',N:'شیخ مصطفیٰ فتحی صقر',d:['آج کا درس','کل کا درس','اگلا درس','آج درس نہیں ہوگا'],S:['آج کا درس شیئر کریں','یہ اطلاع شیئر کریں'],e:'درس میں براہِ راست شامل ہوں'},
+fr:{n:'En direct',s:'Cours du Cheikh Mustafa Saqr',a:'Cours du Cheikh Mustafa Saqr dans',o:'Le Cheikh Mustafa Saqr s’excuse pour le cours d’aujourd’hui',c:'Nouvel horaire du cours d’aujourd’hui',t:(a,b)=>`de ${a} à ${b}, heure du Caire`,g:'Rejoindre',sh:'Explication d’ach-Chatibiyya et d’ad-Dourra',ty:'Explication de Tayyibat an-Nachr',N:'Cheikh Mustafa Fathi Saqr',d:['Le cours d’aujourd’hui','Le cours de demain','Prochain cours','Pas de cours aujourd’hui'],S:['Partager le cours du jour','Partager cet avis'],e:'Rejoindre directement le cours'},
+id:{n:'Sedang siaran langsung',s:'Pelajaran Syekh Mustafa Saqr',a:'Pelajaran Syekh Mustafa Saqr dimulai dalam',o:'Syekh Mustafa Saqr berhalangan mengajar hari ini',c:'Waktu baru pelajaran hari ini',t:(a,b)=>`pukul ${a} sampai ${b} waktu Kairo`,g:'Masuk',sh:'Syarah asy-Syathibiyyah dan ad-Durrah',ty:'Syarah Thayyibatun Nasyr',N:'Syekh Mustafa Fathi Saqr',d:['Pelajaran hari ini','Pelajaran besok','Pelajaran berikutnya','Tidak ada pelajaran hari ini'],S:['Bagikan pelajaran hari ini','Bagikan pemberitahuan ini'],e:'Masuk langsung ke pelajaran'}};
 const L=X[lg]||X.ar,p2=n=>String(n).padStart(2,'0');
-const clk=m=>{m%=1440;const h=m/60|0,i=p2(m%60);return L.pm?`${h%12||12}:${i} ${h<12?L.am:L.pm}`:`${p2(h)}:${i}`};
+const clk=m=>{m%=1440;const h=m/60|0,i=p2(m%60);const x=h<12?L.am:L.pm,v=`${h%12||12}:${i}`;return L.pm?lg==='ur'?x+' '+v:v+' '+x:`${p2(h)}:${i}`};
 const DAYS=[/الأحد|الاحد/,/ال[اإ]ثنين/,/الثلاثاء/,/الأربعاء|الاربعاء/,/الخميس/,/الجمعة/,/السبت/],day=s=>DAYS.findIndex(r=>r.test(s));
 const DEF=[{w:6,m:1260,x:'الشاطبية'},{w:1,m:1260,x:'الشاطبية'},{w:3,m:1260,x:'طيبة'}];
 const FMT=new Intl.DateTimeFormat('en-u-ca-gregory-nu-latn',{timeZone:'Africa/Cairo',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric',hourCycle:'h23'});
@@ -37,7 +38,13 @@ function plan(d,w){const t=(acGet()||{}).t||'',v=localStorage.getItem(KEY)||'',k
  if(!row&&!b)return mv=null;
  const a=(row&&hour(row[3]))??(b?b.m:1260);let e=row?hour(row[4],1):null;if(e===null||e<=a)e=a+DUR;
  return mv={b,a,e,note:row?row[5]:'',chg:!!row&&(!b||a!==b.m)}}
-function state(){const c=cairo(),p=plan(c.d,c.w);if(!p)return null;const tp=p.b?(/طيبة/.test(p.b.x)?L.ty:/شاطبية/.test(p.b.x)?L.sh:p.b.x):'',J=(...z)=>z.filter(Boolean).join(' · ');
+const topic=p=>p.b?(/طيبة/.test(p.b.x)?L.ty:/شاطبية/.test(p.b.x)?L.sh:p.b.x):'';
+window.khLesson=()=>{const c=cairo(),z=Date.UTC(c.d/1e4|0,(c.d/100|0)%100-1,c.d%100,12);
+ for(let i=0;i<15;i++){const q=new Date(z+i*864e5),p=plan(q.getUTCFullYear()*1e4+(q.getUTCMonth()+1)*100+q.getUTCDate(),q.getUTCDay());if(!p||(p.off&&i)||(!p.off&&!i&&c.s>=p.e*60))continue;
+  const dt=q.toLocaleDateString({ar:'ar-EG-u-nu-latn',ur:'ur-PK-u-nu-latn',fr:'fr-FR',id:'id-ID'}[lg]||'en-GB',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  return p.off?{off:1,h:L.d[3],t:L.o,by:'',dt,tm:'',n:p.off.note}:{h:L.d[i>1?2:i],t:topic(p)||L.s,by:L.N,dt,tm:L.t(clk(p.a),clk(p.e)),n:p.note,e:L.e}}
+ return null};
+function state(){const c=cairo(),p=plan(c.d,c.w);if(!p)return null;const tp=topic(p),J=(...z)=>z.filter(Boolean).join(' · ');
  if(p.off)return{k:'off',b:L.o,t:p.off.note||tp,news:p.off.news};
  const l=p.a*60-c.s,at=L.t(clk(p.a),clk(p.e));
  if(l<=0)return c.s<p.e*60?{k:'live',b:L.n,t:J(L.s,tp,p.note),go:1}:null;
@@ -52,6 +59,7 @@ const CSS=`.onair{display:flex;align-items:center;gap:11px;margin:12px 0;padding
 .onair.soon b,.onair.soon small{text-align:center}
 .onair>em{flex:none;font-style:normal;font-weight:700;font-size:17px;line-height:1.5;padding:7px 16px;border-radius:999px;background:#fff6e0;color:#8a1420}.onair.soon>em{color:#124431}
 .onair:focus-visible{outline:3px solid #f0cf86;outline-offset:3px}
+.onairs{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;margin:-4px 0 12px;padding:5px 14px;border:1.5px solid #d3b272;border-radius:23px;background:#fffaf0;color:#6b1a2c;font:inherit;font-weight:700;font-size:17px;line-height:1.5;cursor:pointer}.onairs svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.onairs:focus-visible{outline:3px solid #d9ac45;outline-offset:2px}
 #app[data-air=off] .acban.acap{display:none}
 @keyframes onair{0%{box-shadow:0 0 0 0 rgba(255,255,255,.75)}100%{box-shadow:0 0 0 13px rgba(255,255,255,0)}}
 @media(prefers-reduced-motion:reduce){.onair>i{animation:none}}`;
@@ -63,15 +71,18 @@ let at=0;function pull(){if(D.hidden||Date.now()-at<6e4)return;at=Date.now();try
 let sh=null;const left=l=>{const h=l/3600|0;return(h?h+':':'')+p2((l%3600)/60|0)+':'+p2(l%60)};
 function tick(){const s=state(),old=app.querySelector('.onair'),bar=app.querySelector('.hbar'),mt=app.querySelector('.ac-mt');
  const air=s&&s.k==='off'&&s.news?'off':'';if((app.dataset.air||'')!==air)app.dataset.air=air;
- if(!s||!bar||(s.go&&!mt)){if(old)old.remove();return}
+ const sb=app.querySelector('.onairs');if(!s||!bar||(s.go&&!mt)){if(old)old.remove();if(sb)sb.remove();return}
  const id=[s.k,s.b,s.t,s.go?mt.getAttribute('href'):''].join('|');
- if(!old||old.dataset.id!==id){if(old)old.remove();
+ if(!old||old.dataset.id!==id){if(old)old.remove();if(sb)sb.remove();
   if(!D.getElementById('onaircss')){const c=D.createElement('style');c.id='onaircss';c.textContent=CSS;D.head.appendChild(c)}
   const a=D.createElement(s.go?'a':'div');a.className='onair '+s.k;a.dataset.id=id;if(s.go){a.href=mt.getAttribute('href');if(mt.target){a.target=mt.target;a.rel=mt.rel}}
   a.innerHTML=(s.k==='live'?'<i aria-hidden="true"></i>':'')+'<span><b></b>'+(s.k==='soon'?'<div role="timer"></div>':'')+(s.t?'<small></small>':'')+'</span>'+(s.go?'<em></em>':'');
   a.querySelector('b').textContent=s.b;if(s.t)a.querySelector('small').textContent=s.t;if(s.go)a.querySelector('em').textContent=L.g;
-  sh=s.k==='soon'?a.querySelector('div').attachShadow({mode:'open'}):null;bar.insertAdjacentElement('afterend',a)}
+  sh=s.k==='soon'?a.querySelector('div').attachShadow({mode:'open'}):null;bar.insertAdjacentElement('afterend',a);
+  if(window.khShare){const b=D.createElement('button');b.type='button';b.className='onairs';b.dataset.kh='a:mt';b.innerHTML=(window.khShareIcon||'')+'<span></span>';b.lastChild.textContent=L.S[s.k==='off'?1:0];a.insertAdjacentElement('afterend',b)}}
  if(sh&&s.k==='soon')sh.textContent=left(s.l)}
 let q=0;new MutationObserver(()=>{if(!q)q=setTimeout(()=>{q=0;tick()},60)}).observe(app,{childList:true,subtree:true});
 setInterval(()=>{if(!D.hidden)tick()},1000);setInterval(pull,18e4);D.addEventListener('visibilitychange',()=>{if(!D.hidden){tick();pull()}});tick();pull();
+// رابط مباشر للشيخ: index.html#dars
+const dars=()=>{if(location.hash!=='#dars'||!window.khShareLesson)return;history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>khShareLesson(),1500)};addEventListener('hashchange',dars);dars();
 })();
