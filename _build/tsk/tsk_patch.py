@@ -18,8 +18,8 @@ js=rd(H+'/tsk.js').replace('for(const v of __D__','for(const v of '+json.dumps('
 open(S+'/tools/tsk.js','w',encoding='utf-8',newline='').write(js)
 v=hashlib.md5(js.encode()).hexdigest()[:8]
 for f in ('index','mushaf','kids','matn','riwayat','book','exam','login'):
-    p=f'{S}/{f}.html';t=rd(p);u=re.sub(r'<script src="tools/tsk\.js[^>]*></script>','',t)
+    p=f'{S}/{f}.html';t=rd(p);u=re.sub(r'<script(?: defer)? src="tools/tsk\.js[^>]*></script>','',t)
     i=re.search(r'<head[^>]*>',u).end();m=re.search(r'<meta charset[^>]*>',u);i=m.end() if m else i
-    u=u[:i]+f'<script src="tools/tsk.js?v={v}"></script>'+u[i:]
+    u=u[:i]+f'<script defer src="tools/tsk.js?v={v}"></script>'+u[i:]
     if u!=t:open(p,'w',encoding='utf-8',newline='').write(u)
 print('tsk ok',len(D),len(js.encode())//1024,'KB')
