@@ -1,47 +1,77 @@
-// «الآن بث مباشر»: شريط بارز أعلى الرئيسية وقت درس الشيخ فقط، بتوقيت القاهرة (الصيفي والشتوي وحدهما).
-// الأيام والساعة والدرس من جدول الأكاديمية نفسه (صفوف «جدول»)، وإن تعذّر فالسبت والاثنين والأربعاء 9 مساءً. المدة DUR دقيقة.
-// يوم «الاعتذار» لا يظهر. والرابط من زر «غرفة المحاضرات» في الصفحة، فلا يُكتب هنا.
+// شريط درس الشيخ أعلى الرئيسية، بتوقيت القاهرة (الصيفي والشتوي وحدهما). حالاته:
+//   اعتذار: طول اليوم · تغيّر الموعد: من أول اليوم · عدّ تنازلي: قبل الدرس بـ SOON دقيقة · «الآن بث مباشر»: من البداية إلى النهاية.
+// المصدر جدول الأكاديمية: ورقة «البث» (اليوم، التاريخ، الحالة، من، إلى، ملاحظة) صف لكل درس بتاريخه، وإن لم يوجد صف اليوم
+// فصفوف «جدول» في «الأخبار» لمدة DUR دقيقة، وإن تعذّر كله فالسبت والاثنين والأربعاء 9 مساءً. وصف «اعتذار» في «الأخبار» يعمل أيضًا.
+// الرابط من زر «غرفة المحاضرات» في الصفحة، فلا يُكتب هنا.
 (()=>{
 const D=document,app=D.getElementById('app');if(!app)return;
-const DUR=60,lg=(D.documentElement.lang||'ar').slice(0,2);
+const DUR=60,SOON=120,DOOR=10,KEY='khadim-air-v1',URL_='https://docs.google.com/spreadsheets/d/1UOTVDp-ASNbqGtqVAJTlrPNtAlVRUWTp8QRJ-_l5ABU/export?format=csv&gid=730001001';
+const lg=(D.documentElement.lang||'ar').slice(0,2);
 const X={
-ar:{n:'الآن بث مباشر',s:'درس الشيخ مصطفى صقر',g:'ادخل',sh:'شرح الشاطبية والدُّرَّة',ty:'شرح طيبة النشر'},
-en:{n:'Live now',s:'Sheikh Mustafa Saqr’s lesson',g:'Join',sh:'Explanation of al-Shatibiyyah and al-Durrah',ty:'Explanation of Tayyibat al-Nashr'},
-ur:{n:'ابھی براہِ راست',s:'شیخ مصطفیٰ صقر کا درس',g:'شامل ہوں',sh:'شاطبیہ اور درّہ کی شرح',ty:'طیبۃ النشر کی شرح'},
-fr:{n:'En direct',s:'Cours du Cheikh Mustafa Saqr',g:'Rejoindre',sh:'Explication d’ach-Chatibiyya et d’ad-Dourra',ty:'Explication de Tayyibat an-Nachr'},
-id:{n:'Sedang siaran langsung',s:'Pelajaran Syekh Mustafa Saqr',g:'Masuk',sh:'Syarah asy-Syathibiyyah dan ad-Durrah',ty:'Syarah Thayyibatun Nasyr'}};
-const L=X[lg]||X.ar;
-const DAYS=[/الأحد|الاحد/,/ال[اإ]ثنين/,/الثلاثاء/,/الأربعاء|الاربعاء/,/الخميس/,/الجمعة/,/السبت/];
+ar:{n:'الآن بث مباشر',s:'درس الشيخ مصطفى صقر',a:'درس الشيخ مصطفى صقر بعد',o:'اعتذر الشيخ مصطفى صقر عن درس اليوم',c:'موعد جديد لدرس اليوم',t:(a,b)=>`من ${a} إلى ${b} بتوقيت القاهرة`,am:'صباحًا',pm:'مساءً',g:'ادخل',sh:'شرح الشاطبية والدُّرَّة',ty:'شرح طيبة النشر'},
+en:{n:'Live now',s:'Sheikh Mustafa Saqr’s lesson',a:'Sheikh Mustafa Saqr’s lesson starts in',o:'Sheikh Mustafa Saqr has excused himself from today’s lesson',c:'New time for today’s lesson',t:(a,b)=>`${a} to ${b}, Cairo time`,am:'AM',pm:'PM',g:'Join',sh:'Explanation of al-Shatibiyyah and al-Durrah',ty:'Explanation of Tayyibat al-Nashr'},
+ur:{n:'ابھی براہِ راست',s:'شیخ مصطفیٰ صقر کا درس',a:'شیخ مصطفیٰ صقر کا درس شروع ہونے میں',o:'شیخ مصطفیٰ صقر نے آج کے درس سے معذرت کی ہے',c:'آج کے درس کا نیا وقت',t:(a,b)=>`${a} سے ${b} تک، قاہرہ کے وقت کے مطابق`,am:'صبح',pm:'رات',g:'شامل ہوں',sh:'شاطبیہ اور درّہ کی شرح',ty:'طیبۃ النشر کی شرح'},
+fr:{n:'En direct',s:'Cours du Cheikh Mustafa Saqr',a:'Cours du Cheikh Mustafa Saqr dans',o:'Le Cheikh Mustafa Saqr s’excuse pour le cours d’aujourd’hui',c:'Nouvel horaire du cours d’aujourd’hui',t:(a,b)=>`de ${a} à ${b}, heure du Caire`,g:'Rejoindre',sh:'Explication d’ach-Chatibiyya et d’ad-Dourra',ty:'Explication de Tayyibat an-Nachr'},
+id:{n:'Sedang siaran langsung',s:'Pelajaran Syekh Mustafa Saqr',a:'Pelajaran Syekh Mustafa Saqr dimulai dalam',o:'Syekh Mustafa Saqr berhalangan mengajar hari ini',c:'Waktu baru pelajaran hari ini',t:(a,b)=>`pukul ${a} sampai ${b} waktu Kairo`,g:'Masuk',sh:'Syarah asy-Syathibiyyah dan ad-Durrah',ty:'Syarah Thayyibatun Nasyr'}};
+const L=X[lg]||X.ar,p2=n=>String(n).padStart(2,'0');
+const clk=m=>{m%=1440;const h=m/60|0,i=p2(m%60);return L.pm?`${h%12||12}:${i} ${h<12?L.am:L.pm}`:`${p2(h)}:${i}`};
+const DAYS=[/الأحد|الاحد/,/ال[اإ]ثنين/,/الثلاثاء/,/الأربعاء|الاربعاء/,/الخميس/,/الجمعة/,/السبت/],day=s=>DAYS.findIndex(r=>r.test(s));
 const DEF=[{w:6,m:1260,x:'الشاطبية'},{w:1,m:1260,x:'الشاطبية'},{w:3,m:1260,x:'طيبة'}];
-const FMT=new Intl.DateTimeFormat('en-u-ca-gregory-nu-latn',{timeZone:'Africa/Cairo',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23'});
-function cairo(){const o={};FMT.formatToParts(new Date()).forEach(p=>o[p.type]=+p.value);return{w:new Date(Date.UTC(o.year,o.month-1,o.day)).getUTCDay(),m:o.hour*60+o.minute,d:o.year*1e4+o.month*100+o.day}}
-const num=d=>d?d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate():0,day=s=>DAYS.findIndex(r=>r.test(s));
-function hour(s){s=acNum(s);const m=s.match(/(\d{1,2})(?:[:.](\d{2}))?/);if(!m)return 1260;let h=+m[1];if(h<12&&!/صباح|ص$|am/i.test(s))h+=12;return h*60+ +(m[2]||0)}
-function now(){const c=cairo();let S=[],off=false;
- try{const t=(acGet()||{}).t;if(t)acCSV(t).forEach(r=>{const[k,d,x,h,u]=[0,1,2,3,4].map(i=>(r[i]||'').trim());if(!x)return;
-  if(/جدول/.test(k)){const w=day(d);if(w>=0)S.push({w,m:hour(h),x})}
-  else if(/اعتذار/.test(k)){const a=num(acDate(d)),e=num(acDate(u)),w=day(d);if(a?c.d>=a&&c.d<=(e||a):(!e||c.d<=e)&&(w<0||w===c.w))off=true}})}catch(e){S=[]}
- if(!S.length)S=DEF;
- return off?null:S.find(s=>s.w===c.w&&c.m>=s.m&&c.m<s.m+DUR)||null}
-const CSS=`.onair{position:sticky;top:68px;z-index:30;display:flex;align-items:center;gap:11px;margin:12px 0;padding:10px 13px;border-radius:16px;border:2px solid #f0cf86;background:linear-gradient(180deg,#b3202c,#8a1420);color:#fff;text-decoration:none;text-align:start;box-shadow:0 6px 18px rgba(120,15,25,.35)}
+const FMT=new Intl.DateTimeFormat('en-u-ca-gregory-nu-latn',{timeZone:'Africa/Cairo',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric',hourCycle:'h23'});
+function cairo(){const o={};FMT.formatToParts(new Date()).forEach(p=>o[p.type]=+p.value);return{w:new Date(Date.UTC(o.year,o.month-1,o.day)).getUTCDay(),s:o.hour*3600+o.minute*60+o.second,d:o.year*1e4+o.month*100+o.day}}
+const num=d=>d?d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate():0;
+// «9» و«٩ مساءً» و«9:30 م» و21:00 كلها مساء، والصباح لا بد أن يُكتب «ص» أو «صباحًا». و12 في النهاية منتصف الليل
+function hour(s,end){s=acNum(s);const m=s.match(/(\d{1,2})(?:[:.](\d{1,2}))?/);if(!m)return null;let h=+m[1],i=+(m[2]||0);const am=/صباح|فجر|ص\s*$|am\s*$/i.test(s);
+ if(h>24||i>59)return null;if(h===12){if(end&&!/ظهر/.test(s))h=24;else if(am)h=0}else if(h<12&&!am)h+=12;return h*60+i}
+const rows=t=>acCSV(t).map(r=>[0,1,2,3,4,5].map(i=>(r[i]||'').trim()));
+let mk='',mv=null;
+function plan(d,w){const t=(acGet()||{}).t||'',v=localStorage.getItem(KEY)||'',k=d+'|'+t+'|'+v;if(k===mk)return mv;mk=k;
+ const S=[];let off=null,row=null;
+ try{rows(t).forEach(([k,dd,x,h,u])=>{if(!x)return;
+  if(/جدول/.test(k)){const i=day(dd);if(i>=0)S.push({w:i,m:hour(h)??1260,x})}
+  else if(/اعتذار/.test(k)){const a=num(acDate(dd)),e=num(acDate(u)),i=day(dd);if(a?d>=a&&d<=(e||a):(!e||d<=e)&&(i<0||i===w))off={note:x,news:1}}})}catch(e){}
+ try{rows(v).forEach(r=>{if(num(acDate(r[1]))===d)row=r})}catch(e){}
+ const b=(S.length?S:DEF).find(s=>s.w===w)||null;
+ if(row&&/اعتذ/.test(row[2]))off={note:row[5]||(off?off.note:''),news:!!off};
+ if(off)return mv={off,b};
+ if(!row&&!b)return mv=null;
+ const a=(row&&hour(row[3]))??(b?b.m:1260);let e=row?hour(row[4],1):null;if(e===null||e<=a)e=a+DUR;
+ return mv={b,a,e,note:row?row[5]:'',chg:!!row&&(!b||a!==b.m)}}
+function state(){const c=cairo(),p=plan(c.d,c.w);if(!p)return null;const tp=p.b?(/طيبة/.test(p.b.x)?L.ty:/شاطبية/.test(p.b.x)?L.sh:p.b.x):'',J=(...z)=>z.filter(Boolean).join(' · ');
+ if(p.off)return{k:'off',b:L.o,t:p.off.note||tp,news:p.off.news};
+ const l=p.a*60-c.s,at=L.t(clk(p.a),clk(p.e));
+ if(l<=0)return c.s<p.e*60?{k:'live',b:L.n,t:J(L.s,tp,p.note),go:1}:null;
+ if(l<=SOON*60)return{k:'soon',b:L.a,t:J(tp,at,p.note),l,go:l<=DOOR*60};
+ return p.chg?{k:'chg',b:L.c,t:J(L.s,at,p.note)}:null}
+const CSS=`.onair{display:flex;align-items:center;gap:11px;margin:12px 0;padding:11px 14px;border-radius:16px;border:2px solid #f0cf86;color:#fff;text-decoration:none;text-align:start;background:linear-gradient(180deg,#1f6a4c,#124431);box-shadow:0 6px 18px rgba(20,50,35,.3)}
+.onair.live{position:sticky;top:68px;z-index:30;background:linear-gradient(180deg,#b3202c,#8a1420);box-shadow:0 6px 18px rgba(120,15,25,.35)}
+.onair.off{background:linear-gradient(180deg,#5d4a3c,#3f3027);box-shadow:0 6px 18px rgba(60,45,35,.3)}
 .onair>i{flex:none;width:14px;height:14px;border-radius:50%;background:#fff;animation:onair 1.4s ease-out infinite}
-.onair>span{flex:1;min-width:0;display:grid;gap:2px;line-height:1.5}.onair b{font-size:21px;line-height:1.4;color:#fff}.onair small{font-size:15px;color:#fff}
-.onair>em{flex:none;font-style:normal;font-weight:700;font-size:17px;line-height:1.5;padding:7px 16px;border-radius:999px;background:#fff6e0;color:#8a1420}
+.onair>span{flex:1;min-width:0;display:grid;gap:2px;line-height:1.5}.onair b{font-size:20px;line-height:1.45;color:#fff}.onair small{font-size:15px;line-height:1.6;color:#fff}html[lang=ur] .onair b,html[lang=ur] .onair small{line-height:2}
+.onair>span>div{display:block;text-decoration:none;color:#ffe3a1;font:700 38px/1.2 system-ui,sans-serif;font-variant-numeric:tabular-nums;direction:ltr;text-align:center;letter-spacing:1px}
+.onair.soon b,.onair.soon small{text-align:center}
+.onair>em{flex:none;font-style:normal;font-weight:700;font-size:17px;line-height:1.5;padding:7px 16px;border-radius:999px;background:#fff6e0;color:#8a1420}.onair.soon>em{color:#124431}
 .onair:focus-visible{outline:3px solid #f0cf86;outline-offset:3px}
+#app[data-air=off] .acban.acap{display:none}
 @keyframes onair{0%{box-shadow:0 0 0 0 rgba(255,255,255,.75)}100%{box-shadow:0 0 0 13px rgba(255,255,255,0)}}
 @media(prefers-reduced-motion:reduce){.onair>i{animation:none}}`;
-let was=false;
-function tick(){const s=now(),old=app.querySelector('.onair'),bar=app.querySelector('.hbar'),mt=app.querySelector('.ac-mt');
- if(s&&!was){was=true;try{acFetch()}catch(e){}}if(!s)was=false;      // صفحة مفتوحة من قبل: يُقرأ الجدول من جديد، فقد يكون فيه اعتذار
- if(!s||!bar||!mt){if(old)old.remove();return}
- const x=/طيبة/.test(s.x)?L.ty:/شاطبية/.test(s.x)?L.sh:s.x;
- if(old&&old.dataset.x===x&&old.href===mt.href)return;if(old)old.remove();
- if(!D.getElementById('onaircss')){const c=D.createElement('style');c.id='onaircss';c.textContent=CSS;D.head.appendChild(c)}
- const a=D.createElement('a');a.className='onair';a.href=mt.href;a.target='_blank';a.rel='noopener noreferrer';a.dataset.x=x;
- a.innerHTML='<i aria-hidden="true"></i><span><b></b><small></small></span><em></em>';
- a.querySelector('b').textContent=L.n;a.querySelector('small').textContent=L.s+(lg==='ar'||lg==='ur'?'، ':', ')+x;a.querySelector('em').textContent=L.g;
- bar.insertAdjacentElement('afterend',a)}
-let q=0;const soon=()=>{if(q)return;q=setTimeout(()=>{q=0;tick()},60)};
-new MutationObserver(soon).observe(app,{childList:true,subtree:true});
-setInterval(tick,20000);D.addEventListener('visibilitychange',()=>{if(!D.hidden)tick()});tick();
+// الجدول يُقرأ عند الفتح، وعند الرجوع إلى الصفحة، وكل 3 دقائق وهي مفتوحة
+let at=0;function pull(){if(D.hidden||Date.now()-at<6e4)return;at=Date.now();try{acFetch()}catch(e){}
+ const c=new AbortController();setTimeout(()=>c.abort(),8000);
+ fetch(URL_+'&t='+Date.now(),{signal:c.signal,cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject()).then(t=>{if(/التاريخ/.test(t.slice(0,300))&&/الحالة/.test(t.slice(0,300))){localStorage.setItem(KEY,t);tick()}}).catch(()=>{})}
+// العدّاد داخل shadow: تغيّره كل ثانية لا يوقظ مراقبي الصفحة
+let sh=null;const left=l=>{const h=l/3600|0;return(h?h+':':'')+p2((l%3600)/60|0)+':'+p2(l%60)};
+function tick(){const s=state(),old=app.querySelector('.onair'),bar=app.querySelector('.hbar'),mt=app.querySelector('.ac-mt');
+ const air=s&&s.k==='off'&&s.news?'off':'';if((app.dataset.air||'')!==air)app.dataset.air=air;
+ if(!s||!bar||(s.go&&!mt)){if(old)old.remove();return}
+ const id=[s.k,s.b,s.t,s.go?mt.href:''].join('|');
+ if(!old||old.dataset.id!==id){if(old)old.remove();
+  if(!D.getElementById('onaircss')){const c=D.createElement('style');c.id='onaircss';c.textContent=CSS;D.head.appendChild(c)}
+  const a=D.createElement(s.go?'a':'div');a.className='onair '+s.k;a.dataset.id=id;if(s.go){a.href=mt.href;a.target='_blank';a.rel='noopener noreferrer'}
+  a.innerHTML=(s.k==='live'?'<i aria-hidden="true"></i>':'')+'<span><b></b>'+(s.k==='soon'?'<div role="timer"></div>':'')+(s.t?'<small></small>':'')+'</span>'+(s.go?'<em></em>':'');
+  a.querySelector('b').textContent=s.b;if(s.t)a.querySelector('small').textContent=s.t;if(s.go)a.querySelector('em').textContent=L.g;
+  sh=s.k==='soon'?a.querySelector('div').attachShadow({mode:'open'}):null;bar.insertAdjacentElement('afterend',a)}
+ if(sh&&s.k==='soon')sh.textContent=left(s.l)}
+let q=0;new MutationObserver(()=>{if(!q)q=setTimeout(()=>{q=0;tick()},60)}).observe(app,{childList:true,subtree:true});
+setInterval(()=>{if(!D.hidden)tick()},1000);setInterval(pull,18e4);D.addEventListener('visibilitychange',()=>{if(!D.hidden){tick();pull()}});tick();pull();
 })();
