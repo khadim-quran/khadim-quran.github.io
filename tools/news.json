@@ -1,5 +1,5 @@
 {
- "v": "20261230-6",
+ "v": "20261230-7",
  "d": [
   [
    "2026-12-19",
@@ -27,6 +27,7 @@
    "t": "2026-12-26",
    "ar": [
     "«مصحفي المطبوع»: حفظت على غير مصحف المدينة؟ اختر مصحفك (الهندي والباكستاني 15 أو 16 سطرًا، أو أي مصحف آخر مثل الشمرلي)، فترى رقم صفحته، وتقفز إليها، وتقرؤها وتسمّعها بحدودها التي حفظتها. من «المزيد» داخل المصحف",
+    "«مكتبة البطاقات» في أدوات المسلم: كلمات الشيخ والآيات والأحاديث والأدعية في مكان واحد. اختر بالموضوع أو العنوان، وبدّل لون البطاقة، وأرسلها لزميلك برابط يفتحها عنده",
     "كتاب «باب الاستفهام المكرر» لفضيلة الشيخ مصطفى فتحي صقر متاح للتحميل كاملًا، ومعه درسه التفاعلي في المكتبة",
     "كلمة جديدة من الشيخ: «علوُّ الهمة طريقُ الوصول». تجدها في بطاقة الترحيب، وفي «من توجيهات فضيلة الشيخ»",
     "متن الدرة المضية ومتن الشاطبية صارا كالمصحف: صفحات نسخة الشيخ كما هي، ومعها القلم والملاحظات والبحث وخريطة الحفظ، والتسميع بالصوت بالباب أو بعدد الأبيات. تجدها في القائمة: «تسميع المتون»",
@@ -45,6 +46,7 @@
    ],
    "en": [
     "“My printed Mushaf”: did you memorise from another Mushaf? Choose yours (Indo-Pak 15 or 16 lines, or any other such as Shamarly) to see its page number, jump to it, and read and recite the page you know. Under “More” in the Mushaf",
+    "The “Card library” in Muslim tools: the Sheikh’s words, verses and hadith in one place. Choose by topic or title, change the card’s colour, and send it with a link that opens it",
     "The Sheikh’s book “The Chapter of the Repeated Question” can now be downloaded in full, beside its interactive lesson in the library",
     "New words from the Sheikh: “High aspiration is the way to arrive”. Find them on the welcome card and among the Sheikh’s guidance",
     "The poems al-Durrah and al-Shatibiyyah now work like the Mushaf: the Sheikh’s own pages, with the pen, notes, search and hifz map, and voice recitation by chapter or by number of lines. Find them in the menu: “Recite the poems”",
@@ -63,6 +65,7 @@
    ],
    "ur": [
     "«میرا مطبوعہ مصحف»: کیا آپ نے کسی اور مصحف سے حفظ کیا؟ اپنا مصحف چنیں (ہندی و پاکستانی 15 یا 16 سطری، یا کوئی اور)، اس کا صفحہ نمبر دیکھیں، اس پر جائیں، اور اپنا صفحہ پڑھیں اور سنائیں۔ مصحف میں «مزید» سے",
+    "مسلمان کے اوزار میں «کارڈز کی لائبریری»: شیخ کے اقوال، آیات اور احادیث ایک جگہ۔ موضوع یا عنوان سے منتخب کریں، کارڈ کا رنگ بدلیں، اور لنک کے ساتھ بھیجیں",
     "شیخ مصطفی فتحی صقر کی کتاب «باب الاستفہام المکرر» اب مکمل ڈاؤن لوڈ کے لیے دستیاب ہے، کتب خانے میں اس کے تعاملی سبق کے ساتھ",
     "شیخ کی نئی نصیحت: «بلند ہمتی منزل تک پہنچنے کا راستہ ہے»۔ خوش آمدید کارڈ اور شیخ کی ہدایات میں دیکھیں",
     "متنِ الدرۃ اور متنِ الشاطبیہ اب مصحف کی طرح ہیں: شیخ کے نسخے کے صفحات، ساتھ قلم، نوٹس، تلاش اور حفظ کا نقشہ، اور باب یا اشعار کی تعداد کے حساب سے آواز سے سنانا۔ فہرست میں «متون زبانی سنائیں» دیکھیں",
@@ -81,6 +84,7 @@
    ],
    "fr": [
     "« Mon Mushaf imprimé » : vous avez mémorisé dans un autre Mushaf ? Choisissez le vôtre (indo-pakistanais 15 ou 16 lignes, ou tout autre, comme le Chamarli) pour voir son numéro de page, y aller, puis lire et réciter la page que vous connaissez. Dans « Plus », à l’intérieur du Mushaf",
+    "La « Bibliothèque de cartes » dans les outils du musulman : paroles du cheikh, versets et hadiths réunis. Choisissez par thème ou par titre, changez la couleur et envoyez la carte avec un lien qui l’ouvre",
     "Le livre du Cheikh « Le chapitre de l’interrogation répétée » se télécharge maintenant en entier, à côté de sa leçon interactive dans la bibliothèque",
     "Un nouveau message du cheikh : « La haute aspiration mène au but ». À lire sur la carte d’accueil et parmi ses conseils",
     "Les poèmes ad-Durra et ach-Chatibiyya fonctionnent désormais comme le Moushaf : les pages mêmes du Cheikh, avec le stylo, les notes, la recherche et la carte de mémorisation, et la récitation à voix haute par chapitre ou par nombre de vers. Dans le menu : « Réciter les poèmes »",
@@ -99,6 +103,7 @@
    ],
    "id": [
     "“Mushaf cetak saya”: menghafal dari mushaf lain? Pilih mushaf Anda (Indo-Pakistan 15 atau 16 baris, atau yang lain seperti Syamarli) untuk melihat nomor halamannya, membukanya, lalu membaca dan menyetorkan halaman yang Anda hafal. Di menu “Lainnya” dalam mushaf",
+    "“Perpustakaan kartu” di alat muslim: ucapan Syekh, ayat, dan hadis di satu tempat. Pilih menurut tema atau judul, ganti warnanya, lalu kirim dengan tautan yang membukanya",
     "Kitab Syekh “Bab Istifham Mukarrar” kini dapat diunduh lengkap, di samping pelajaran interaktifnya di perpustakaan",
     "Pesan baru dari Syekh: “Cita-cita tinggi adalah jalan untuk sampai”. Ada di kartu sambutan dan di antara arahan Syekh",
     "Matan ad-Durrah dan asy-Syathibiyyah kini seperti mushaf: halaman asli dari Syekh, lengkap dengan pena, catatan, pencarian dan peta hafalan, serta setoran suara per bab atau per jumlah bait. Buka di menu: “Setoran matan”",
