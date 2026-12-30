@@ -31,8 +31,16 @@ wr(f,t);TV=hashlib.md5(t.encode()).hexdigest()[:8]
 # 2) الصفحة، والسور، وملف التثبيت
 os.makedirs(S+'/ne/q',exist_ok=True)
 for i,v in enumerate(X):wr(f'{S}/ne/q/{i+1}.json',J(v))
+NW=[]   # المسلم الجديد (new.json): q آية من نص المصحف (سورة، آية، المعنى، من كلمة، إلى كلمة)، s خطوة، p نص، h عنوان، z ذكر ونطقه ومعناه، f آية من الفاتحة، l رابط درس
+for l in json.loads(rd(D+'/new.json')):
+    o=[]
+    for x in l['d']:
+        if x[0]=='q':w=X[x[1]-1][x[2]-1].split();o.append(['q',' '.join(w[slice(*x[4:6])] if len(x)>4 else w),x[3],x[1],x[2]])
+        elif x[0]=='f':o.append(['f',X[0][x[1]-1],x[2],x[1]])
+        else:o.append(x)
+    NW.append([l['t'],o])
 h=rd(D+'/page.html');h=re.sub(r'\{\{(\w+)\}\}',lambda m:P[m[1]],h)
-for k,v in [('T',P),('SN',Q['n']),('AN',Q['a']),('AC',[len(x) for x in X]),('PG',Q['p'])]:h=re.sub(r'/\*'+k+r'\*/(\{\}|\[\])',lambda m:J(v),h)
+for k,v in [('T',P),('SN',Q['n']),('AN',Q['a']),('AC',[len(x) for x in X]),('PG',Q['p']),('NW',NW)]:h=re.sub(r'/\*'+k+r'\*/(\{\}|\[\])',lambda m:J(v),h)
 h=h.replace("/*BM*/''",J(X[0][0])).replace('/*TV*/',TV);assert '/*T' not in h and '{{' not in h
 wr(S+'/ne.html',h)
 M=json.loads(rd(S+'/manifest-id.webmanifest'));M.update(name=P['name'],short_name=P['name'],description=P['desc'],lang='ne',start_url='ne.html',id='khadim-quran-ne')

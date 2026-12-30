@@ -65,6 +65,11 @@ for q in d['q']+d['ai']['q']:
     page('q-'+q['id'],t,('سؤال من '+q['loc'].split(' · ')[0]+' · ' if q.get('loc') else '')+'أجب، واعرف الصواب وسببه · برنامج خادم القرآن الكريم · قسم الأسئلة','q-ar','index.html#q='+q['id'])
 QG={'en':('A question for you from the Quran','Answer it, and see what is right and why · Khadim al-Quran · Questions'),'ur':('آپ کے لیے قرآن سے ایک سوال','جواب دیں، اور درست جواب اور اس کی وجہ جانیں · خادم القرآن الکریم · سوالات'),'fr':('Une question sur le Coran pour vous','Répondez, puis découvrez la bonne réponse et pourquoi · Khadim al-Quran · Questions'),'id':('Satu soal Al-Quran untukmu','Jawab, lalu lihat jawaban yang benar beserta alasannya · Khadim al-Quran · Soal')}
 for l,(t,x) in QG.items():page('q-'+l,t,x,'q-'+l,l+'.html',l,"'../"+l+".html#q='+((location.search.match(/i=([\\w-]+)/)||[])[1]||'')")
+# روابط اللغات (tools/lang.js): المعاينة بالعربي وبلغة أهله، والفتح على اللغة. من لم يختر لغة من قبل تُحفظ له، ومن اختار غيرها يراها هذه المرة ولا يتغير اختياره
+LK=json.loads(re.sub(r"'",'"',re.search(r'const L=(\{.*?\});',rd(S+'/tools/lang.js'))[1].replace('’','\u2019')).replace('ar:','"ar":',1).replace('en:[','"en":[').replace('fr:[','"fr":[').replace('id:[','"id":[').replace('ur:[','"ur":[').replace('ne:[','"ne":['))
+for l,(a,n,x) in LK.items():
+    to='index.html' if l=='ar' else l+'.html'
+    page('l-'+l,'خادم القرآن الكريم بالعربية' if l=='ar' else a+' · '+n,x if l=='ar' else x+' · خادم القرآن الكريم','l-'+l,to,'ar',"(()=>{try{const K='khadim-lang',v=localStorage.getItem(K);v?v!=='"+l+"'&&sessionStorage.setItem('khadim-lang-go',Date.now()):localStorage.setItem(K,'"+l+"')}catch(e){}return'../"+to+"'})()")
 GM=json.load(open(D+'/games.json'));GD={'ar':'صاحبك يدعوك إلى اللعب · برنامج خادم القرآن الكريم · ألعاب القرآن','en':'Your friend invites you to play · Khadim al-Quran · Quran games','ur':'آپ کا دوست آپ کو کھیلنے کی دعوت دیتا ہے · خادم القرآن الکریم · قرآنی کھیل','fr':'Votre ami vous invite à jouer · Khadim al-Quran · Jeux du Coran','id':'Temanmu mengajakmu bermain · Khadim al-Quran · Permainan Al-Quran'}
 for l,L in GM.items():
     for k,(n,x) in L.items():page('g-'+k+('' if l=='ar' else '-'+l),n,GD[l],f'g-{k}-{l}',f'kids.html?lg={l}&gm='+k,l)
