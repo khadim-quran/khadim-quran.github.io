@@ -1,5 +1,5 @@
 {
- "v": "20261230-8",
+ "v": "20261230-9",
  "d": [
   [
    "2026-12-19",
@@ -26,6 +26,8 @@
   {
    "t": "2026-12-26",
    "ar": [
+    "قسم «الاختبارات» الجديد، وأوله «اختبار مقدمة الطيبة» قريبًا: ورقة هادئة تجيب فيها بالكتابة أو بصوتك أو بالقلم، ثم تعرف درجتك وتذاكر أخطاءك",
+    "دائرة القلم معك في المصاحف والكتب: خافتة في طرف الشاشة، اسحبها حيث تريد، واضغط عليها يُفتح الشريط في مكانها، وسهمه يعرض كل الأدوات. و«مصاحف الروايات» تفتح على قائمة الروايات الخمس، و«ترجمات المعاني» في الرئيسية",
     "زر مشاركة بجانب كل لغة في «الضبط واللغة»: أرسل البرنامج إلى من تعرف، فيفتح عنده بلغته مباشرة",
     "قسم «المسلم الجديد» بالنيبالية: 6 دروس قصيرة في الشهادة والوضوء والصلاة والفاتحة",
     "«مصحفي المطبوع»: حفظت على غير مصحف المدينة؟ اختر مصحفك (الهندي والباكستاني 15 أو 16 سطرًا، أو أي مصحف آخر مثل الشمرلي)، فترى رقم صفحته، وتقفز إليها، وتقرؤها وتسمّعها بحدودها التي حفظتها. من «المزيد» داخل المصحف",
@@ -47,6 +49,8 @@
     "وسام الربع في المصحف صار يعمل: اضغط عليه لتستمع إلى الربع أو تسمّعه من حفظك أو تختبر نفسك فيه، وعلّم «أتممت حفظ هذا الربع» فتظهر عليه علامة ذهبية. ومعه وسام أخضر عند مواضع سجود التلاوة"
    ],
    "en": [
+    "A new “Exams” section, in Arabic: friendly practice papers answered by typing, by voice or with the pen, then your mark and your mistakes to revise. The first one is coming soon",
+    "The pen circle is now with you in the mushafs and the books: faint at the edge of the screen, drag it anywhere, tap it to open the tools, and the arrow shows them all. “Riwayat” opens on a list of the five, and “Translations of the meanings” is on the home page",
     "A share button beside every language in “Settings & language”: send the app to someone and it opens in their own language",
     "A “New Muslim” section in Nepali: 6 short lessons on the shahada, wudu, prayer and al-Fatiha",
     "“My printed Mushaf”: did you memorise from another Mushaf? Choose yours (Indo-Pak 15 or 16 lines, or any other such as Shamarly) to see its page number, jump to it, and read and recite the page you know. Under “More” in the Mushaf",
@@ -68,6 +72,8 @@
     "The quarter medallion in the Mushaf now works: tap it to listen to the quarter, recite it from memory or test yourself, and tick “I have memorised this quarter” to put a golden mark on it. A green medallion now shows the places of prostration"
    ],
    "ur": [
+    "نیا حصہ «اختبارات» (عربی میں): مشق کے لیے دوستانہ پرچے، لکھ کر، بول کر یا قلم سے جواب دیں، پھر اپنے نمبر اور غلطیاں دیکھیں۔ پہلا پرچہ جلد آ رہا ہے",
+    "قلم کا دائرہ اب مصاحف اور کتابوں میں آپ کے ساتھ ہے: اسکرین کے کنارے ہلکا سا نظر آتا ہے، جہاں چاہیں کھینچیں، دبانے سے اوزار کھلتے ہیں۔ «روایات» پر پانچوں روایات کی فہرست کھلتی ہے، اور «معانی کے تراجم» ہوم پیج پر ہے",
     "«ترتیب اور زبان» میں ہر زبان کے ساتھ شیئر کا بٹن: ایپ کسی کو بھیجیں، وہ سیدھی اس کی زبان میں کھلے گی",
     "نیپالی میں «نئے مسلمان» کا حصہ: شہادت، وضو، نماز اور فاتحہ پر 6 مختصر اسباق",
     "«میرا مطبوعہ مصحف»: کیا آپ نے کسی اور مصحف سے حفظ کیا؟ اپنا مصحف چنیں (ہندی و پاکستانی 15 یا 16 سطری، یا کوئی اور)، اس کا صفحہ نمبر دیکھیں، اس پر جائیں، اور اپنا صفحہ پڑھیں اور سنائیں۔ مصحف میں «مزید» سے",
@@ -89,6 +95,8 @@
     "مصحف میں ربع کا نشان اب کام کرتا ہے: اسے دبا کر ربع سنیں، زبانی سنائیں یا خود کو آزمائیں، اور «میں نے یہ ربع حفظ کر لیا» پر نشان لگائیں تو اس پر سنہری علامت آ جاتی ہے۔ سجدۂ تلاوت کے مقامات پر سبز نشان بھی ہے"
    ],
    "fr": [
+    "Nouvelle rubrique « Examens », en arabe : des épreuves d’entraînement, à remplir au clavier, à la voix ou au stylet, puis votre note et vos erreurs à revoir. La première arrive bientôt",
+    "Le cercle du stylet vous accompagne dans les mushafs et les livres : discret au bord de l’écran, il se déplace où vous voulez, un appui ouvre les outils et la flèche les montre tous. « Riwayat » s’ouvre sur la liste des cinq, et « Traductions des sens » est sur la page d’accueil",
     "Un bouton de partage à côté de chaque langue dans les réglages : envoyez l’application, elle s’ouvre directement dans la langue de votre ami",
     "Une section « Nouveau musulman » en népalais : 6 courtes leçons sur l’attestation de foi, les ablutions, la prière et al-Fatiha",
     "« Mon Mushaf imprimé » : vous avez mémorisé dans un autre Mushaf ? Choisissez le vôtre (indo-pakistanais 15 ou 16 lignes, ou tout autre, comme le Chamarli) pour voir son numéro de page, y aller, puis lire et réciter la page que vous connaissez. Dans « Plus », à l’intérieur du Mushaf",
@@ -110,6 +118,8 @@
     "Le médaillon du quart est maintenant actif : touchez-le pour écouter le quart, le réciter de mémoire ou vous tester, et cochez que vous l’avez mémorisé pour y poser une marque dorée. Un médaillon vert signale les endroits de prosternation"
    ],
    "id": [
+    "Bagian baru “Ujian”, dalam bahasa Arab: soal latihan yang dijawab dengan mengetik, suara, atau pena, lalu nilai dan kesalahan Anda untuk dipelajari. Ujian pertama segera hadir",
+    "Lingkaran pena kini menemani Anda di mushaf dan kitab: samar di tepi layar, geser ke mana saja, ketuk untuk membuka alat, dan panahnya menampilkan semuanya. “Riwayat” terbuka pada daftar lima riwayat, dan “Terjemahan makna” ada di beranda",
     "Tombol bagikan di samping setiap bahasa di pengaturan: kirim aplikasi ini, dan langsung terbuka dalam bahasa penerimanya",
     "Bagian “Muslim baru” dalam bahasa Nepal: 6 pelajaran singkat tentang syahadat, wudu, salat, dan Al-Fatihah",
     "“Mushaf cetak saya”: menghafal dari mushaf lain? Pilih mushaf Anda (Indo-Pakistan 15 atau 16 baris, atau yang lain seperti Syamarli) untuk melihat nomor halamannya, membukanya, lalu membaca dan menyetorkan halaman yang Anda hafal. Di menu “Lainnya” dalam mushaf",
