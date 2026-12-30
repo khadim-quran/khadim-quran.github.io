@@ -76,11 +76,12 @@ GM=json.load(open(D+'/games.json'));GD={'ar':'صاحبك يدعوك إلى ال�
 for l,L in GM.items():
     for k,(n,x) in L.items():page('g-'+k+('' if l=='ar' else '-'+l),n,GD[l],f'g-{k}-{l}',f'kids.html?lg={l}&gm='+k,l)
 # أزرار الأكاديمية: النصوص من tools/share.js والروابط من ACL في الرئيسية. الصفحة تنقل فورًا، وفيها زر لمن لم ينتقل
+sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/meet');from meet_patch import MT      # أندرويد: يفتح تطبيق Meet مباشرة
 AC=json.loads(re.search(r'^const AC=(\{.*\}),ac=',rd(S+'/tools/share.js'),re.M)[1]);AL=dict(re.findall(r"\['(wa|tg|mt|em)','([^']+)'",rd(S+'/index.html').split('const ACL=')[1][:3000]));assert len(AL)==4
 for l,x in AC.items():
     for k,u in AL.items():
-        n=f'ac-{k}'+('' if l=='ar' else '-'+l);page(n,x[k][0],x[k][1]+' · '+x['k'],n if os.path.exists(f'{O}/img/{n}.jpg') else f'ac-{k}','',l,json.dumps(u))
-        q=f'{O}/{n}.html';h=rd(q);i=h.index('<body');wr(q,h[:i]+f'<body style="margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;box-sizing:border-box;background:#fffaf0;color:#6b1a2c;font:20px/1.7 system-ui;text-align:center"><img src="../seal-m.webp" width="110" height="110" alt=""><b style="font-size:26px">{E(x[k][0])}</b><span>{E(x[k][1])}</span><a href="{E(u)}" style="background:#6b1a2c;color:#fdf1d3;text-decoration:none;font-weight:700;border-radius:30px;padding:12px 40px">{E(x["go"])}</a><a href="../{"index" if l=="ar" else l}.html" style="color:inherit">{NM[l]}</a></body></html>')
+        n=f'ac-{k}'+('' if l=='ar' else '-'+l);page(n,x[k][0],x[k][1]+' · '+x['k'],n if os.path.exists(f'{O}/img/{n}.jpg') else f'ac-{k}','',l,f'({MT})({json.dumps(u)})' if k=='mt' else json.dumps(u))
+        q=f'{O}/{n}.html';h=rd(q);i=h.index('<body');wr(q,h[:i]+f'<body style="margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;box-sizing:border-box;background:#fffaf0;color:#6b1a2c;font:20px/1.7 system-ui;text-align:center"><img src="../seal-m.webp" width="110" height="110" alt=""><b style="font-size:26px">{E(x[k][0])}</b><span>{E(x[k][1])}</span><a{' id="go"' if k=="mt" else ""} href="{E(u)}" style="background:#6b1a2c;color:#fdf1d3;text-decoration:none;font-weight:700;border-radius:30px;padding:12px 40px">{E(x["go"])}</a><a href="../{"index" if l=="ar" else l}.html" style="color:inherit">{NM[l]}</a>'+(f'<script>go.href=({MT})(go.href)</script>' if k=='mt' else '')+'</body></html>')
 for f in os.listdir(O):
     if f.endswith('.html') and f not in seen:os.remove(O+'/'+f)
 # ملفات التذكير اليومي بالورد لتقويم آيفون: ملف لكل نصف ساعة ولغة، والوقت محلي حيث كان صاحبه (wird.js)
