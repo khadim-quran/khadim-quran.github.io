@@ -128,3 +128,6 @@
 
 ## editions: طبعات المصحف (30 ديسمبر 2026)
 الشرح في أول `_build/editions/ed_patch.py`. المحرك `ed.js` (داخل الصفحة: `ED` و`PL(صفحة)` للرقم المطبوع)، والواجهة `tools/ed.js` و`ed.css` (زر «الطبعة»، وقائمة الطبعات، وشاشة «اختر مصحفك» مرة واحدة بمفتاح `khadim-mushaf-edc`)، والمصغّرات `tools/ed/`. الاختيار في `khadim-mushaf-ed`. قبل نشر أي طبعة: `NODE_PATH=... node _build/editions/check.js http://127.0.0.1:8123/ sh 390 780` على أكثر من مقاس.
+
+## looks: أشكال الصفحة الأصلية (30 ديسمبر 2026)
+الشرح في أول `_build/looks/looks_patch.py`. المتون تفتح على `kt` (الكتاب الأصلي) محفوظًا في `khadim-mushaf-mpaper`، وصفحتها الأولى يسرى، وأمامها صفحة افتتاح (`matn/page/open.js`). مشاركة أزرار الأكاديمية: `const AC` في `tools/share.js`، وصورها `share/og_ac.js`.

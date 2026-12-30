@@ -13,7 +13,7 @@ t=re.sub(r'<!--og2-->.*?<!--/og2-->','',t,flags=re.S);t=sub(t,'<title>مصاحف
 t=cut(t,"(()=>{try{const K='khadim-lang'",'</script>')
 # ---- البيانات
 t=cut(t,'// مصاحف الروايات: نفس مصحف حفص','</script>',rd(H+'data.js'))
-t=re.sub(r'(<script type="text/plain" class="rwx" id="rw1">).*?</script>',lambda m:m[1]+rd(H+'layer.js')+'</script>',t,count=1,flags=re.S)
+t=re.sub(r'(<script type="text/plain" class="rwx" id="rw1">).*?</script>',lambda m:m[1]+rd(H+'layer.js')+rd(H+'open.js')+'</script>',t,count=1,flags=re.S)
 t=re.sub(r'\n/\* ألوان الخلاف مع حفص \*/.*?(?=</style>)','',t,flags=re.S)
 # ---- الصفحة
 t=re.sub(r'const FO=\[\[0,40956\].*?\n(?=async function pageFont)','const FO=null;\n',t,count=1,flags=re.S)
@@ -126,6 +126,21 @@ k=k.replace("// التسميع بالصوت (حفص)","// مولَّد من tasm
 k+="if(!document.getElementById('mbd1'))document.body.insertAdjacentHTML('beforeend','<svg width=\"0\" height=\"0\" style=\"position:absolute\" aria-hidden=\"true\"><filter id=\"mbd1\"><feMorphology operator=\"erode\" radius=\".28\"/></filter><filter id=\"mbd2\"><feMorphology operator=\"erode\" radius=\".55\"/></filter></svg>');\n"
 open(S+'/matn/tasmi.js','w',encoding='utf-8',newline='').write(k)
 t=sub(t,'tasmi.js?v=@@','tasmi.js?v='+hashlib.md5(k.encode()).hexdigest()[:8])
+# ---- شكل الكتاب الأصلي هو الافتراضي، والبداية من الصفحة اليسرى كالمطبوع، وأمامها صفحة الافتتاح (page/open.js)
+t=sub(t,"paper=LS.g('paper','green')","paper=LS.g('mpaper',LS.g('paper','')==='night'?'night':'kt')");t=sub(t,"LS.s('paper',paper)","LS.s('mpaper',paper)")
+t=sub(t,'<script src="riwayat/img.js','<script>window.LKM=1</script><script src="riwayat/img.js')
+t=sub(t,"const i=two?Math.floor((p-1)/2)*2:p-1,w=","const i=two?Math.floor(p/2)*2:p-1,w=")
+t=sub(t,"i=Math.round(-book.scrollLeft/w)+1;if(two?Math.floor((i-1)/2)!==Math.floor((cur-1)/2):i!==cur)","i=Math.round(-book.scrollLeft/w)+(two?0:1);if(two?Math.floor(i/2)!==Math.floor(cur/2):i!==cur)")
+t=sub(t,"two?Math.floor((p-1)/2)===Math.floor((cur-1)/2):p===cur","two?Math.floor(p/2)===Math.floor(cur/2):p===cur",t.count("two?Math.floor((p-1)/2)===Math.floor((cur-1)/2):p===cur"))
+t=sub(t,"two?[Math.floor((cur-1)/2)*2+1,Math.floor((cur-1)/2)*2+2]:[cur]","two?[Math.floor(cur/2)*2,Math.floor(cur/2)*2+1].filter(p=>p>0&&p<=NP):[cur]")
+t=sub(t,"const i=two?Math.floor((cur-1)/2)*2:cur-1","const i=two?Math.floor(cur/2)*2-1:cur-1",2)
+t=sub(t,"const base=p=>two?Math.floor((p-1)/2)*2+1:p;","const base=p=>two?Math.floor(p/2)*2:p,SL=p=>p>0&&p<=NP?book.children[p-1]:p===0&&two?book.lastElementChild:null;")
+t=sub(t,"const s=book.children[p-1],g=s&&s.querySelector('.page');if(!g)return null;","const s=SL(p),g=s&&s.querySelector('.page');if(!g)return null;")
+t=sub(t,"const p=+d.dataset.w,s=book.children[p-1]","const p=+d.dataset.w,s=SL(p)");t=sub(t,"(two&&p%2?book","(two&&p%2===0?book");t=sub(t,"const gs=p&&book.children[p-1]","const gs=SL(p)")
+t=sub(t,"'pt-pb '+(p%2?'r':'l')","'pt-pb '+(p%2?'l':'r')");t=sub(t,"!two&&(cur%2?d>0&&cur<NP:d<0)","!two&&(cur%2?d<0&&cur>1:d>0&&cur<NP)")
+t=sub(t,"if(n<1||n>NP)return null;","if(n<(two?0:1)||n>NP)return null;");t=sub(t,"d.className='slot '+(p%2?'r':'l')","d.className='slot '+(p%2?'l':'r')")
+t=sub(t,"rt=p%2,",'rt=(p+1)%2,',2)
+assert '(cur-1)/2)' not in t and '(p-1)/2)' not in t
 h=hashlib.md5(open(S+'/tasmi/tasmi.css','rb').read()).hexdigest()[:8]
 t=sub(t,'</body></html>',f'<link rel="stylesheet" href="tasmi/tasmi.css?v={h}"><style>{rd(H+"page.css")}</style></body></html>')
 open(S+'/matn.html','w',encoding='utf-8',newline='').write(t);print('matn.html',len(t),'tasmi',len(k))

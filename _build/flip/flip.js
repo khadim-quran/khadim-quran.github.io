@@ -22,7 +22,7 @@ let F=null;
 const base=p=>two?Math.floor((p-1)/2)*2+1:p;
 // مكان الصفحة داخل المصحف وهي معروضة
 const rect=p=>{const s=book.children[p-1],g=s&&s.querySelector('.page');if(!g)return null;const a=s.getBoundingClientRect(),b=g.getBoundingClientRect();return{x:b.left-a.left+(two&&p%2?book.clientWidth/2:0),y:b.top-a.top,w:b.width,h:b.height}};
-const face=(p,r,par,c)=>{const d=el('pt-pb '+(p%2?'r':'l')+(c?' '+c:''),par),q=rect(p)||r;d.style.cssText=`left:${q.x}px;top:${q.y}px;width:${q.w}px;height:${q.h}px`;const g=p&&book.children[p-1].querySelector('.page');if(g)d.append(g.cloneNode(true));else{d.classList.add('pt-pbl');if(p)d.dataset.w=p}d.R=q;return d};
+const face=(p,r,par,c)=>{const d=el('pt-pb '+(p%2?'r':'l')+(c?' '+c:''),par),q=rect(p)||r;d.style.cssText=`left:${q.x}px;top:${q.y}px;width:${q.w}px;height:${q.h}px`;const gs=p&&book.children[p-1],g=gs&&gs.querySelector('.page');if(g)d.append(g.cloneNode(true));else{d.classList.add('pt-pbl');if(p)d.dataset.w=p}d.R=q;return d};
 // من اليمنى إلى يسراها أو العكس: الصفحتان متجاورتان وتتحركان معًا
 const same=d=>!two&&(cur%2?d>0&&cur<NP:d<0);
 function slide(d){const n=cur+d;render(cur);render(n);const R=rect(cur);if(!R)return null;const k=book.getBoundingClientRect(),W=k.width,o=el('');o.id='ptn';o.className='pt-sl';o.style.cssText=`left:${k.left}px;top:${k.top}px;width:${W}px;height:${k.height}px`;

@@ -5,7 +5,7 @@ import sys,os,re
 S=sys.argv[1];D=os.path.dirname(os.path.abspath(__file__));rd=lambda f:open(D+'/'+f,encoding='utf-8').read().strip()
 HD='<!--m20--><style>'+rd('m2.css')+'</style><!--/m20-->'
 # هندسة الصفحة على الموبايل: إطار أنحف وهامش خارجي (gu) لوسام الربع، ورأس (hs)
-GEO='''/*m2g0*//[?&]kd=/.test(location.search)||document.documentElement.classList.add('m2');window.KM2=()=>document.documentElement.classList.contains('m2')&&!wide&&dim.w<560;
+GEO='''/*m2g0*//[?&]kd=/.test(location.search)||document.documentElement.classList.add('m2');window.KM2=()=>document.documentElement.classList.contains('m2')&&!wide&&(dim.w<560||!!(window.LKH&&LKH()));
 window.FXm=()=>{const c=document.body.classList;return document.documentElement.classList.contains('m2')&&innerWidth<560&&!c.contains('smc')&&!c.contains('trm')&&!c.contains('smcpre')};
 window.KMsl=(b,d)=>{const y=!!d[b.dataset.rb],x=b.querySelector('.dk');b.classList.toggle('dn',y);if(y&&!x)b.insertAdjacentHTML('beforeend','<i class="dk">✓</i>');if(!y&&x)x.remove()};
 window.KMdn=i=>LS.g('rubd',{})[i]?' ✓':'';
