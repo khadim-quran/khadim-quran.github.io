@@ -10,7 +10,7 @@ for base in('index','mushaf','riwayat'):
         h=h.replace("N={ar:'العربية',en:'English',ur:'اردو'}","N={ar:'العربية',en:'English',fr:'Français',id:'Indonesia',ur:'اردو'}")
         h=h.replace(f"['en','{F['en']}','English'],['ur','{F['ur']}','اردو']",f"['en','{F['en']}','English'],['fr','{F['fr']}','Français'],['id','{F['id']}','Indonesia'],['ur','{F['ur']}','اردو']")
         h=h.replace("['en.html','English'],['ur.html','اردو']]","['en.html','English'],['fr.html','Français'],['id.html','Indonesia'],['ur.html','اردو']]")
-        if 'hreflang="fr"' not in h:h=h.replace('<link rel="alternate" hreflang="ur"',''.join(f'<link rel="alternate" hreflang="{k}" href="https://khadim-quran.github.io/{F[k]}">' for k in('fr','id'))+'<link rel="alternate" hreflang="ur"',1)
+        if 'hreflang="fr"' not in h:h=h.replace('<link rel="alternate" hreflang="ur"',''.join(f'<link rel="alternate" hreflang="{k}" href="https://khadimquran.com/{F[k]}">' for k in('fr','id'))+'<link rel="alternate" hreflang="ur"',1)
         if l=='ar' and base=='index':
             h=h.replace("v=N.includes('ar')?'ar':N.find(l=>P[l])||'en';","v=N.includes('ar')?'ar':N.map(l=>l==='in'||l==='ms'?'id':l).find(l=>P[l])||'en';")
             h=re.sub(r"const F=N\.map\(.*?localStorage\.setItem\('khadim-lang-kids',F\)",'',h)

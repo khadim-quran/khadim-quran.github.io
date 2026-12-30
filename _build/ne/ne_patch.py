@@ -43,7 +43,7 @@ h=rd(D+'/page.html');h=re.sub(r'\{\{(\w+)\}\}',lambda m:P[m[1]],h)
 for k,v in [('T',P),('SN',Q['n']),('AN',Q['a']),('AC',[len(x) for x in X]),('PG',Q['p']),('NW',NW)]:h=re.sub(r'/\*'+k+r'\*/(\{\}|\[\])',lambda m:J(v),h)
 h=h.replace("/*BM*/''",J(X[0][0])).replace('/*TV*/',TV);assert '/*T' not in h and '{{' not in h
 wr(S+'/ne.html',h)
-M=json.loads(rd(S+'/manifest-id.webmanifest'));M.update(name=P['name'],short_name=P['name'],description=P['desc'],lang='ne',start_url='ne.html',id='khadim-quran-ne')
+M=json.loads(rd(S+'/manifest-id.webmanifest'));M.update(name=P['name'],short_name=P['name'],description=P['desc'],lang='ne',start_url='https://khadimquran.com/ne.html',id='khadim-quran-ne')
 M['shortcuts']=[{'name':P['quran'],'url':'ne.html#q'}];M.pop('screenshots',None)
 wr(S+'/manifest-ne.webmanifest',json.dumps(M,ensure_ascii=False,indent=1)+'\n')
 # 3) قارئ الكتب والقلم
@@ -75,7 +75,7 @@ for f in sorted(glob.glob(S+'/*.html')):
     t=re.sub(r"(\['ur','[\w-]+\.html','اردو'\])\]",r"\1,['ne','ne.html','नेपाली']]",t)
     t=re.sub(r"(\['ur\.html','اردو'\])\]",r"\1,['ne.html','नेपाली']]",t)
     if os.path.basename(f) in('index.html','en.html','ur.html','fr.html','id.html') and 'hreflang="ne"' not in t:
-        t=re.sub(r'(<link rel="alternate" hreflang="id"[^>]*>)',r'\1<link rel="alternate" hreflang="ne" href="https://khadim-quran.github.io/ne.html">',t,count=1)
+        t=re.sub(r'(<link rel="alternate" hreflang="id"[^>]*>)',r'\1<link rel="alternate" hreflang="ne" href="https://khadimquran.com/ne.html">',t,count=1)
     if t!=a:wr(f,t)
 # 5) الخصوصية
 f=S+'/privacy.html';t=rd(f);t=re.sub(r'<!--ne-->.*?<!--/ne-->','',t,flags=re.S);V=[x[1] for x in W['privacy']]

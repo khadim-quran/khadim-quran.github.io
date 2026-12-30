@@ -10,8 +10,8 @@ DTSTART:20261230T070000
 DURATION:PT15M
 RRULE:FREQ=DAILY
 SUMMARY:آپ کی روزانہ دہرائی
-URL:https://khadim-quran.github.io/kids.html?go=wird
-DESCRIPTION:https://khadim-quran.github.io/kids.html?go=wird
+URL:https://khadimquran.com/kids.html?go=wird
+DESCRIPTION:https://khadimquran.com/kids.html?go=wird
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY

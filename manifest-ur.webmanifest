@@ -4,8 +4,8 @@
  "description": "کتاب اللہ اور اس کے علوم کی خدمت میں، شیخ مصطفیٰ فتحی صقر کی مجالس سے",
  "lang": "ur",
  "dir": "rtl",
- "start_url": "ur.html",
- "scope": "./",
+ "start_url": "https://khadimquran.com/ur.html",
+ "scope": "https://khadimquran.com/",
  "id": "khadim-quran-ur",
  "display": "standalone",
  "background_color": "#5e2230",
@@ -71,7 +71,7 @@
  "related_applications": [
   {
    "platform": "webapp",
-   "url": "https://khadim-quran.github.io/manifest-ur.webmanifest"
+   "url": "https://khadimquran.com/manifest-ur.webmanifest"
   }
  ],
  "prefer_related_applications": false

@@ -10,8 +10,8 @@ DTSTART:20261230T113000
 DURATION:PT15M
 RRULE:FREQ=DAILY
 SUMMARY:وردك من المراجعة
-URL:https://khadim-quran.github.io/kids.html?go=wird
-DESCRIPTION:https://khadim-quran.github.io/kids.html?go=wird
+URL:https://khadimquran.com/kids.html?go=wird
+DESCRIPTION:https://khadimquran.com/kids.html?go=wird
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY

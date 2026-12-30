@@ -4,8 +4,8 @@
  "description": "In the service of the Book of Allah and its sciences, from the sessions with Sheikh Mustafa Fathi Saqr",
  "lang": "en",
  "dir": "ltr",
- "start_url": "en.html",
- "scope": "./",
+ "start_url": "https://khadimquran.com/en.html",
+ "scope": "https://khadimquran.com/",
  "id": "khadim-quran-en",
  "display": "standalone",
  "background_color": "#5e2230",
@@ -71,7 +71,7 @@
  "related_applications": [
   {
    "platform": "webapp",
-   "url": "https://khadim-quran.github.io/manifest-en.webmanifest"
+   "url": "https://khadimquran.com/manifest-en.webmanifest"
   }
  ],
  "prefer_related_applications": false

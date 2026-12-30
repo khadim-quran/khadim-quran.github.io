@@ -5,7 +5,7 @@ en:{lb:'Choose from the card library',b:'Share this card',t:'Share this card',s:
 ur:{lb:'کارڈز کی لائبریری سے منتخب کریں',b:'کارڈ شیئر کریں',t:'کارڈ شیئر کریں',s:'تصویر محفوظ کریں',w:'واٹس ایپ',c:'متن کاپی کریں',x:'بند کریں',ok:'کاپی ہو گیا',by:'شیخ مصطفیٰ فتحی صقر',app:'خادم القرآن الکریم'},
 fr:{lb:'Choisir dans la bibliothèque de cartes',b:'Partager cette carte',t:'Partager cette carte',s:'Enregistrer l’image',w:'WhatsApp',c:'Copier le texte',x:'Fermer',ok:'Copié',by:'Cheikh Mustafa Fathi Saqr',app:'Khadim al-Quran'},
 id:{lb:'Pilih dari perpustakaan kartu',b:'Bagikan kartu ini',t:'Bagikan kartu ini',s:'Simpan gambar',w:'WhatsApp',c:'Salin teks',x:'Tutup',ok:'Tersalin',by:'Syaikh Mustafa Fathi Saqr',app:'Khadim al-Quran'}}[LG]||{};
-const HOST='khadim-quran.github.io',URL_='https://'+HOST+'/'+(LG==='ar'?'':LG+'.html');
+const HOST='khadimquran.com',URL_='https://'+HOST+'/'+(LG==='ar'?'':LG+'.html');
 const lab=c=>String(c.r||'').replace(/\s*\(\s*\d+\D+\d+\s*\)\s*$/,'').trim(),mine=c=>c.k==='s'||c.k==='g';
 const img=s=>new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=s});
 const IW=1080,WINE='#6a2a33',GOLD='#b08a3e',INK='#1e2a24';

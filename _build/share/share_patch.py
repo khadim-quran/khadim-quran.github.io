@@ -4,7 +4,7 @@ python3 _build/share/share_patch.py <مجلد الموقع>   (آمن لو ات�
 يبني صفحات s/: لكل كتاب وصفحة وسؤال ولعبة صفحة صغيرة تحمل عنوان المعاينة وصورتها في واتساب، ثم تنقل إلى المكان نفسه في البرنامج.
 صور المعاينة في s/img/ يولدها og.py (مرة عند إضافة كتاب أو لعبة). وأرقام الأبيات في verses.json مقروءة من صفحات المتون نفسها."""
 import sys,re,json,os,hashlib,html,shutil
-S=sys.argv[1];D=os.path.dirname(os.path.abspath(__file__));U='https://khadim-quran.github.io/'
+S=sys.argv[1];D=os.path.dirname(os.path.abspath(__file__));U='https://khadimquran.com/'
 rd=lambda p:open(p,encoding='utf-8',newline='').read()
 def wr(p,t):
     if not os.path.exists(p) or rd(p)!=t:open(p,'w',encoding='utf-8',newline='').write(t)
