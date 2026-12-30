@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><!--kp--><script>window.KPL=1;// حفظ كل شخص وملاحظاته وأسئلته باسمه: المفاتيح الجارية لصاحبها، وما لغيره محفوظ جانبًا باسمه
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><script src="tools/tsk.js?v=cbb06410"></script><!--kp--><script>window.KPL=1;// حفظ كل شخص وملاحظاته وأسئلته باسمه: المفاتيح الجارية لصاحبها، وما لغيره محفوظ جانبًا باسمه
 window.KP=(()=>{const S=localStorage,g=k=>{try{return S.getItem(k)}catch(e){return null}},P=k=>k==='baqara-review-v1'||k==='khadim-read-v1'||k.startsWith('khadim-mushaf-'),X=i=>'khadim-p:'+i+':',J='khadim-swap',keys=()=>{const o=[];for(let i=0;i<S.length;i++)o.push(S.key(i));return o},K=()=>{try{return JSON.parse(g('khadim-kids')||'{}')||{}}catch(e){return{}}},own=()=>g('khadim-own'),live=()=>g('khadim-live')||own();
 // نقل مفتاح واحد: يُكتب في مكانه الجديد أولًا ثم يُحذف القديم، فلا يضيع شيء لو انقطع العمل
 const mv=(a,b)=>{const v=S.getItem(a);if(v===null)return;try{S.setItem(b,v)}catch(e){S.removeItem(a);try{S.setItem(b,v)}catch(e2){S.setItem(a,v);throw e2}return}S.removeItem(a)};
@@ -1833,7 +1833,7 @@ function ui(){document.querySelectorAll('.kqs').forEach(fill);const h=document.q
 window.khSync={mount(p){const s=document.createElement('section');s.innerHTML=`<h3>${T.h}</h3><div class="kqs"></div>`;p.appendChild(s);fill(s.lastChild);return s},merge,read};
 const app=document.getElementById('app');
 if(app&&!window.KLG){const put_=()=>{const r=app.querySelector('.setrow');if(r&&!r.querySelector('.setacc')){const b=document.createElement('button');b.type='button';b.className='setb setacc';b.onclick=()=>{if(!acct())login(ls.g('khadim-acct-last',null));else menu()};r.appendChild(b);ui()}
- const f=app.querySelector('.foot,footer')||(app.querySelector('.hbar')&&app.lastElementChild);if(app.querySelector('.hbar')&&f&&!app.querySelector('.kqp')){const a=document.createElement('a');a.className='kqp';a.href='privacy.html#'+me;a.textContent=T.pv;f.after(a)}};new MutationObserver(put_).observe(app,{childList:true});put_()}
+ const f=app.querySelector('.foot,footer')||(app.querySelector('.hbar')&&app.lastElementChild);if(app.querySelector('.hbar')&&f&&!app.querySelector('.kqp')){const a=document.createElement('a');a.className='kqp';a.href='privacy.html#'+me;a.textContent=T.pv;f.after(a);const s=document.createElement('a');s.className='kqp';s.href='support.html#'+me;s.textContent={ar:'الدعم',en:'Support',ur:'مدد',fr:'Assistance',id:'Bantuan'}[me]||'Support';a.after(s)}};new MutationObserver(put_).observe(app,{childList:true});put_()}
 // ---- تجديد الإذن وحده: زيارة خاطفة لصفحة جوجل بلا أي ضغطة. وإن احتاجت جوجل إلى صاحب الحساب سكتنا نصف يوم
 const QT='khadim-quiet',idle=()=>!editing()&&!document.querySelector('.setov,.cdov,.win,dialog[open],#sh.on')&&![...document.querySelectorAll('audio,video')].some(x=>!x.paused);
 let renewing=false;async function renew(){const a=acct();if(renewing||!a||tok()||document.hidden||navigator.onLine===false)return false;const q=ls.g(QT,0);if(q>Date.now())return false;renewing=true;try{const c=new AbortController(),t=setTimeout(()=>c.abort(),4000);await fetch('https://www.gstatic.com/generate_204',{mode:'no-cors',cache:'no-store',signal:c.signal});clearTimeout(t)}catch(e){renewing=false;return false}
@@ -1867,4 +1867,4 @@ const put=j=>{if(j&&j.value>V){V=loc(j.value);show()}};
 window.khVisit=k=>{if(!LIVE||navigator.webdriver||seen(k))return;get(`hit/${SP}/sec-${k}`);get(`hit/${SP}/visits`).then(put)};
 new MutationObserver(show).observe(document.body,{childList:true,subtree:true});show();
 khVisit(/mushaf/.test(location.pathname)?'mushaf':/kids/.test(location.pathname)?'kids':'home')})();
-</script><!--live0--><script defer src="tools/live.js?v=2026123012"></script><!--live1--><!--tour--><script src="tools/tour.js?v=04f6891a" defer></script><!--/tour--><!--khx--><script defer src="tools/kh.js?v=1850dd86"></script><!--/khx--></body></html>
+</script><!--live0--><script defer src="tools/live.js?v=2026123012"></script><!--live1--><!--tour--><script src="tools/tour.js?v=04f6891a" defer></script><!--/tour--><!--khx--><script defer src="tools/kh.js?v=7c42b612"></script><!--/khx--></body></html>
