@@ -26,6 +26,6 @@ for f in F:
         t=one(t,"b.onclick=()=>showCard(true);ft.parentNode.insertBefore(b,ft);}}","b.onclick=()=>showCard(true);ft.parentNode.insertBefore(b,ft);const l=document.createElement('label');l.className='cdauto';l.innerHTML=`<input type=\"checkbox\"${cdState().off?'':' checked'}> <span>${T.cdAuto}</span>`;l.querySelector('input').onchange=e=>{const s=cdState();s.off=!e.target.checked;cdSave(s)};ft.parentNode.insertBefore(l,ft)}}",p)
     k=t.rindex('</body>');u='../' if '/' in f else '';t=t[:k]+f'<!--khx--><script defer src="{u}tools/kh.js?v={V}"></script><!--/khx-->'+t[k:]
     if t!=o:wr(p,t)
-p=S+'/sw.js';t=rd(p);t=re.sub(r"const C='khadim-v\d+'","const C='khadim-v16'",t)
+p=S+'/sw.js';t=rd(p);t=re.sub(r"const C='khadim-v\d+'","const C='khadim-v18'",t)
 if "'tools/kh.js'" not in t:t=t.replace("'tools/card.js',","'tools/card.js','tools/kh.js',",1)
 wr(p,t);print('extras ok')

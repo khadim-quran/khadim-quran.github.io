@@ -14,8 +14,7 @@ id:'Membacanya dengan sebenar-benarnya|Dimudahkan untuk diingat|Kitab penuh berk
 const es=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),nz=s=>String(s||'').normalize('NFC').toLowerCase().replace(/[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u0640]/g,'').replace(/[ٱأإآ]/g,'ا').replace(/[ىی]/g,'ي').replace(/ة/g,'ه').replace(/ک/g,'ك');
 const FK='khadim-cards-fav',ls=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 // أول الكلام للعنوان؛ وما كان من القرآن (q) يبقى بين القوسين
-const TK=s=>LG==='ar'&&window.khTsk?khTsk(s):s;
-const few=(s,q)=>{const w=TK(String(s)).replace(/[«»﴿﴾]/g,'').trim().split(/\s+/),l=w.length>7,t=(l?w.slice(0,6):w).join(' ');return(q?'﴿'+t+'﴾':t)+(l?' …':'')};
+const few=(s,q)=>{const w=String(s).replace(/[«»﴿﴾]/g,'').trim().split(/\s+/),l=w.length>7,t=(l?w.slice(0,6):w).join(' ');return(q?'﴿'+t+'﴾':t)+(l?' …':'')};
 let L=null,zp=null,T={};
 function base(){const gs=[],o=[];(T.cardsS||[]).forEach(c=>{const g=C.lab(c);let p;if(c.w)p=c.w==='wird'?'hf':'hm';else{if(!gs.includes(g))gs.push(g);p=['hm','mt','hf'][gs.indexOf(g)]||'hm'}o.push({c,p,g,n:c.t||few(c.x),h:T.cdS})});
  (T.cards||[]).forEach((c,i)=>o.push({c,p:c.k==='g'?'hf':c.k,g:c.k==='g'?T.cdG:c.r,n:TI[i]||few(c.x,c.k==='v'),h:{v:T.cdV,h:T.cdH,g:T.cdG}[c.k]}));return o}

@@ -11,9 +11,7 @@ const img=s=>new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror
 const IW=1080,WINE='#6a2a33',GOLD='#b08a3e',INK='#1e2a24';
 // أشكال الصورة: فاتحة، نبيتية، خضراء
 const PL=[{b:['#fffdf6','#fbf3e2'],x:'#f6eedf',xs:'#c5a86a',s:'#5b5348',l:'#5b6b60',u:'#8a6a2c'},{WINE:'#f3d589',GOLD:'#d9b45f',INK:'#fdf4df',b:['#7a323d','#4b1a23'],x:'#ffffff17',xs:'#d9b45f99',s:'#f1dfc4',l:'#f1dfc4',u:'#f3d589'},{WINE:'#f3d589',GOLD:'#d9b45f',INK:'#fdf4df',b:['#1d6147','#0f3a29'],x:'#ffffff17',xs:'#d9b45f99',s:'#dcebdf',l:'#dcebdf',u:'#f3d589'}],W0={WINE,GOLD,INK};
-// تشكيل كلام الصورة (العربية وحدها، والآيات بلفظها لا تُمسّ)
-const TK=s=>s&&LG==='ar'&&window.khTsk?khTsk(s):s;
-async function draw(c,title,pal){c={...c,x:TK(c.x),t:TK(c.t)};title=TK(title);const P=PL[pal]||PL[0],{WINE,GOLD,INK}={...W0,...P};
+async function draw(c,title,pal){const P=PL[pal]||PL[0],{WINE,GOLD,INK}={...W0,...P};
  const F='"SheikhText",Amiri,serif',UI=getComputedStyle(D.body).fontFamily,QF='"QBrk","KhadimHafs","BaqQuran","Amiri Quran",serif',B=LG==='ur'?UI:F;
  const v=c.k==='v',QT=v?QF:B,wt=c.k==='h'?700:400;
  await Promise.all([D.fonts.load(wt+' 60px '+QT,c.x),D.fonts.load('60px '+QF,'﴿﴾'),D.fonts.load('700 60px '+B,title+W.app),D.fonts.load('400 40px '+UI,c.tr||W.by),D.fonts.load('700 40px '+UI,W.by)].map(p=>p.catch(()=>{})));
@@ -22,7 +20,7 @@ async function draw(c,title,pal){c={...c,x:TK(c.x),t:TK(c.t)};title=TK(title);co
   // سطر أخير فيه كلمة واحدة: تنزل معها كلمة من السطر الذي قبله
   if(o.length>1&&!/\s/.test(o[o.length-1])){const a=o[o.length-2].split(' ');if(a.length>3){const z=a.pop();o[o.length-2]=a.join(' ');o[o.length-1]=z+' '+o[o.length-1]}}return o};
  const S=mine(c)?300:190,top=96,ty=top+S+(LG==='ur'?68:54),head=top+S+(LG==='ur'?122:94),foot=1350-252,tw=IW-2*150;
- const q=v?'﴿'+c.x+'﴾':c.x,lh=v?1.95:LG==='ur'?2.15:RT?1.62:1.42,sub=TK(lab(c));
+ const q=v?'﴿'+c.x+'﴾':c.x,lh=v?1.95:LG==='ur'?2.15:RT?1.62:1.42,sub=lab(c);
  let z=v?68:74,L,TL=[],TT=[],H;
  for(;z>=30;z-=2){const tz=Math.max(30,z*.56);TT=c.t?fit(c.t,`700 ${z*1.05}px ${B}`,tw):[];L=q.split('\n').flatMap(s=>fit(s,`${wt} ${z}px ${QT}`,tw));TL=c.tr?fit(c.tr,`400 ${tz}px ${UI}`,tw):[];
   H=TT.length*z*lh+L.length*z*lh+(TL.length?26+TL.length*tz*(LG==='ur'?2:1.5):0);if(H<=foot-head-(sub?170:110))break}
@@ -41,9 +39,9 @@ async function draw(c,title,pal){c={...c,x:TK(c.x),t:TK(c.t)};title=TK(title);co
  if(TL.length){y+=26;for(const t of TL){const k=tz*(LG==='ur'?2:1.5);line(t,y+k/2,`400 ${tz}px ${UI}`,P.s);y+=k}}
  if(sub)line(sub,y0+bh+44,`700 ${LG==='ur'?32:38}px ${B}`,P.l);
  g.strokeStyle=GOLD;g.lineWidth=2;g.beginPath();g.moveTo(X-230,foot+18);g.lineTo(X-26,foot+18);g.moveTo(X+26,foot+18);g.lineTo(X+230,foot+18);g.stroke();star(X,foot+18,13,GOLD);
- line(TK(mine(c)?W.by:W.app),foot+(LG==='ur'?70:LG==='ar'?76:62),`700 ${LG==='ur'?34:RT?46:40}px ${B}`,WINE);
- const a=mine(c)?TK(W.app):'';line(a?a:HOST,foot+(LG==='ur'?124:LG==='ar'?134:112),a?`700 ${LG==='ur'?28:34}px ${B}`:'600 28px '+UI,P.s,a?0:'ltr');
- if(a)line(HOST,foot+(LG==='ur'?168:LG==='ar'?176:154),'600 26px '+UI,P.u,'ltr');
+ line(mine(c)?W.by:W.app,foot+(LG==='ur'?70:62),`700 ${LG==='ur'?34:RT?46:40}px ${B}`,WINE);
+ const a=mine(c)?W.app:'';line(a?a:HOST,foot+(LG==='ur'?124:112),a?`700 ${LG==='ur'?28:34}px ${B}`:'600 28px '+UI,P.s,a?0:'ltr');
+ if(a)line(HOST,foot+(LG==='ur'?168:154),'600 26px '+UI,P.u,'ltr');
  return new Promise((r,j)=>cv.toBlob(b=>b?r(new File([b],'khadim-quran-card.jpg',{type:'image/jpeg'})):j(),'image/jpeg',.93))}
 // رقم ثابت لكل بطاقة من نصها، ورابط يفتحها في مكتبة البطاقات
 const cid=c=>{let h=5381;for(const x of c.k+c.x)h=(h*33^x.codePointAt(0))>>>0;return h.toString(36)},curl=i=>URL_+'#card='+i;

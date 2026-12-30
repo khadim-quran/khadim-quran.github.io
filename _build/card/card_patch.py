@@ -34,9 +34,7 @@ for f in ('index.html','en.html','ur.html'):
     r("['s',HM.s],...(me===","['s',HM.s],['c',HM.cl],...(me===")
     r("if(b)tlLoad().then(z=>z[b.dataset.tl]())","if(b)b.dataset.tl==='c'?window.khCards&&khCards():tlLoad().then(z=>z[b.dataset.tl]())")
     r("(me==='ar'?' f4':'')","(me==='ar'?' f5':' f4')")
-    # HM داخل دالة الرئيسية فلا يراه البحث: يُعرض باسم khHM، والبحث يقرأ منه
-    x=x.replace("const HM={ar:{","const HM=window.khHM={ar:{",1).replace("L.push({t:HM.cl,d:HM.tl,go:()=>khCards()});","")
-    r("return L.map(o=>Object.assign(o,{x:SN(o.t)}))}","if(window.khHM)L.push({t:khHM.cl,d:khHM.tl,go:()=>khCards()});return L.map(o=>Object.assign(o,{x:SN(o.t)}))}")
+    r("return L.map(o=>Object.assign(o,{x:SN(o.t)}))}","L.push({t:HM.cl,d:HM.tl,go:()=>khCards()});return L.map(o=>Object.assign(o,{x:SN(o.t)}))}")
     r("setTimeout(()=>{if(/import=/.test(location.hash)||window.khDeep)return;showCard(false)},700);","if(/^#card(s$|=)/.test(location.hash))window.khDeep=window.khSh=1;\nsetTimeout(()=>{if(/import=/.test(location.hash)||window.khDeep)return;showCard(false)},700);")
     CS='<style id="clcss">.htl.f4>div{grid-template-columns:repeat(4,1fr)}.htl.f5>div{display:flex;flex-wrap:wrap;justify-content:center}.htl.f5 button{flex:0 0 31%}@media(min-width:560px){.htl.f5 button{flex-basis:18%}}</style>'
     x=re.sub(r'<style id="clcss">.*?</style>','',x);x=x.replace('</head>',CS+'</head>',1)

@@ -2,7 +2,6 @@
 # آخر خطوة قبل أي نشر، بعد أي بناء أو تعديل: اللغات الخمس، والعدّادات والجرس، ثم صفحات الفرنسية والإندونيسية.   sh _build/finish.sh .
 set -e
 S=${1:-.};D=$S/_build
-python3 "$D/tsk/tsk_patch.py" "$S" --off
 node "$D/i18n/kids_i18n.js" "$S" --missing
 python3 "$D/i18n/lessons_patch.py" "$S"
 python3 "$D/ramadan/ramadan_build.py" "$S"
@@ -46,5 +45,3 @@ python3 "$D/ne/ne_patch.py" "$S"
 python3 "$D/matn/mushaf_build.py" "$S"
 python3 "$D/share/lang_patch.py" "$S"
 python3 "$D/exam/exam_patch.py" "$S"
-python3 "$D/legal/legal_build.py" "$S"
-python3 "$D/tsk/tsk_patch.py" "$S"
