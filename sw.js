@@ -15,7 +15,7 @@ self.addEventListener('fetch',e=>{const r=e.request;const u=new URL(r.url);if(r.
 // الشبكة أولًا، لكن لا ننتظر الملف كاملًا أكثر من WAIT: إن تأخر فُتحت النسخة المحفوظة، والجديد يُحفظ في الخلفية للمرة القادمة. وبعد أول تأخر لا ننتظر دقيقة كاملة
  const nav=r.mode==='navigate',old=()=>find(r,{ignoreSearch:true}).then(x=>x||(nav?find('index.html'):Response.error()));
  const net=fetch(r).then(res=>{const cp=res.clone();return{res,w:res.ok?caches.open(C).then(c=>c.put(r,cp)).catch(()=>{}):0}});
- e.waitUntil(net.then(x=>x.w).catch(()=>{}));if(nav)e.waitUntil(nap(15000).then(warm).catch(()=>{}));
+ e.waitUntil(net.then(x=>x.w).catch(()=>{}));if(nav)e.waitUntil(net.then(x=>x.w).then(()=>nap(15000)).then(warm).catch(()=>{}));
  e.respondWith((async()=>{const hit=await find(r,{ignoreSearch:nav}).catch(()=>0),live=net.then(x=>x.res).catch(old);
   if(hit)return Promise.race([net.then(async x=>{await x.w;return x.res}).catch(()=>hit),nap(Date.now()-lag<6e4?250:WAIT).then(()=>{lag=Date.now();if(nav)e.waitUntil(net.then(async x=>{await x.w;if(x.res.ok&&tag(x.res)&&tag(x.res)!==tag(hit)){const w=await self.clients.get(e.resultingClientId);w&&w.postMessage({khNew:1})}}).catch(()=>{}));return hit})]);
   return nav?live:Promise.race([live,nap(Date.now()-lag<6e4?1500:4000).then(()=>find(r,{ignoreSearch:true})).then(x=>x||live)])})())});
