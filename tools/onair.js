@@ -39,10 +39,11 @@ function plan(d,w){const t=(acGet()||{}).t||'',v=localStorage.getItem(KEY)||'',k
  const a=(row&&hour(row[3]))??(b?b.m:1260);let e=row?hour(row[4],1):null;if(e===null||e<=a)e=a+DUR;
  return mv={b,a,e,note:row?row[5]:'',chg:!!row&&(!b||a!==b.m)}}
 const topic=p=>p.b?(/طيبة/.test(p.b.x)?L.ty:/شاطبية/.test(p.b.x)?L.sh:p.b.x):'';
-window.khLesson=()=>{const c=cairo(),z=Date.UTC(c.d/1e4|0,(c.d/100|0)%100-1,c.d%100,12);
+// r رابط Meet نفسه: يفتح التطبيق من واتساب مباشرة، بلا صفحة وسيطة
+window.khLesson=()=>{const mt=app.querySelector('.ac-mt'),rm=mt&&mt.getAttribute('href').match(/meet\.google\.com\/[\w-]+/),c=cairo(),z=Date.UTC(c.d/1e4|0,(c.d/100|0)%100-1,c.d%100,12);
  for(let i=0;i<15;i++){const q=new Date(z+i*864e5),p=plan(q.getUTCFullYear()*1e4+(q.getUTCMonth()+1)*100+q.getUTCDate(),q.getUTCDay());if(!p||(p.off&&i)||(!p.off&&!i&&c.s>=p.e*60))continue;
   const dt=q.toLocaleDateString({ar:'ar-EG-u-nu-latn',ur:'ur-PK-u-nu-latn',fr:'fr-FR',id:'id-ID'}[lg]||'en-GB',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  return p.off?{off:1,h:L.d[3],t:L.o,by:'',dt,tm:'',n:p.off.note}:{h:L.d[i>1?2:i],t:topic(p)||L.s,by:L.N,dt,tm:L.t(clk(p.a),clk(p.e)),n:p.note,e:L.e}}
+  return p.off?{off:1,h:L.d[3],t:L.o,by:'',dt,tm:'',n:p.off.note}:{h:L.d[i>1?2:i],t:topic(p)||L.s,by:L.N,dt,tm:L.t(clk(p.a),clk(p.e)),n:p.note,e:L.e,r:rm?rm[0]:''}}
  return null};
 function state(){const c=cairo(),p=plan(c.d,c.w);if(!p)return null;const tp=topic(p),J=(...z)=>z.filter(Boolean).join(' · ');
  if(p.off)return{k:'off',b:L.o,t:p.off.note||tp,news:p.off.news};
