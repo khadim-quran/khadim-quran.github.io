@@ -1,5 +1,5 @@
 {
- "v": "20261230-11",
+ "v": "20261230-12",
  "d": [
   [
    "2026-12-19",
@@ -26,6 +26,7 @@
   {
    "t": "2026-12-26",
    "ar": [
+    "طبعات المدينة بأشكالها الأصلية: 1405 بخطها وصفحاتها، و1421، و1440، والشمرلي بألوان عناوينه. من زر «الطبعة»، والإطار تغيّره متى شئت من «شكل المصحف»",
     "المتون بشكل الكتاب المطبوع: ورق بيج وإطاره، وعلى الشاشة العريضة صفحتان متقابلتان تبدآن من الشمال. وغيّر الإطار أو أخفه من «شكل الصفحة»",
     "طبعة الشمرلي في المصحف: 522 صفحة بترتيب صفحاته وسطوره، ومعها التسميع والاستماع والحفظ والقلم. اخترها من زر «الطبعة» بجانب زر الرواية، وباقي الطبعات قريبًا",
     "قسم «الاختبارات» الجديد، وأوله «اختبار مقدمة الطيبة» قريبًا: ورقة هادئة تجيب فيها بالكتابة أو بصوتك أو بالقلم، ثم تعرف درجتك وتذاكر أخطاءك",
@@ -51,6 +52,7 @@
     "وسام الربع في المصحف صار يعمل: اضغط عليه لتستمع إلى الربع أو تسمّعه من حفظك أو تختبر نفسك فيه، وعلّم «أتممت حفظ هذا الربع» فتظهر عليه علامة ذهبية. ومعه وسام أخضر عند مواضع سجود التلاوة"
    ],
    "en": [
+    "Madinah editions in their original look: 1405 with its own script and pages, 1421, 1440, and Al-Shamarly with its coloured headings. Use the “Edition” button; the frame can be changed at any time",
     "The matn texts now look like the printed book: beige paper and its frame, with two facing pages on wide screens. Change or hide the frame from “Page style”",
     "The Al-Shamarly edition in the mushaf: 522 pages with its own page and line breaks, and every tool: recitation check, listening, memorising and the pen. Choose it from the “Edition” button next to the riwayah. More editions are coming",
     "A new “Exams” section, in Arabic: friendly practice papers answered by typing, by voice or with the pen, then your mark and your mistakes to revise. The first one is coming soon",
@@ -76,6 +78,7 @@
     "The quarter medallion in the Mushaf now works: tap it to listen to the quarter, recite it from memory or test yourself, and tick “I have memorised this quarter” to put a golden mark on it. A green medallion now shows the places of prostration"
    ],
    "ur": [
+    "مدینہ کی طباعتیں اپنی اصل شکل میں: 1405 اپنے خط اور صفحات کے ساتھ، 1421، 1440، اور شمرلی اپنے رنگین عنوانات کے ساتھ",
     "متون اب مطبوعہ کتاب کی شکل میں: بیج کاغذ اور حاشیہ، اور چوڑی اسکرین پر دو آمنے سامنے صفحے۔ حاشیہ بدلیں یا چھپائیں",
     "مصحف میں الشمرلی طباعت: 522 صفحات، اسی کے صفحات اور سطروں کے مطابق، تمام سہولتوں کے ساتھ۔ روایت کے بٹن کے ساتھ «طباعت» سے منتخب کریں، باقی طباعتیں جلد",
     "نیا حصہ «اختبارات» (عربی میں): مشق کے لیے دوستانہ پرچے، لکھ کر، بول کر یا قلم سے جواب دیں، پھر اپنے نمبر اور غلطیاں دیکھیں۔ پہلا پرچہ جلد آ رہا ہے",
@@ -101,6 +104,7 @@
     "مصحف میں ربع کا نشان اب کام کرتا ہے: اسے دبا کر ربع سنیں، زبانی سنائیں یا خود کو آزمائیں، اور «میں نے یہ ربع حفظ کر لیا» پر نشان لگائیں تو اس پر سنہری علامت آ جاتی ہے۔ سجدۂ تلاوت کے مقامات پر سبز نشان بھی ہے"
    ],
    "fr": [
+    "Les éditions de Médine dans leur aspect d’origine : 1405 avec son écriture et ses pages, 1421, 1440, et al-Shamarly avec ses titres colorés",
     "Les poèmes ont l’aspect du livre imprimé : papier beige et cadre, deux pages en vis-à-vis sur grand écran. Le cadre se change ou se masque",
     "L’édition al-Shamarly dans le mushaf : 522 pages, avec ses propres pages et lignes, et tous les outils. Choisissez-la avec le bouton « Édition », à côté de la riwaya. D’autres éditions arrivent bientôt",
     "Nouvelle rubrique « Examens », en arabe : des épreuves d’entraînement, à remplir au clavier, à la voix ou au stylet, puis votre note et vos erreurs à revoir. La première arrive bientôt",
@@ -126,6 +130,7 @@
     "Le médaillon du quart est maintenant actif : touchez-le pour écouter le quart, le réciter de mémoire ou vous tester, et cochez que vous l’avez mémorisé pour y poser une marque dorée. Un médaillon vert signale les endroits de prosternation"
    ],
    "id": [
+    "Edisi Madinah dengan tampilan aslinya: 1405 dengan tulisan dan halamannya sendiri, 1421, 1440, dan asy-Syamarli dengan judul berwarnanya",
     "Matan kini seperti buku cetaknya: kertas krem dan bingkainya, dua halaman berhadapan di layar lebar. Bingkainya bisa diganti atau disembunyikan",
     "Edisi asy-Syamarli di mushaf: 522 halaman dengan susunan halaman dan barisnya sendiri, lengkap dengan semua alat. Pilih dari tombol “Edisi” di samping riwayat. Edisi lain segera hadir",
     "Bagian baru “Ujian”, dalam bahasa Arab: soal latihan yang dijawab dengan mengetik, suara, atau pena, lalu nilai dan kesalahan Anda untuk dipelajari. Ujian pertama segera hadir",

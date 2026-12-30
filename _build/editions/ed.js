@@ -5,6 +5,8 @@ const id=off?'md':LS.g('ed','md'),t=T[id];if(!t)return null;
 const E={id,off:t.o,n:t.l.length,Q:{},MP:{},EP:{}},one=Array.isArray,U=[];
 // وحدات المصحف بالترتيب: كلمة، أو علامة آية. والعنصر السادس صفحة الخط
 for(const p in D.pages)for(const l of D.pages[p])if(one(l))for(const w of l){if(w[0]){U.push([w[0],w[1],w[2],w[3],'',+p]);E.Q[w[1]+':'+w[2]+':'+w[3]]=+p}if(w[4])U.push(['',w[1],w[2],0,w[4],+p])}
+// المدينة 1405 بخطها هي: رموز كل صفحة متتابعة في خط الصفحة، والاستثناء ما كان رمزين أو ثلاثة
+if(t.g){const N=new Uint8Array(U.length).fill(1);t.g.forEach((r,k)=>{let q=0;r.split(',').forEach(d=>{q+=parseInt(d,36);N[q]=k+2})});let q=0;t.l.forEach((r,z)=>{let c=0xfb51;for(const k of r.split(' '))if(+k)for(let n=+k;n--;q++){let x='';for(let j=N[q];j--;c=c===0xfbb1?0xfbd3:c+1)x+=String.fromCharCode(c);const w=U[q];w[w[0]?0:4]=x;w[5]='a'+(z+1)}})}
 const P={},SP={},AY={};let i=0,s=1;E.hd={};
 t.l.forEach((r,z)=>{const p=z+1;P[p]=r.split(' ').map(k=>{if(k==='S'){SP[s]=p;return s++}if(k==='b')return'b';const L=[];for(let n=+k;n--;){const w=U[i++],a=L.at(-1);if(!w)continue;const k=w[1]+':'+w[2];if(!(k in AY))AY[k]=p;if(!w[0]&&a&&a[1]===w[1]&&a[2]===w[2]&&!a[4])a[4]=w[4];else L.push(w)}return L})});
 if(i!==U.length){console.error('edition',id,i,U.length);return null}

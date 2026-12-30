@@ -31,7 +31,7 @@ def geo(t,f):
         def s(a,b,n=1):
             nonlocal r
             assert r.count(a)==n,(f,r.count(a),a);r=r.replace(a,b)
-        s('k=dim.w<560?.72:.9,Z=window.frameOf?frameOf():ST[paper],','G2=window.KM2&&KM2()?1:0,k=dim.w<560?G2?.5:.72:.9,Z0=window.frameOf?frameOf():ST[paper],Z=G2?{...Z0,o:0}:Z0,gu=G2?Z0.W===1000?24:14:0,hs=G2?22:0,fo=G2?7:0,')
+        s('k=dim.w<560?.72:.9,Z=window.frameOf?frameOf():ST[paper],','G2=window.KM2&&KM2()?1:0,k=dim.w<560?G2?.5:.72:.9,Z0=window.frameOf?frameOf():ST[paper],Z=G2?{...Z0,o:0}:Z0,gu=G2?Z0.W===1000?24:14:0,hs=G2?22:0,fo=G2?window.LKH&&LKH()&&!LKH().f?19:7:0,')
         s('f=(w-2*b-2*x)/em','f=(w-2*b-2*x-2*gu)/(em*(G2&&!few?%s:1))'%('1.05' if f.startswith('mushaf') else '1'))
         s('few?2.6:%s)'%('2.3' if f.startswith('mushaf') else '1.95'),'few?2.6:G2?2.65:%s)'%('2.3' if f.startswith('mushaf') else '1.95'))
         s('+2*m.b*TB+2*m.v','+2*m.b*TB+2*m.v+hs+fo')

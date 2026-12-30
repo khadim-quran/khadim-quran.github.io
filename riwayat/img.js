@@ -12,6 +12,7 @@ document.head.insertAdjacentHTML('beforeend',`<style id="lks">
 :root[data-p=m40]{--bg:#e2e9ee;--pg:#fdfef4;--pn:#e4f3fb;--ink:#0a0c0b;--fr:#25aee0;--fa:#dff2fb;--fb:#1c7fa8;--fc:#fff;--fd:#8e3568;--fe:#c2548e;--mut:#47606a;--ui:#fbfdfe;--ln:#cddde6}
 :root[data-p=m05]{--bg:#e6e6e2;--pg:#fefff6;--pn:#fefff6;--ink:#0a0a0a;--fr:#141414;--fa:#ddd;--fb:#141414;--fc:#fff;--fd:#141414;--fe:#141414;--mut:#55554f;--ui:#fdfdfa;--ln:#d8d8d0}
 :root[data-p=shm]{--bg:#ece4d8;--pg:#fffef6;--pn:#fffef6;--ink:#0c0b0a;--fr:#c4662c;--fa:#fbd9b0;--fb:#c4662c;--fc:#fff8ec;--fd:#17130f;--fe:#c4662c;--mut:#6d5a3a;--ui:#fffcf5;--ln:#ead6bb}
+@font-face{font-family:BS1;src:url(tools/looks/bs1.woff2)}[data-p=m05] .bs>i{font-family:BS1;font-style:normal}
 [data-p=shm] .sh{color:#8a4119}
 [data-p=m40] .an{background-image:radial-gradient(closest-side,transparent 52%,#fdfef400 60%),radial-gradient(closest-side,var(--pn) 78%,transparent 82%)}
 :root:is([data-p=m21],[data-p=m40],[data-p=m05],[data-p=shm],[data-p=none]) body:not(.nofr) .slot.r .page{box-shadow:2px 0 0 #fff,3px 0 0 #b9b4a8,5px 0 0 #fff,6px 0 0 #b9b4a8,8px 0 0 #fff,9px 0 0 #8f8a80,0 5px 22px -10px #0007}

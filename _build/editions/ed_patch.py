@@ -2,6 +2,8 @@
 """طبعات مصحف حفص (30 ديسمبر 2026): زر «الطبعة» بجانب زر الرواية، وشاشة «اختر مصحفك» مرة واحدة، والمصحف نفسه بكل أدواته.
 النص والخط من مصحف المدينة كلمة كلمة، وما يتغير هو توزيعها على صفحات الطبعة وسطورها. لا صور من المطبوع إلا المصغّرة في القائمة.
 lines.txt لكل طبعة: سطر لكل صفحة. S = إطار السورة (سطران)، b = البسملة، ورقم = عدد وحدات السطر (الكلمات وعلامات الآي).
+المدينة 1405 (m05): خطها هي وتقسيمها هي، من QPC1 في zonetecde/mushaf-layout (بيانات Quran.com)؛ lines.txt كغيرها، وglyphs.txt مواضع ما كان رمزين ثم ثلاثة (فروق بالأساس 36)، والخطوط في mushaf/v1.
+أشكال 1421 و1440 هي الصفحات نفسها بألوانها (_build/looks)، ولا بيانات لها هنا.
 الشمرلي: 521 صفحة (المطبوع من 2 إلى 522). استُخرج من صور الطبعة (aymenroqia1987/shamerly-quran) بمطابقة كل سطر، وقوبلت صفحة نهاية كل آية ببيانات مستقلة (Mr-DDDAlKilanny/Shamarly): 6236 بلا فرق، وروجع بالعين 390 موضعًا هي الأضعف. check.js يفحص كل صفحة في المتصفح.
 موضع القارئ يُحفظ دائمًا برقم مصحف المدينة، ورسم القلم لكل طبعة وحدها، والتظليل والأخطاء والملاحظات بالكلمة فتظهر في كل الطبعات.
 طبعة جديدة: مجلد فيه lines.txt، ومصغّرة tools/ed/<id>.webp، وسطر في ED هنا، و"r":1 في LIST.
@@ -9,8 +11,11 @@ python3 _build/editions/ed_patch.py <site>   (آمن لو اتكرر، ويشغ�
 import sys,re,json,os,hashlib
 S=sys.argv[1];H=os.path.dirname(os.path.abspath(__file__))
 rd=lambda p:open(p,encoding='utf-8',newline='').read()
-ED={'sh':('shamarly',1)}
+ED={'sh':('shamarly',1),'m05':('madinah1405',0)}
 data={k:{'o':o,'l':rd(f'{H}/{d}/lines.txt').strip().split('\n')} for k,(d,o) in ED.items()}
+for k,(d,o) in ED.items():
+    g=f'{H}/{d}/glyphs.txt'
+    if os.path.exists(g):data[k]['g']=rd(g).strip().split('\n')
 for k,v in data.items():assert sum(int(x) for l in v['l'] for x in l.split() if x.isdigit())==83665,k
 js=rd(H+'/ed.js').strip()
 def one(t,a,b,mark):
@@ -29,11 +34,14 @@ for l in('','-en','-ur'):
     t=one(t,"${D.pages[p].map(l=>typeof l==='number'?`<div class=\"ln\">","${D.pages[p].map((l,j)=>typeof l==='number'?`<div${ED?ED.ln(p,j,em):' class=\"ln\"'}>","map((l,j)=>typeof l==='number'")
     t=one(t,"""'<div class="ln">'+l.map(w=>(w[0]?`<span class="wd" ""","""'<div'+(ED?ED.ln(p,j,em):' class="ln"')+'>'+l.map(w=>(w[0]?`<span class="wd"${ED?ED.ff(w):''} ""","""class="wd"${ED?""")
     t=one(t,"""(w[4]?`<span class="an" ""","""(w[4]?`<span class="an"${ED?ED.ff(w):''} ""","""class="an"${ED?""")
+    t=one(t,"l==='b'?'<div class=\"ln bs\">\\ufb51\\ufb52\\ufb53</div>'","l==='b'?ED&&ED.id==='m05'?'<div class=\"ln bs\"><i style=\"font:normal 1em BS1;direction:ltr;unicode-bidi:bidi-override\">#\"!</i></div>':'<div class=\"ln bs\">\\ufb51\\ufb52\\ufb53</div>'","em BS1;direction")
     t=one(t,'<div class="lines${few?\' few\':\'\'}" style="font-family:P${p};','<div class="lines${few?\' few\':\'\'}" style="font-family:P${ED?ED.fonts(p)[0]:p};','P${ED?ED.fonts(p)[0]:p}')
     t=one(t,"px Sch\">${A0(p)}</div>","px Sch\">${A0(PL(p))}</div>",'A0(PL(p))')
     t=t.replace("${AR(cur)}","${AR(PL(cur))}").replace("+AR(p)+'</div>';\n try{await font","+AR(PL(p))+'</div>';\n try{await font").replace("'صفحة '+AR(p)","'صفحة '+AR(PL(p))").replace("'Page '+AR(p)","'Page '+AR(PL(p))").replace("'صفحہ '+AR(p)","'صفحہ '+AR(PL(p))")
     t=one(t,"const n=toN($('pg').value);","const n=PU(toN($('pg').value));","PU(toN(")
-    t=one(t,"P${p};unicode-bidi:isolate","P${ED?ED.Q[ay+':'+i]:p};unicode-bidi:isolate","ED.Q[ay")
+    t=t.replace("P${ED?ED.Q[ay+':'+i]:p};unicode","P${p};unicode");t=one(t,"P${p};unicode-bidi:isolate","P${O[i-1][5]||p};unicode-bidi:isolate","P${O[i-1][5]||p}")
+    # خطوط 1405 من mushaf/v1، وبسملتها
+    t=one(t,"async function pageFont(p){const u=FURL+'p'+String(p).padStart(3,'0')+'.woff2';","async function pageFont(p){const V1=typeof p==='string',u=V1?'mushaf/v1/p'+p.slice(1).padStart(3,'0')+'.woff2':FURL+'p'+String(p).padStart(3,'0')+'.woff2';","const V1=");t=one(t,"let b;if(FO){const g=","let b;if(FO&&!V1){const g=","if(FO&&!V1)")
     t=one(t,"${n2(TR[TR.c].p)}","${n2(PL(TR[TR.c].p))}","n2(PL(TR")
     t=one(t,"P=n=>n>=1&&n<=NP&&o.push({p:n,b:T.p+' '+n,","P=n=>(n=PU(n))>=1&&n<=NP&&o.push({p:n,b:T.p+' '+PL(n),","P=n=>(n=PU(n))")
     t=re.sub(r"T\.p\+' '\+(ap\[[^\]]*\])",r"T.p+' '+PL(\1)",t);t=t.replace("T.p+' '+p+' · '+T.j","T.p+' '+PL(p)+' · '+T.j")
