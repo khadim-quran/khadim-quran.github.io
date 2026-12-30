@@ -1,30 +1,122 @@
 [
-{
- "key": "wird",
- "ar": {
-  "t": "وردك اليومي",
-  "x": "لا تتنازل عنه\nحتى لو على حساب\nطعامك وشرابك ونومك",
-  "r": "من جواب الشيخ عن صعوبات الحفظ"
+ {
+  "key": "wird",
+  "ar": {
+   "t": "وردك اليومي",
+   "x": "لا تتنازل عنه\nحتى لو على حساب\nطعامك وشرابك ونومك",
+   "r": "من جواب الشيخ عن صعوبات الحفظ"
+  },
+  "en": {
+   "t": "Your daily portion",
+   "x": "Never give it up,\neven at the expense of your food, your drink and your sleep",
+   "r": "The Sheikh, on difficulties in memorising"
+  },
+  "ur": {
+   "t": "آپ کا روزانہ کا وِرد",
+   "x": "اسے ہرگز نہ چھوڑیں\nچاہے کھانے، پینے اور نیند کی قیمت پر ہی کیوں نہ ہو",
+   "r": "حفظ کی مشکلات پر شیخ کا جواب"
+  },
+  "fr": {
+   "t": "Votre portion quotidienne",
+   "x": "N’y renoncez jamais,\nmême au détriment de votre nourriture, de votre boisson et de votre sommeil",
+   "r": "Le Cheikh, sur les difficultés de mémorisation"
+  },
+  "id": {
+   "t": "Wirid harian Anda",
+   "x": "Jangan pernah meninggalkannya,\nmeskipun harus mengorbankan makan, minum, dan tidur Anda",
+   "r": "Jawaban Syekh tentang kesulitan menghafal"
+  }
  },
- "en": {
-  "t": "Your daily portion",
-  "x": "Never give it up,\neven at the expense of your food, your drink and your sleep",
-  "r": "The Sheikh, on difficulties in memorising"
+ {
+  "key": "himma1",
+  "ar": {
+   "x": "أرى فيكم نماذجَ طيبةً بدأت تظهر فيها علامات علو الهمة وصدق العزيمة، وهذا مما يُبشِّر بالخير ويبعث على التفاؤل.",
+   "r": "علوُّ الهمة طريقُ الوصول (1 من 4)"
+  },
+  "en": {
+   "x": "I see among you fine examples in whom the signs of high aspiration and sincere resolve have begun to show. This is good news and a cause for optimism.",
+   "r": "High aspiration is the way to arrive (1 of 4)"
+  },
+  "ur": {
+   "x": "میں آپ میں ایسی عمدہ مثالیں دیکھ رہا ہوں جن میں بلند ہمتی اور سچے عزم کی علامتیں ظاہر ہونے لگی ہیں، اور یہ خیر کی خوش خبری اور امید کا باعث ہے۔",
+   "r": "بلند ہمتی منزل تک پہنچنے کا راستہ ہے (4 میں سے 1)"
+  },
+  "fr": {
+   "x": "Je vois parmi vous de beaux exemples chez qui apparaissent les signes d’une haute aspiration et d’une résolution sincère. Voilà qui annonce du bien et invite à l’optimisme.",
+   "r": "La haute aspiration mène au but (1 sur 4)"
+  },
+  "id": {
+   "x": "Saya melihat di antara kalian teladan-teladan baik yang mulai menampakkan tanda cita-cita tinggi dan tekad yang tulus. Ini kabar baik dan menumbuhkan optimisme.",
+   "r": "Cita-cita tinggi adalah jalan untuk sampai (1 dari 4)"
+  }
  },
- "ur": {
-  "t": "آپ کا روزانہ کا وِرد",
-  "x": "اسے ہرگز نہ چھوڑیں\nچاہے کھانے، پینے اور نیند کی قیمت پر ہی کیوں نہ ہو",
-  "r": "حفظ کی مشکلات پر شیخ کا جواب"
+ {
+  "key": "himma2",
+  "ar": {
+   "x": "فاستمروا، ولا ترضوا بالدون، ولا تجعلوا الطريق الطويل يُضعف عزائمكم؛ فمن صدق في طلب العلم، وصبر على تحصيله، وأخلص نيته، بلَّغه الله ما يرجو بإذنه.",
+   "r": "علوُّ الهمة طريقُ الوصول (2 من 4)"
+  },
+  "en": {
+   "x": "So keep going, do not settle for less, and do not let the long road weaken your resolve. Whoever is truthful in seeking knowledge, patient in acquiring it and sincere in intention, Allah will bring him to what he hopes for, by His permission.",
+   "r": "High aspiration is the way to arrive (2 of 4)"
+  },
+  "ur": {
+   "x": "پس جاری رکھیے، کم تر پر راضی نہ ہوں، اور لمبے راستے کو اپنے عزم کمزور نہ کرنے دیں؛ کیونکہ جو علم کی طلب میں سچا ہو، اس کے حصول پر صبر کرے اور اپنی نیت خالص رکھے، اللہ اپنے حکم سے اسے اس کی امید تک پہنچا دیتا ہے۔",
+   "r": "بلند ہمتی منزل تک پہنچنے کا راستہ ہے (4 میں سے 2)"
+  },
+  "fr": {
+   "x": "Continuez donc, ne vous contentez pas de peu et ne laissez pas la longueur du chemin affaiblir votre résolution. Celui qui est véridique dans la quête du savoir, patient pour l’acquérir et sincère dans son intention, Allah le mènera à ce qu’il espère, avec Sa permission.",
+   "r": "La haute aspiration mène au but (2 sur 4)"
+  },
+  "id": {
+   "x": "Maka teruskanlah, jangan puas dengan yang rendah, dan jangan biarkan jalan yang panjang melemahkan tekad kalian. Siapa yang jujur dalam menuntut ilmu, sabar meraihnya, dan ikhlas niatnya, Allah akan menyampaikannya kepada apa yang ia harapkan dengan izin-Nya.",
+   "r": "Cita-cita tinggi adalah jalan untuk sampai (2 dari 4)"
+  }
  },
- "fr": {
-  "t": "Votre portion quotidienne",
-  "x": "N’y renoncez jamais,\nmême au détriment de votre nourriture, de votre boisson et de votre sommeil",
-  "r": "Le Cheikh, sur les difficultés de mémorisation"
+ {
+  "key": "himma3",
+  "ar": {
+   "x": "وإني على يقين أن من بينكم مَن سيصل بإذن الله إلى مراتب علمية عالية، وسيكون له شأن في خدمة كتاب الله وعلومه.",
+   "r": "علوُّ الهمة طريقُ الوصول (3 من 4)"
+  },
+  "en": {
+   "x": "I am certain that among you are those who will, by Allah’s permission, reach high ranks of knowledge and have a notable part in serving the Book of Allah and its sciences.",
+   "r": "High aspiration is the way to arrive (3 of 4)"
+  },
+  "ur": {
+   "x": "اور مجھے یقین ہے کہ آپ میں سے ایسے لوگ ہیں جو اللہ کے حکم سے بلند علمی مراتب تک پہنچیں گے اور کتاب اللہ اور اس کے علوم کی خدمت میں ان کا مقام ہوگا۔",
+   "r": "بلند ہمتی منزل تک پہنچنے کا راستہ ہے (4 میں سے 3)"
+  },
+  "fr": {
+   "x": "Je suis certain qu’il y a parmi vous des personnes qui atteindront, avec la permission d’Allah, de hauts degrés de savoir et auront un rôle marquant au service du Livre d’Allah et de ses sciences.",
+   "r": "La haute aspiration mène au but (3 sur 4)"
+  },
+  "id": {
+   "x": "Saya yakin di antara kalian ada yang dengan izin Allah akan mencapai derajat ilmu yang tinggi dan berperan penting dalam berkhidmat kepada Kitab Allah dan ilmu-ilmunya.",
+   "r": "Cita-cita tinggi adalah jalan untuk sampai (3 dari 4)"
+  }
  },
- "id": {
-  "t": "Wirid harian Anda",
-  "x": "Jangan pernah meninggalkannya,\nmeskipun harus mengorbankan makan, minum, dan tidur Anda",
-  "r": "Jawaban Syekh tentang kesulitan menghafal"
+ {
+  "key": "himma4",
+  "ar": {
+   "x": "فشدُّوا العزائم، فالقادم أجمل بإذن الله.",
+   "r": "علوُّ الهمة طريقُ الوصول (4 من 4)"
+  },
+  "en": {
+   "x": "So strengthen your resolve; what is coming is more beautiful, by Allah’s permission.",
+   "r": "High aspiration is the way to arrive (4 of 4)"
+  },
+  "ur": {
+   "x": "پس اپنے عزم مضبوط کیجیے، آنے والا وقت اللہ کے حکم سے زیادہ خوب صورت ہے۔",
+   "r": "بلند ہمتی منزل تک پہنچنے کا راستہ ہے (4 میں سے 4)"
+  },
+  "fr": {
+   "x": "Affermissez donc votre résolution : ce qui vient est plus beau, avec la permission d’Allah.",
+   "r": "La haute aspiration mène au but (4 sur 4)"
+  },
+  "id": {
+   "x": "Maka kuatkanlah tekad; yang akan datang lebih indah, dengan izin Allah.",
+   "r": "Cita-cita tinggi adalah jalan untuk sampai (4 dari 4)"
+  }
  }
-}
 ]

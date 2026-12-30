@@ -16,5 +16,6 @@ for f in('index','en','ur'):
     open(p,'w',encoding='utf-8',newline='').write(s);print('words ok',f)
 p=D+'/../i18n/adult.json';d=json.load(open(p,encoding='utf-8'));n=dict(d)
 for w in W:
-    for q in('t','x','r'):n[w['en'][q]]=[w['fr'][q],w['id'][q]]
+    for q in('t','x','r'):
+        if q in w['en']:n[w['en'][q]]=[w['fr'][q],w['id'][q]]
 if n!=d:json.dump(n,open(p,'w',encoding='utf-8'),ensure_ascii=False,indent=0)
