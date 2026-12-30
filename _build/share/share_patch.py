@@ -27,7 +27,9 @@ for f in('index','en','ur'):
     if '/*shq0*/' in t:t=re.sub(r'/\*shq0\*/.*?/\*shq1\*/',lambda m:q,t,flags=re.S)
     else:
         assert t.count(a)==1,(p,'lib');t=t.replace(a,q+'\n'+a)
-    C='<style id="shc">.frame.card>.in{position:relative}.frame.card>.in>.shrb{position:absolute;top:10px;inset-inline-end:10px;z-index:2}.frame.card>.in>.shrb+.tags{padding-inline-end:50px;min-height:44px}.shrb.shrb.khw{display:inline-flex!important;width:auto!important;gap:9px;padding:0 22px!important;border-radius:24px!important;font:700 17px/1 "SheikhText","Amiri",serif}</style>'
+    t=once(t,"d.innerHTML=ACL.map(([k,u,p])=>`<a class","d.innerHTML=ACL.map(([k,u,p])=>`<div class=\"acw\"><a class",p)
+    t=once(t,"`<small>${HM.es}</small>`:''}</span></a>`).join('')","`<small>${HM.es}</small>`:''}</span></a>"+'<button type="button" class="shrb" data-kh="a:${k}" aria-label="${(window.khShareT||{}).h}: ${HM[k]}" title="${(window.khShareT||{}).h}">${window.khShareIcon||\'\'}</button>'+"</div>`).join('')",p)
+    C='<style id="shc">.acw{position:relative;display:grid;min-width:0}.acl .acw a{padding-inline:46px}.acw .shrb.shrb{position:absolute;top:50%;inset-inline-end:5px;transform:translateY(-50%);width:42px;height:42px;background:#fffaf0f2}@media(max-width:480px){.acl .acw a{padding:9px 4px 54px}.acw .shrb.shrb{top:auto;bottom:7px;inset-inline-end:calc(50% - 21px);transform:none}}.frame.card>.in{position:relative}.frame.card>.in>.shrb{position:absolute;top:10px;inset-inline-end:10px;z-index:2}.frame.card>.in>.shrb+.tags{padding-inline-end:50px;min-height:44px}.shrb.shrb.khw{display:inline-flex!important;width:auto!important;gap:9px;padding:0 22px!important;border-radius:24px!important;font:700 17px/1 "SheikhText","Amiri",serif}</style>'
     t=re.sub(r'<style id="shc">.*?</style>','',t);k=t.index('</head>');t=t[:k]+C+t[k:]
     wr(p,t)
 p=S+'/kids.html';t=inc(rd(p))
@@ -73,6 +75,12 @@ for l,(a,n,x) in LK.items():
 GM=json.load(open(D+'/games.json'));GD={'ar':'صاحبك يدعوك إلى اللعب · برنامج خادم القرآن الكريم · ألعاب القرآن','en':'Your friend invites you to play · Khadim al-Quran · Quran games','ur':'آپ کا دوست آپ کو کھیلنے کی دعوت دیتا ہے · خادم القرآن الکریم · قرآنی کھیل','fr':'Votre ami vous invite à jouer · Khadim al-Quran · Jeux du Coran','id':'Temanmu mengajakmu bermain · Khadim al-Quran · Permainan Al-Quran'}
 for l,L in GM.items():
     for k,(n,x) in L.items():page('g-'+k+('' if l=='ar' else '-'+l),n,GD[l],f'g-{k}-{l}',f'kids.html?lg={l}&gm='+k,l)
+# أزرار الأكاديمية: النصوص من tools/share.js والروابط من ACL في الرئيسية. الصفحة تنقل فورًا، وفيها زر لمن لم ينتقل
+AC=json.loads(re.search(r'^const AC=(\{.*\}),ac=',rd(S+'/tools/share.js'),re.M)[1]);AL=dict(re.findall(r"\['(wa|tg|mt|em)','([^']+)'",rd(S+'/index.html').split('const ACL=')[1][:3000]));assert len(AL)==4
+for l,x in AC.items():
+    for k,u in AL.items():
+        n=f'ac-{k}'+('' if l=='ar' else '-'+l);page(n,x[k][0],x[k][1]+' · '+x['k'],n if os.path.exists(f'{O}/img/{n}.jpg') else f'ac-{k}','',l,json.dumps(u))
+        q=f'{O}/{n}.html';h=rd(q);i=h.index('<body');wr(q,h[:i]+f'<body style="margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;box-sizing:border-box;background:#fffaf0;color:#6b1a2c;font:20px/1.7 system-ui;text-align:center"><img src="../seal-m.webp" width="110" height="110" alt=""><b style="font-size:26px">{E(x[k][0])}</b><span>{E(x[k][1])}</span><a href="{E(u)}" style="background:#6b1a2c;color:#fdf1d3;text-decoration:none;font-weight:700;border-radius:30px;padding:12px 40px">{E(x["go"])}</a><a href="../{"index" if l=="ar" else l}.html" style="color:inherit">{NM[l]}</a></body></html>')
 for f in os.listdir(O):
     if f.endswith('.html') and f not in seen:os.remove(O+'/'+f)
 # ملفات التذكير اليومي بالورد لتقويم آيفون: ملف لكل نصف ساعة ولغة، والوقت محلي حيث كان صاحبه (wird.js)
