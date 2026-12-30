@@ -64,10 +64,10 @@ let sh=null;const left=l=>{const h=l/3600|0;return(h?h+':':'')+p2((l%3600)/60|0)
 function tick(){const s=state(),old=app.querySelector('.onair'),bar=app.querySelector('.hbar'),mt=app.querySelector('.ac-mt');
  const air=s&&s.k==='off'&&s.news?'off':'';if((app.dataset.air||'')!==air)app.dataset.air=air;
  if(!s||!bar||(s.go&&!mt)){if(old)old.remove();return}
- const id=[s.k,s.b,s.t,s.go?mt.href:''].join('|');
+ const id=[s.k,s.b,s.t,s.go?mt.getAttribute('href'):''].join('|');
  if(!old||old.dataset.id!==id){if(old)old.remove();
   if(!D.getElementById('onaircss')){const c=D.createElement('style');c.id='onaircss';c.textContent=CSS;D.head.appendChild(c)}
-  const a=D.createElement(s.go?'a':'div');a.className='onair '+s.k;a.dataset.id=id;if(s.go){a.href=mt.href;a.target='_blank';a.rel='noopener noreferrer'}
+  const a=D.createElement(s.go?'a':'div');a.className='onair '+s.k;a.dataset.id=id;if(s.go){a.href=mt.getAttribute('href');if(mt.target){a.target=mt.target;a.rel=mt.rel}}
   a.innerHTML=(s.k==='live'?'<i aria-hidden="true"></i>':'')+'<span><b></b>'+(s.k==='soon'?'<div role="timer"></div>':'')+(s.t?'<small></small>':'')+'</span>'+(s.go?'<em></em>':'');
   a.querySelector('b').textContent=s.b;if(s.t)a.querySelector('small').textContent=s.t;if(s.go)a.querySelector('em').textContent=L.g;
   sh=s.k==='soon'?a.querySelector('div').attachShadow({mode:'open'}):null;bar.insertAdjacentElement('afterend',a)}
