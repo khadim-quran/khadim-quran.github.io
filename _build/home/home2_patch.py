@@ -158,7 +158,7 @@ for f in T:
     x=x.replace("document.getElementById('sealb').onclick=","(document.getElementById('sealb')||{}).onclick=")
     x=x.replace("{t:TX.about,d:TX.aboutd,go:()=>{const a=document.querySelector('.about');if(a)a.scrollIntoView({behavior:'smooth'})}},",'')
     x=re.sub(r"about:'[^']*',aboutd:'[^']*',",'',x);x=re.sub(r'(abT:)"[^"]*"',r'\1""',x)
-    x=x.replace('window.khBooks={L:BKS,go:','window.khBooks={L:BKS,n:BKL.filter(b=>b.u).length,all:BKL.filter(b=>b.u),fresh:()=>BKN().length,go:')
+    x=x.replace('window.khBooks={L:BKS,go:','window.khBooks={L:BKS,n:BKL.filter(bkOk).length,all:BKL.filter(b=>b.u),fresh:()=>BKN().length,go:')
     if 'class="mjl"' not in x: x,n=re.subn(r'(function quranHome\(\)\{.{0,400}?<h2>\$\{TX\.quran\}</h2></div>.{0,400}?<h2>\$\{TX\.quran\}</h2>)',lambda m:m[1]+'<p class="mjl">'+t['mj']+'</p>',x,count=1,flags=re.S);assert n==1,'mjl'
     k=x.rindex('</body>');x=x[:k]+CSS+JS.replace('__T__',json.dumps(t,ensure_ascii=False)).replace('__UN__',str(UN))+x[k:]
     open(p,'w',encoding='utf-8',newline='').write(x);print('home2',f)

@@ -1,5 +1,5 @@
 // مصحف المتن: نفس المصحف بكل أدواته، وصفحاته صور نسخة الشيخ كما هي (وطيبة النشر من نص دار الإسلام بتنسيقنا، _build/matn/tayyibah)، والبيت مكان الآية، والباب مكان الربع
-const RWN={durrah:['الدرة المضية','للإمام ابن الجزري'],shatibiyyah:['الشاطبية','حرز الأماني، للإمام الشاطبي'],tayyibah:['طيبة النشر','للإمام ابن الجزري · تحت المراجعة']},RNM='';
+const RWN={durrah:['الدرة المضية','للإمام ابن الجزري · تحت المراجعة'],shatibiyyah:['الشاطبية','حرز الأماني، للإمام الشاطبي · تحت المراجعة'],tayyibah:['طيبة النشر','للإمام ابن الجزري · تحت المراجعة']},RNM='';
 const RIW=(()=>{const K='khadim-mushaf-mtn';let s={};try{s=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){}const q=new URLSearchParams(location.search),m=q.get('m'),R=RWN[m]?m:RWN[s.r]?s.r:'durrah';if(m){q.delete('m');const x=q.toString();history.replaceState(null,'',location.pathname+(x?'?'+x:'')+location.hash)}
  try{const k='khadim-mushaf-'+R+'~page';if(localStorage.getItem(k)===null)localStorage.setItem(k,'1');localStorage.setItem(K,JSON.stringify({r:R,p:+localStorage.getItem(k)||1,t:s.t||0}))}catch(e){}return R})();
 const MNM=RWN[RIW][0],LP=k=>'khadim-mushaf-'+(/^(page|trk|rubd|ink|hl|ul|mine|notes|hand|voice|smch|qsr|mtsk|mcol|where-..)$/.test(k)?RIW+'~':'')+k;

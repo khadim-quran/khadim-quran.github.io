@@ -29,7 +29,7 @@ t=sub(t,"pb.setAttribute('aria-pressed',!plain);$('pbl').textContent=plain?L.c0:
 t=re.sub(r'const FO=\[\[0,40956\].*?\n(?=async function pageFont)','const FO=null;\n',t,count=1,flags=re.S)
 t=sub(t,"SN=n=>'سورة '+NM[n-1];","SN=n=>MNM;")
 t=sub(t,"const few=p<3,","const few=false,")
-t=cut(t,"h.innerHTML=`<span>الجزء ","c[0].remove()","{const e=D.rub.reduce((m,x,i)=>x[3]===p?i:m,-1),q=r!==e&&e>=0&&D.rub[r][3]!==p&&D.pages[p][0][0][2]===D.rub[r+1]?.[1]?r+1:r,B=D.pages[p],a=B[0][0][2],z=B.at(-1)[0][2];h.innerHTML=`<span>${esc(babN(q))}</span><span>${a===z?'البيت '+AR(a):'الأبيات '+AR(a)+' – '+AR(z)}</span>`}")
+t=cut(t,"h.innerHTML=`<span>الجزء ","c[0].remove()","{const e=D.rub.reduce((m,x,i)=>x[3]===p?i:m,-1),q=r!==e&&e>=0&&D.rub[r][3]!==p&&D.pages[p][0][0][2]===D.rub[r+1]?.[1]?r+1:r,B=D.pages[p],a=B[0][0][2],z=B.at(-1)[0][2];h.innerHTML=`<span>${esc(babN(q))}</span><span class=\"mrv\">تحت المراجعة</span><span>${a===z?'البيت '+AR(a):'الأبيات '+AR(a)+' – '+AR(z)}</span>`}")
 t=sub(t,"if(p>2)D.rub.forEach((x,i)=>{if(x[3]!==p||!i)return;","D.rub.forEach((x,i)=>{if(x[3]!==p)return;")
 t=sub(t,"b.className='m2b'+(i%4?'':' h');b.innerHTML=(i%8?'':`<span>الجزء ${A0(i/8+1)}</span>`)+`<span>${['','ربع ','نصف ','ثلاثة أرباع '][i%4]}الحزب</span><b>${A0(Math.floor(i/4)+1)}</b>`;","b.className='m2b';b.setAttribute('aria-label',babN(i));b.innerHTML=`<span>الباب</span><b>${A0(i+1)}</b>`;")
 t=sub(t,"jt='الجُزۡءُ '+JN[ju],st='سُورَةُ '+D.names[s-1];","jt=babN(ri),st=MNM;")
