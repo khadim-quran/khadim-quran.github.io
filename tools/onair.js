@@ -1,19 +1,19 @@
 // شريط درس الشيخ أعلى الرئيسية، بتوقيت القاهرة (الصيفي والشتوي وحدهما). حالاته:
-//   اعتذار: طول اليوم · تغيّر الموعد: من أول اليوم · عدّ تنازلي: قبل الدرس بـ SOON دقيقة · «الآن بث مباشر»: من البداية إلى النهاية.
+//   اعتذار: طول اليوم · تغيّر الموعد: من أول اليوم · عدّ تنازلي: قبل الدرس بـ SOON دقيقة، ثم تنبيه أقوى (hot) في آخر HOT دقيقة · «الآن بث مباشر»: من البداية إلى النهاية.
 // المصدر جدول الأكاديمية: ورقة «البث» (اليوم، التاريخ، الحالة، من، إلى، ملاحظة) صف لكل درس بتاريخه، وإن لم يوجد صف اليوم
 // فصفوف «جدول» في «الأخبار» لمدة DUR دقيقة، وإن تعذّر كله فالسبت والاثنين والأربعاء 9 مساءً. وصف «اعتذار» في «الأخبار» يعمل أيضًا.
 // الرابط من زر «غرفة المحاضرات» في الصفحة، فلا يُكتب هنا.
 // والمشاركة: khLesson() تعطي درس اليوم، أو القادم إن لم يكن اليوم درس، فترسمه share.js بطاقة جاهزة. ورابط index.html#dars يفتح البطاقة مباشرة.
 (()=>{
 const D=document,app=D.getElementById('app');if(!app)return;
-const DUR=60,SOON=120,DOOR=10,KEY='khadim-air-v1',URL_='https://docs.google.com/spreadsheets/d/1UOTVDp-ASNbqGtqVAJTlrPNtAlVRUWTp8QRJ-_l5ABU/export?format=csv&gid=730001001';
+const DUR=60,SOON=360,HOT=30,DOOR=10,KEY='khadim-air-v1',URL_='https://docs.google.com/spreadsheets/d/1UOTVDp-ASNbqGtqVAJTlrPNtAlVRUWTp8QRJ-_l5ABU/export?format=csv&gid=730001001';
 const lg=(D.documentElement.lang||'ar').slice(0,2);
 const X={
-ar:{n:'الآن بث مباشر',s:'درس الشيخ مصطفى صقر',a:'درس الشيخ مصطفى صقر بعد',o:'اعتذر الشيخ مصطفى صقر عن درس اليوم',c:'موعد جديد لدرس اليوم',t:(a,b)=>`من ${a} إلى ${b} بتوقيت القاهرة`,am:'صباحًا',pm:'مساءً',g:'ادخل',sh:'شرح الشاطبية والدُّرَّة',ty:'شرح طيبة النشر',N:'الشيخ مصطفى فتحي صقر',d:['درس اليوم','درس الغد','الدرس القادم','اعتذار عن درس اليوم'],S:['شارك درس اليوم','شارك الاعتذار'],e:'للدخول إلى الدرس مباشرة'},
-en:{n:'Live now',s:'Sheikh Mustafa Saqr’s lesson',a:'Sheikh Mustafa Saqr’s lesson starts in',o:'Sheikh Mustafa Saqr has excused himself from today’s lesson',c:'New time for today’s lesson',t:(a,b)=>`${a} to ${b}, Cairo time`,am:'AM',pm:'PM',g:'Join',sh:'Explanation of al-Shatibiyyah and al-Durrah',ty:'Explanation of Tayyibat al-Nashr',N:'Sheikh Mustafa Fathi Saqr',d:['Today’s lesson','Tomorrow’s lesson','Next lesson','No lesson today'],S:['Share today’s lesson','Share this notice'],e:'Join the lesson directly'},
-ur:{n:'ابھی براہِ راست',s:'شیخ مصطفیٰ صقر کا درس',a:'شیخ مصطفیٰ صقر کا درس شروع ہونے میں',o:'شیخ مصطفیٰ صقر نے آج کے درس سے معذرت کی ہے',c:'آج کے درس کا نیا وقت',t:(a,b)=>`${a} سے ${b} تک، قاہرہ کے وقت کے مطابق`,am:'صبح',pm:'رات',g:'شامل ہوں',sh:'شاطبیہ اور درّہ کی شرح',ty:'طیبۃ النشر کی شرح',N:'شیخ مصطفیٰ فتحی صقر',d:['آج کا درس','کل کا درس','اگلا درس','آج درس نہیں ہوگا'],S:['آج کا درس شیئر کریں','یہ اطلاع شیئر کریں'],e:'درس میں براہِ راست شامل ہوں'},
-fr:{n:'En direct',s:'Cours du Cheikh Mustafa Saqr',a:'Cours du Cheikh Mustafa Saqr dans',o:'Le Cheikh Mustafa Saqr s’excuse pour le cours d’aujourd’hui',c:'Nouvel horaire du cours d’aujourd’hui',t:(a,b)=>`de ${a} à ${b}, heure du Caire`,g:'Rejoindre',sh:'Explication d’ach-Chatibiyya et d’ad-Dourra',ty:'Explication de Tayyibat an-Nachr',N:'Cheikh Mustafa Fathi Saqr',d:['Le cours d’aujourd’hui','Le cours de demain','Prochain cours','Pas de cours aujourd’hui'],S:['Partager le cours du jour','Partager cet avis'],e:'Rejoindre directement le cours'},
-id:{n:'Sedang siaran langsung',s:'Pelajaran Syekh Mustafa Saqr',a:'Pelajaran Syekh Mustafa Saqr dimulai dalam',o:'Syekh Mustafa Saqr berhalangan mengajar hari ini',c:'Waktu baru pelajaran hari ini',t:(a,b)=>`pukul ${a} sampai ${b} waktu Kairo`,g:'Masuk',sh:'Syarah asy-Syathibiyyah dan ad-Durrah',ty:'Syarah Thayyibatun Nasyr',N:'Syekh Mustafa Fathi Saqr',d:['Pelajaran hari ini','Pelajaran besok','Pelajaran berikutnya','Tidak ada pelajaran hari ini'],S:['Bagikan pelajaran hari ini','Bagikan pemberitahuan ini'],e:'Masuk langsung ke pelajaran'}};
+ar:{n:'الآن بث مباشر',s:'درس الشيخ مصطفى صقر',a:'درس الشيخ مصطفى صقر بعد',f:'باقي أقل من نصف ساعة على درس الشيخ مصطفى صقر',o:'اعتذر الشيخ مصطفى صقر عن درس اليوم',c:'موعد جديد لدرس اليوم',t:(a,b)=>`من ${a} إلى ${b} بتوقيت القاهرة`,am:'صباحًا',pm:'مساءً',g:'ادخل',sh:'شرح الشاطبية والدُّرَّة',ty:'شرح طيبة النشر',N:'الشيخ مصطفى فتحي صقر',d:['درس اليوم','درس الغد','الدرس القادم','اعتذار عن درس اليوم'],S:['شارك درس اليوم','شارك الاعتذار'],e:'للدخول إلى الدرس مباشرة'},
+en:{n:'Live now',s:'Sheikh Mustafa Saqr’s lesson',a:'Sheikh Mustafa Saqr’s lesson starts in',f:'Less than half an hour to Sheikh Mustafa Saqr’s lesson',o:'Sheikh Mustafa Saqr has excused himself from today’s lesson',c:'New time for today’s lesson',t:(a,b)=>`${a} to ${b}, Cairo time`,am:'AM',pm:'PM',g:'Join',sh:'Explanation of al-Shatibiyyah and al-Durrah',ty:'Explanation of Tayyibat al-Nashr',N:'Sheikh Mustafa Fathi Saqr',d:['Today’s lesson','Tomorrow’s lesson','Next lesson','No lesson today'],S:['Share today’s lesson','Share this notice'],e:'Join the lesson directly'},
+ur:{n:'ابھی براہِ راست',s:'شیخ مصطفیٰ صقر کا درس',a:'شیخ مصطفیٰ صقر کا درس شروع ہونے میں',f:'شیخ مصطفیٰ صقر کے درس میں آدھے گھنٹے سے بھی کم وقت باقی ہے',o:'شیخ مصطفیٰ صقر نے آج کے درس سے معذرت کی ہے',c:'آج کے درس کا نیا وقت',t:(a,b)=>`${a} سے ${b} تک، قاہرہ کے وقت کے مطابق`,am:'صبح',pm:'رات',g:'شامل ہوں',sh:'شاطبیہ اور درّہ کی شرح',ty:'طیبۃ النشر کی شرح',N:'شیخ مصطفیٰ فتحی صقر',d:['آج کا درس','کل کا درس','اگلا درس','آج درس نہیں ہوگا'],S:['آج کا درس شیئر کریں','یہ اطلاع شیئر کریں'],e:'درس میں براہِ راست شامل ہوں'},
+fr:{n:'En direct',s:'Cours du Cheikh Mustafa Saqr',a:'Cours du Cheikh Mustafa Saqr dans',f:'Moins d’une demi-heure avant le cours du Cheikh Mustafa Saqr',o:'Le Cheikh Mustafa Saqr s’excuse pour le cours d’aujourd’hui',c:'Nouvel horaire du cours d’aujourd’hui',t:(a,b)=>`de ${a} à ${b}, heure du Caire`,g:'Rejoindre',sh:'Explication d’ach-Chatibiyya et d’ad-Dourra',ty:'Explication de Tayyibat an-Nachr',N:'Cheikh Mustafa Fathi Saqr',d:['Le cours d’aujourd’hui','Le cours de demain','Prochain cours','Pas de cours aujourd’hui'],S:['Partager le cours du jour','Partager cet avis'],e:'Rejoindre directement le cours'},
+id:{n:'Sedang siaran langsung',s:'Pelajaran Syekh Mustafa Saqr',a:'Pelajaran Syekh Mustafa Saqr dimulai dalam',f:'Kurang dari setengah jam lagi pelajaran Syekh Mustafa Saqr',o:'Syekh Mustafa Saqr berhalangan mengajar hari ini',c:'Waktu baru pelajaran hari ini',t:(a,b)=>`pukul ${a} sampai ${b} waktu Kairo`,g:'Masuk',sh:'Syarah asy-Syathibiyyah dan ad-Durrah',ty:'Syarah Thayyibatun Nasyr',N:'Syekh Mustafa Fathi Saqr',d:['Pelajaran hari ini','Pelajaran besok','Pelajaran berikutnya','Tidak ada pelajaran hari ini'],S:['Bagikan pelajaran hari ini','Bagikan pemberitahuan ini'],e:'Masuk langsung ke pelajaran'}};
 const L=X[lg]||X.ar,p2=n=>String(n).padStart(2,'0');
 const clk=m=>{m%=1440;const h=m/60|0,i=p2(m%60);const x=h<12?L.am:L.pm,v=`${h%12||12}:${i}`;return L.pm?lg==='ur'?x+' '+v:v+' '+x:`${p2(h)}:${i}`};
 const DAYS=[/الأحد|الاحد/,/ال[اإ]ثنين/,/الثلاثاء/,/الأربعاء|الاربعاء/,/الخميس/,/الجمعة/,/السبت/],day=s=>DAYS.findIndex(r=>r.test(s));
@@ -49,7 +49,7 @@ function state(){const c=cairo(),p=plan(c.d,c.w);if(!p)return null;const tp=topi
  if(p.off)return{k:'off',b:L.o,t:p.off.note||tp,news:p.off.news};
  const l=p.a*60-c.s,at=L.t(clk(p.a),clk(p.e));
  if(l<=0)return c.s<p.e*60?{k:'live',b:L.n,t:J(L.s,tp,p.note),go:1}:null;
- if(l<=SOON*60)return{k:'soon',b:L.a,t:J(tp,at,p.note),l,go:l<=DOOR*60};
+ if(l<=SOON*60)return{k:'soon',hot:l<=HOT*60,b:l<=HOT*60?L.f:L.a,t:J(p.chg&&L.c,tp,at,p.note),l,go:l<=DOOR*60};
  return p.chg?{k:'chg',b:L.c,t:J(L.s,at,p.note)}:null}
 const CSS=`.onair{display:flex;align-items:center;gap:11px;margin:12px 0;padding:11px 14px;border-radius:16px;border:2px solid #f0cf86;color:#fff;text-decoration:none;text-align:start;background:linear-gradient(180deg,#1f6a4c,#124431);box-shadow:0 6px 18px rgba(20,50,35,.3)}
 .onair.live{position:sticky;top:68px;z-index:30;background:linear-gradient(180deg,#b3202c,#8a1420);box-shadow:0 6px 18px rgba(120,15,25,.35)}
@@ -59,11 +59,13 @@ const CSS=`.onair{display:flex;align-items:center;gap:11px;margin:12px 0;padding
 .onair>span>div{display:block;text-decoration:none;color:#ffe3a1;font:700 38px/1.2 system-ui,sans-serif;font-variant-numeric:tabular-nums;direction:ltr;text-align:center;letter-spacing:1px}
 .onair.soon b,.onair.soon small{text-align:center}
 .onair>em{flex:none;font-style:normal;font-weight:700;font-size:17px;line-height:1.5;padding:7px 16px;border-radius:999px;background:#fff6e0;color:#8a1420}.onair.soon>em{color:#124431}
+.onair.hot{position:sticky;top:68px;z-index:30;padding:15px 14px;border-width:3px;background:linear-gradient(180deg,#b04a08,#7f3003);animation:onairh 1.6s ease-in-out infinite}.onair.hot b{font-size:22px}.onair.hot>span>div{font-size:50px;color:#fff}.onair.hot>em{color:#7f3003}
+@keyframes onairh{0%,100%{box-shadow:0 6px 18px rgba(120,50,5,.35)}50%{box-shadow:0 0 0 7px rgba(240,175,70,.55)}}
 .onair:focus-visible{outline:3px solid #f0cf86;outline-offset:3px}
 .onairs{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;margin:-4px 0 12px;padding:5px 14px;border:1.5px solid #d3b272;border-radius:23px;background:#fffaf0;color:#6b1a2c;font:inherit;font-weight:700;font-size:17px;line-height:1.5;cursor:pointer}.onairs svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.onairs:focus-visible{outline:3px solid #d9ac45;outline-offset:2px}
 #app[data-air=off] .acban.acap{display:none}
 @keyframes onair{0%{box-shadow:0 0 0 0 rgba(255,255,255,.75)}100%{box-shadow:0 0 0 13px rgba(255,255,255,0)}}
-@media(prefers-reduced-motion:reduce){.onair>i{animation:none}}`;
+@media(prefers-reduced-motion:reduce){.onair>i,.onair.hot{animation:none}}`;
 // الجدول يُقرأ عند الفتح، وعند الرجوع إلى الصفحة، وكل 3 دقائق وهي مفتوحة
 let at=0;function pull(){if(D.hidden||Date.now()-at<6e4)return;at=Date.now();try{acFetch()}catch(e){}
  const c=new AbortController();setTimeout(()=>c.abort(),8000);
@@ -76,7 +78,7 @@ function tick(){const s=state(),old=app.querySelector('.onair'),bar=app.querySel
  const id=[s.k,s.b,s.t,s.go?mt.getAttribute('href'):''].join('|');
  if(!old||old.dataset.id!==id){if(old)old.remove();if(sb)sb.remove();
   if(!D.getElementById('onaircss')){const c=D.createElement('style');c.id='onaircss';c.textContent=CSS;D.head.appendChild(c)}
-  const a=D.createElement(s.go?'a':'div');a.className='onair '+s.k;a.dataset.id=id;if(s.go){a.href=mt.getAttribute('href');if(mt.target){a.target=mt.target;a.rel=mt.rel}}
+  const a=D.createElement(s.go?'a':'div');a.className='onair '+s.k+(s.hot?' hot':'');a.dataset.id=id;if(s.go){a.href=mt.getAttribute('href');if(mt.target){a.target=mt.target;a.rel=mt.rel}}
   a.innerHTML=(s.k==='live'?'<i aria-hidden="true"></i>':'')+'<span><b></b>'+(s.k==='soon'?'<div role="timer"></div>':'')+(s.t?'<small></small>':'')+'</span>'+(s.go?'<em></em>':'');
   a.querySelector('b').textContent=s.b;if(s.t)a.querySelector('small').textContent=s.t;if(s.go)a.querySelector('em').textContent=L.g;
   sh=s.k==='soon'?a.querySelector('div').attachShadow({mode:'open'}):null;bar.insertAdjacentElement('afterend',a);
