@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "deny": [
+      "Read(/fr.html)",
+      "Read(/id.html)",
+      "Read(/mushaf-fr.html)",
+      "Read(/mushaf-id.html)",
+      "Read(/riwayat-fr.html)",
+      "Read(/riwayat-id.html)",
+      "Read(/s/**)",
+      "Read(/ne/q/**)",
+      "Read(/books/istifham.html)",
+      "Read(/matn/*-ref.json)",
+      "Read(/riwayat/*.json)",
+      "Read(/riwayat/img.js)",
+      "Read(/riwayat/base.css)",
+      "Read(/riwayat/pg/**)",
+      "Read(/mushaf/**/*.json)",
+      "Read(/mushaf/*.bin)",
+      "Read(/tools/pdf/**)",
+      "Read(/tasmi/engine.js)",
+      "Read(/tasmi/v6/**)",
+      "Read(/kids/say/**)",
+      "Read(/fonts/*.woff2)"
+    ]
+  }
+}
