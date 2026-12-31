@@ -9,7 +9,7 @@ for l in open(D+'/dalil.txt',encoding='utf-8'):
     m=re.match(r'(\d+) (.*) \.\.\. (.*)$',l)
     if m: L[-1].append([int(m[1]),m[2],m[3]])
 assert len(L)==13 and all(L)
-T={'riwayat.html':('الدليل','الشاطبية','الأبيات وأرقامها من متن الشاطبية بتحقيق الشيخ محمد تميم الزعبي.'),
+T={'riwayat.html':('الدَّلِيل','الشَّاطِبِيَّة','الأَبْيَاتُ وَأَرْقَامُهَا مِنْ مَتْنِ الشَّاطِبِيَّةِ بِتَحْقِيقِ الشَّيْخِ مُحَمَّد تَمِيم الزُّعْبِيّ.'),
 'riwayat-en.html':('The proof','Al-Shatibiyyah','The verses and their numbers are from the text of al-Shatibiyyah edited by Sheikh Muhammad Tamim al-Zu‘bi.'),
 'riwayat-ur.html':('دلیل','شاطبیہ','اشعار اور ان کے نمبر متنِ شاطبیہ، تحقیق شیخ محمد تمیم زعبی سے ہیں۔')}
 CSS='''<style id="kdlcss">.kus button+.kdb,.kdb{margin-inline-start:6px}.kus p+.kdb{margin-inline-start:0}.kdb[aria-expanded=true]{background:#6a2a33!important;color:#fdf1d3!important;border-color:#6a2a33!important}

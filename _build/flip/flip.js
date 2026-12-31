@@ -1,6 +1,6 @@
 // تقليب الصفحة كالورق (الوضع الافتراضي) أو بالسحب العادي. ومع الورق: الصفحة اليمنى واليسرى وجه واحد مفتوح، فالانتقال بينهما سحب، والورقة تُقلب بعد اليسرى فقط (طلب د. إسلام، 26 ديسمبر)، وصوت التقليب. الاختيار من الضبط، ويُحفظ على الجهاز
 (()=>{
-const me=document.documentElement.lang,X={ar:{h:'طريقة تقليب الصفحة',a:'مثل ورق المصحف',b:'سحب عادي',s:'صوت تقليب الصفحة'},en:{h:'How pages turn',a:'Like a paper page',b:'Simple slide',s:'Page-turning sound'},ur:{h:'صفحہ پلٹنے کا انداز',a:'کاغذ کے ورق کی طرح',b:'عام سرکنا',s:'صفحہ پلٹنے کی آواز'}}[me];
+const me=document.documentElement.lang,X={ar:{h:'طَرِيقَةُ تَقْلِيبِ الصَّفْحَة',a:'مِثْلُ وَرَقِ المُصْحَف',b:'سَحْبٌ عَادِيّ',s:'صَوْتُ تَقْلِيبِ الصَّفْحَة'},en:{h:'How pages turn',a:'Like a paper page',b:'Simple slide',s:'Page-turning sound'},ur:{h:'صفحہ پلٹنے کا انداز',a:'کاغذ کے ورق کی طرح',b:'عام سرکنا',s:'صفحہ پلٹنے کی آواز'}}[me];
 const B=document.body,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,get=()=>({m:calm?0:1,s:0,...LS.g('turn',{})}),set=(k,v)=>{LS.s('turn',{...LS.g('turn',{}),[k]:v});B.classList.toggle('pturn',!!get().m)};
 B.classList.toggle('pturn',!!get().m);
 // ---- الصوت: تسجيلات حقيقية قصيرة، ولا تعمل إلا إذا قلّب القارئ بيده

@@ -4,11 +4,11 @@ python3 _build/u29/u29_patch.py <مجلد الموقع>   (آمن لو اتكر�
 import sys,re,hashlib,os
 S=sys.argv[1];h=lambda f:hashlib.md5(open(f'{S}/{f}','rb').read()).hexdigest()[:8]
 js=lambda f:f'<script src="{f}?v={h(f)}"></script>';css=lambda f:f'<link rel="stylesheet" href="{f}?v={h(f)}">'
-LM={'index':'في المصحف','en':'In the Mushaf','ur':'مصحف میں'}
-LB={'index':'المتشابهات','en':'Similar verses','ur':'متشابہات'}
-GD=[('ثم «أين وردت؟»، فتظهر المواضع التي تتفق معها في ثلاث كلمات متتالية أو أكثر.','ثم «المتشابهات» (وفي الروايات «أين وردت؟»)، فتظهر المواضع المتفقة معها في اللفظ، وما يرتبط بها من الأسئلة واللطائف. وزر «رجوع» يعيدك إلى مكانك.'),
+LM={'index':'فِي المُصْحَف','en':'In the Mushaf','ur':'مصحف میں'}
+LB={'index':'المُتَشَابِهَات','en':'Similar verses','ur':'متشابہات'}
+GD=[('ثم «أين وردت؟»، فتظهر المواضع التي تتفق معها في ثلاث كلمات متتالية أو أكثر.','ثُمَّ «المُتَشَابِهَات» (وَفِي الرِّوَايَاتِ «أَيْنَ وَرَدَت؟»)، فَتَظْهَرَ المَوَاضِعُ المُتَّفِقَةُ مَعَهَا فِي اللَّفْظ، وَمَا يَرْتَبِطُ بِهَا مِنَ الأَسْئِلَةِ وَاللَّطَائِف. وَزِرُّ «رُجُوع» يُعِيدُكَ إِلَى مَكَانِك.'),
  ('then tap “Similar”.','then tap “Similar verses” (“Similar” in the other narrations). “Back” returns you to your place.'),
- ('تصغر لوحة القلم وحدها بعد 10 ثوانٍ','يصغر شريط القلم وحده بعد 6 ثوانٍ'),('The pen panel shrinks by itself after 10 seconds','The pen bar shrinks by itself after 6 seconds'),('قلم کا پینل 10 سیکنڈ بعد خود چھوٹا ہو جائے گا','قلم کی پٹی 6 سیکنڈ بعد خود چھوٹی ہو جائے گی')]
+ ('تصغر لوحة القلم وحدها بعد 10 ثوانٍ','يَصْغُرُ شَرِيطُ القَلَمِ وَحْدَهُ بَعْدَ 6 ثَوَانٍ'),('The pen panel shrinks by itself after 10 seconds','The pen bar shrinks by itself after 6 seconds'),('قلم کا پینل 10 سیکنڈ بعد خود چھوٹا ہو جائے گا','قلم کی پٹی 6 سیکنڈ بعد خود چھوٹی ہو جائے گی')]
 def once(t,a,b,mark):
     if mark in t:return t
     assert t.count(a)==1,(a[:60],t.count(a));return t.replace(a,b)
@@ -34,7 +34,7 @@ for f in ['index','en','ur','kids','mushaf','mushaf-en','mushaf-ur','riwayat','r
         t=once(t,"const find=q=>{","const find0=q=>{",'const find0=q=>{')
         t=once(t,"// المواضع التي تشترك مع الآية","const find=q=>{const r=window.khQ?khQ.find(q,IX):[];return r.length||!RV&&window.khQ?r:find0(q)};\n// المواضع التي تشترك مع الآية",'const find=q=>{const r=')
         t=once(t,"function jump(ay,p){const q=ov.querySelector('input').value;if(!sim)keep(q);shut_();if(ay)goA(ay);else{go(p,false);paint()}}",
-          "function jump(ay,p){const q=ov.querySelector('input').value,z={q,sim,sc,mx,pg:cur,y:ov.querySelector('.qb').scrollTop};if(!sim)keep(q);shut_();if(ay)goA(ay);else{go(p,false);paint()}if((q||sim)&&window.khPill)khPill(BKS_,()=>{go(z.pg,false);paint();open(z.sim);if(!ov)return;sc=z.sc;mx=z.mx;ov.querySelector('input').value=z.q;draw();const b=ov.querySelector('.qb');setTimeout(()=>{b.scrollTop=z.y},60)})}\nconst BKS_=({ar:'الرجوع إلى البحث',en:'Back to the search',ur:'تلاش پر واپس',fr:'Retour à la recherche',id:'Kembali ke pencarian'})[document.documentElement.lang]||'↩';",'const BKS_=')
+          "function jump(ay,p){const q=ov.querySelector('input').value,z={q,sim,sc,mx,pg:cur,y:ov.querySelector('.qb').scrollTop};if(!sim)keep(q);shut_();if(ay)goA(ay);else{go(p,false);paint()}if((q||sim)&&window.khPill)khPill(BKS_,()=>{go(z.pg,false);paint();open(z.sim);if(!ov)return;sc=z.sc;mx=z.mx;ov.querySelector('input').value=z.q;draw();const b=ov.querySelector('.qb');setTimeout(()=>{b.scrollTop=z.y},60)})}\nconst BKS_=({ar:'الرُّجُوعُ إِلَى البَحْث',en:'Back to the search',ur:'تلاش پر واپس',fr:'Retour à la recherche',id:'Kembali ke pencarian'})[document.documentElement.lang]||'↩';",'const BKS_=')
     if MH:
         head+='''<script>if(/[?&]ro=1/.test(location.search)){window.KRO=1;{const s=Storage.prototype.setItem;Storage.prototype.setItem=function(k){if(!/^khadim-mushaf-(page|trk|riw)$/.test(k))return s.apply(this,arguments)}};document.documentElement.classList.add('ro');const m=location.hash.match(/^#(\\d+:\\d+)/);if(m)document.write('<style>.wd[data-a="'+m[1]+'"],.an[data-a="'+m[1]+'"]{background:#e8c25a55!important}</style>')}</script>'''.replace('\\\\','\\')
     if IH:

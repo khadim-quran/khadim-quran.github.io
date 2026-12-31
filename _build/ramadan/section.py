@@ -105,7 +105,7 @@ S=[
 ('b1914 F165 F166',('صيام آخر شعبان احتياطًا لرمضان','Fasting the last day of Shaban to be safe','احتیاطاً شعبان کے آخری دن کا روزہ','Jeûner la fin de Chaabane par précaution','Berpuasa di akhir Syakban untuk berjaga-jaga'),
 ('لا تتقدم رمضان بيوم أو يومين، إلا إذا وافق صيامًا تعتاده، أو كان قضاءً عليك.','Do not go ahead of Ramadan by a day or two, unless it is a fast you usually keep or a day you owe.','رمضان سے ایک دو دن پہلے روزہ نہ رکھیں، سوائے اس کے کہ آپ کے معمول کا ہو یا قضا ہو۔','Ne devancez pas Ramadan d’un jour ou deux, sauf si c’est votre jeûne habituel ou un jour à rattraper.','Jangan mendahului Ramadan sehari atau dua hari, kecuali puasa yang biasa kamu lakukan atau qada.')),
 ]),
-('l',('العشر الأواخر','The last ten nights','آخری عشرہ','Les dix dernières nuits','Sepuluh malam terakhir'),[
+('l',('العَشْرُ الأَوَاخِر','The last ten nights','آخری عشرہ','Les dix dernières nuits','Sepuluh malam terakhir'),[
 ('b2017',('متى ليلة القدر؟','When is the Night of Decree?','شبِ قدر کب ہے؟','Quand est la Nuit du Destin ?','Kapan Lailatulqadar?'),
 ('في الوتر من العشر الأواخر: ليالي 21 و23 و25 و27 و29. فاجتهد في العشر كلها.','In the odd nights of the last ten: the 21st, 23rd, 25th, 27th and 29th. So strive in all ten.','آخری عشرے کی طاق راتوں میں: 21، 23، 25، 27 اور 29۔ لہٰذا پورے عشرے میں محنت کریں۔','Dans les nuits impaires des dix dernières : 21, 23, 25, 27 et 29. Efforcez-vous donc durant les dix nuits.','Pada malam ganjil sepuluh terakhir: 21, 23, 25, 27, dan 29. Maka bersungguh-sungguhlah di semua malam.')),
 ('t3513',('ماذا أقول فيها؟','What do I say in it?','اس میں کیا پڑھوں؟','Que dire cette nuit-là ?','Apa yang kubaca?'),

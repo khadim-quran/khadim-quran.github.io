@@ -37,7 +37,7 @@ for l in('','-en','-ur'):
     t=one(t,"l==='b'?'<div class=\"ln bs\">\\ufb51\\ufb52\\ufb53</div>'","l==='b'?ED&&ED.id==='m05'?'<div class=\"ln bs\"><i style=\"font:normal 1em BS1;direction:ltr;unicode-bidi:bidi-override\">#\"!</i></div>':'<div class=\"ln bs\">\\ufb51\\ufb52\\ufb53</div>'","em BS1;direction")
     t=one(t,'<div class="lines${few?\' few\':\'\'}" style="font-family:P${p};','<div class="lines${few?\' few\':\'\'}" style="font-family:P${ED?ED.fonts(p)[0]:p};','P${ED?ED.fonts(p)[0]:p}')
     t=one(t,"px Sch\">${A0(p)}</div>","px Sch\">${A0(PL(p))}</div>",'A0(PL(p))')
-    t=t.replace("${AR(cur)}","${AR(PL(cur))}").replace("+AR(p)+'</div>';\n try{await font","+AR(PL(p))+'</div>';\n try{await font").replace("'صفحة '+AR(p)","'صفحة '+AR(PL(p))").replace("'Page '+AR(p)","'Page '+AR(PL(p))").replace("'صفحہ '+AR(p)","'صفحہ '+AR(PL(p))")
+    t=t.replace("${AR(cur)}","${AR(PL(cur))}").replace("+AR(p)+'</div>';\n try{await font","+AR(PL(p))+'</div>';\n try{await font").replace("'صَفْحَة '+AR(p)","'صَفْحَة '+AR(PL(p))").replace("'Page '+AR(p)","'Page '+AR(PL(p))").replace("'صفحہ '+AR(p)","'صفحہ '+AR(PL(p))")
     t=one(t,"const n=toN($('pg').value);","const n=PU(toN($('pg').value));","PU(toN(")
     t=t.replace("P${ED?ED.Q[ay+':'+i]:p};unicode","P${p};unicode");t=one(t,"P${p};unicode-bidi:isolate","P${O[i-1][5]||p};unicode-bidi:isolate","P${O[i-1][5]||p}")
     # خطوط 1405 من mushaf/v1، وبسملتها

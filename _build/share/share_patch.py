@@ -49,6 +49,7 @@ p=S+'/book.html';wr(p,inc(rd(p)))
 O=S+'/s';os.makedirs(O,exist_ok=True);E=lambda s:html.escape(s,quote=True);seen=set()
 NM={'ar':'خادم القرآن الكريم','en':'Khadim al-Quran','ur':'خادم القرآن الکریم','fr':'Khadim al-Quran','id':'Khadim al-Quran'}
 def page(n,t,d,img,to,lg='ar',js=None):
+    t=t.replace('المَدِينَة','المدينة')  # عنوان المعاينة في واتساب يبقى بلا تشكيل
     seen.add(n+'.html');rtl=lg in('ar','ur');url=U+'s/'+n+'.html'
     wr(f'{O}/{n}.html',f'<!DOCTYPE html><html lang="{lg}" dir="{"rtl" if rtl else "ltr"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{E(t)} · {NM[lg]}</title><meta name="robots" content="noindex"><meta name="description" content="{E(d)}"><meta property="og:type" content="article"><meta property="og:site_name" content="{NM[lg]}"><meta property="og:title" content="{E(t)}"><meta property="og:description" content="{E(d)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{U}s/img/{img}.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../favicon-64.png"><script>location.replace({js or json.dumps("../"+to)})</script></head><body style="font:20px/1.8 system-ui;text-align:center;padding:40px;background:#fffaf0;color:#6b1a2c"><a href="../{E(to)}" style="color:inherit">{E(t)}</a></body></html>')
 BL=json.load(open(S+'/books/list.json'));NP=json.load(open(D+'/pages.json'))

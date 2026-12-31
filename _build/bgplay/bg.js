@@ -1,6 +1,6 @@
 // الاستماع والشاشة مقفولة: الآيات القادمة تُحمَّل مقدمًا في الذاكرة، وتُشغَّل ملفًا واحدًا متصلًا، فلا يحتاج الجهاز إلى الشبكة ولا إلى البرنامج بين آية وأخرى
 (()=>{
-const AHEAD=1800,PART=1500,ROOM=70e6,C=new Map();const WD=' · '+({ar:'الآية',en:'Verse',ur:'آیت',fr:'Verset',id:'Ayat'}[document.documentElement.lang]||'')+' ';let seg=null,gen=0,busy=0,bad=0,obj='';
+const AHEAD=1800,PART=1500,ROOM=70e6,C=new Map();const WD=' · '+({ar:'الآيَة',en:'Verse',ur:'آیت',fr:'Verset',id:'Ayat'}[document.documentElement.lang]||'')+' ';let seg=null,gen=0,busy=0,bad=0,obj='';
 A.hidden=true;document.body.append(A);// ليعرف باقي البرنامج أن الصوت يعمل
 const NX=(q,r)=>q<Q.length-1?[q+1,r]:r+1<rep?[0,r+1]:null;
 // يُبقي إطارات الصوت وحدها، ويحسب المدة منها بدقة

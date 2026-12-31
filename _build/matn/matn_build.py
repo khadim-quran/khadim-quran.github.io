@@ -30,4 +30,4 @@ for m in N:
     rub=[[1,n,t,first[n]] for n,t in ttl]
     json.dump(dict(p=pages,g=g,rub=rub,c=[N[m]]),open(f'{O}/{m}.json','w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
     r=phon.asset([[' '.join(w[:b['h']]),' '.join(w[b['h']:])] for w,b in zip(T,B)],m,base)
-    json.dump(r,open(f'{O}/{m}-ref.json','w',encoding='utf8'),ensure_ascii=False,separators=(',',':'));print(m,len(pages),'صفحة')
+    json.dump(r,open(f'{O}/{m}-ref.json','w',encoding='utf8'),ensure_ascii=False,separators=(',',':'));print(m,len(pages),'صَفْحَة')

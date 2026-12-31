@@ -19,7 +19,7 @@ for lg,f in(('ar','index.html'),('en','en.html'),('ur','ur.html'),('fr','fr.html
         if not p or q.get('gap') or max(len(o) for o in q['o'])>105 or '⟦' in q['q']+''.join(q['o']):drop+=1;continue
         st=q.get('stem');h=''
         if st:h=('' if st.get('full_start') else '… ')+' '.join(st['w'][-22:]) if len(st['w'])<=22 else '… '+' '.join(st['w'][-20:])
-        elif 'أكمل' in AR.get(q['id'],q)['q'] or 'الناقص' in AR.get(q['id'],q)['q']:drop+=1;continue
+        elif 'أَكْمِلْ' in AR.get(q['id'],q)['q'] or 'الناقص' in AR.get(q['id'],q)['q']:drop+=1;continue
         out.append({'i':q['id'],'y':q['sec'],'s':p[0],'a':p[1],'v':3 if q['sec']=='l' and q['id'] not in EASYL else 2 if q['sec'] in'cl' else 1,'q':re.sub(r'\s*…$',' …',q['q']),'h':h,'o':q['o'],'c':q['c'],'n':q.get('n','')})
     gm=[]
     for g in G:
