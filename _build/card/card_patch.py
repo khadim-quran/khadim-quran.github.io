@@ -4,7 +4,7 @@ python3 _build/card/card_patch.py <مجلد الموقع>   (آمن لو اتك�
 import sys,os,re,shutil,hashlib
 S=sys.argv[1];D=os.path.dirname(os.path.abspath(__file__));[shutil.copy(D+'/'+j,S+'/tools/'+j) for j in('card.js','cards.js')]
 V=hashlib.md5(open(D+'/card.js','rb').read()+open(D+'/cards.js','rb').read()).hexdigest()[:8];TAG=f'<!--card0--><script defer src="tools/card.js?v={V}"></script><script defer src="tools/cards.js?v={V}"></script><!--card1-->'
-LB=(('ar','مَكْتَبَةُ الْبِطَاقَات','مَوْقِعُكَ يَبْقَى عَلَى جِهَازِكَ وَحْدَه، وَلَا يُرْسَلُ إِلَى أَحَد.','مَكْتَبَةُ الْبِطَاقَات: كُلُّ بِطَاقَاتِ التَّرْحِيبِ وَالْأَدْعِيَةِ وَالْأَحَادِيثِ فِي مَكَانٍ وَاحِد. اخْتَرْ بِالْمَوْضُوعِ أَوِ الْعُنْوَان، ثُمَّ الشَّكْل، ثُمَّ «شَارِكِ الْبِطَاقَة».'),
+LB=(('ar','مَكْتَبَةُ الْبِطَاقَات','مَوْقِعُكَ يَبْقَى عَلَى جِهَازِكَ وَحْدَه، وَلَا يُرْسَلُ إِلَى أَحَد.','مَكْتَبَةُ الْبِطَاقَات: كُلُّ بِطَاقَاتِ التَّرْحِيبِ وَالْأَدْعِيَةِ وَالْأَحَادِيثِ فِي مَكَانٍ وَاحِد. اخْتَرْ بِالْمَوْضُوعِ أَوِ الْعُنْوَان، ثُمَّ الشَّكْل، ثُمَّ «شَارِكِ الْبِطَاقَة».'),
 ('en','Card library','Your location stays on your device and is not sent to anyone.','Card library: all the welcome cards in one place. Choose by topic or title, then the style, then tap Share this card.'),
 ('ur','کارڈز کی لائبریری','آپ کا مقام صرف آپ کے آلے پر رہتا ہے۔','کارڈز کی لائبریری: خوش آمدید کے تمام کارڈز ایک جگہ۔ موضوع یا عنوان سے منتخب کریں، پھر انداز، پھر «کارڈ شیئر کریں»۔'))
 for f in ('index.html','en.html','ur.html'):

@@ -7,7 +7,7 @@ for base in('index','mushaf','riwayat'):
     for l in('ar','en','ur'):
         p=os.path.join(S,F[l]);h=open(p,encoding='utf-8').read();o=h
         h=re.sub(r'(?<=[ ,])(P|PG)=\{"ar": ?"'+re.escape(F['ar'])+r'", ?"en": ?"[^"]+", ?"ur": ?"[^"]+"\}',lambda m:m[1]+'={'+','.join(f'"{k}":"{F[k]}"' for k in('ar','en','fr','id','ur'))+'}',h)
-        h=h.replace("N={ar:'الْعَرَبِيَّة',en:'English',ur:'اردو'}","N={ar:'الْعَرَبِيَّة',en:'English',fr:'Français',id:'Indonesia',ur:'اردو'}")
+        h=h.replace("N={ar:'الْعَرَبِيَّة',en:'English',ur:'اردو'}","N={ar:'الْعَرَبِيَّة',en:'English',fr:'Français',id:'Indonesia',ur:'اردو'}")
         h=h.replace(f"['en','{F['en']}','English'],['ur','{F['ur']}','اردو']",f"['en','{F['en']}','English'],['fr','{F['fr']}','Français'],['id','{F['id']}','Indonesia'],['ur','{F['ur']}','اردو']")
         h=h.replace("['en.html','English'],['ur.html','اردو']]","['en.html','English'],['fr.html','Français'],['id.html','Indonesia'],['ur.html','اردو']]")
         if 'hreflang="fr"' not in h:h=h.replace('<link rel="alternate" hreflang="ur"',''.join(f'<link rel="alternate" hreflang="{k}" href="https://khadimquran.com/{F[k]}">' for k in('fr','id'))+'<link rel="alternate" hreflang="ur"',1)
