@@ -4,10 +4,13 @@
      GEMINI_KEY   مفتاح Gemini من aistudio.google.com (مشروع بلا فوترة = الباقة المجانية)
      TEACHERS     بريد الشيخ ومن يساعده، بينها فاصلة
      MODEL        اختياري. الأصل gemini-flash-latest
-     MAIL_ON      اكتب 1 ليُسمح بإرسال خطاب التهنئة للطلاب من صفحة الشيخ. بدونها لا يخرج إلا «نسخة تجربة» لبريد الشيخ نفسه
-     REPLY_TO     اختياري: البريد الذي يصله الرد على خطاب التهنئة
-   خطاب التهنئة: لا يُرسل وحده أبدًا. يرسله أحد الحسابات الأربعة بزر في صفحة الشيخ، لمن دخل بجوجل ووافق، ومرة واحدة لكل ورقة.
-   البريد يخرج من الحساب الذي يعمل عليه السكربت، وحدّه اليومي في جيميل العادي 100 رسالة.
+     RESEND_KEY   مفتاح Resend (resend.com) بعد توثيق khadimquran.com هناك. منه يخرج البريد باسم info@khadimquran.com، لا من جيميلك
+     AUTO_MAIL    اكتب 1 ليبدأ إرسال شهادة التقدير وحده. بدونها لا يخرج شيء للطلاب (و«نسخة تجربة» لبريد الشيخ تعمل)
+     MAIL_90      اختياري: 1 = رسالة شكر بلا ختم لمن حصل على 90٪ فأكثر دون الدرجة الكاملة
+     HOLD_H       اختياري: ساعات الانتظار قبل الإرسال إن صُحّح مقالي بالذكاء الاصطناعي ولم يراجعه الشيخ. الأصل 24
+     MAIL_FROM    اختياري. الأصل: فريق خادم القرآن الكريم <info@khadimquran.com>
+   الشهادة: تُرسل وحدها لمن أخذ الدرجة كاملة، ودخل بجوجل ووافق، على بريد ذلك الحساب وبالاسم الرباعي الذي كتبه، مرة واحدة لكل اسم في كل اختبار.
+   يفحصها المشغّل نفسه كل نصف ساعة (retry). وحد Resend المجاني 100 رسالة في اليوم.
    ثم شغّل setup مرة واحدة، ثم Deploy > New deployment > Web app: Execute as Me، Who has access: Anyone. */
 const P = PropertiesService.getScriptProperties(), CID = '248217639602-k5b46l2fs7b888m35dfsu9867e9q8mte.apps.googleusercontent.com';
 const EX = 'الاختبارات', PA = 'الأوراق', NTXT = 20000, NIMG = 1500000;
@@ -18,7 +21,7 @@ function setup() {
     const s = SpreadsheetApp.create('خادم القرآن - الاختبارات');
     id = s.getId(); P.setProperty('SHEET', id);
     s.getSheets()[0].setName(EX).appendRow(['id', 'الاسم', 'الحالة', 'التاريخ', 'الأسئلة', 'نموذج الإجابة (سري)', 'ملفات النموذج']);
-    s.insertSheet(PA).appendRow(['sid', 'key', 'الاختبار', 'الطالب', 'البريد', 'التاريخ', 'الدقائق', 'الدرجة', 'من', 'الحالة', 'الإجابات', 'التصحيح', 'صور', 'ما صُلِّح', 'اسم الاختبار', 'موافقة البريد', 'التهنئة']);
+    s.insertSheet(PA).appendRow(['sid', 'key', 'الاختبار', 'الطالب', 'البريد', 'التاريخ', 'الدقائق', 'الدرجة', 'من', 'الحالة', 'الإجابات', 'التصحيح', 'صور', 'ما صُلِّح', 'اسم الاختبار', 'موافقة البريد', 'التهنئة', 'البلد', 'المدينة', 'السن']);
     s.getSheetByName(EX).setFrozenRows(1); s.getSheetByName(PA).setFrozenRows(1);
     P.setProperty('DIR', DriveApp.createFolder('خادم القرآن - أوراق الاختبارات').getId());
   }
@@ -43,7 +46,8 @@ const J = (s, d) => { try { return JSON.parse(s); } catch (e) { return d; } };
 // النص يبدأ بـ = أو + قد يعامله الجدول معادلة، فيُسبق بعلامة
 const safe = s => /^[=+\-@]/.test(String(s)) ? "'" + s : s;
 // عمودا موافقة البريد ووقت التهنئة في جدول قديم أُنشئ قبلهما
-const hdr = () => { const s = sh(PA); if (s.getRange(1, 16).getValue() === '') s.getRange(1, 16, 1, 2).setValues([['موافقة البريد', 'التهنئة']]); };
+const HX = ['موافقة البريد', 'التهنئة', 'البلد', 'المدينة', 'السن'], hdr = () => { const s = sh(PA); if (s.getRange(1, 20).getValue() === '') s.getRange(1, 16, 1, 5).setValues([HX]); };
+const cut = (v, n) => safe(String(v || '').replace(/\s+/g, ' ').trim().slice(0, n));
 // الاسم الرباعي كما كتبه الطالب، لا اسم حساب جوجل: أكثر من طالب قد يمتحن بحساب واحد
 const nm = (d, u) => String(d.n || '').replace(/\s+/g, ' ').trim().slice(0, 80) || String((u && u.n) || '').slice(0, 80);
 const lock = f => { const l = LockService.getScriptLock(); l.waitLock(20000); try { return f(); } finally { l.releaseLock(); } };
@@ -64,7 +68,7 @@ const isT = u => !!u && (P.getProperty('TEACHERS') || '').toLowerCase().split(/[
 const need = d => { const u = who(d.tok); if (!isT(u)) throw Error('teacher'); return u; };
 
 const exRow = id => { const R = rows(EX), i = R.findIndex(r => String(r[0]) === String(id)); return i < 0 ? null : { n: i + 2, r: R[i], x: J(R[i][4], null), m: J(R[i][5], {}), f: J(R[i][6], []) }; };
-const paper = r => ({ sid: r[0], ex: r[2], n: r[3], e: r[4], d: r[5] instanceof Date ? r[5].getTime() : +r[5], used: r[6], s: r[7] === '' ? null : r[7], max: r[8], st: r[9], ans: J(r[10], {}), res: J(r[11], {}), fix: J(r[13], {}), t: r[14], mc: +r[15] === 1, sent: r[16] instanceof Date ? r[16].getTime() : +r[16] || 0 });
+const paper = r => ({ sid: r[0], ex: r[2], n: r[3], e: r[4], d: r[5] instanceof Date ? r[5].getTime() : +r[5], used: r[6], s: r[7] === '' ? null : r[7], max: r[8], st: r[9], ans: J(r[10], {}), res: J(r[11], {}), fix: J(r[13], {}), t: r[14], mc: +r[15] === 1, sent: String(r[16] || ''), co: String(r[17] || '').replace(/^'/, ''), ci: String(r[18] || '').replace(/^'/, ''), ag: r[19] === '' ? null : +r[19] });
 const pubP = p => { const q = Object.assign({}, p); delete q.e; return q; };
 
 const API = {
@@ -79,7 +83,7 @@ const API = {
     if (JSON.stringify(ans).length > NTXT * 2) throw Error('long');
     const img = {}; Object.keys(d.img || {}).slice(0, 12).forEach(i => { const s = String(d.img[i]); if (/^data:image\/(jpeg|png);base64,/.test(s) && s.length < NIMG) { const b = Utilities.newBlob(Utilities.base64Decode(s.split(',')[1]), 'image/jpeg', d.sid + '-' + i + '.jpg'); img[i] = DriveApp.getFolderById(P.getProperty('DIR')).createFile(b).getId(); } });
     const res = {}; let max = 0; E.x.q.forEach((q, i) => { max += +q.p || 0; if (q.k !== 'e') res[i] = { s: ans[i] === q.c ? +q.p : 0, m: +q.p }; });
-    const row = [d.sid, d.key, d.ex, safe(nm(d, u)), u ? u.e : '', Date.now(), Math.round((+d.used || 0) / 60), '', max, 'wait', JSON.stringify(ans), JSON.stringify(res), JSON.stringify(img), '{}', safe(E.x.t), u && +d.mc === 1 ? 1 : '', ''];
+    const row = [d.sid, d.key, d.ex, safe(nm(d, u)), u ? u.e : '', Date.now(), Math.round((+d.used || 0) / 60), '', max, 'wait', JSON.stringify(ans), JSON.stringify(res), JSON.stringify(img), '{}', safe(E.x.t), u && +d.mc === 1 ? 1 : '', '', cut(d.co, 40), cut(d.ci, 50), /^\d{1,2}$/.test(String(d.ag || '')) && +d.ag >= 4 ? +d.ag : ''];
     lock(() => { hdr(); if (!rows(PA).some(r => r[0] === d.sid)) sh(PA).appendRow(row); });
     return grade(d.sid);
   },
@@ -98,22 +102,8 @@ const API = {
   },
   tPapers: d => { need(d); return { L: rows(PA).filter(r => !d.ex || r[2] === d.ex).map(paper).reverse().slice(0, 500) }; },
   tImg: d => { need(d); const r = rows(PA).find(r => r[0] === d.sid); if (!r) return { err: 'none' }; const g = J(r[12], {}), o = {}; Object.keys(g).forEach(i => { try { o[i] = 'data:image/jpeg;base64,' + Utilities.base64Encode(DriveApp.getFileById(g[i]).getBlob().getBytes()); } catch (e) {} }); return { img: o }; },
-  // خطاب التهنئة لأصحاب الدرجة النهائية: الشيخ يختار ويضغط، والخادم يتحقق من كل ورقة. test: نسخة لبريد الضاغط وحده
-  tCongrats: d => {
-    const u = need(d), E = exRow(d.ex); if (!E || !E.x) return { err: 'none' };
-    if (d.test) { mail(u.e, 'الاسم الرباعي للطالب', E.x.t); return { ok: 1 }; }
-    if (P.getProperty('MAIL_ON') !== '1') throw Error('mailoff');
-    const f = [1, 0.95, 0.9].indexOf(+d.f) >= 0 ? +d.f : 1, want = {}; (d.sids || []).slice(0, 500).forEach(s => want[String(s)] = 1);
-    let sent = 0, skip = 0, full = false;
-    rows(PA).forEach((r, i) => {
-      if (!want[String(r[0])] || String(r[2]) !== String(d.ex)) return;
-      const p = paper(r); if (p.st !== 'done' || p.s == null || p.s < p.max * f - 1e-9 || !p.e || !p.mc || p.sent) { skip++; return; }
-      if (full || MailApp.getRemainingDailyQuota() < 1) { full = true; skip++; return; }
-      try { mail(p.e, String(p.n).replace(/^'/, ''), String(p.t || E.x.t).replace(/^'/, '')); sh(PA).getRange(i + 2, 17).setValue(new Date()); sent++; } catch (x) { console.log(x); skip++; }
-    });
-    if (!sent && full) throw Error('quota');
-    return { sent: sent, skip: skip, left: MailApp.getRemainingDailyQuota() };
-  },
+  // الشهادة: «نسخة تجربة» لبريد الضاغط وحده، أو «أرسل المستحق الآن» بالشروط نفسها التي يرسل بها المشغّل
+  tCongrats: d => { const u = need(d); if (d.test) { const E = exRow(d.ex); if (!E || !E.x) return { err: 'none' }; letter({ e: u.e, n: 'الاسم الرباعي للطالب', t: E.x.t, s: tot_(E.x), max: tot_(E.x), d: Date.now(), sid: 'demo', key: 'demo' }, true); return { ok: 1 }; } return congrats(true); },
   tGrade: d => { need(d); return lock(() => { const R = rows(PA), i = R.findIndex(r => r[0] === d.sid); if (i < 0) return { err: 'none' }; const res = J(R[i][11], {}), E = exRow(R[i][2]); E.x.q.forEach((q, k) => { const v = (d.res || {})[k]; if (!v) return; const s = Math.max(0, Math.min(+q.p, +v.s || 0)); res[k] = Object.assign(res[k] || {}, { s: s, m: +q.p, by: 't' }); if (v.o != null) res[k].o = String(v.o).slice(0, 1500); }); return { p: put(i + 2, R[i], E, res) }; }); }
 };
 
@@ -148,19 +138,54 @@ function gemini(E, ans, img, L) {
   }
   return null; // انتهت الباقة اليوم أو تعذّر الاتصال: تبقى الورقة «wait» ويعيدها retry
 }
-function retry() { const t0 = Date.now(); let bad = 0; for (const r of rows(PA)) { if (r[9] !== 'wait') continue; if (Date.now() - t0 > 240000 || bad > 2) return; try { if (grade(r[0]).p.st === 'wait') bad++; else bad = 0; } catch (e) { bad++; } Utilities.sleep(4500); } }
+const tot_ = x => x.q.reduce((a, q) => a + (+q.p || 0), 0);
+function retry() { regrade(); try { congrats(); } catch (e) { console.log(e); } }
+function regrade() { const t0 = Date.now(); let bad = 0; for (const r of rows(PA)) { if (r[9] !== 'wait') continue; if (Date.now() - t0 > 240000 || bad > 2) return; try { if (grade(r[0]).p.st === 'wait') bad++; else bad = 0; } catch (e) { bad++; } Utilities.sleep(4500); } }
 
-// نص خطاب التهنئة: يُعدَّل هنا. {n} الاسم الرباعي، {t} اسم الاختبار
+// ---- شهادة التقدير على البريد (Resend)
+// النص يُعدَّل هنا. {n} الاسم الرباعي، {t} اسم الاختبار، {s} الدرجة، {m} الدرجة الكاملة
 const MAILT = ['بسم الله الرحمن الرحيم', 'إلى {n}، حفظكم الله', 'السلام عليكم ورحمة الله وبركاته،',
   'يسعدنا من القلب أن نهنئكم بحصولكم على الدرجة النهائية في «{t}». ما شاء الله، تبارك الله.',
   'هذه الدرجة ليست رقمًا فحسب، بل هي ثمرة ساعات من المراجعة والصبر والمثابرة قضيتموها مع كتاب الله وعلومه. ويكفيكم شرفًا قول النبي ﷺ: «خيركم من تعلّم القرآن وعلّمه».',
   'نسأل الله أن يجعلكم من أهل القرآن الذين هم أهل الله وخاصته، وأن يبارك في حفظكم وفهمكم، وأن يجعل ما تتعلمونه نورًا لكم في الدنيا والآخرة.',
   'واصلوا هذا الطريق المبارك، فالقادم بإذن الله أجمل، ونحن في انتظاركم في الاختبارات القادمة.',
   'مع خالص الدعاء والتقدير،\nفريق خادم القرآن الكريم\nkhadimquran.com'];
-function mail(to, n, t) {
-  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])), L = MAILT.map(p => p.replace('{n}', n).replace('{t}', t));
-  const html = '<div dir="rtl" style="max-width:560px;margin:0 auto;padding:24px 22px;border:2px solid #d3b272;border-radius:18px;background:#fffdf6;color:#2b2320;font:18px/1.9 \'Traditional Arabic\',\'Amiri\',Tahoma,sans-serif;text-align:right">'
-    + L.map((p, i) => '<p style="margin:0 0 14px' + (i === 0 ? ';text-align:center;color:#561f29;font-weight:700' : '') + (i === L.length - 1 ? ';color:#561f29;font-weight:700' : '') + '">' + esc(p).replace(/\n/g, '<br>') + '</p>').join('') + '</div>';
-  const o = { to: to, subject: 'مبارك الدرجة النهائية في «' + t + '»', body: L.join('\n\n'), htmlBody: html, name: 'فريق خادم القرآن الكريم' }, rt = P.getProperty('REPLY_TO'); if (rt) o.replyTo = rt;
-  MailApp.sendEmail(o);
+const MAILT90 = ['بسم الله الرحمن الرحيم', 'إلى {n}، حفظكم الله', 'السلام عليكم ورحمة الله وبركاته،',
+  'نشكركم على تفوقكم في «{t}»، فقد حصلتم على {s} من {m}، وهي درجة عالية تدل على جدكم واجتهادكم، ما شاء الله.',
+  'بقي القليل لتبلغوا الدرجة النهائية، فراجعوا ما فاتكم بهدوء، ونحن على ثقة أنكم ستبلغونها قريبًا بإذن الله.',
+  'بارك الله فيكم وفي حفظكم، وجعلكم من أهل القرآن.', 'مع خالص الدعاء والتقدير،\nفريق خادم القرآن الكريم\nkhadimquran.com'];
+const SITE = 'https://khadimquran.com/', nn = s => String(s || '').replace(/^'/, '').replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/\s+/g, ' ').trim();
+function letter(p, full) {
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])), n = nn(p.n), t = nn(p.t), num = v => String(Math.round(v * 10) / 10);
+  const L = (full ? MAILT : MAILT90).map(x => x.replace('{n}', n).replace('{t}', t).replace('{s}', num(p.s)).replace('{m}', num(p.max))), link = SITE + 'exam.html#c=' + p.sid + '.' + p.key, F = "'Traditional Arabic','Amiri',Tahoma,sans-serif";
+  const cert = full ? '<div style="margin:0 0 18px;padding:22px 16px;border:3px double #1f3a93;border-radius:16px;background:#fbfaf3;text-align:center"><div style="font:700 15px ' + F + ';color:#6d5a4c">بسم الله الرحمن الرحيم</div><div style="font:700 34px/1.5 ' + F + ';color:#561f29">شهادة تقدير</div><div style="font:17px/1.8 ' + F + '">يتقدم فريق خادم القرآن الكريم بخالص التهنئة إلى</div><div style="margin:6px 0;font:700 26px/1.5 ' + F + ';color:#1f3a93">' + esc(n) + '</div><div style="font:17px/1.8 ' + F + '">لحصولكم على الدرجة النهائية في «' + esc(t) + '»</div><img src="' + SITE + 'exams/seal-blue.png" width="130" height="130" alt="ختم الشيخ مصطفى فتحي صقر" style="display:block;margin:12px auto 4px"><div style="font:700 16px ' + F + ';color:#561f29">فريق خادم القرآن الكريم</div></div>' : '';
+  const html = '<div dir="rtl" style="max-width:580px;margin:0 auto;padding:22px 20px;border:2px solid #d3b272;border-radius:18px;background:#fffdf6;color:#2b2320;font:18px/1.9 ' + F + ';text-align:right">' + cert
+    + L.map((x, i) => '<p style="margin:0 0 14px' + (i === 0 ? ';text-align:center;color:#561f29;font-weight:700' : '') + (i === L.length - 1 ? ';color:#561f29;font-weight:700' : '') + '">' + esc(x).replace(/\n/g, '<br>') + '</p>').join('')
+    + (full ? '<p style="text-align:center;margin:18px 0 4px"><a href="' + link + '" style="display:inline-block;padding:10px 26px;border-radius:24px;background:#561f29;color:#fdf1d3;text-decoration:none;font-weight:700">افتح شهادتك واحفظها صورة</a></p>' : '') + '</div>';
+  const text = L.join('\n\n') + (full ? '\n\nشهادتك: ' + link : '');
+  send_(p.e, (full ? 'شهادة تقدير: الدرجة النهائية في «' : 'شكرًا على تفوقكم في «') + t + '»', html, text);
+}
+function send_(to, subject, html, text) {
+  const key = P.getProperty('RESEND_KEY'); if (!key) throw Error('nokey');
+  const r = UrlFetchApp.fetch('https://api.resend.com/emails', { method: 'post', contentType: 'application/json', headers: { Authorization: 'Bearer ' + key }, muteHttpExceptions: true,
+    payload: JSON.stringify({ from: P.getProperty('MAIL_FROM') || 'فريق خادم القرآن الكريم <info@khadimquran.com>', to: [to], subject: subject, html: html, text: text, reply_to: 'info@khadimquran.com' }) });
+  const c = r.getResponseCode(); if (c === 429) throw Error('quota'); if (c >= 300) throw Error('mail ' + c + ' ' + r.getContentText().slice(0, 200));
+}
+// من يستحق الآن: ورقة مكتملة، بالدرجة كاملة (أو 90٪ مع MAIL_90)، وبريد وموافقة، ولم تصله الشهادة نفسها باسمه في هذا الاختبار.
+// والمقالي المصحَّح بالذكاء الاصطناعي ينتظر HOLD_H ساعة ليراجعه الشيخ، إلا إن عدّل الشيخ الدرجة أو أكّدها
+function congrats(now) {
+  if (P.getProperty('AUTO_MAIL') !== '1') { if (now) throw Error('mailoff'); return { sent: 0 }; }
+  if (!P.getProperty('RESEND_KEY')) { if (now) throw Error('nokey'); return { sent: 0 }; }
+  const R = rows(PA), done = {}, hold = (+P.getProperty('HOLD_H') || 24) * 36e5, t90 = P.getProperty('MAIL_90') === '1', k = (r, g) => [r[2], nn(r[3]), String(r[4]).toLowerCase(), g].join('|');
+  R.forEach(r => { const v = String(r[16] || ''); if (v) done[k(r, v.split(' ')[0])] = 1; });
+  let sent = 0, wait = 0, err = '';
+  for (let i = 0; i < R.length && sent < 40; i++) {
+    const r = R[i], p = paper(r); if (p.st !== 'done' || p.s == null || !p.max || !p.e || !p.mc || p.sent) continue;
+    const full = p.s >= p.max - 1e-9, g = full ? 'full' : t90 && p.s >= p.max * 0.9 - 1e-9 ? '90' : ''; if (!g || done[k(r, g)]) continue;
+    if (Object.keys(p.res).some(q => p.res[q] && p.res[q].ai && p.res[q].by !== 't') && Date.now() - p.d < hold) { wait++; continue; }
+    try { letter(Object.assign({}, p, { key: r[1] }), full); sh(PA).getRange(i + 2, 17).setValue(g + ' ' + new Date().toISOString()); done[k(r, g)] = 1; sent++; }
+    catch (e) { err = String(e.message || e); if (err === 'quota') break; console.log(err); }
+  }
+  if (now && !sent && err) throw Error(err === 'quota' ? 'quota' : 'mail');
+  return { sent: sent, wait: wait };
 }
