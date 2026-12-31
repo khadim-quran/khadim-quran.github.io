@@ -33,11 +33,11 @@ const cSt=x=>x.st==='open'?'مفتوح الآن':'قريبًا';
 const cText=(x,u)=>[x.t,[nq(x.q.length),'الدرجة الكاملة '+num(tot(x)),+x.min>0?'المدة '+dq(+x.min):'',okN(x.pass)?'درجة النجاح '+num(+x.pass):''].filter(Boolean).join(' · '),String(x.by||'').trim(),'الحالة: '+cSt(x),u].filter(Boolean).join('\n');
 let cPrep=null;const cWarm=()=>cPrep||(cPrep=(async()=>{try{if(![...D.fonts].some(f=>f.family==='KhCardLa'))D.fonts.add(new FontFace('KhCardLa','url(fonts/messiri-la-700.woff2) format("woff2")',{weight:'700'}))}catch(e){}
  await Promise.all(['700 60px KhMessiri','700 60px KhCardLa','400 40px SheikhText','700 40px SheikhText'].map(f=>D.fonts.load(f,'خادم القرآن الكريم 0123 khadimquran.com').catch(()=>{})));
- return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src='icons/khadim-v2-512.png'})})());
+ return new Promise(r=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>r(i);i.onerror=()=>r(null);i.src='icons/khadim-v2-512.png'})})());
 const cRR=(c,x,y,w,h,r)=>{c.beginPath();if(c.roundRect)c.roundRect(x,y,w,h,r);else{c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}};
 const cWrap=(c,s,w)=>{const L=[];let l='';for(const t of String(s).trim().split(/\s+/)){const z=l?l+' '+t:t;if(l&&c.measureText(z).width>w){L.push(l);l=t}else l=z}if(l)L.push(l);return L};
 const cFit=(c,s,w,px,min,f)=>{for(;px>min;px-=2){c.font=f(px);if(c.measureText(s).width<=w)break}c.font=f(px);return px};
-async function cDraw(x){const logo=await cWarm(),W=1080,HT=1350,cv=D.createElement('canvas');cv.width=W;cv.height=HT;const c=cv.getContext('2d');c.direction='rtl';c.textAlign='center';c.textBaseline='middle';
+async function cDraw(x,nl){const logo=nl?null:await cWarm(),W=1080,HT=1350,cv=D.createElement('canvas');cv.width=W;cv.height=HT;const c=cv.getContext('2d');c.direction='rtl';c.textAlign='center';c.textBaseline='middle';
  const g=c.createLinearGradient(0,0,0,HT);g.addColorStop(0,'#fffdf6');g.addColorStop(1,'#fdf1d3');c.fillStyle=g;c.fillRect(0,0,W,HT);c.fillStyle='#561f29';c.fillRect(0,0,W,22);
  c.strokeStyle='#d3b272';c.lineWidth=3;cRR(c,40,52,W-80,HT-82,38);c.stroke();c.lineWidth=1.5;cRR(c,54,66,W-108,HT-110,30);c.stroke();
  if(logo){c.save();c.shadowColor='rgba(86,31,41,.28)';c.shadowBlur=26;c.shadowOffsetY=10;cRR(c,W/2-104,96,208,208,46);c.fillStyle='#561f29';c.fill();c.restore();c.save();cRR(c,W/2-104,96,208,208,46);c.clip();c.drawImage(logo,W/2-104,96,208,208);c.restore()}
@@ -53,7 +53,7 @@ async function cDraw(x){const logo=await cWarm(),W=1080,HT=1350,cv=D.createEleme
  // التذييل
  c.strokeStyle='#d3b272';c.lineWidth=2;c.beginPath();c.moveTo(W/2-120,1146);c.lineTo(W/2+120,1146);c.stroke();c.fillStyle='#561f29';cFit(c,'خادم القرآن الكريم · khadimquran.com',860,40,28,p=>`700 ${p}px ${CW}`);c.fillText('خادم القرآن الكريم · khadimquran.com',W/2,1190);
  c.fillStyle='#6d5a4c';c.font=`400 31px ${CT}`;cWrap(c,'من مجالس الشيخ مصطفى فتحي صقر. صدقة جارية، لا تنسونا من صالح دعائكم',860).slice(0,2).forEach((l,i)=>c.fillText(l,W/2,1238+i*42));
- const b=await new Promise(r=>cv.toBlob(r,'image/png'));return b&&new File([b],'khadim-exam-'+x.id+'.png',{type:'image/png'})}
+ let b;try{b=await new Promise(r=>cv.toBlob(r,'image/png'))}catch(e){if(logo)return cDraw(x,1);throw e}return b&&new File([b],'khadim-exam-'+x.id+'.png',{type:'image/png'})}
 const cDlg=(f,t,go,cp)=>{const u=f?URL.createObjectURL(f):'';const p=ask(`${f?`<img src="${u}" alt="بطاقة الاختبار" style="display:block;width:min(100%,300px);margin:0 auto 10px;border-radius:14px;box-shadow:0 6px 18px -8px #561f29">`:''}${go?'':`<p class="sm" style="margin:0 0 6px">${cp?'نُسخ نص البطاقة، والصقه في رسالة.':'انسخ النص والصقه في رسالة.'}${f?` <a href="${u}" download="${E(f.name)}">احفظ الصورة</a>`:''}</p><textarea class="inp" readonly rows="6" style="min-height:150px;font-size:17px">${E(t)}</textarea>`}`,go?'شارك البطاقة':'تم',go?'لاحقًا':'');p.finally(()=>setTimeout(()=>u&&URL.revokeObjectURL(u),6e4));return p};
 async function shareCard(x,f){const t=cText(x,await link(x));if(f===undefined){try{f=await cDraw(x)}catch(e){f=null}}
  if(f&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:x.t,text:t});return}catch(e){if(e.name==='AbortError')return;if(e.name==='NotAllowedError'){if(await cDlg(f,t,1))try{await navigator.share({files:[f],title:x.t,text:t});return}catch(e){if(e.name==='AbortError')return}else return}}}
