@@ -16,6 +16,7 @@ python3 "$D/head/zoom_patch.py" "$S"
 python3 "$D/exam/exam_patch.py" "$S" list
 python3 "$D/home/home2_patch.py" "$S"
 python3 "$D/news/news_patch.py" "$S"
+python3 "$D/exam/exam_home.py" "$S"
 python3 "$D/books/istifham/build.py" "$S"
 python3 "$D/riwaya/dalil_patch.py" "$S"
 python3 "$D/bar/bar_patch.py" "$S"
