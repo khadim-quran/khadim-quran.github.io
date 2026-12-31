@@ -6,7 +6,7 @@
      MODEL        اختياري. الأصل gemini-flash-latest
      RESEND_KEY   مفتاح Resend (resend.com) بعد توثيق khadimquran.com هناك. منه يخرج البريد باسم info@khadimquran.com، لا من جيميلك
      AUTO_MAIL    اكتب 1 ليبدأ إرسال شهادة التقدير وحده. بدونها لا يخرج شيء للطلاب (و«نسخة تجربة» لبريد الشيخ تعمل)
-     MAIL_90      اختياري: 1 = رسالة شكر بلا ختم لمن حصل على 90٪ فأكثر دون الدرجة الكاملة
+     MAIL_90      رسالة تشجيع بلا ختم لمن حصل على 90٪ فأكثر دون الدرجة الكاملة: تعمل وحدها، و0 يوقفها
      HOLD_H       اختياري: ساعات الانتظار قبل الإرسال إن صُحّح مقالي بالذكاء الاصطناعي ولم يراجعه الشيخ. الأصل 24
      MAIL_FROM    اختياري. الأصل: فريق خادم القرآن الكريم <info@khadimquran.com>
    الشهادة: تُرسل وحدها لمن أخذ الدرجة كاملة، ودخل بجوجل ووافق، على بريد ذلك الحساب وبالاسم الرباعي الذي كتبه، مرة واحدة لكل اسم في كل اختبار.
@@ -171,12 +171,12 @@ function send_(to, subject, html, text) {
     payload: JSON.stringify({ from: P.getProperty('MAIL_FROM') || 'فريق خادم القرآن الكريم <info@khadimquran.com>', to: [to], subject: subject, html: html, text: text, reply_to: 'info@khadimquran.com' }) });
   const c = r.getResponseCode(); if (c === 429) throw Error('quota'); if (c >= 300) throw Error('mail ' + c + ' ' + r.getContentText().slice(0, 200));
 }
-// من يستحق الآن: ورقة مكتملة، بالدرجة كاملة (أو 90٪ مع MAIL_90)، وبريد وموافقة، ولم تصله الشهادة نفسها باسمه في هذا الاختبار.
+// من يستحق الآن: ورقة مكتملة، بالدرجة كاملة (شهادة بالختم) أو من 90٪ (رسالة تشجيع بلا ختم، قرار د. إسلام 1 يناير)، وبريد وموافقة، ولم تصله الشهادة نفسها باسمه في هذا الاختبار.
 // والمقالي المصحَّح بالذكاء الاصطناعي ينتظر HOLD_H ساعة ليراجعه الشيخ، إلا إن عدّل الشيخ الدرجة أو أكّدها
 function congrats(now) {
   if (P.getProperty('AUTO_MAIL') !== '1') { if (now) throw Error('mailoff'); return { sent: 0 }; }
   if (!P.getProperty('RESEND_KEY')) { if (now) throw Error('nokey'); return { sent: 0 }; }
-  const R = rows(PA), done = {}, hold = (+P.getProperty('HOLD_H') || 24) * 36e5, t90 = P.getProperty('MAIL_90') === '1', k = (r, g) => [r[2], nn(r[3]), String(r[4]).toLowerCase(), g].join('|');
+  const R = rows(PA), done = {}, hold = (+P.getProperty('HOLD_H') || 24) * 36e5, t90 = P.getProperty('MAIL_90') !== '0', k = (r, g) => [r[2], nn(r[3]), String(r[4]).toLowerCase(), g].join('|');
   R.forEach(r => { const v = String(r[16] || ''); if (v) done[k(r, v.split(' ')[0])] = 1; });
   let sent = 0, wait = 0, err = '';
   for (let i = 0; i < R.length && sent < 40; i++) {
