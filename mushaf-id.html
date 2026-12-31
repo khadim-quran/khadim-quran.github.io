@@ -324,7 +324,7 @@ function shut(){$('sh').classList.remove('on');$('ov').classList.remove('on');la
 let tt;function toast(t){$('to').textContent=t;$('to').style.display='block';clearTimeout(tt);tt=setTimeout(()=>$('to').style.display='none',2800)}
 
 const A=new Audio();A.preload='auto';let Q=[],qi=0,rep=1,rn=0,lab='',blocked=false,pre=null;
-const RCS=[["h","Husary_128kbps","Syekh al-Husary","Syekh Mahmud Khalil al-Husary"],["m","Minshawy_Murattal_128kbps","Syekh al-Minsyawi","Syekh Muhammad Shiddiq al-Minsyawi"],["b","Abdul_Basit_Murattal_192kbps","Syekh Abdul Basith","Syekh Abdul Basith Abdus Shamad"]],RC=()=>RCS.find(r=>r[0]===LS.g('rc','h'))||RCS[0];
+const RCS=[["h","Husary_128kbps","Syekh al-Husary","Syekh Mahmud Khalil al-Husary"],["m","Minshawy_Murattal_128kbps","Syekh al-Minsyawi","Syekh Muhammad Shiddiq al-Minsyawi"],["b","Abdul_Basit_Murattal_192kbps","Syekh Abdul Basith","Syekh Abdul Basith Abdus Shamad"],["e","Mustafa_Ismail_48kbps","Syekh Mustafa Ismail","Syekh Mustafa Ismail"],["n","mahmoud_ali_al_banna_32kbps","Syekh al-Banna","Syekh Mahmud Ali al-Banna"]],RC=()=>RCS.find(r=>r[0]===LS.g('rc','h'))||RCS[0];
 const SB=['https://everyayah.com/data/','https://mirrors.quranicaudio.com/everyayah/'];let sB=0,sT=0,sN=0;const sSw=()=>{if(sN||!Q.length)return false;sN=1;sB^=1;A.src=url(Q[qi]);A.play().catch(()=>{});return true},sWt=()=>{sN=0;clearTimeout(sT);sT=setTimeout(()=>{if(Q.length&&!A.paused&&A.readyState<3&&!A.currentTime)sSw()},7000)};
 const url=x=>SB[sB]+RC()[1]+'/'+(x[1]?String(x[0]).padStart(3,'0')+String(x[1]).padStart(3,'0'):'001001')+'.mp3';
 function play(q,r,l){Q=q;qi=0;rep=r;rn=0;lab=l;document.body.classList.contains('pl')||(document.body.classList.add('pl'),setTimeout(refit,0));start()}
