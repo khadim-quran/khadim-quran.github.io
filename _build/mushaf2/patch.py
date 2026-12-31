@@ -70,7 +70,7 @@ for b in('mushaf','riwayat'):
         open(p,'w',encoding='utf-8',newline='').write(t);print('m2 ok',f)
 # البرنامج: المصحف المصغّر يرجعك إلى صفحتك بضغطة، والترس والدليل على سطر واحد
 MB="""function p1Back(){let f=null;try{f=JSON.parse(localStorage.getItem('khadim-from-mushaf')||'null')}catch(e){}/*m2*/
- const old=document.querySelector('.msback');if(!f||Date.now()-f.t>12*3600e3||!/^(mushaf|riwayat)(-\\w\\w)?\\.html$/.test(f.f||'')||f.u&&!f.u.startsWith(f.f)){if(old)old.remove();return}if(old)return;
+ const old=document.querySelector('.msback');if(!f||Date.now()-f.t>12*3600e3||!/^(mushaf|riwayat)(-\\w\\w)?(\\.html)?$/.test(f.f||'')||f.u&&!f.u.startsWith(f.f)){if(old)old.remove();return}if(old)return;
  const b=document.createElement('div');b.className='msback mini';b.innerHTML=`<a><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.500C10 4.800 7 4.300 3.500 4.500v13.500c3.500-.2 6.500.3 8.500 2 2-1.700 5-2.200 8.500-2V4.500C17 4.300 14 4.800 12 6.500zM12 6.500V20"/></svg></i><span><b></b><small>${T.msBack}</small></span></a><button type="button" aria-label="${T.msClose}">×</button>`;
  const a=b.querySelector('a');a.href=f.u||f.f;a.querySelector('b').textContent=[f.s,T.msPage+' '+AR(f.p),f.r].filter(Boolean).join(' · ');
  const clr=()=>{try{localStorage.removeItem('khadim-from-mushaf')}catch(e){}b.remove()};b.querySelector('button').onclick=clr;document.body.appendChild(b);document.body.classList.add('hasmini')}
