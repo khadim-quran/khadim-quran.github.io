@@ -38,6 +38,9 @@ python3 "$D/riwaya/ink_patch.py" "$S"
 python3 "$D/editions/ed_patch.py" "$S"
 python3 "$D/title/title_patch.py" "$S"
 python3 "$D/tr/tr_patch.py" "$S"
+# بصمة محتوى خطوط صفحات المصحف: تتغير وحدها مع أي خط جديد، فيُترك المخزن القديم في الأجهزة
+FV=$(cat "$S"/mushaf/v1/*.woff2 "$S"/mushaf/f*.bin | sha256sum | cut -c1-10)
+sed -i "s/const FV='[^']*'/const FV='$FV'/" "$S/mushaf.html" "$S/riwayat.html"
 node "$D/i18n/adult_build.js" "$S"
 python3 "$D/games/bank_build.py" "$S"
 python3 "$D/mut/mut_build.py" "$S"

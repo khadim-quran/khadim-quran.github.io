@@ -183,11 +183,13 @@ const first=p=>{const l=D.pages[p].find(Array.isArray);return [l[0][1],l[0][2]]}
 const firstStart=p=>{for(const l of D.pages[p])if(Array.isArray(l))for(const w of l)if(w[0]&&w[3]===1)return[w[1],w[2]];return first(p)};
 // ---- الصفحة
 const PW={},MC=document.createElement('canvas').getContext('2d');
-const fontP={};function font(p){return fontP[p]=RWF;return fontP[p]||(fontP[p]=(async()=>{let b;if(PF[p])b=Uint8Array.from(atob(PF[p]),c=>c.charCodeAt(0)).buffer;else b=await pageFont(p);const f=new FontFace('P'+p,b);await f.load();document.fonts.add(f)})().catch(e=>{delete fontP[p];throw e}))}
+const FV='8ba7259423',FC='khadim-mushaf-pages-'+FV;try{caches.keys().then(k=>k.forEach(x=>x.startsWith('khadim-mushaf-pages-')&&x!==FC&&caches.delete(x))).catch(()=>{})}catch(e){}
+const fontP={};function font(p){return fontP[p]=RWF;return fontP[p]||(fontP[p]=(async()=>{const ld=async b=>{const f=new FontFace('P'+p,b);await f.load();document.fonts.add(f)};try{await ld(PF[p]?Uint8Array.from(atob(PF[p]),c=>c.charCodeAt(0)).buffer:await pageFont(p))}catch(e){await ld(await pageFont(p,1))}})().catch(e=>{delete fontP[p];throw e}))}
 const FO=null;
-async function pageFont(p){const u=FURL+'p'+String(p).padStart(3,'0')+'.woff2';let c=null,h=null;try{c=await caches.open('khadim-mushaf-pages-v2');h=await c.match(u)}catch(e){}if(h)return h.arrayBuffer();
- let b;if(FO){const g=Math.floor((p-1)/20),o=FO[p-1],r=await fetch('mushaf/f'+String(g+1).padStart(2,'0')+'.bin',{headers:{Range:`bytes=${o[0]}-${o[0]+o[1]-1}`}});if(!r.ok)throw Error('font');b=await r.arrayBuffer();if(b.byteLength!==o[1])b=b.slice(o[0],o[0]+o[1])}
- else{const r=await fetch(u);if(!r.ok)throw Error('font');b=await r.arrayBuffer()}
+async function pageFont(p,fresh){const u=FURL+'p'+String(p).padStart(3,'0')+'.woff2?v='+FV,N=fresh?{cache:'reload'}:{};let c=null,h=null;try{c=await caches.open(FC);if(fresh)await c.delete(u);else h=await c.match(u)}catch(e){}if(h)return h.arrayBuffer();
+ let b;if(FO){const g=Math.floor((p-1)/20),o=FO[p-1],r=await fetch('mushaf/f'+String(g+1).padStart(2,'0')+'.bin?v='+FV,{...N,headers:{Range:`bytes=${o[0]}-${o[0]+o[1]-1}`}});if(!r.ok)throw Error('font');b=await r.arrayBuffer();if(b.byteLength!==o[1])b=b.slice(o[0],o[0]+o[1])}
+ else{const r=await fetch(u,N);if(!r.ok)throw Error('font');b=await r.arrayBuffer()}
+ try{await new FontFace('khv',b).load()}catch(e){try{c&&await c.delete(u)}catch(_){}throw Error('font')}
  try{c&&await c.put(u,new Response(b.slice(0)))}catch(e){}return b}
 const FURL='https://raw.githubusercontent.com/zonetecde/mushaf-layout/v2/fonts/QPC2/';
 let two=false,land=false,wide=false,ver=0,anc=null,dim={w:0,h:0};
