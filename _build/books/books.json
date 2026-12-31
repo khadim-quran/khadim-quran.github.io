@@ -247,7 +247,7 @@
   "c": "tayyibah"
  },
  {
-  "s": "mt",
+  "s": "tj",
   "p": "n",
   "t": {
    "ar": "تحفة الأطفال والغلمان في تجويد القرآن (متن التحفة)",
@@ -270,10 +270,17 @@
    "ur": "نون، میم اور مد کے احکام پر 61 اشعار کی نظم، عربی میں۔ خادم القرآن کا نسخہ، زیرِ نظر ثانی۔"
   },
   "new": "2026-12-31",
-  "c": "tuhfa"
+  "c": "tuhfa",
+  "nt": {
+   "ar": "جَدِيد: «تُحْفَةُ الْأَطْفَال» فِي صَفْحَةِ الْمُتُون. اقْرَأْهَا وَسَمِّعْهَا بِصَوْتِكَ، وَحَدِّدْ أَبْيَاتَكَ وَاخْتَبِرْ حِفْظَكَ.",
+   "en": "New: Tuhfat al-Atfal on the Mutun page. Read it, recite it aloud, pick your verses and test your memorization.",
+   "ur": "نیا: متون کے صفحے پر تحفۃ الاطفال۔ پڑھیں، اپنی آواز میں سنائیں، اشعار منتخب کریں اور اپنا حفظ جانچیں۔",
+   "fr": "Nouveau : Tuhfat al-Atfal sur la page des Mutun. Lisez-la, récitez-la à voix haute, choisissez vos vers et testez votre mémorisation.",
+   "id": "Baru: Tuhfatul Athfal di halaman Matan. Baca, setorkan hafalan dengan suaramu, pilih baitmu, dan uji hafalanmu."
+  }
  },
  {
-  "s": "mt",
+  "s": "tj",
   "p": "n",
   "t": {
    "ar": "المقدمة فيما على قارئ القرآن أن يعلمه (متن الجزرية)",
@@ -296,7 +303,14 @@
    "ur": "حروف کے مخارج و صفات، تجوید، وقف اور رسم پر 109 اشعار کی نظم، عربی میں۔ خادم القرآن کا نسخہ، زیرِ نظر ثانی۔"
   },
   "new": "2026-12-31",
-  "c": "jazariyyah"
+  "c": "jazariyyah",
+  "nt": {
+   "ar": "وَجَدِيد: «الْمُقَدِّمَةُ الْجَزَرِيَّة» بِنَفْسِ الْأَدَوَات: الْقَلَمُ وَالتَّسْمِيعُ بِالصَّوْتِ وَالْفِهْرِسُ وَالِاخْتِبَار.",
+   "en": "Also new: al-Muqaddimah al-Jazariyyah, with the same tools: pen, voice recitation, index and test.",
+   "ur": "اور نیا: المقدمۃ الجزریۃ، انہی ٹولز کے ساتھ: قلم، آواز سے سنانا، فہرست اور ٹیسٹ۔",
+   "fr": "Nouveau aussi : al-Muqaddima al-Jazariyya, avec les mêmes outils : stylo, récitation à voix haute, index et test.",
+   "id": "Juga baru: al-Muqaddimah al-Jazariyyah, dengan alat yang sama: pena, setoran suara, daftar isi, dan ujian."
+  }
  },
  {
   "s": "sh",

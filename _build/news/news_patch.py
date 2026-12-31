@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""إشعار كل كتاب جديد تلقائيًا من _build/books/books.json («new»: تاريخ النزول):
+"""إشعار كل كتاب جديد (أو متن جديد في صفحة المتون) تلقائيًا من _build/books/books.json («new»: تاريخ النزول):
 1) يدخل الجرس (الإشعارات) ويزوّد رقمه 30 يومًا،
 2) وشريط «كتاب جديد» فوق في الرئيسية لحد ما الطالب يفتحه أو يفتح الكتاب.
 يشتغل بعد live_patch و books_patch (آمن لو اتكرر): python3 news_patch.py <site>"""
@@ -13,15 +13,18 @@ TX={'ar':(lambda s,t,l:f'«{t}»: '+('درس تفاعلي جديد في' if l el
  'en':(lambda s,t,l:f'{t}: '+('a new interactive lesson in' if l else 'a new book in')+f' “{s}”. '+('Tap to start.' if l else 'Tap to open it.')),
  'ur':(lambda s,t,l:f'{t}، {s} میں '+('نیا تعاملی سبق۔ شروع کرنے کے لیے دبائیں۔' if l else 'نئی کتاب۔ کھولنے کے لیے دبائیں۔'))}
 LBL={'ar':'كِتَابٌ جَدِيد','en':'New book','ur':'نئی کتاب'}
+# المتون التي تُفتح في matn.html، ونص الإعلان الخاص بالكتاب في «nt» (ar en ur fr id) إن وُجد
+MT=('durrah','shatibiyyah','tayyibah','tuhfa','jazariyyah')
 def items():
     out=[]
-    for b in BK:
+    for b in sorted(BK,key=lambda b:b.get('new') or '',reverse=True):   # الأحدث أولًا: هو الذي يظهر في الشريط
         if not b.get('new'):continue
         d=datetime.date.fromisoformat(b['new']);u=(d+datetime.timedelta(days=30)).isoformat()
         U=b.get('url') or ('https://drive.google.com/file/d/%s/view'%b['drive'] if b.get('drive') else '')
+        if not U and b.get('c') in MT:U='matn.html?m='+b['c']   # متن جديد في صفحة المتون
         if not U:continue
         it={'id':'bk:'+U,'u':u,'go':'book.html?b='+U[6:-4] if U.startswith('books/') and U.endswith('.pdf') else U,'bn':1,'bk':U}
-        for lg in ('ar','en','ur'):it[lg]=TX[lg](SEC[lg][b['s']],b['t'][lg],b.get('lesson'))
+        for lg in ('ar','en','ur'):it[lg]=b['nt'][lg] if b.get('nt') else TX[lg](SEC[lg][b['s']],b['t'][lg],b.get('lesson'))
         out.append(it)
     return out
 I=json.dumps(items(),ensure_ascii=False)[1:-1]
@@ -45,6 +48,9 @@ ID=dict(mt='Qiraat mutawatir',sh='Qiraat syadz',tw='Tawjih',rs='Rasm',db='Dabt',
 ch=0
 for b in BK:
     if not b.get('new'):continue
+    if b.get('nt'):
+        if ad.get(b['nt']['en'])!=[b['nt']['fr'],b['nt']['id']]:ad[b['nt']['en']]=[b['nt']['fr'],b['nt']['id']];ch=1
+        continue
     en=TX['en'](SEC['en'][b['s']],b['t']['en'],b.get('lesson'))
     tf=ad.get(b['t']['en'],[b['t']['en']]*2)
     fr=f'{tf[0]} : '+('nouvelle leçon interactive dans' if b.get('lesson') else 'nouveau livre dans')+f' « {FR[b["s"]]} ». '+('Touchez pour commencer.' if b.get('lesson') else 'Touchez pour l’ouvrir.')
