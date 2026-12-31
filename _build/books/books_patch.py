@@ -9,6 +9,9 @@ s: mt المتواترة، sh الشاذة، tw التوجيه، rs الرسم،
 قاعدة الشيخ: اسم الكتاب كاملًا واسم المؤلف كاملًا دائمًا."""
 import sys,os,re,json
 S=sys.argv[1];D=os.path.dirname(os.path.abspath(__file__));BK=json.load(open(D+'/books.json',encoding='utf-8'))
+for _b in BK:
+    _u=_b.get('url','')
+    if _u.startswith('http'):print('تنبيه: رابط خارج الموقع في كتاب',_b.get('c') or _b['t']['ar'],'->',_u,'(القاعدة: التحميل من books/ أو جوجل درايف د. إسلام فقط)')
 I=dict(mt='<path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/>',
  sh='<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9.500 12h6M9.500 16h4"/>',
  tw='<circle cx="12" cy="12" r="9"/><path d="M15.500 8.500l-2 5-5 2 2-5z"/>',

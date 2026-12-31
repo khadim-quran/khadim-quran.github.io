@@ -106,13 +106,11 @@
    "ur": "ڈاکٹر علی بن سعد الغامدی المکی"
   },
   "d": {
-   "ar": "تحريرات الإمام ابن الجزري للقراءات العشر من طريق طيبة النشر. النسخة الإلكترونية المعتمدة من قناة المؤلف.",
-   "en": "Imam Ibn al-Jazari’s tahrirat of the ten Qira’at through Tayyibat al-Nashr. The approved electronic edition, from the author’s channel. In Arabic.",
-   "ur": "طیبۃ النشر کے طریق سے دس قراءات کی امام ابن الجزری کی تحریرات۔ مصنف کے چینل سے منظور شدہ الیکٹرانک نسخہ، عربی میں۔"
+   "ar": "تحريرات الإمام ابن الجزري للقراءات العشر من طريق طيبة النشر. النسخة الإلكترونية التي نشرها المؤلف.",
+   "en": "Imam Ibn al-Jazari’s tahrirat of the ten Qira’at through Tayyibat al-Nashr. The electronic edition published by the author. In Arabic.",
+   "ur": "طیبۃ النشر کے طریق سے دس قراءات کی امام ابن الجزری کی تحریرات۔ مصنف کا شائع کردہ الیکٹرانک نسخہ، عربی میں۔"
   },
-  "url": "https://t.me/D_alghamdi/251",
   "new": "2026-12-26",
-  "dl": true,
   "w": {
    "ar": "أستاذ القراءات بجامعة أم القرى بمكة المكرمة، ومقرئ بالقراءات العشر الصغرى والكبرى. من كتبه «اللحن في قراءة القرآن الكريم».",
    "en": "Professor of Qira’at at Umm al-Qura University in Makkah, and a teacher of the ten Qira’at, minor and major. His books include al-Lahn fi Qira’at al-Quran al-Karim.",
@@ -129,7 +127,8 @@
    "ur": "امام ابن الجزری سے ثابت شدہ تحریرات کو ایک مختصر کتاب میں جمع کرنا، تاکہ فائدہ اٹھانا آسان ہو، خاص طور پر مبتدی طلبہ کے لیے۔"
   },
   "c": "tahrirat",
-  "p": "m"
+  "p": "m",
+  "drive": "1xjhmGL9ZER8XLhFmbqMfhGrrRmkvDtoG"
  },
  {
   "s": "th",
@@ -144,13 +143,11 @@
    "ur": "ڈاکٹر علی بن سعد الغامدی المکی"
   },
   "d": {
-   "ar": "نظم المؤلف لكتابه «تحريرات ابن الجزري»، وهو في آخر ملف الكتاب نفسه، من قناة المؤلف.",
-   "en": "The author’s own versification of his book Tahrirat Ibn al-Jazari, at the end of the same file, from the author’s channel. In Arabic.",
-   "ur": "مصنف کی اپنی کتاب «تحریرات ابن الجزری» کی نظم، اسی فائل کے آخر میں، مصنف کے چینل سے۔"
+   "ar": "نظم المؤلف لكتابه «تحريرات ابن الجزري».",
+   "en": "The author’s own versification of his book Tahrirat Ibn al-Jazari. In Arabic.",
+   "ur": "مصنف کی اپنی کتاب «تحریرات ابن الجزری» کی نظم، عربی میں۔"
   },
-  "url": "https://t.me/D_alghamdi/251?single",
   "new": "2026-12-26",
-  "dl": true,
   "w": {
    "ar": "أستاذ القراءات بجامعة أم القرى بمكة المكرمة، ومقرئ بالقراءات العشر الصغرى والكبرى. من كتبه «اللحن في قراءة القرآن الكريم».",
    "en": "Professor of Qira’at at Umm al-Qura University in Makkah, and a teacher of the ten Qira’at, minor and major. His books include al-Lahn fi Qira’at al-Quran al-Karim.",
@@ -167,7 +164,8 @@
    "ur": "امام ابن الجزری کی تحریرات کو اشعار میں ڈھال کر طالب کے لیے یاد کرنا آسان بنانا۔"
   },
   "c": "matla",
-  "p": "n"
+  "p": "n",
+  "drive": "1dfSvabLO3oUdndZOvZKa1vvbe6hWaAQw"
  },
  {
   "s": "mt",

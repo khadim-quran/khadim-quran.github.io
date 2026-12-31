@@ -18,7 +18,9 @@ def items():
     for b in BK:
         if not b.get('new'):continue
         d=datetime.date.fromisoformat(b['new']);u=(d+datetime.timedelta(days=30)).isoformat()
-        it={'id':'bk:'+b['url'],'u':u,'go':'book.html?b='+b['url'][6:-4] if b['url'].startswith('books/') and b['url'].endswith('.pdf') else b['url'],'bn':1,'bk':b['url']}
+        U=b.get('url') or ('https://drive.google.com/file/d/%s/view'%b['drive'] if b.get('drive') else '')
+        if not U:continue
+        it={'id':'bk:'+U,'u':u,'go':'book.html?b='+U[6:-4] if U.startswith('books/') and U.endswith('.pdf') else U,'bn':1,'bk':U}
         for lg in ('ar','en','ur'):it[lg]=TX[lg](SEC[lg][b['s']],b['t'][lg],b.get('lesson'))
         out.append(it)
     return out
