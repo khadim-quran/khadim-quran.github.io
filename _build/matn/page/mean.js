@@ -8,7 +8,7 @@
  const shutB=()=>{if(bub){bub.remove();bub=null;return 1}return 0};window.khMnShut=shutB;
  const bubble=(el,w,m)=>{shutB();bub=document.createElement('div');bub.className='mnb';bub.setAttribute('role','tooltip');bub.innerHTML=`<b>${esc(w)}</b>${esc(m)}${RV}`;document.body.appendChild(bub);
   const r=el.getBoundingClientRect(),bw=bub.offsetWidth,bh=bub.offsetHeight;let x=r.left+r.width/2-bw/2;x=Math.max(8,Math.min(innerWidth-bw-8,x));let y=r.top-bh-8;if(y<8)y=r.bottom+8;bub.style.left=x+'px';bub.style.top=y+'px'};
- document.addEventListener('click',e=>{if(bub&&!e.target.closest('.mnb')){shutB();if(e.target.closest('#book')&&!e.target.closest('.wd')){e.stopPropagation();e.preventDefault()}}},true);
+ document.addEventListener('click',e=>{if(bub&&!e.target.closest('.mnb,#kbk')){shutB();if(e.target.closest('#book')&&!e.target.closest('.wd')){e.stopPropagation();e.preventDefault()}}},true);
  addEventListener('scroll',shutB,true);
  addEventListener('click',e=>{if(typeof long!=='undefined'&&long)return;if(!$('mn').hidden||drawing())return;const w=e.target.closest&&e.target.closest('#book .wd');if(!w||!MD)return;const m=mOf(w.dataset.k);if(!m)return;e.stopImmediatePropagation();e.preventDefault();bubble(w,wTx(w).split('\u00a0')[0],m)},true);
  // إظهار المعاني: الصفحة نفسها مقطوعة بين الأبيات، وتحت كل بيت معاني كلماته
