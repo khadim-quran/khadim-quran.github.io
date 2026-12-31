@@ -469,5 +469,31 @@
   "q": "ne",
   "c": "nepali",
   "new": "2026-12-29"
+ },
+ {
+  "s": "db",
+  "p": "m",
+  "t": {
+   "ar": "إرشاد الطالبين إلى ضبط الكتاب المبين",
+   "en": "Irshad al-Talibin ila Dabt al-Kitab al-Mubin",
+   "ur": "ارشاد الطالبین الی ضبط الکتاب المبین"
+  },
+  "h": {
+   "ar": "إرشاد الطالبين",
+   "en": "Irshad al-Talibin",
+   "ur": "ارشاد الطالبین"
+  },
+  "a": {
+   "ar": "أ.د. محمد محمد محمد سالم محيسن",
+   "en": "Prof. Muhammad Muhammad Muhammad Salim Muhaysin",
+   "ur": "پروفیسر محمد محمد محمد سالم محیسن"
+  },
+  "d": {
+   "ar": "كتاب في علم الضبط، وضعه المؤلف لطلاب قسم التخصص بمعهد القراءات بالأزهر الشريف، ويذكر بعد كل فصل ما يدل عليه من نظم «الذيل» للخراز.",
+   "en": "A book on dabt (the signs of the Mushaf), written for the specialisation students of the Azhar Qira’at Institute, quoting after each chapter the matching verses of al-Kharraz’s al-Dhayl. In Arabic.",
+   "ur": "علمِ ضبط پر کتاب، جو مصنف نے ازہر کے معہد القراءات کے تخصص کے طلبہ کے لیے لکھی، اور ہر فصل کے بعد خراز کی نظم «الذیل» کے متعلقہ اشعار ذکر کیے۔ عربی میں۔"
+  },
+  "drive": "16mnlmqJ-97R7iMSwzMBGPwkyOgF3yi6r",
+  "new": "2026-12-31"
  }
 ]
