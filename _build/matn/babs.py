@@ -6,4 +6,8 @@ C={'durrah':[(1,'المقدمة'),(10,'باب البسملة وأم القرآن
 import json as _j,os as _o,re as _r
 _T=_j.load(open(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)),'tayyibah/text.json'),encoding='utf8'));_h=_T['h'];_h=[_h[max(i for i,x in enumerate(_h) if x[0]==1)]]+[x for x in _h if x[0]>1]
 C['tayyibah']=[(n,_r.sub(r'\s+',' ',_r.sub(r'\(\d+\)\s*$','',_r.sub('[\u064b-\u0652\u0640]','',s))).strip().strip('()').strip()) for n,s in _h]
-N={'durrah':241,'shatibiyyah':1173,'tayyibah':1015}
+# النظم القصير: الأبواب من ملفنا نفسه (nazm/<متن>.json)
+for _m in('tuhfa','jazariyyah'):
+    _T=_j.load(open(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)),'nazm',_m+'.json'),encoding='utf8'))
+    C[_m]=[(n,_r.sub(r'\s+',' ',_r.sub(r'\(\d+\)\s*$','',_r.sub('[\u064b-\u0652\u0640]','',s))).strip()) for n,s in _T['h']]
+N={'durrah':241,'shatibiyyah':1173,'tayyibah':1015,'tuhfa':61,'jazariyyah':109}

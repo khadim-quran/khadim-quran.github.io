@@ -247,6 +247,58 @@
   "c": "tayyibah"
  },
  {
+  "s": "mt",
+  "p": "n",
+  "t": {
+   "ar": "تحفة الأطفال والغلمان في تجويد القرآن (متن التحفة)",
+   "en": "Tuhfat al-Atfal (Matn al-Tuhfah)",
+   "ur": "تحفۃ الاطفال (متنِ تحفہ)"
+  },
+  "h": {
+   "ar": "متن التحفة",
+   "en": "Tuhfat al-Atfal",
+   "ur": "تحفۃ الاطفال"
+  },
+  "a": {
+   "ar": "الشيخ سليمان بن حسين الجمزوري",
+   "en": "Shaykh Sulayman ibn Husayn al-Jamzuri",
+   "ur": "شیخ سلیمان بن حسین الجمزوری"
+  },
+  "d": {
+   "ar": "نظم في أحكام النون والميم والمدود في 61 بيتًا. نسخة خادم القرآن الكريم، تحت المراجعة.",
+   "en": "A poem of 61 verses on the rules of nun, mim and madd, in Arabic. Khadim al-Quran edition, under review.",
+   "ur": "نون، میم اور مد کے احکام پر 61 اشعار کی نظم، عربی میں۔ خادم القرآن کا نسخہ، زیرِ نظر ثانی۔"
+  },
+  "new": "2026-12-31",
+  "c": "tuhfa"
+ },
+ {
+  "s": "mt",
+  "p": "n",
+  "t": {
+   "ar": "المقدمة فيما على قارئ القرآن أن يعلمه (متن الجزرية)",
+   "en": "Al-Muqaddimah al-Jazariyyah (Matn al-Jazariyyah)",
+   "ur": "المقدمۃ الجزریۃ (متنِ جزریہ)"
+  },
+  "h": {
+   "ar": "متن الجزرية",
+   "en": "Al-Jazariyyah",
+   "ur": "متنِ جزریہ"
+  },
+  "a": {
+   "ar": "الإمام محمد بن محمد ابن الجزري",
+   "en": "Imam Muhammad ibn Muhammad Ibn al-Jazari",
+   "ur": "امام محمد بن محمد ابن الجزری"
+  },
+  "d": {
+   "ar": "نظم في مخارج الحروف وصفاتها والتجويد والوقف والرسم في 109 أبيات. نسخة خادم القرآن الكريم، تحت المراجعة.",
+   "en": "A poem of 109 verses on the articulation points and qualities of letters, tajwid, stopping and the Uthmani script, in Arabic. Khadim al-Quran edition, under review.",
+   "ur": "حروف کے مخارج و صفات، تجوید، وقف اور رسم پر 109 اشعار کی نظم، عربی میں۔ خادم القرآن کا نسخہ، زیرِ نظر ثانی۔"
+  },
+  "new": "2026-12-31",
+  "c": "jazariyyah"
+ },
+ {
   "s": "sh",
   "p": "n",
   "t": {
