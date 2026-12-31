@@ -1,0 +1,322 @@
+{
+ "rw": {
+  "col": [
+   "#1d7a69",
+   "#0b3a33"
+  ],
+  "ic": "<path d=\"M6 4h11a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2zM6 18a2 2 0 0 1 2-2h11M12.5 7v6M10 9l2.5-2L15 9\"/>",
+  "ar": [
+   "مصاحف الروايات",
+   "خمس روايات بأدوات المصحف كلها: شعبة وورش وقالون والدوري والسوسي",
+   "index.html#rw"
+  ],
+  "en": [
+   "Mushafs of the riwayat",
+   "Five riwayat with every mushaf tool: Shu‘bah, Warsh, Qalun, al-Duri and al-Susi",
+   "en.html#rw"
+  ],
+  "ur": [
+   "روایات کے مصاحف",
+   "پانچ روایات، مصحف کی تمام سہولتوں کے ساتھ: شعبہ، ورش، قالون، دوری اور سوسی",
+   "ur.html#rw"
+  ]
+ },
+ "mt": {
+  "col": [
+   "#6a4aa3",
+   "#2a1c52"
+  ],
+  "ic": "<path d=\"M8 3h10a2 2 0 0 1 2 2v1h-4M8 3a2 2 0 0 0-2 2v13a3 3 0 0 0 3 3h9a2 2 0 0 0 2-2v-1H9M8 3a2 2 0 0 1 2 2v13a3 3 0 0 1-3 3M12 8h4M12 12h4\"/>",
+  "ar": [
+   "المتون",
+   "الشاطبية والدرة والطيبة والتحفة والجزرية، بالتسميع ومعاني الكلمات",
+   "matn.html"
+  ],
+  "en": [
+   "The mutun",
+   "al-Shatibiyyah, al-Durrah, Tayyibat al-Nashr, Tuhfat al-Atfal and al-Jazariyyah, with voice recitation and word meanings",
+   "matn.html"
+  ],
+  "ur": [
+   "متون",
+   "شاطبیہ، درہ، طیبہ، تحفۃ الاطفال اور جزریہ، آواز سے سنانے اور الفاظ کے معانی کے ساتھ",
+   "matn.html"
+  ]
+ },
+ "lb": {
+  "col": [
+   "#8a3a46",
+   "#451820"
+  ],
+  "ic": "<path d=\"M4 4.5h4v15H4zM8 4.5h4v15H8zM13 5.5l3.8-1 3.7 14.2-3.8 1z\"/>",
+  "ar": [
+   "المكتبة",
+   "كتب القراءات والتجويد وعلوم القرآن، تقرؤها داخل البرنامج",
+   "index.html#lib"
+  ],
+  "en": [
+   "The library",
+   "Books on the qira’at, tajwid and Quranic sciences, read inside the app",
+   "en.html#lib"
+  ],
+  "ur": [
+   "کتب خانہ",
+   "قراءات، تجوید اور علومِ قرآن کی کتابیں، ایپ کے اندر پڑھیں",
+   "ur.html#lib"
+  ]
+ },
+ "kd": {
+  "col": [
+   "#d98a1c",
+   "#8a4a0c"
+  ],
+  "ic": "kids",
+  "ar": [
+   "قسم الأطفال",
+   "العب وتحدَّ: ألعاب وتحديات للحفظ، وقصص الأنبياء، وتعليم الخط",
+   "kids.html"
+  ],
+  "en": [
+   "Kids section",
+   "Play & compete: memory games and challenges, stories of the prophets and handwriting",
+   "kids.html?lg=en"
+  ],
+  "ur": [
+   "بچوں کا حصہ",
+   "کھیل اور مقابلہ: حفظ کے کھیل اور چیلنج، انبیاء کے قصے اور خطاطی",
+   "kids.html?lg=ur"
+  ]
+ },
+ "rd": {
+  "col": [
+   "#8a3a46",
+   "#561f29"
+  ],
+  "ic": "<path d=\"M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13\"/>",
+  "ar": [
+   "اقرأ المصحف",
+   "مصحف كامل بالاستماع والتفسير والقلم والملاحظات، ويفتح من حيث وقفت",
+   "mushaf.html?t=r"
+  ],
+  "en": [
+   "Read the mushaf",
+   "The full mushaf with listening, translation, pen and notes, opening where you stopped",
+   "mushaf-en.html?t=r"
+  ],
+  "ur": [
+   "مصحف پڑھیں",
+   "مکمل مصحف تلاوت، ترجمہ، قلم اور نوٹس کے ساتھ، جہاں رکے تھے وہیں سے",
+   "mushaf-ur.html?t=r"
+  ]
+ },
+ "hf": {
+  "col": [
+   "#2f8a5a",
+   "#184a30"
+  ],
+  "ic": "<path d=\"M12 6.5C10 5 7 4.5 3.5 5v13c3-.4 5.5-.1 7.5 1M12 6.5V11M12 6.5C14 5 17 4.5 20.5 5v6M17.5 14v7M14 17.5h7\"/>",
+  "ar": [
+   "حفظ جديد",
+   "احفظ آية آية من المصحف، وسمّع بصوتك",
+   "mushaf.html?t=h"
+  ],
+  "en": [
+   "New hifz",
+   "Memorise verse by verse from the mushaf, and recite it aloud",
+   "mushaf-en.html?t=h"
+  ],
+  "ur": [
+   "نیا حفظ",
+   "مصحف سے ایک ایک آیت یاد کریں، اور اپنی آواز میں سنائیں",
+   "mushaf-ur.html?t=h"
+  ]
+ },
+ "rv": {
+  "col": [
+   "#337394",
+   "#1b4058"
+  ],
+  "ic": "<path d=\"M4 12a8 8 0 1 0 2.5-5.8M4 4v4.5h4.5M12 8v4.5l3 2\"/>",
+  "ar": [
+   "المراجعة",
+   "وردك اليومي من المراجعة، حتى يثبت ما حفظت",
+   "kids.html?go=wird"
+  ],
+  "en": [
+   "Revision",
+   "Your daily revision portion, so what you memorised stays firm",
+   "kids.html?lg=en&go=wird"
+  ],
+  "ur": [
+   "دہرائی",
+   "روزانہ کی دہرائی، تاکہ یاد کیا ہوا پکا رہے",
+   "kids.html?lg=ur&go=wird"
+  ]
+ },
+ "tm": {
+  "col": [
+   "#7a3a68",
+   "#3e1430"
+  ],
+  "ic": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.3 6.5-3.9 9c-2.6-2.5-3.9-5.5-3.9-9S9.4 5.5 12 3z\"/>",
+  "ar": [
+   "ترجمات المعاني",
+   "القرآن الكريم مع ترجمة معانيه بالإنجليزية والأردية والنيبالية",
+   "index.html#lib=tm"
+  ],
+  "en": [
+   "Translations of the meanings",
+   "The Noble Quran with translations of its meanings in English, Urdu and Nepali",
+   "en.html#lib=tm"
+  ],
+  "ur": [
+   "تراجمِ معانی",
+   "قرآن کریم انگریزی، اردو اور نیپالی ترجمۂ معانی کے ساتھ",
+   "ur.html#lib=tm"
+  ]
+ },
+ "ts": {
+  "col": [
+   "#2f6f96",
+   "#12324a"
+  ],
+  "ic": "<path d=\"M4 6l1.5 1.5L8.5 4.5M4 12.5L5.5 14l3-3M4 19l1.5 1.5 3-3M12 6h8M12 12.5h8M12 19h8\"/>",
+  "ar": [
+   "اختبر نفسك",
+   "أسئلة في المتشابهات والتجويد والمعاني، واعرف الصواب وسببه",
+   "index.html#test"
+  ],
+  "en": [
+   "Test yourself",
+   "Questions on similar verses, tajweed and meanings, with the right answer and why",
+   "en.html#test"
+  ],
+  "ur": [
+   "خود کو آزمائیں",
+   "متشابہات، تجوید اور معانی کے سوالات، درست جواب اور اس کی وجہ کے ساتھ",
+   "ur.html#test"
+  ]
+ },
+ "xm": {
+  "col": [
+   "#a5762a",
+   "#5f3f0c"
+  ],
+  "ic": "<path d=\"M6 3.5h9l4 4v13H6zM15 3.5v4h4M9 11.5l1.3 1.3 2.2-2.3M9 16.5l1.3 1.3 2.2-2.3M15 12h1.5M15 17h1.5\"/>",
+  "ar": [
+   "الاختبارات",
+   "اختبارات ودية للمذاكرة: أجب بالكتابة أو بصوتك، واعرف درجتك",
+   "exam.html"
+  ]
+ },
+ "rw-warsh": {
+  "col": [
+   "#1d7a69",
+   "#0b3a33"
+  ],
+  "ic": "<path d=\"M6 4h11a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2zM6 18a2 2 0 0 1 2-2h11M12.5 7v6M10 9l2.5-2L15 9\"/>",
+  "ar": [
+   "رواية ورش عن نافع",
+   "مصحف كامل بهذه الرواية، بالاستماع وأدوات المصحف كلها",
+   "riwayat.html?r=warsh"
+  ],
+  "en": [
+   "Warsh from Nafi‘",
+   "A full mushaf in this riwayah, with listening and every mushaf tool",
+   "riwayat-en.html?r=warsh"
+  ],
+  "ur": [
+   "روایتِ ورش عن نافع",
+   "اس روایت میں مکمل مصحف، تلاوت اور مصحف کی تمام سہولتوں کے ساتھ",
+   "riwayat-ur.html?r=warsh"
+  ]
+ },
+ "rw-qalun": {
+  "col": [
+   "#1d7a69",
+   "#0b3a33"
+  ],
+  "ic": "<path d=\"M6 4h11a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2zM6 18a2 2 0 0 1 2-2h11M12.5 7v6M10 9l2.5-2L15 9\"/>",
+  "ar": [
+   "رواية قالون عن نافع",
+   "مصحف كامل بهذه الرواية، بالاستماع وأدوات المصحف كلها",
+   "riwayat.html?r=qalun"
+  ],
+  "en": [
+   "Qalun from Nafi‘",
+   "A full mushaf in this riwayah, with listening and every mushaf tool",
+   "riwayat-en.html?r=qalun"
+  ],
+  "ur": [
+   "روایتِ قالون عن نافع",
+   "اس روایت میں مکمل مصحف، تلاوت اور مصحف کی تمام سہولتوں کے ساتھ",
+   "riwayat-ur.html?r=qalun"
+  ]
+ },
+ "rw-shubah": {
+  "col": [
+   "#1d7a69",
+   "#0b3a33"
+  ],
+  "ic": "<path d=\"M6 4h11a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2zM6 18a2 2 0 0 1 2-2h11M12.5 7v6M10 9l2.5-2L15 9\"/>",
+  "ar": [
+   "رواية شعبة عن عاصم",
+   "مصحف كامل بهذه الرواية، بالاستماع وأدوات المصحف كلها",
+   "riwayat.html?r=shubah"
+  ],
+  "en": [
+   "Shu‘bah from ‘Asim",
+   "A full mushaf in this riwayah, with listening and every mushaf tool",
+   "riwayat-en.html?r=shubah"
+  ],
+  "ur": [
+   "روایتِ شعبہ عن عاصم",
+   "اس روایت میں مکمل مصحف، تلاوت اور مصحف کی تمام سہولتوں کے ساتھ",
+   "riwayat-ur.html?r=shubah"
+  ]
+ },
+ "rw-susi": {
+  "col": [
+   "#1d7a69",
+   "#0b3a33"
+  ],
+  "ic": "<path d=\"M6 4h11a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2zM6 18a2 2 0 0 1 2-2h11M12.5 7v6M10 9l2.5-2L15 9\"/>",
+  "ar": [
+   "رواية السوسي عن أبي عمرو",
+   "مصحف كامل بهذه الرواية، بالاستماع وأدوات المصحف كلها",
+   "riwayat.html?r=susi"
+  ],
+  "en": [
+   "al-Susi from Abu ‘Amr",
+   "A full mushaf in this riwayah, with listening and every mushaf tool",
+   "riwayat-en.html?r=susi"
+  ],
+  "ur": [
+   "روایتِ سوسی عن ابی عمرو",
+   "اس روایت میں مکمل مصحف، تلاوت اور مصحف کی تمام سہولتوں کے ساتھ",
+   "riwayat-ur.html?r=susi"
+  ]
+ },
+ "rw-duri": {
+  "col": [
+   "#1d7a69",
+   "#0b3a33"
+  ],
+  "ic": "<path d=\"M6 4h11a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2zM6 18a2 2 0 0 1 2-2h11M12.5 7v6M10 9l2.5-2L15 9\"/>",
+  "ar": [
+   "رواية الدوري عن أبي عمرو",
+   "مصحف كامل بهذه الرواية، بالاستماع وأدوات المصحف كلها",
+   "riwayat.html?r=duri"
+  ],
+  "en": [
+   "al-Duri from Abu ‘Amr",
+   "A full mushaf in this riwayah, with listening and every mushaf tool",
+   "riwayat-en.html?r=duri"
+  ],
+  "ur": [
+   "روایتِ دوری عن ابی عمرو",
+   "اس روایت میں مکمل مصحف، تلاوت اور مصحف کی تمام سہولتوں کے ساتھ",
+   "riwayat-ur.html?r=duri"
+  ]
+ }
+}
