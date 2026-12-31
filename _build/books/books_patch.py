@@ -3,7 +3,7 @@
 python3 _build/books/books_patch.py <مجلد الموقع>   (آمن لو اتكرر، ويشغّله finish.sh قبل adult_build)
 كتاب جديد = عنصر في books.json: {"s":"tw","t":{"ar":"…","en":"…","ur":"…"},"d":{"ar":"…","en":"…","ur":"…"},"url":"books/x.pdf"}
 «lesson»:true = الكتاب درس تفاعلي (صفحة في books/، مثل books/istifham.html يبنيها _build/books/istifham/build.py) يُفتح في نفس النافذة بزر «ابدأ الدرس».
-s: mt المتواترة، sh الشاذة، tw التوجيه، rs الرسم، db الضبط، fw الفواصل، tr التراجم، th التحريرات، tj التجويد، lg اللغة، tm ترجمات المعاني (بلا منظوم ومنثور). p: n منظوم، m منثور (لازم). "e" بيان الطبعة و"eb" المختصر على البطاقة (شارة خضراء)، و"nl" و"en" الاسم والطبعة بلغة الكتاب من غلافه، و"tr":true المؤلف مترجم. "mine":true = من إعداد الشيخ مصطفى، فيظهر في «كتب الشيخ مصطفى» وفي قسمه. القسم الفاضي يظهر «قريبًا» وحده.
+s (بترتيب الشيخ، 31 ديسمبر): tj التجويد، mt المتواترة، sh الشاذة، nf العشر النافعية، th التحريرات، tw توجيه القراءات، wq الوقف والابتداء، rs رسم المصحف، db ضبط المصحف، fw الفواصل القرآنية، tr التراجم، tk تاريخ المصحف، tz تجزئة القرآن الكريم، al علاقة القراءات بغيرها من العلوم، dm دفع المطاعن عن القراءات، lg اللغة، tm ترجمات المعاني (بلا منظوم ومنثور). p: n منظوم، m منثور (لازم). "e" بيان الطبعة و"eb" المختصر على البطاقة (شارة خضراء)، و"nl" و"en" الاسم والطبعة بلغة الكتاب من غلافه، و"tr":true المؤلف مترجم. "mine":true = من إعداد الشيخ مصطفى، فيظهر في «كتب الشيخ مصطفى» وفي قسمه. القسم الفاضي يظهر «قريبًا» وحده.
 مرجع PDF على جوجل درايف: "a" اسم المؤلف كاملًا (بالثلاث لغات)، و"drive" رقم الملف: يظهر زر «اقرأ الكتاب» وزر «حمّل الكتاب». الملف لازم يكون «أي شخص لديه الرابط». ملف PDF على الموقع نفسه ("url":"books/x.pdf"): الزرّان يظهران وحدهما. من غير url ولا drive: يظهر «قريبًا».
 "c" صورة الغلاف من books/covers/ (اسم الملف من غير .webp، عرض 420): غلاف الكتاب على النت، ولو مفيش فأول صفحة من الملف؛ ومن غيرها يظهر غلاف ملوّن بلون القسم. "h" الاسم المختصر على الغلاف الملوّن، و"o" هدف الكتاب، و"w" عن المؤلف، و"dl":true رابط تحميل خارجي وحده.
 قاعدة الشيخ: اسم الكتاب كاملًا واسم المؤلف كاملًا دائمًا."""
@@ -22,25 +22,67 @@ I=dict(mt='<path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1z
  th='<path d="M6 3v7a4 4 0 0 0 4 4h8M6 10v11"/><path d="M15 11l3 3-3 3"/>',
  tj='<path d="M5 9.500v5h3.500L13 18V6L8.500 9.500z"/><path d="M16 9.500a4 4 0 0 1 0 5M18.500 7a7.500 7.500 0 0 1 0 10"/>',
  lg='<path d="M4 5h16v11H11l-4 4v-4H4z"/><path d="M8 9h8M8 12.500h5"/>',
+ nf='<path d="M12 3v18M12 7l-6 4M12 7l6 4M12 13l-5 3M12 13l5 3"/>',
+ wq='<rect x="7" y="5" width="3.500" height="14" rx="1"/><path d="M14 5l6 7-6 7z"/>',
+ tk='<path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/>',
+ tz='<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/>',
+ al='<circle cx="8" cy="8" r="3.500"/><circle cx="16" cy="16" r="3.500"/><path d="M10.500 10.500l3 3"/>',
+ dm='<path d="M12 3l7 3v5.500c0 4.500-3 7.700-7 9.500-4-1.800-7-5-7-9.500V6z"/>',
  tm='<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.800 2.600 4 5.600 4 9s-1.200 6.400-4 9c-2.800-2.600-4-5.600-4-9s1.200-6.400 4-9z"/>')
-L={'index.html':('ar',dict(all='كُلُّ الْكُتُب',trb='تَرْجَمَة',n='11 قِسْمًا',sec='كُلُّ الْأَقْسَام',mine='كُتُبُ الشَّيْخِ مُصْطَفَى',mined='كُتُبٌ مِنْ إِعْدَادِ الشَّيْخِ مُصْطَفَى فَتْحِي صَقْر، وَكُلُّ كِتَابٍ مِنْهَا فِي قِسْمِهِ أَيْضًا.',prep='إِعْدَاد',nz='كُتُبُ الْمَنْظُومَات',nzd='الْمَنْظُومَاتُ وَالْمُتُونُ الشِّعْرِيَّة',nt='كُتُبُ الْمَنْثُورَات',ntd='الْمُتُونُ النَّثْرِيَّةُ وَالشُّرُوحُ وَالْحَوَاشِي وَالْمُخْتَصَرَاتُ وَالْأَبْحَاث',soon='قَرِيبًا',open='اقْرَأِ الْكِتَاب',down='حَمِّلْ PDF',goal='هَدَفُ الْكِتَاب',auth='عَنِ الْمُؤَلِّف',by='الْمُؤَلِّف',close='إِغْلَاق',view='طَرِيقَةُ الْعَرْض',vs=dict(g='أَغْلِفَة',l='قَائِمَة',c='بِطَاقَات'),mq='اقْرَأْ فِي الْمُصْحَف',rv='تَحْتَ الْمُرَاجَعَة',mt='سَمِّعِ الْمَتْن',lesson='ابْدَأِ الدَّرْس',read='اقْرَأْ هُنَا',rw='الْقِرَاءَةُ هُنَا أَفْضَل: قَلَمٌ وَتَظْلِيلٌ وَعَلَامَاتٌ وَمُلَاحَظَاتٌ مَكْتُوبَةٌ وَصَوْتِيَّة، وَكُلُّ مَا تَكْتُبُهُ مَحْفُوظٌ عَلَى جِهَازِك.',nw='جَدِيد',c=['كِتَابٌ وَاحِد','كِتَابَان','%n كُتُب','%n كِتَابًا'],intro='كُلُّ كِتَابٍ يَنْزِلُ فِي قِسْمِهِ أَوَّلَ بِأَوَّلَ بِإِذْنِ الله.'),
- dict(mt=('الْقِرَاءَاتُ الْمُتَوَاتِرَة','الْقِرَاءَاتُ الْعَشْرُ مِنَ الشَّاطِبِيَّةِ وَالدُّرَّةِ وَالطَّيِّبَة'),sh=('الْقِرَاءَاتُ الشَّاذَّة','مَا رُوِيَ خَارِجَ الْقِرَاءَاتِ الْعَشْرِ الْمُتَوَاتِرَة'),
- tw=('التَّوْجِيه','وَجْهُ كُلِّ قِرَاءَةٍ فِي اللُّغَةِ وَالْمَعْنَى'),rs=('الرَّسْم','كِتَابَةُ كَلِمَاتِ الْمُصْحَفِ بِالرَّسْمِ الْعُثْمَانِيّ'),
- db=('الضَّبْط','عَلَامَاتُ الْمُصْحَف: الْحَرَكَاتُ وَالسُّكُونُ وَالشَّدَّةُ وَالْمَدّ'),fw=('الْفَوَاصِل','رُؤُوسُ الْآيِ وَعَدُّهَا'),
- tr=('التَّرَاجِم','سِيَرُ الْقُرَّاءِ وَالرُّوَاة'),th=('التَّحْرِيرَات','تَنْقِيحُ أَوْجُهِ الْقِرَاءَاتِ وَنِسْبَتُهَا إِلَى طُرُقِهَا'),
- tj=('التَّجْوِيد','أَحْكَامُ التِّلَاوَةِ وَمَخَارِجُ الْحُرُوفِ وَصِفَاتُهَا'),lg=('اللُّغَة','النَّحْوُ وَالصَّرْفُ وَمَعَانِي الْكَلِمَات'),tm=('تَرْجَمَاتُ الْمَعَانِي','الْقُرْآنُ الْكَرِيمُ وَتَرْجَمَةُ مَعَانِيهِ بِلُغَاتٍ أُخْرَى')))
-,'en.html':('en',dict(all='All books',trb='Translated by',n='11 sections',sec='All sections',mine='Sheikh Mustafa’s books',mined='Books prepared by Sheikh Mustafa Fathi Saqr. Each one is also in its own section.',prep='Prepared by',nz='Books in verse',nzd='Poems and rhymed texts',nt='Books in prose',ntd='Prose texts, commentaries, notes, summaries and studies',soon='Soon',open='Read the book',down='Download PDF',goal='Purpose of the book',auth='About the author',by='Author',close='Close',view='View',vs=dict(g='Covers',l='List',c='Cards'),mq='Read in the Mushaf',rv='Under review',mt='Recite this poem',lesson='Start the lesson',read='Read here',rw='Better to read here: pen, highlighter, marks, written notes and voice notes. Everything you write is saved on your device.',nw='New',c=['1 book','%n books','%n books','%n books'],intro='Each book will be added to its section as it is completed, in sha Allah.'),
- dict(mt=('Mutawatir Qira’at','The ten Qira’at through al-Shatibiyyah, al-Durrah and al-Tayyibah'),sh=('Shadh Qira’at','Readings transmitted outside the ten mutawatir Qira’at'),
- tw=('Tawjih','The basis of each reading in language and meaning'),rs=('Rasm','How the words of the Mushaf are written in the Uthmani script'),
- db=('Dabt','The signs of the Mushaf: vowels, sukun, shaddah and madd'),fw=('Fawasil','Verse endings and how they are counted'),
- tr=('Biographies','The lives of the reciters and transmitters'),th=('Tahrirat','Verifying the ways of recitation and tracing each to its route'),
- tj=('Tajwid','The rules of recitation, and the articulation and qualities of the letters'),lg=('Arabic language','Grammar, morphology and the meanings of words'),tm=('Translations of the meanings','The Noble Quran with its meanings in other languages')))
-,'ur.html':('ur',dict(all='تمام کتابیں',trb='ترجمہ',n='11 حصے',sec='تمام حصے',mine='شیخ مصطفی کی کتابیں',mined='شیخ مصطفی فتحی صقر کی تیار کردہ کتابیں۔ ہر کتاب اپنے حصے میں بھی موجود ہے۔',prep='تیاری',nz='منظوم کتابیں',nzd='نظمیں اور شعری متون',nt='نثری کتابیں',ntd='نثری متون، شروح، حواشی، مختصرات اور تحقیقات',soon='جلد',open='کتاب پڑھیں',down='PDF ڈاؤن لوڈ',goal='کتاب کا مقصد',auth='مصنف کا تعارف',by='مصنف',close='بند کریں',view='ترتیب',vs=dict(g='سرورق',l='فہرست',c='کارڈ'),mq='مصحف میں پڑھیں',rv='زیرِ نظر ثانی',mt='متن زبانی سنائیں',lesson='سبق شروع کریں',read='یہاں پڑھیں',rw='یہاں پڑھنا بہتر ہے: قلم، نمایاں کرنا، نشانات، تحریری اور صوتی نوٹس، اور آپ کا لکھا سب آپ کے آلے پر محفوظ رہتا ہے۔',nw='نیا',c=['1 کتاب','%n کتابیں','%n کتابیں','%n کتابیں'],intro='ہر کتاب مکمل ہوتے ہی اپنے حصے میں شامل ہوگی، ان شاء اللہ۔'),
- dict(mt=('قراءاتِ متواترہ','شاطبیہ، درہ اور طیبہ کے طریق سے دس قراءات'),sh=('قراءاتِ شاذہ','دس متواتر قراءات کے علاوہ مروی قراءات'),
- tw=('توجیہ','ہر قراءت کی لغوی اور معنوی وجہ'),rs=('رسم','رسمِ عثمانی میں مصحف کے کلمات کی کتابت'),
- db=('ضَبْط','مصحف کی علامات: حرکات، سکون، شد اور مد'),fw=('فواصل','آیات کے اختتام اور ان کی گنتی'),
- tr=('تراجم','قراء اور راویوں کے حالات'),th=('تحریرات','قراءات کی وجوہ کی تنقیح اور طرق کی طرف نسبت'),
- tj=('تجوید','تلاوت کے احکام، حروف کے مخارج اور صفات'),lg=('زبان','نحو، صرف اور کلمات کے معانی'),tm=('تراجمِ معانی','قرآن کریم مع ترجمۂ معانی، دیگر زبانوں میں')))}
+L={'index.html':('ar',dict(all='كُلُّ الْكُتُب',trb='تَرْجَمَة',n='17 قِسْمًا',sec='كُلُّ الْأَقْسَام',mine='كُتُبُ الشَّيْخِ مُصْطَفَى',mined='كُتُبٌ مِنْ إِعْدَادِ الشَّيْخِ مُصْطَفَى فَتْحِي صَقْر، وَكُلُّ كِتَابٍ مِنْهَا فِي قِسْمِهِ أَيْضًا.',prep='إِعْدَاد',nz='كُتُبُ الْمَنْظُومَات',nzd='الْمَنْظُومَاتُ وَالْمُتُونُ الشِّعْرِيَّة',nt='كُتُبُ الْمَنْثُورَات',ntd='الْمُتُونُ النَّثْرِيَّةُ وَالشُّرُوحُ وَالْحَوَاشِي وَالْمُخْتَصَرَاتُ وَالْأَبْحَاث',soon='قَرِيبًا',open='اقْرَأِ الْكِتَاب',down='حَمِّلْ PDF',goal='هَدَفُ الْكِتَاب',auth='عَنِ الْمُؤَلِّف',by='الْمُؤَلِّف',close='إِغْلَاق',view='طَرِيقَةُ الْعَرْض',vs=dict(g='أَغْلِفَة',l='قَائِمَة',c='بِطَاقَات'),mq='اقْرَأْ فِي الْمُصْحَف',rv='تَحْتَ الْمُرَاجَعَة',mt='سَمِّعِ الْمَتْن',lesson='ابْدَأِ الدَّرْس',read='اقْرَأْ هُنَا',rw='الْقِرَاءَةُ هُنَا أَفْضَل: قَلَمٌ وَتَظْلِيلٌ وَعَلَامَاتٌ وَمُلَاحَظَاتٌ مَكْتُوبَةٌ وَصَوْتِيَّة، وَكُلُّ مَا تَكْتُبُهُ مَحْفُوظٌ عَلَى جِهَازِك.',nw='جَدِيد',c=['كِتَابٌ وَاحِد','كِتَابَان','%n كُتُب','%n كِتَابًا'],intro='كُلُّ كِتَابٍ يَنْزِلُ فِي قِسْمِهِ أَوَّلَ بِأَوَّلَ بِإِذْنِ الله.'),
+ dict(tj=('التَّجْوِيد','أَحْكَامُ التِّلَاوَةِ وَمَخَارِجُ الْحُرُوفِ وَصِفَاتُهَا'),
+ mt=('الْقِرَاءَاتُ الْمُتَوَاتِرَة','الْقِرَاءَاتُ الْعَشْرُ مِنَ الشَّاطِبِيَّةِ وَالدُّرَّةِ وَالطَّيِّبَة'),
+ sh=('الْقِرَاءَاتُ الشَّاذَّة','مَا رُوِيَ خَارِجَ الْقِرَاءَاتِ الْعَشْرِ الْمُتَوَاتِرَة'),
+ nf=('الْعَشْرُ النَّافِعِيَّة','الطُّرُقُ الْعَشْرُ عَنِ الْإِمَامِ نَافِعٍ مِنْ رِوَايَتَيْ قَالُونَ وَوَرْش'),
+ th=('التَّحْرِيرَات','تَنْقِيحُ أَوْجُهِ الْقِرَاءَاتِ وَنِسْبَتُهَا إِلَى طُرُقِهَا'),
+ tw=('تَوْجِيهُ الْقِرَاءَات','وَجْهُ كُلِّ قِرَاءَةٍ فِي اللُّغَةِ وَالْمَعْنَى'),
+ wq=('الْوَقْفُ وَالِابْتِدَاء','أَيْنَ يَقِفُ الْقَارِئُ وَمِنْ أَيْنَ يَبْدَأ'),
+ rs=('رَسْمُ الْمُصْحَف','كِتَابَةُ كَلِمَاتِ الْمُصْحَفِ بِالرَّسْمِ الْعُثْمَانِيّ'),
+ db=('ضَبْطُ الْمُصْحَف','عَلَامَاتُ الْمُصْحَف: الْحَرَكَاتُ وَالسُّكُونُ وَالشَّدَّةُ وَالْمَدّ'),
+ fw=('الْفَوَاصِلُ الْقُرْآنِيَّة','رُؤُوسُ الْآيِ وَعَدُّهَا'),
+ tr=('التَّرَاجِم','سِيَرُ الْقُرَّاءِ وَالرُّوَاة'),
+ tk=('تَارِيخُ الْمُصْحَف','جَمْعُ الْقُرْآنِ وَكِتَابَةُ الْمَصَاحِفِ عَبْرَ الْقُرُون'),
+ tz=('تَجْزِئَةُ الْقُرْآنِ الْكَرِيم','الْأَجْزَاءُ وَالْأَحْزَابُ وَالْأَرْبَاعُ وَالْأَعْشَار'),
+ al=('عَلَاقَةُ الْقِرَاءَاتِ بِغَيْرِهَا مِنَ الْعُلُوم','الْقِرَاءَاتُ وَالتَّفْسِيرُ وَالْفِقْهُ وَالْعَقِيدَةُ وَاللُّغَة'),
+ dm=('دَفْعُ الْمَطَاعِنِ عَنِ الْقِرَاءَات','الرَّدُّ عَلَى الشُّبُهَاتِ الْمُثَارَةِ حَوْلَ الْقِرَاءَات'),
+ lg=('اللُّغَة','النَّحْوُ وَالصَّرْفُ وَمَعَانِي الْكَلِمَات'),
+ tm=('تَرْجَمَاتُ الْمَعَانِي','الْقُرْآنُ الْكَرِيمُ وَتَرْجَمَةُ مَعَانِيهِ بِلُغَاتٍ أُخْرَى')))
+,'en.html':('en',dict(all='All books',trb='Translated by',n='17 sections',sec='All sections',mine='Sheikh Mustafa’s books',mined='Books prepared by Sheikh Mustafa Fathi Saqr. Each one is also in its own section.',prep='Prepared by',nz='Books in verse',nzd='Poems and rhymed texts',nt='Books in prose',ntd='Prose texts, commentaries, notes, summaries and studies',soon='Soon',open='Read the book',down='Download PDF',goal='Purpose of the book',auth='About the author',by='Author',close='Close',view='View',vs=dict(g='Covers',l='List',c='Cards'),mq='Read in the Mushaf',rv='Under review',mt='Recite this poem',lesson='Start the lesson',read='Read here',rw='Better to read here: pen, highlighter, marks, written notes and voice notes. Everything you write is saved on your device.',nw='New',c=['1 book','%n books','%n books','%n books'],intro='Each book will be added to its section as it is completed, in sha Allah.'),
+ dict(tj=('Tajwid','The rules of recitation, and the articulation and qualities of the letters'),
+ mt=('Mutawatir Qira’at','The ten Qira’at through al-Shatibiyyah, al-Durrah and al-Tayyibah'),
+ sh=('Shadh Qira’at','Readings transmitted outside the ten mutawatir Qira’at'),
+ nf=('The Ten Routes of Nafi‘','The ten routes from Imam Nafi‘ through Qalun and Warsh'),
+ th=('Tahrirat','Verifying the ways of recitation and tracing each to its route'),
+ tw=('Tawjih of the Qira’at','The basis of each reading in language and meaning'),
+ wq=('Stopping and starting','Where the reciter stops and where he starts again'),
+ rs=('Rasm of the Mushaf','How the words of the Mushaf are written in the Uthmani script'),
+ db=('Dabt of the Mushaf','The signs of the Mushaf: vowels, sukun, shaddah and madd'),
+ fw=('Quranic Fawasil','Verse endings and how they are counted'),
+ tr=('Biographies','The lives of the reciters and transmitters'),
+ tk=('History of the Mushaf','How the Quran was gathered and the Mushaf written over the centuries'),
+ tz=('Divisions of the Quran','Juz’, hizb, quarters and tenths'),
+ al=('The Qira’at and other sciences','The Qira’at with tafsir, fiqh, creed and language'),
+ dm=('Answering objections to the Qira’at','Replies to doubts raised about the Qira’at'),
+ lg=('Arabic language','Grammar, morphology and the meanings of words'),
+ tm=('Translations of the meanings','The Noble Quran with its meanings in other languages')))
+,'ur.html':('ur',dict(all='تمام کتابیں',trb='ترجمہ',n='17 حصے',sec='تمام حصے',mine='شیخ مصطفی کی کتابیں',mined='شیخ مصطفی فتحی صقر کی تیار کردہ کتابیں۔ ہر کتاب اپنے حصے میں بھی موجود ہے۔',prep='تیاری',nz='منظوم کتابیں',nzd='نظمیں اور شعری متون',nt='نثری کتابیں',ntd='نثری متون، شروح، حواشی، مختصرات اور تحقیقات',soon='جلد',open='کتاب پڑھیں',down='PDF ڈاؤن لوڈ',goal='کتاب کا مقصد',auth='مصنف کا تعارف',by='مصنف',close='بند کریں',view='ترتیب',vs=dict(g='سرورق',l='فہرست',c='کارڈ'),mq='مصحف میں پڑھیں',rv='زیرِ نظر ثانی',mt='متن زبانی سنائیں',lesson='سبق شروع کریں',read='یہاں پڑھیں',rw='یہاں پڑھنا بہتر ہے: قلم، نمایاں کرنا، نشانات، تحریری اور صوتی نوٹس، اور آپ کا لکھا سب آپ کے آلے پر محفوظ رہتا ہے۔',nw='نیا',c=['1 کتاب','%n کتابیں','%n کتابیں','%n کتابیں'],intro='ہر کتاب مکمل ہوتے ہی اپنے حصے میں شامل ہوگی، ان شاء اللہ۔'),
+ dict(tj=('تجوید','تلاوت کے احکام، حروف کے مخارج اور صفات'),
+ mt=('قراءاتِ متواترہ','شاطبیہ، درہ اور طیبہ کے طریق سے دس قراءات'),
+ sh=('قراءاتِ شاذہ','دس متواتر قراءات کے علاوہ مروی قراءات'),
+ nf=('العشر النافعیہ','امام نافع سے قالون اور ورش کی روایتوں کے دس طرق'),
+ th=('تحریرات','قراءات کی وجوہ کی تنقیح اور طرق کی طرف نسبت'),
+ tw=('توجیہِ قراءات','ہر قراءت کی لغوی اور معنوی وجہ'),
+ wq=('وقف و ابتدا','قاری کہاں رکے اور کہاں سے شروع کرے'),
+ rs=('رسمِ مصحف','رسمِ عثمانی میں مصحف کے کلمات کی کتابت'),
+ db=('ضبطِ مصحف','مصحف کی علامات: حرکات، سکون، شد اور مد'),
+ fw=('فواصلِ قرآنیہ','آیات کے اختتام اور ان کی گنتی'),
+ tr=('تراجم','قراء اور راویوں کے حالات'),
+ tk=('تاریخِ مصحف','قرآن کی جمع و تدوین اور مصاحف کی کتابت کی تاریخ'),
+ tz=('تجزئۂ قرآن کریم','پارے، احزاب، ارباع اور اعشار'),
+ al=('قراءات اور دیگر علوم','قراءات کا تفسیر، فقہ، عقیدہ اور لغت سے تعلق'),
+ dm=('قراءات پر اعتراضات کا جواب','قراءات کے بارے میں شبہات کا رد'),
+ lg=('زبان','نحو، صرف اور کلمات کے معانی'),
+ tm=('تراجمِ معانی','قرآن کریم مع ترجمۂ معانی، دیگر زبانوں میں')))}
 CSS='''html body .bknew{all:unset;display:inline-flex!important;align-items:center;gap:3px;width:auto!important;height:auto!important;margin:0 0 0 0;margin-inline-start:6px;padding:1px 9px 1px 7px!important;border-radius:20px!important;vertical-align:middle;font:700 13px/1.5 "SheikhText","Amiri",sans-serif!important;color:#4a3408!important;background:linear-gradient(180deg,#fff1c4,#e2c27a 55%,#c49a45)!important;border:1px solid #a8843c!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 5px -2px rgba(90,60,10,.55)!important;white-space:nowrap;flex:none!important;position:static!important}
 html body .bknew svg{all:unset;display:block!important;width:13px!important;height:13px!important;flex:none!important;fill:#fffbea!important;stroke:#8a6420!important;stroke-width:1.4!important;stroke-linejoin:round}
 html body .hxb [data-k] .bknew{margin-inline-start:4px;font-size:11.5px!important;padding:0 7px 0 5px!important}html body .hxb .hrm .bknew{align-self:flex-start;margin:2px 0 0}

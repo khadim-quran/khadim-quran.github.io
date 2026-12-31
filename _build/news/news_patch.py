@@ -12,6 +12,10 @@ SEC={'ar':dict(mt='الْقِرَاءَاتُ الْمُتَوَاتِرَة',sh
 TX={'ar':(lambda s,t,l:f'«{t}»: '+('درس تفاعلي جديد في' if l else 'كتاب جديد في')+f' «{s}». '+('اضغط لتبدأ.' if l else 'اضغط لتفتحه.')),
  'en':(lambda s,t,l:f'{t}: '+('a new interactive lesson in' if l else 'a new book in')+f' “{s}”. '+('Tap to start.' if l else 'Tap to open it.')),
  'ur':(lambda s,t,l:f'{t}، {s} میں '+('نیا تعاملی سبق۔ شروع کرنے کے لیے دبائیں۔' if l else 'نئی کتاب۔ کھولنے کے لیے دبائیں۔'))}
+# أقسام الشيخ الجديدة (31 ديسمبر)
+SEC['ar'].update(nf='الْعَشْرُ النَّافِعِيَّة',wq='الْوَقْفُ وَالِابْتِدَاء',tk='تَارِيخُ الْمُصْحَف',tz='تَجْزِئَةُ الْقُرْآنِ الْكَرِيم',al='عَلَاقَةُ الْقِرَاءَاتِ بِغَيْرِهَا مِنَ الْعُلُوم',dm='دَفْعُ الْمَطَاعِنِ عَنِ الْقِرَاءَات',tw='تَوْجِيهُ الْقِرَاءَات',rs='رَسْمُ الْمُصْحَف',db='ضَبْطُ الْمُصْحَف',fw='الْفَوَاصِلُ الْقُرْآنِيَّة')
+SEC['en'].update(nf='The Ten Routes of Nafi‘',wq='Stopping and starting',tk='History of the Mushaf',tz='Divisions of the Quran',al='The Qira’at and other sciences',dm='Answering objections to the Qira’at')
+SEC['ur'].update(nf='العشر النافعیہ',wq='وقف و ابتدا',tk='تاریخِ مصحف',tz='تجزئۂ قرآن کریم',al='قراءات اور دیگر علوم',dm='قراءات پر اعتراضات کا جواب')
 LBL={'ar':'كِتَابٌ جَدِيد','en':'New book','ur':'نئی کتاب'}
 # المتون التي تُفتح في matn.html، ونص الإعلان الخاص بالكتاب في «nt» (ar en ur fr id) إن وُجد
 MT=('durrah','shatibiyyah','tayyibah','tuhfa','jazariyyah')
@@ -45,6 +49,8 @@ for f in ('index.html','en.html','ur.html'):
 A=D+'/i18n/adult.json';ad=json.load(open(A,encoding='utf-8'))
 FR=dict(mt='Qira’at mutawatir',sh='Qira’at shadh',tw='Tawjih',rs='Rasm',db='Dabt',fw='Fawasil',tr='Biographies',th='Tahrirat',tj='Tajwid',lg='Langue arabe',tm='Traductions du sens')
 ID=dict(mt='Qiraat mutawatir',sh='Qiraat syadz',tw='Tawjih',rs='Rasm',db='Dabt',fw='Fawasil',tr='Biografi',th='Tahrirat',tj='Tajwid',lg='Bahasa Arab',tm='Terjemahan makna')
+FR.update(nf='Les dix voies de Nafi‘',wq='L’arrêt et la reprise',tk='Histoire du Mushaf',tz='Divisions du Coran',al='Les qira’at et les autres sciences',dm='Réponses aux objections sur les qira’at')
+ID.update(nf='Sepuluh jalur Nafi‘',wq='Waqaf dan ibtida',tk='Sejarah mushaf',tz='Pembagian Al-Quran',al='Qiraat dan ilmu lain',dm='Menjawab tuduhan terhadap qiraat')
 ch=0
 for b in BK:
     if not b.get('new'):continue
