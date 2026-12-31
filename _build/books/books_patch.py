@@ -142,4 +142,8 @@ LS={}
 for b in BK:
     if not hosted(b): continue
     assert os.path.exists(S+'/'+pf(b)),pf(b);i=pf(b)[6:-4];LS[i]={'s':b['s'],'t':five(b['t']),'h':five(b.get('h') or b['t']),**({'a':five(b['a'])} if b.get('a') else {}),**({'e':five(b['e']),'en':b.get('en',''),'nl':b.get('nl',''),'tr':1} if b.get('e') else {}),**({'r':PG[i]} if len(set(PG.get(i,[])))>1 else {})}
+# طبعات المصحف المصوّرة: يفتحها القارئ من قائمة «الطبعة» (tools/ed.js) لا من المكتبة. رقم صفحة الملف هو رقم صفحة المصحف، والأغلفة في آخره
+for y,n in(('1421',{'ar':'مصحف المدينة النبوية، إصدار 1421','en':'Madinah Mushaf, 1421 edition','ur':'مصحفِ مدینہ، 1421 کی طباعت','fr':'Mushaf de Médine, édition 1421','id':'Mushaf Madinah, edisi 1421'}),('1440',{'ar':'مصحف المدينة النبوية، طبعة 1440','en':'Madinah Mushaf, 1440 edition','ur':'مصحفِ مدینہ، 1440 کی طباعت','fr':'Mushaf de Médine, édition 1440','id':'Mushaf Madinah, edisi 1440'})):
+    i='mushaf-'+y;assert os.path.getsize(S+f'/books/{i}.pdf')<26214400,i   # حدّ الملف الواحد في Cloudflare Pages
+    LS[i]={'s':'ms','t':n,'h':{'ar':'المدينة ','en':'Madinah ','ur':'مدینہ ','fr':'Médine ','id':'Madinah '},**({'r':PG[i]} if len(set(PG[i]))>1 else {})};LS[i]['h']={k:v+y for k,v in LS[i]['h'].items()}
 open(S+'/books/list.json','w',encoding='utf-8').write(json.dumps(LS,ensure_ascii=False,separators=(',',':')))

@@ -55,10 +55,12 @@ BL=json.load(open(S+'/books/list.json'));NP=json.load(open(D+'/pages.json'))
 sec='برنامج خادم القرآن الكريم · المكتبة'
 for b,m in BL.items():
     h=m.get('h',m['t'])['ar'];t=m['t']['ar'];a=m.get('a',{}).get('ar','')
+    sec='برنامج خادم القرآن الكريم · '+('المصحف' if m['s']=='ms' else 'المكتبة')
     page(b,t,(a+' · ' if a else '')+sec,'b-'+b,f'book.html?b={b}&s=1')
     for i in range(1,NP[b]+1):
         v=VS.get(b,{}).get(str(i));w=f'الأبيات {v[0]} إلى {v[1]}' if v else f'صفحة {i}'
         page(f'{b}-{i}',f'{h} · {w}',(f'صفحة {i} · ' if v else '')+(a+' · ' if a else '')+sec,'b-'+b,f'book.html?b={b}&p={i}&s=1')
+sec='برنامج خادم القرآن الكريم · المكتبة'
 page('istifham','باب الاستفهام المكرر','درس تفاعلي للشيخ مصطفى فتحي صقر · '+sec,'b-istifham','books/istifham.html')
 d=json.loads(rd(S+'/index.html').split('<script id="data" type="application/json">')[1].split('</script>')[0])
 cl=lambda s:re.sub(r'\s+',' ',re.sub(r'[⟦⟧]|<[^>]*>','',s)).strip()

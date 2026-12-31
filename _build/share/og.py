@@ -16,8 +16,10 @@ with sync_playwright() as p:
     def shot(n,lg,pic,cls,k,t,x,sec):
         g.goto(H+'404x');g.set_content(f'<html lang="{lg}" dir="{"rtl" if lg in("ar","ur") else "ltr"}"><base href="{H}"><style>{CSS}</style><body><main>{f"""<div class="i {cls}">{pic}</div>""" if pic else ""}<div class="x"><div class="k">{E(k)}</div><h1>{E(t)}</h1><p>{E(x)}</p></div></main><footer><img src="seal-m.webp"><b>{NM[lg]}</b><span>{E(sec)}</span></footer>');g.evaluate("Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>0))])");g.evaluate("(()=>{const h=document.querySelector('h1');let z=62;while((h.offsetHeight>290||h.scrollWidth>h.clientWidth)&&z>30)h.style.fontSize=(z-=2)+'px'})()");g.wait_for_timeout(60);g.screenshot(path=f'{S}/s/img/{n}.jpg',type='jpeg',quality=82)
     q=json.load(open(S+'/books/list.json'))
+    if len(sys.argv)>2:q={k:q[k] for k in sys.argv[2:]}   # كتب بعينها وحدها: og.py . mushaf-1421
     for i,m in q.items():
-        f=f'books/covers/{CV.get(i,i)}.webp';shot('b-'+i,'ar',f'<img src="{f}">' if os.path.exists(f'{S}/{f}') else '','','من المكتبة',m['t']['ar'],m.get('a',{}).get('ar',''),SC['ar'][0])
+        f=f'books/covers/{CV.get(i,i)}.webp';shot('b-'+i,'ar',f'<img src="{f}">' if os.path.exists(f'{S}/{f}') else '','','المصحف' if m['s']=='ms' else 'من المكتبة',m['t']['ar'],m.get('a',{}).get('ar',''),'المصحف' if m['s']=='ms' else SC['ar'][0])
+    if len(sys.argv)>2:sys.exit()
     shot('b-istifham','ar','<img src="books/covers/istifham.webp">','','درس تفاعلي','باب الاستفهام المكرر','الشيخ مصطفى فتحي صقر',SC['ar'][0])
     for l in SC:shot('q-'+l,l,'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#6b1a2c" stroke="#d3b272" stroke-width="3"/><path d="M37 39c0-8 6-13 13.500-13S64 31 64 38c0 9-13 10-13 20" fill="none" stroke="#fdf1d3" stroke-width="7" stroke-linecap="round"/><circle cx="51" cy="72" r="4.500" fill="#f3cf7a"/></svg>','g',SC[l][1],SC[l][4],SC[l][5],SC[l][1])
     G={}
