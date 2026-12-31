@@ -39,6 +39,7 @@ python3 "$D/riwaya/ink_patch.py" "$S"
 python3 "$D/editions/ed_patch.py" "$S"
 python3 "$D/title/title_patch.py" "$S"
 python3 "$D/tr/tr_patch.py" "$S"
+python3 "$D/resume/resume_patch.py" "$S"
 # بصمة محتوى خطوط صفحات المصحف: تتغير وحدها مع أي خط جديد، فيُترك المخزن القديم في الأجهزة
 FV=$(cat "$S"/mushaf/v1/*.woff2 "$S"/mushaf/f*.bin | sha256sum | cut -c1-10)
 sed -i "s/const FV='[^']*'/const FV='$FV'/" "$S/mushaf.html" "$S/mushaf-en.html" "$S/mushaf-ur.html" "$S/riwayat.html" "$S/riwayat-en.html" "$S/riwayat-ur.html"
