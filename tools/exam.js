@@ -42,8 +42,8 @@ async function cDraw(x,nl){const logo=nl?null:await cWarm(),W=1080,HT=1350,cv=D.
  c.strokeStyle='#d3b272';c.lineWidth=3;cRR(c,40,52,W-80,HT-82,38);c.stroke();c.lineWidth=1.5;cRR(c,54,66,W-108,HT-110,30);c.stroke();
  if(logo){c.save();c.shadowColor='rgba(86,31,41,.28)';c.shadowBlur=26;c.shadowOffsetY=10;cRR(c,W/2-104,96,208,208,46);c.fillStyle='#561f29';c.fill();c.restore();c.save();cRR(c,W/2-104,96,208,208,46);c.clip();c.drawImage(logo,W/2-104,96,208,208);c.restore()}
  // العنوان: يصغر الخط حتى يكفيه ثلاثة أسطر
- let s=88,T;for(;;s-=4){c.font=`700 ${s}px ${CW}`;T=cWrap(c,x.t,860);if(T.length<=3||s<=56)break}if(T.length>3){T=T.slice(0,3);let l=T[2];while(l&&c.measureText(l+'…').width>860)l=l.slice(0,-1);T[2]=l.trim()+'…'}
- const S=cStat(x),lh=s*1.42,hT=T.length*lh,by=String(x.by||'').trim(),hasBy=!!by,tot_=hT+66+196+(hasBy?84:0)+40+88;let y=Math.max(348,348+(1112-348-tot_)/2);
+ const by=String(x.by||'').trim(),hasBy=!!by,FX=66+196+(hasBy?84:0)+128;let s=88,T;for(;;s-=4){c.font=`700 ${s}px ${CW}`;T=cWrap(c,x.t,860);if(T.length<=3&&T.length*s*1.42<=764-FX||s<=52)break}if(T.length>3){T=T.slice(0,3);let l=T[2];while(l&&c.measureText(l+'…').width>860)l=l.slice(0,-1);T[2]=l.trim()+'…'}
+ const S=cStat(x),lh=s*1.42,hT=T.length*lh,tot_=hT+FX;let y=Math.max(348,348+(1112-348-tot_)/2);
  c.fillStyle='#561f29';T.forEach((l,i)=>c.fillText(l,W/2,y+lh*i+lh/2));y+=hT+33;
  c.strokeStyle='#d3b272';c.lineWidth=3;c.beginPath();c.moveTo(W/2-250,y);c.lineTo(W/2-18,y);c.moveTo(W/2+18,y);c.lineTo(W/2+250,y);c.stroke();c.save();c.translate(W/2,y);c.rotate(Math.PI/4);c.fillStyle='#d3b272';c.fillRect(-8,-8,16,16);c.restore();y+=33;
  // صف الأرقام، الأول من اليمين
