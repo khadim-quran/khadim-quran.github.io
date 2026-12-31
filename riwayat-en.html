@@ -1385,7 +1385,7 @@ function put(){const h=app.querySelector('#help span:last-child');if(h&&h.textCo
  const tp=app.querySelector('.top');if(tp&&!tp.querySelector('.gdq')){const b=document.createElement('button');b.type='button';b.className='pill gear gdq';b.title=G.t;b.setAttribute('aria-label',G.t);b.innerHTML=IC.q;b.onclick=()=>open('quran');tp.appendChild(b)}}
 new MutationObserver(put).observe(app,{childList:true});put();
 })();
-</script><script type="text/plain" class="rwx">// الدخول بحساب جوجل (اختياري) والتزامن: كل شيء في المجلد المخفي بحساب صاحبه في Google Drive، ولا يصل إلى أحد غيره
+</script><script src="https://accounts.google.com/gsi/client" async defer></script><script type="text/plain" class="rwx">// الدخول بحساب جوجل (اختياري) والتزامن: كل شيء في المجلد المخفي بحساب صاحبه في Google Drive، ولا يصل إلى أحد غيره
 (()=>{
 // OPEN=false يخفي الدخول عن الموقع المنشور إلا لمن فتحه برابط آخره ?acct
 const OPEN=true;try{if(/[?&]acct\b/.test(location.search)){localStorage.setItem('khadim-acct-try','1');history.replaceState(null,'',location.pathname+location.hash)}if(!OPEN&&/^(khadim-quran\.github\.io|(www\.)?khadimquran\.com)$/.test(location.hostname)&&!localStorage.getItem('khadim-acct-try'))return}catch(e){return}
@@ -1396,9 +1396,10 @@ const T={ar:{hi:'أهلًا',sh:'تسجيل الدخول',x:'إغلاق',h:'حس
 const ls={g(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},s(k,v){localStorage.setItem(k,JSON.stringify(v))},r(k){localStorage.removeItem(k)}};
 const A='khadim-acct',TK='khadim-gt',APP='baqara-review-v1',RD='khadim-read-v1',KD='khadim-kids',M='khadim-mushaf-';
 const tok=()=>{const t=ls.g(TK,null);return t&&t.x>Date.now()+60000?t.t:null},acct=()=>ls.g(A,null);
-// ---- الدخول: صفحة جوجل نفسها ثم الرجوع إلى المكان نفسه
-function login(hint,silent){const n=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');sessionStorage.setItem('khadim-login',JSON.stringify({n,q:silent?1:0,r:location.pathname.split('/').pop()||'index.html'}));
- const q=new URLSearchParams({client_id:CID,redirect_uri:new URL('login.html',location.href).href,response_type:'token',scope:SCOPE,state:n,include_granted_scopes:'true'});if(hint)q.set('login_hint',hint);if(silent)q.set('prompt','none');location.href='https://accounts.google.com/o/oauth2/v2/auth?'+q}
+// ---- الدخول: نافذة جوجل فوق الصفحة نفسها، بلا انتقال ولا رمز في الرابط. تُنادى من ضغطة زر وحدها
+let tc=null;function login(hint,silent){const G=window.google&&window.google.accounts&&window.google.accounts.oauth2;if(!G)return say(T.err);
+ tc=tc||G.initTokenClient({client_id:CID,scope:SCOPE,callback:r=>{if(r&&r.access_token&&/drive\.appdata/.test(r.scope||'')){ls.s(TK,{t:r.access_token,x:Date.now()+(+r.expires_in||3600)*1000});signed()}else say(T.no)},error_callback:()=>say(T.no)});
+ tc.requestAccessToken({...(silent?{prompt:''}:{}),...(hint?{login_hint:hint}:{})})}
 // ---- قاعدة صغيرة: آخر نسخة اتفق عليها الجهاز والحساب
 const DB=(n,s)=>new Promise((ok,no)=>{const r=indexedDB.open(n,1);r.onupgradeneeded=()=>r.result.createObjectStore(s);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
 const op=async(n,s,m,f)=>{const d=await DB(n,s);try{return await new Promise((ok,no)=>{const t=d.transaction(s,m),q=f(t.objectStore(s));t.oncomplete=()=>ok(q&&q.result);t.onerror=t.onabort=()=>no(t.error)})}finally{d.close()}};
@@ -1442,8 +1443,8 @@ async function run(apply){const ac=acct();if(!ac)return;if(window.KP&&!KP.okSync
  const same=J(l)===mj;if(same||apply&&!editing()&&J(read())===J(l)){if(!same)write(m);await base.s(ac.e,m);last=mj;ls.s(A,{...acct(),t:Date.now()});state='ok';ui();if(!same){sessionStorage.setItem('khadim-synced','1');location.reload()}return true}
  last=J(l);ls.s(A,{...acct(),t:Date.now()});state='ok';ui();return true}
 function sync(apply){if(running)return running;return running=run(apply).catch(e=>{state=e.message==='auth'?'need':'err';ui();return false}).finally(()=>running=null)}
-async function press(){const ac=acct();if(!tok())return login(ac&&ac.e);if(await sync(true))say(T.done);else if(state==='need')login(ac&&ac.e);else say(T.err)}
-async function wipe(){if(!tok())return login(acct().e);if(running)await running;try{for(const f of await files())await api('drive/v3/files/'+f.id,{method:'DELETE'});await base.s(acct().e,null);out();say(T.gone)}catch(e){say(T.err)}}
+async function press(){const ac=acct();if(!tok())return login(ac&&ac.e,!!ac);if(await sync(true))say(T.done);else if(state==='need')login(ac&&ac.e,!!ac);else say(T.err)}
+async function wipe(){if(!tok())return login(acct().e,true);if(running)await running;try{for(const f of await files())await api('drive/v3/files/'+f.id,{method:'DELETE'});await base.s(acct().e,null);out();say(T.gone)}catch(e){say(T.err)}}
 function out(){ls.r(TK);const a=acct();if(a)ls.s('khadim-acct-last',a.e);ls.r(A);state='';ui()}
 const say=t=>{let d=document.getElementById('kq-say');if(!d){d=document.createElement('div');d.id='kq-say';d.setAttribute('role','status');document.body.appendChild(d)}d.textContent=t;d.hidden=false;clearTimeout(say.t);say.t=setTimeout(()=>d.hidden=true,4500)};
 // ---- الواجهة
@@ -1460,27 +1461,20 @@ window.khSync={mount(p){const s=document.createElement('section');s.innerHTML=`<
 const app=document.getElementById('app');
 if(app&&!window.KLG){const put_=()=>{const r=app.querySelector('.setrow');if(r&&!r.querySelector('.setacc')){const b=document.createElement('button');b.type='button';b.className='setb setacc';b.onclick=()=>{if(!acct())login(ls.g('khadim-acct-last',null));else menu()};r.appendChild(b);ui()}
  const f=app.querySelector('.foot,footer')||(app.querySelector('.hbar')&&app.lastElementChild);if(app.querySelector('.hbar')&&f&&!app.querySelector('.kqp')){const a=document.createElement('a');a.className='kqp';a.href='privacy.html#'+me;a.textContent=T.pv;f.after(a)}};new MutationObserver(put_).observe(app,{childList:true});put_()}
-// ---- تجديد الإذن وحده: زيارة خاطفة لصفحة جوجل بلا أي ضغطة. وإن احتاجت جوجل إلى صاحب الحساب سكتنا نصف يوم
-const QT='khadim-quiet',idle=()=>!editing()&&!document.querySelector('.setov,.cdov,.win,dialog[open],#sh.on')&&![...document.querySelectorAll('audio,video')].some(x=>!x.paused);
-let renewing=false;async function renew(){const a=acct();if(renewing||!a||tok()||document.hidden||navigator.onLine===false)return false;const q=ls.g(QT,0);if(q>Date.now())return false;renewing=true;try{const c=new AbortController(),t=setTimeout(()=>c.abort(),4000);await fetch('https://www.gstatic.com/generate_204',{mode:'no-cors',cache:'no-store',signal:c.signal});clearTimeout(t)}catch(e){renewing=false;return false}
- if(document.hidden||tok()){renewing=false;return false}ls.s(QT,Date.now()+120000);login(a.e,true);return true}
-// ---- عند الرجوع من جوجل، وعند كل فتح
-async function start(){let nw=null;try{nw=sessionStorage.getItem('khadim-login-done');sessionStorage.removeItem('khadim-login-done')}catch(e){}
- if(nw==='no')say(T.no);if(nw==='quiet-no')ls.s(QT,Date.now()+432e5);if(nw==='quiet-ok')ls.r(QT);
- if(sessionStorage.getItem('khadim-synced')){sessionStorage.removeItem('khadim-synced');say(T.done)}
- if(nw==='ok'){try{const w=await who(),u=w.e,pr=(acct()||{}).e||ls.g('khadim-acct-last',null);
+// ---- بعد الدخول
+async function signed(){try{const w=await who(),u=w.e,pr=(acct()||{}).e||ls.g('khadim-acct-last',null);
    if(pr&&pr!==u&&J(read())!==J({v:1,app:{m:{},w:{},best:{},gm:{},read:{},kids:{}},ms:Object.fromEntries(MK.concat(LK).map(k=>[k,{}])),one:{}})&&!(await ask(pr))){const old=read();await base.s('snap:'+pr,old);write({app:{},ms:{},one:{}});const a=ls.g(APP,{});delete a.last;ls.s(APP,a);ls.r(M+'page')}
    if(!acct()||acct().e!==u)await base.s(u,null);
-   ls.s(A,{...w,t:(acct()||{}).e===u?(acct().t||0):0});ls.s('khadim-acct-last',u);ui();await sync(true)&&say(T.done)}catch(e){say(T.err)}return}
- const a=acct();if(!a)return;const b=await base.g(a.e).catch(()=>null);dq=J(b||{})!==J(read());ui();if(tok()){if(a.p===undefined)try{ls.s(A,{...acct(),...await who()});ui()}catch(e){}await sync(true)}else if(nw!=='quiet-no')await renew()}
+   ls.s(A,{...w,t:(acct()||{}).e===u?(acct().t||0):0});ls.s('khadim-acct-last',u);ui();await sync(true)&&say(T.done)}catch(e){say(T.err)}}
+// ---- عند كل فتح
+async function start(){if(sessionStorage.getItem('khadim-synced')){sessionStorage.removeItem('khadim-synced');say(T.done)}
+ const a=acct();if(!a)return;const b=await base.g(a.e).catch(()=>null);dq=J(b||{})!==J(read());ui();if(tok()){if(a.p===undefined)try{ls.s(A,{...acct(),...await who()});ui()}catch(e){}await sync(true)}}
 const ask=pr=>new Promise(ok=>{const d=document.createElement('div');d.className='setov';d.innerHTML=`<div class="setp" role="alertdialog" aria-modal="true"><p class="kqo">${T.oth}<b dir="ltr"></b></p><div class="setm"><button type="button">${T.fresh}</button><button type="button">${T.mix}</button></div></div>`;d.querySelector('b').textContent=pr;const[f,m]=d.querySelectorAll('button');f.onclick=()=>{d.remove();ok(false)};m.onclick=()=>{d.remove();ok(true)};document.body.appendChild(d);f.focus()});
 // الجديد يُحفظ وحده ما دام الدخول ساريًا
 setInterval(()=>{if(!acct()||document.hidden)return;const j=J(read());if(tok()){if(j!==last&&!running)sync(false)}else{const d=j!==last&&(dq||last!=='');if(d!==dq){dq=d;ui()}}},30000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&acct()&&tok()&&!running&&J(read())!==last)sync(false)});
-// بعد ساعة من الفتح، أو عند العودة إلى البرنامج: يجدَّد وحده في لحظة هدوء، ويُجلب الجديد من الأجهزة الأخرى
-let tap=Date.now();['pointerdown','keydown','scroll'].forEach(t=>addEventListener(t,()=>tap=Date.now(),{capture:true,passive:true}));
-document.addEventListener('visibilitychange',()=>{if(document.hidden||!acct())return;tap=Date.now()-60000;if(tok())sync(true);else if(idle())renew()});
-setInterval(()=>{if(acct()&&!tok()&&!document.hidden&&Date.now()-tap>90000&&idle()&&(J(read())!==last||dq))renew()},20000);
+// عند العودة إلى البرنامج يُجلب الجديد من الأجهزة الأخرى ما دام الدخول ساريًا
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&acct()&&tok())sync(true)});
 start();
 })();
 </script><script type="text/plain" class="rwx">// عدّاد الزيارات: كل دخول إلى قسم زيارة. لا يُرسل إلا اسم القسم. الرجوع إلى القسم نفسه خلال 10 دقائق لا يُعد مرة ثانية. يظهر بعد أول ألف

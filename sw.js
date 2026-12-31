@@ -4,7 +4,7 @@ self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&!x.startsWith('khadim-mushaf')).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;const u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin||r.headers.get('range'))return;
  // ملف البيانات والأيقونات: من الشبكة مباشرة من غير ما عامل الخدمة يلمسهم، عشان كروم ياخد الأيقونة الحقيقية وقت التثبيت
- if(/\.webmanifest$|\.pdf$|\/icons\/|icon-[^/]*\.png$|\/login\.html$|\/tasmi\/v6\/(models|reference)\//.test(u.pathname)||/\/login$/.test(u.pathname))return;
+ if(/\.webmanifest$|\.pdf$|\/icons\/|icon-[^/]*\.png$|\/tasmi\/v6\/(models|reference)\//.test(u.pathname))return;
  // Cloudflare Pages يشيل .html من العنوان: الصفحة تتحفظ وتترجع بنفس الاسم في الحالتين، والتحويل نفسه ما يتحفظش
  const nav=r.mode==='navigate',k=nav&&/\/[^\/.]+$/.test(u.pathname)?u.origin+u.pathname+'.html'+u.search:r,home=nav&&u.pathname===new URL('./',location).pathname;
  const pg=x=>x&&nav&&x.redirected?new Response(x.body,{status:x.status,statusText:x.statusText,headers:x.headers}):x;
