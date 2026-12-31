@@ -1,6 +1,6 @@
 // مشاركة بطاقة الترحيب صورةً: البطاقة وحدها، بختم الشيخ، واسم البرنامج ورابطه. تعمل بلغات البرنامج الخمس
 (()=>{const D=document,LG=(D.documentElement.lang||'ar').slice(0,2),RT=LG==='ar'||LG==='ur';
-const W={ar:{lb:'اخْتَرْ مِنْ مَكْتَبَةِ البِطَاقَات',b:'شَارِكِ البِطَاقَة',t:'شَارِكِ البِطَاقَة',s:'احْفَظِ الصُّورَة',w:'وَاتْسَاب',c:'انْسَخِ النَّصّ',x:'إِغْلَاق',ok:'تَمَّ النَّسْخ',by:'الشَّيْخُ مُصْطَفَى فَتْحِي صَقْر',app:'خَادِمُ القُرْآنِ الكَرِيم'},
+const W={ar:{lb:'اخْتَرْ مِنْ مَكْتَبَةِ الْبِطَاقَات',b:'شَارِكِ الْبِطَاقَة',t:'شَارِكِ الْبِطَاقَة',s:'احْفَظِ الصُّورَة',w:'وَاتْسَاب',c:'انْسَخِ النَّصّ',x:'إِغْلَاق',ok:'تَمَّ النَّسْخ',by:'الشَّيْخُ مُصْطَفَى فَتْحِي صَقْر',app:'خَادِمُ الْقُرْآنِ الْكَرِيم'},
 en:{lb:'Choose from the card library',b:'Share this card',t:'Share this card',s:'Save image',w:'WhatsApp',c:'Copy text',x:'Close',ok:'Copied',by:'Sheikh Mustafa Fathi Saqr',app:'Khadim al-Quran'},
 ur:{lb:'کارڈز کی لائبریری سے منتخب کریں',b:'کارڈ شیئر کریں',t:'کارڈ شیئر کریں',s:'تصویر محفوظ کریں',w:'واٹس ایپ',c:'متن کاپی کریں',x:'بند کریں',ok:'کاپی ہو گیا',by:'شیخ مصطفیٰ فتحی صقر',app:'خادم القرآن الکریم'},
 fr:{lb:'Choisir dans la bibliothèque de cartes',b:'Partager cette carte',t:'Partager cette carte',s:'Enregistrer l’image',w:'WhatsApp',c:'Copier le texte',x:'Fermer',ok:'Copié',by:'Cheikh Mustafa Fathi Saqr',app:'Khadim al-Quran'},

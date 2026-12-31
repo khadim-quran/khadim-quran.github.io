@@ -2,7 +2,7 @@
 // node _build/i18n/kids_i18n.js <site> [--missing]   يتشغّل بعد أي تعديل في kids.html، وآمن لو اتكرر. ما ليس له ترجمة يظهر بالإنجليزية
 const fs=require('fs'),path=require('path'),req=m=>{try{return require(m)}catch(e){return require('/home/claude/i18n/node_modules/'+m)}},ac=req('acorn'),wk=req('acorn-walk');
 const S=process.argv[2],F=path.join(S,'kids.html'),D=JSON.parse(fs.readFileSync(path.join(__dirname,'dict.json'),'utf8'));let h=fs.readFileSync(F,'utf8');const miss=new Set();
-const NAME={'الإنجليزية':['الفَرَنْسِيَّة','الإِنْدُونِيسِيَّة'],'English':['French','Indonesian'],'انگریزی':['فرانسیسی','انڈونیشی'],'Anglais':['Français','Indonésien'],'Inggris':['Prancis','Indonesia']};
+const NAME={'الإنجليزية':['الْفَرَنْسِيَّة','الْإِنْدُونِيسِيَّة'],'English':['French','Indonesian'],'انگریزی':['فرانسیسی','انڈونیشی'],'Anglais':['Français','Indonésien'],'Inggris':['Prancis','Indonesia']};
 const NM={'Arabic':['Arabe','Arab'],'English':['Anglais','Inggris'],'Urdu':['Ourdou','Urdu'],'French':['Français','Prancis'],'Indonesian':['Indonésien','Indonesia']};
 const one=(s,k)=>{if(NM[s])return NM[s][k];if(D[s])return D[s][k];if(/[A-Za-z]{3}/.test(s)&&!/^[a-z]+$|\.html$|[<>=]|^#|^khadim/.test(s))miss.add(s);return s};
 const key=p=>p.key&&(p.key.name||p.key.value);

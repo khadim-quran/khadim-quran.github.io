@@ -6,7 +6,7 @@
 import sys,os,re,json,datetime
 S=sys.argv[1];D=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BK=json.load(open(D+'/books/books.json',encoding='utf-8'))
-SEC={'ar':dict(mt='القِرَاءَاتُ المُتَوَاتِرَة',sh='القِرَاءَاتُ الشَّاذَّة',tw='التَّوْجِيه',rs='الرَّسْم',db='الضَّبْط',fw='الفَوَاصِل',tr='التَّرَاجِم',th='التَّحْرِيرَات',tj='التَّجْوِيد',lg='اللُّغَة',tm='تَرْجَمَاتُ المَعَانِي'),
+SEC={'ar':dict(mt='الْقِرَاءَاتُ الْمُتَوَاتِرَة',sh='الْقِرَاءَاتُ الشَّاذَّة',tw='التَّوْجِيه',rs='الرَّسْم',db='الضَّبْط',fw='الْفَوَاصِل',tr='التَّرَاجِم',th='التَّحْرِيرَات',tj='التَّجْوِيد',lg='اللُّغَة',tm='تَرْجَمَاتُ الْمَعَانِي'),
  'en':dict(mt='Mutawatir Qira’at',sh='Shadh Qira’at',tw='Tawjih',rs='Rasm',db='Dabt',fw='Fawasil',tr='Biographies',th='Tahrirat',tj='Tajwid',lg='Arabic language',tm='Translations of the meanings'),
  'ur':dict(mt='قراءاتِ متواترہ',sh='قراءاتِ شاذہ',tw='توجیہ',rs='رسم',db='ضَبْط',fw='فواصل',tr='تراجم',th='تحریرات',tj='تجوید',lg='زبان',tm='تراجمِ معانی')}
 TX={'ar':(lambda s,t,l:f'«{t}»: '+('درس تفاعلي جديد في' if l else 'كتاب جديد في')+f' «{s}». '+('اضغط لتبدأ.' if l else 'اضغط لتفتحه.')),
