@@ -4,8 +4,8 @@
  "description": "Au service du Livre d’Allah et de ses sciences, issu des séances avec le Cheikh Mustafa Fathi Saqr",
  "lang": "fr",
  "dir": "ltr",
- "start_url": "fr.html",
- "scope": "./",
+ "start_url": "https://khadimquran.com/fr.html",
+ "scope": "https://khadimquran.com/",
  "id": "khadim-quran-fr",
  "display": "standalone",
  "background_color": "#5e2230",
@@ -71,7 +71,7 @@
  "related_applications": [
   {
    "platform": "webapp",
-   "url": "https://khadim-quran.github.io/manifest-fr.webmanifest"
+   "url": "https://khadimquran.com/manifest-fr.webmanifest"
   }
  ],
  "prefer_related_applications": false

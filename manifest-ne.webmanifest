@@ -4,8 +4,8 @@
  "description": "पवित्र कुरआन नेपाली अर्थ र तिलावतसहित, नमाजको समय र किब्ला। यो सदका जारिया हो।",
  "lang": "ne",
  "dir": "ltr",
- "start_url": "ne.html",
- "scope": "./",
+ "start_url": "https://khadimquran.com/ne.html",
+ "scope": "https://khadimquran.com/",
  "id": "khadim-quran-ne",
  "display": "standalone",
  "background_color": "#5e2230",
@@ -63,7 +63,7 @@
  "related_applications": [
   {
    "platform": "webapp",
-   "url": "https://khadim-quran.github.io/manifest-id.webmanifest"
+   "url": "https://khadimquran.com/manifest-id.webmanifest"
   }
  ],
  "prefer_related_applications": false

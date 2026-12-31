@@ -2,7 +2,7 @@
 """قسم الاختبارات: يجمع exams/<id>.json في exams/list.json، ويحدّث بصمات الملفات في exam.html، ويكتب صفحة معاينة لكل اختبار s/x-<id>.html.
 python3 _build/exam/exam_patch.py <site> [list]   (يشغّله finish.sh مرتين: list قبل الرئيسية، ثم كاملًا بعد share_patch)"""
 import sys,re,json,glob,os,hashlib,html
-S=sys.argv[1];U='https://khadim-quran.github.io/'
+S=sys.argv[1];U='https://khadimquran.com/'
 L=[]
 for f in sorted(glob.glob(S+'/exams/*.json')):
     n=os.path.basename(f)[:-5]

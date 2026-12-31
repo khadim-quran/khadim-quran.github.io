@@ -4,8 +4,8 @@
  "description": "في خدمة كتاب الله وعلومه، من مجالس فضيلة الشيخ مصطفى فتحي صقر",
  "lang": "ar",
  "dir": "rtl",
- "start_url": "./",
- "scope": "./",
+ "start_url": "https://khadimquran.com/",
+ "scope": "https://khadimquran.com/",
  "id": "khadim-quran-app",
  "display": "standalone",
  "background_color": "#5e2230",
@@ -71,7 +71,7 @@
  "related_applications": [
   {
    "platform": "webapp",
-   "url": "https://khadim-quran.github.io/manifest.webmanifest"
+   "url": "https://khadimquran.com/manifest.webmanifest"
   }
  ],
  "prefer_related_applications": false
