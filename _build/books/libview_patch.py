@@ -5,7 +5,7 @@ grid: البطاقة كما هي بعرض الصفحة، والأقسام ثلا
 الاختيار للتجربة: ?libv=col أو ?libv=grid في الرابط (يُحفظ على الجهاز في khadim-libv)، و?libv=0 يرجع للشكل الحالي. DEF هو الافتراضي لمن لم يختر.
 python3 _build/books/libview_patch.py <الموقع>   (آمن لو اتكرر، في finish.sh بعد resume_patch)"""
 import sys,re,json,os
-S=sys.argv[1];DEF=''
+S=sys.argv[1];DEF='grid'
 # عدد الكتب المتاحة في كل قسم (كما في bkOk: ملف أو درايف أو متن في صفحة المتون)
 BK=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'books.json'),encoding='utf-8'));NB={}
 for b in BK:
