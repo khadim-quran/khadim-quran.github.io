@@ -43,6 +43,8 @@ CSS='''<style id="h3css">
 #app .hg>.a small{display:block;text-align:center;margin-inline:auto;justify-self:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 /* سطر الطبعة تحت اسم كل متن: خط الواجهة، لون باهت، أصغر بدرجتين */
 .h3ms .rwg .hi small.mted{font:12.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--mute,#6f6a60);margin-top:1px;opacity:1}
+/* توسيط الرئيسية على الشاشات العريضة (طلب د. إسلام 1 يناير): الموبايل تحت 760px لا يتغير */
+@media(min-width:760px){#app.h2 .hxw>.h3q,#app.h2 .hxw>.h3t{grid-column:1/-1}#app.h2 .hxw>.exb{grid-column:1/-1;justify-self:center;width:min(560px,100%);box-sizing:border-box}.htl .hdk{margin-inline:auto}.hg>.tmc>.tmo{grid-column:1/-1;padding-inline:52px;text-align:center}.hg>.tmc>.tmrs{justify-content:center}}
 </style>'''
 JS=r'''<script id="h3js">(()=>{const T=__T__,app=document.getElementById('app');if(!app)return;
 const $=s=>app.querySelector(s),mk=(t,c,h)=>{const e=document.createElement(t);e.className=c;if(h!=null)e.innerHTML=h;return e};

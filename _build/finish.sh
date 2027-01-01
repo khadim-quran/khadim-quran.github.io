@@ -45,6 +45,7 @@ python3 "$D/books/libview_patch.py" "$S"
 python3 "$D/books/bookview_patch.py" "$S"
 python3 "$D/rc5/rc5_patch.py" "$S"
 python3 "$D/home/home3_patch.py" "$S"
+python3 "$D/home/weekly_patch.py" "$S"
 python3 "$D/adhkar/build.py" "$S"
 # بصمة محتوى خطوط صفحات المصحف: تتغير وحدها مع أي خط جديد، فيُترك المخزن القديم في الأجهزة
 FV=$(cat "$S"/mushaf/v1/*.woff2 "$S"/mushaf/f*.bin | sha256sum | cut -c1-10)
