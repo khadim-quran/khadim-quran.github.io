@@ -198,6 +198,11 @@
    "ur": "نیا: متون کے صفحے پر تحفۃ الاطفال۔ پڑھیں، اپنی آواز میں سنائیں، اشعار منتخب کریں اور اپنا حفظ جانچیں۔",
    "fr": "Nouveau : Tuhfat al-Atfal sur la page des Mutun. Lisez-la, récitez-la à voix haute, choisissez vos vers et testez votre mémorisation.",
    "id": "Baru: Tuhfatul Athfal di halaman Matan. Baca, setorkan hafalan dengan suaramu, pilih baitmu, dan uji hafalanmu."
+  },
+  "ed": {
+   "ar": "تَحْقِيق: مُحَمَّد تَمِيم الزُّعْبِي",
+   "en": "Edition: Muhammad Tamim al-Zoubi",
+   "ur": "تحقیق: محمد تمیم الزعبی"
   }
  },
  {
@@ -258,7 +263,12 @@
   },
   "url": "books/shatibiyyah.pdf",
   "new": "2026-12-26",
-  "c": "shatibiyyah"
+  "c": "shatibiyyah",
+  "ed": {
+   "ar": "ضَبْط: عَلِيُّ بْنُ سَعْدٍ الْغَامِدِيّ",
+   "en": "Edition: Ali ibn Sa‘d al-Ghamdi",
+   "ur": "تحقیق: علی بن سعد الغامدی"
+  }
  },
  {
   "s": "mt",
@@ -310,7 +320,12 @@
    "en": "A poem of 1015 verses on the ten Qira’at, in Arabic. Under review. Source: islamhouse.com, from the Mishkat Ulum al-Quran program.",
    "ur": "دس قراءات کی 1015 اشعار کی نظم، عربی میں۔ زیرِ نظر ثانی۔ ماخذ: دار الاسلام islamhouse.com، بحوالہ پروگرام مشکاۃ علوم القرآن۔"
   },
-  "c": "tayyibah"
+  "c": "tayyibah",
+  "ed": {
+   "ar": "ضَبْطٌ وَتَصْحِيح: مُحَمَّد تَمِيم الزُّعْبِي",
+   "en": "Edition: Muhammad Tamim al-Zoubi",
+   "ur": "تحقیق: محمد تمیم الزعبی"
+  }
  },
  {
   "s": "sh",

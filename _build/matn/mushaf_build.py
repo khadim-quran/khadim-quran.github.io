@@ -26,6 +26,8 @@ t=cut(t,"['زِرُّ الْأَلْوَانِ يَعْرِضُ الْمُصْح
 # ---- زر الألوان: ألوان المتن. وعلامات الطالب من «المزيد» ثم «ألوان العلامات»
 t=sub(t,"pb.setAttribute('aria-pressed',!plain);$('pbl').textContent=plain?L.c0:L.c1;","$('pbl').textContent='الْأَلْوَان';");t=sub(t,"pb.onclick=()=>setPl(!plain,1);","pb.onclick=()=>khMC();mcDots();")
 # ---- الصفحة
+# «شكل الصفحة» (طلب د. إسلام 1 يناير): الصفحتان المتقابلتان هما الأصل على الشاشة العريضة، ومن يختار «صفحة واحدة» تُحفظ له (layer.js)
+t=sub(t,"two=land?!wide:!wide&&w>=720&&w/h>1.12","two=land?!wide:!wide&&!window.KH1P&&w>=720&&w/h>1.12")
 t=re.sub(r'const FO=\[\[0,40956\].*?\n(?=async function pageFont)','const FO=null;\n',t,count=1,flags=re.S)
 t=sub(t,"SN=n=>'سُورَة '+NM[n-1];","SN=n=>MNM;")
 t=sub(t,"const few=p<3,","const few=false,")
