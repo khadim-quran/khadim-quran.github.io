@@ -97,3 +97,20 @@ html[lang=ur].m2 :is(#bt,#bb,#sh,#to,#mn,#qs,#pl,#tra,#trb,#tms,#zx){font-family
 .mpg .nw,.mpl .nw{outline:2px solid var(--wine);outline-offset:1px}[data-p=night] :is(.mpg,.mpl) .nw{outline-color:#fff}.mpg button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .mpl{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;font-size:14px;color:var(--mut)}.mpl span{display:inline-flex;align-items:center;gap:7px}.mpl i{width:20px;height:20px;box-sizing:border-box;border:1px solid var(--ln);border-radius:6px;background-color:var(--pg)}
 a.mpo{text-decoration:none;box-sizing:border-box}
+/* مقبض السحب أعلى اللوحة السفلية: يدل على أنها تُقفل بسحبها لأسفل */
+#sh.on::before{content:'';display:block;width:44px;height:5px;margin:-4px auto 4px;border-radius:3px;background:color-mix(in srgb,var(--ink,#333) 22%,transparent);cursor:grab}
+#sh{touch-action:pan-y;will-change:transform}
+/* «المزيد» بثلاث مجموعات */
+#sh h3.m2gh{margin:16px 2px 0;font-size:15px;font-weight:400;color:var(--mut);text-align:start;border-bottom:1px solid color-mix(in srgb,var(--gold) 30%,transparent);padding-bottom:4px}
+#sh h3.m2gh+.m2g{margin-top:10px}
+/* حجم خط المصحف */
+.m2fz{display:flex;align-items:center;justify-content:center;gap:14px;margin:14px 0 6px;direction:rtl}
+.m2fz button{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:74px;padding:8px 6px;border:1.5px solid color-mix(in srgb,var(--gold) 55%,transparent);border-radius:16px;background:color-mix(in srgb,var(--gold) 10%,var(--pg));color:var(--wine);font:inherit;font-size:14px}
+.m2fz button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.m2fz b{min-width:70px;text-align:center;font-size:24px;color:var(--ink)}
+.m2fzt{text-align:center;font-size:14px;line-height:1.7;color:var(--mut);margin:4px 6px 8px}
+.m2fzr{border:0;background:none;color:var(--wine);text-decoration:underline;font:inherit;padding:0 4px}
+.m2fzin{margin-top:14px;border-top:1px solid color-mix(in srgb,var(--gold) 30%,transparent);padding-top:6px}
+[data-p=night] .m2fz button{color:var(--gold)}
+/* الحجم الكبير يأخذ عرض الهامش، فيُخفى وسام الربع ويبقى الشريط الذهبي عند أول كلمة */
+.mzbig .m2b{display:none!important}

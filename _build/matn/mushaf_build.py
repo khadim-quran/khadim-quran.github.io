@@ -123,12 +123,12 @@ for a,b in(("h:'تَسْمِيعُ الْقُرْآن',pg:'هَذِهِ الصّ
  ("telemetry:false,signal:A.signal","telemetry:false,reference:await REF,signal:A.signal"),
  ("const micE=","const REF=fetch(`matn/${RIW}-ref.json`).then(r=>{if(!r.ok)throw 0;return r.json()});REF.catch(()=>{});\nconst micE="),
  ("const words=()=>{if(TX)return;TX={};fetch('kids/text.json').then(r=>r.json()).then(j=>j.forEach((s,k)=>s.forEach((a,n)=>{const w=a.split(' ').filter(x=>/[\\u0621-\\u064a\\u0671]/.test(x)).map(x=>x.normalize('NFC').replace(/[^\\u0621-\\u064a\\u0671]/g,'')),f=ax(k+1,n+1);if(f!==undefined&&lastOf(k+1,n+1)-f+1===w.length)w.forEach((x,i)=>TX[f+i]=x)}))).catch(()=>{TX=null})}","const words=()=>{if(!TX)TX=WL.map(w=>WG[w[0]+':'+w[1]+':'+w[2]][0].normalize('NFC').replace(/[^\\u0621-\\u064a\\u0671]/g,''))}"),
- ("const rng_=()=>{const K=window.khKid&&khKid.rng&&khKid.rng();return","const rng_=()=>{const K=window.MTR;return"),("const G2=()=>{const K=window.khKid&&khKid.rng&&khKid.rng();return","const G2=()=>{const K=window.MTR;return"),
+ ("const rng_=()=>{const K=rqK();return","const rng_=()=>{const K=window.MTR;return"),("const G2=()=>{const K=rqK();return","const G2=()=>{const K=window.MTR;return"),
  ("{const K=x.cu>=0&&rng_();if(K&&","{const K=x.cu>=0&&(rng_()||[0,WL.length-1]);if(K&&"),
  ("function close(){const x=X;X=null;","function close(){const x=X;X=null;x.cu>=0&&rng_()&&x.cu>=rng_()[1]-2?khMatn.done():window.MTR=null;"),
  ("font-family:P${WL[g.i][4]};font-size:25px","font-family:RW;font-size:22px"),
  ("const pre=v=>document.body.classList.toggle('smcpre',v);","const hid=v=>{document.body.classList.toggle('mhid',!!v);if(v)document.querySelectorAll('.mib[data-b]').forEach(e=>{e.src=e.dataset.b;delete e.dataset.b})},pre=v=>{document.body.classList.toggle('smcpre',v);hid(v||X&&X.hide)};"),
- ("const redo=()=>{decoAll();","const redo=()=>{hid(X&&X.hide);decoAll();"),("if(X)dress(r)};","if(X){hid(X.hide);dress(r)}};"),("document.body.classList.remove('smc');orb","document.body.classList.remove('smc','mhid');orb"),
+ ("const redo=()=>{decoAll();","const redo=()=>{hid(X&&X.hide);decoAll();"),("if(X)dress(r)};","if(X){hid(X.hide);dress(r)}};"),("document.body.classList.remove('smc','smchb');orb","document.body.classList.remove('smc','smchb','mhid');orb"),
  ("window.khTasmi={","window.khTasmi={open:openT,")): k=sub(k,a,b)
 k=k.replace("x.cu>=rng_()[1]-2?khMatn.done():window.MTR=null;","x.cu>=rng_()[1]-2?khMatn.done():(window.MTR=null);")
 k=re.sub(r",(en|ur|fr|id):\{in:.*?(?=\}\[LN\])",'',k,count=1,flags=re.S);k=k.replace("rg:'ابْدَأْ مِنْ '}[LN]","rg:'ابْدَأْ مِنْ '}}[LN]") if "rg:'ابْدَأْ مِنْ '}[LN]" in k else k

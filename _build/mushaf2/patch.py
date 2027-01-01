@@ -40,6 +40,18 @@ def geo(t,f):
         s('padding:${hd}px ${px}px"','padding:${hd+hs}px ${px+gu}px ${hd+fo}px ${px+gu}px"')
         r=re.sub(r"const rs=(RIW==='shubah'&&)?!few&&bw>27",lambda m:'const rs=!G2&&'+(m[1] or '')+'!few&&bw>27',r);assert '!G2&&' in r
         s('inkDraw(p);','G2&&KM2d(slot,p,{bw,bt,hd,hs,gu,pageH,jw:%d&&!few});inkDraw(p);'%(f.startswith('mushaf')))
+    # حجم خط المصحف وحده (1 يناير 2027): أصغر = الصفحة كلها أصغر، وأكبر = يأخذ الخط من عرض الإطار والهامش حتى لا يبقى منهما شيء، والسطور كما هي
+    if 'MZ=' not in r:
+        def s2(a,b):
+            nonlocal r
+            assert r.count(a)==1,(f,r.count(a),a);r=r.replace(a,b)
+        s2('G2=window.KM2&&KM2()?1:0,','G2=window.KM2&&KM2()?1:0,MZ=window.KMz?KMz():1,')
+        r,n=re.subn(r"const calc=w=>\{const b=BW\(w\),x=w\*\.012,f=\(w-2\*b-2\*x-2\*gu\)/\(em\*\(G2&&!few\?([\d.]+):1\)\);return\{b,x,f,v:f\*\.22\}\};",
+            lambda m:"const calc=w=>{let b=BW(w),x=w*.012,g=gu;const E=em*(G2&&!few?%s:1);let f=(w-2*b-2*x-2*g)/E;if(MZ>1){const F=2*b+2*x+2*g,z=Math.min(MZ*f,(w-4)/E),s=F?Math.max(0,Math.min(1,(w-z*E)/F)):0;b*=s;x*=s;g*=s;f=z}return{b,x,f,v:f*.22,g}};"%m[1],r);assert n==1,(f,'calc')
+        s2('let lo=60,hi=dim.w,M=calc(hi);','let lo=60,hi=dim.w*Math.min(1,MZ),M=calc(hi);')
+        s2('}M=calc(lo)}else lo=dim.w;','}M=calc(lo)}else lo=hi;')
+        s2('padding:${hd+hs}px ${px+gu}px ${hd+fo}px ${px+gu}px"','padding:${hd+hs}px ${px+M.g}px ${hd+fo}px ${px+M.g}px"')
+        s2('G2&&KM2d(slot,p,{bw,bt,hd,hs,gu,pageH','G2&&KM2d(slot,p,{bw,bt,hd,hs,gu:M.g,pageH')
     t=t[:i]+GEO+r+t[j:]
     # الصفحة ثابتة المقاس على الموبايل: الشريطان يطفوان فوقها فلا تنضغط السطور ولا تقفز الصفحة
     def z(a,b,n=1):

@@ -6486,5 +6486,33 @@
 "17 sections": [
 "17 sections",
 "17 bagian"
+],
+"My mushaf": [
+"Mon mushaf",
+"Mushafku"
+],
+"My tools": [
+"Mes outils",
+"Alatku"
+],
+"Edition": [
+"Édition",
+"Edisi"
+],
+"Mushaf text size": [
+"Taille du texte du mushaf",
+"Ukuran teks mushaf"
+],
+"Smaller": [
+"Plus petit",
+"Lebih kecil"
+],
+"Larger": [
+"Plus grand",
+"Lebih besar"
+],
+"Makes the mushaf words bigger or smaller on their own; the lines of the page stay the same. The largest size takes room from the frame.": [
+"Agrandit ou réduit seulement les mots du mushaf ; les lignes de la page restent les mêmes. La plus grande taille prend la place du cadre.",
+"Memperbesar atau memperkecil kata-kata mushaf saja; baris halaman tetap sama. Ukuran terbesar memakai ruang bingkai."
 ]
 }
