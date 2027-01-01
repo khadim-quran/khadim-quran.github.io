@@ -21,4 +21,10 @@ for m in sys.argv[2:] or ['durrah']:
             if y1<=y0:y1=y0+1
             r=a[y0:y1].sum(1);c.append(int(y0+np.flatnonzero(r==r.min()).mean()))
         C.append(c)
-    json.dump(dict(w=O,cut=C),open(f'{S}/matn/{m}-mean.json','w',encoding='utf8'),ensure_ascii=False,separators=(',',':'));print(m,len(O),'معنى')
+    # الشرح الإجمالي لكل بيت (طلب الشيخ، 1 يناير): _build/matn/mean/<متن>-sharh.txt «البيت | المعنى»
+    SB={};f=f'{H}/{m}-sharh.txt'
+    if os.path.exists(f):
+        for l in open(f,encoding='utf8'):
+            if l.startswith('#') or not l.strip():continue
+            k,t=[x.strip() for x in l.split('|',1)];SB[k]=t
+    json.dump(dict(w=O,cut=C,**({'b':SB} if SB else {})),open(f'{S}/matn/{m}-mean.json','w',encoding='utf8'),ensure_ascii=False,separators=(',',':'));print(m,len(O),'معنى')
