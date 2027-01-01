@@ -1,6 +1,6 @@
 // طبعات مصحف حفص: نفس كلمات مصحف المدينة وخطه، موزعة على صفحات الطبعة وسطورها كما في المطبوع. الشرح في ed_patch.py
 const ED=(()=>{const T=JSON.parse($('edd').textContent),off=/[?&](kd|ro)=/.test(location.search),u=new URLSearchParams(location.search).get('ed');
-if(!off&&u!==null)try{localStorage.setItem('khadim-mushaf-ed',JSON.stringify(T[u]?u:'md'))}catch(e){}
+if(!off&&u!==null)try{const k=T[u]?u:'md';localStorage.setItem('khadim-mushaf-ed',JSON.stringify(k));localStorage.setItem('khadim-mushaf-edn',JSON.stringify(k));localStorage.setItem('khadim-mushaf-edc','1');window.KHEDU=1}catch(e){} // رابط ?ed= (من «مكتبة المصاحف»): اختيار محفوظ، ولا شاشة «اختر مصحفك»، وقد يُحذف الرابط من العنوان قبل tools/ed.js فتبقى العلامة KHEDU
 const id=off?'md':LS.g('ed','md'),t=T[id];if(!t)return null;
 const E={id,off:t.o,n:t.l.length,Q:{},MP:{},EP:{}},one=Array.isArray,U=[];
 // وحدات المصحف بالترتيب: كلمة، أو علامة آية. والعنصر السادس صفحة الخط
