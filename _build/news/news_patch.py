@@ -32,10 +32,10 @@ def items():
         out.append(it)
     return out
 # إعلان ثابت لمدة شهر: كل المتون (طلب د. إسلام 31 ديسمبر) — يظهر فوق حتى بعد فتحه، لحد 1 فبراير 2027 أو لما الطالب يخفيه
-PIN={'id':'mutun-all','u':'2027-02-01','go':'matn.html','bn':1,'pin':1,'bk':'matn.html','lb':{'ar':'الْمُتُونُ كَامِلَة','en':'All the mutun','ur':'تمام متون'},
- 'ar':'جَدِيد: الْمُتُونُ الْخَمْسَةُ كَامِلَةً بِالتَّسْمِيعِ وَالْأَدَوَاتِ وَمَعَانِي الْكَلِمَات: الشَّاطِبِيَّةُ وَالدُّرَّةُ وَالطَّيِّبَةُ وَالتُّحْفَةُ وَالْجَزَرِيَّة.',
- 'en':'New: all five mutun with voice recitation, tools and word meanings: al-Shatibiyyah, al-Durrah, Tayyibat al-Nashr, Tuhfat al-Atfal and al-Jazariyyah.',
- 'ur':'نیا: پانچوں متون مکمل، آواز سے سنانے، سہولتوں اور الفاظ کے معانی کے ساتھ: شاطبیہ، درہ، طیبہ، تحفۃ الاطفال اور جزریہ۔'}
+PIN={'id':'mutun-all','u':'2027-02-01','go':'matn.html','bn':1,'pin':1,'bk':'matn.html','lb':{'ar':'الْمُتُونُ الْخَمْسَةُ فِي التَّجْوِيدِ وَالْقِرَاءَات','en':'All the mutun','ur':'تمام متون'},
+ 'ar':'جَدِيد: الْمُتُونُ الْخَمْسَةُ كَامِلَةً بِالتَّسْمِيعِ وَالْأَدَوَاتِ وَمَعَانِي الْكَلِمَات: تُحْفَةُ الْأَطْفَال، وَالْمُقَدِّمَةُ الْجَزَرِيَّة، وَالشَّاطِبِيَّة، وَالدُّرَّة، وَطَيِّبَةُ النَّشْر.',
+ 'en':'New: all five mutun with voice recitation, tools and word meanings: Tuhfat al-Atfal, al-Muqaddimah al-Jazariyyah, al-Shatibiyyah, al-Durrah and Tayyibat al-Nashr.',
+ 'ur':'نیا: پانچوں متون مکمل، آواز سے سنانے، سہولتوں اور الفاظ کے معانی کے ساتھ: تحفۃ الاطفال، مقدمہ جزریہ، شاطبیہ، درہ اور طیبہ۔'}
 I=json.dumps([PIN]+items(),ensure_ascii=False)[1:-1]
 # شريط «كتاب جديد» فوق: بعد أخبار الأكاديمية (لو فيه خبر للأكاديمية لم يُقرأ يظهر هو أولًا)
 BAN='''/*bkb0*/{const _ab=acBanner,BL=%s,ST='<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="vertical-align:-2px;margin-inline-end:4px"><path fill="#f6d98f" d="M12 2.6l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17l-5.7 3.1 1.2-6.4L2.8 9.3l6.4-.8z"/></svg>';acBanner=function(){_ab();const oa=app.querySelector('.acban:not(.acbk)');if(oa&&LG!=='ar')oa.remove();let sn=[];try{sn=JSON.parse(localStorage.getItem('khadim-books-seen')||'[]')}catch(e){}const h=ntG('khadim-nt-hid'),now=new Date(),n=NEWS.find(n=>n.bn&&new Date(n.u)>now&&!h.includes(n.id)&&(n.pin||!ntSeen(n.id)&&!sn.includes(n.bk)));if(!n||oa&&LG==='ar'&&!n.pin)return;app.querySelectorAll('.acbk').forEach(e=>e.remove());const b=document.createElement('button');b.type='button';b.className='acban acbk';b.innerHTML=`<b>${ST}${n.lb?n.lb[LG]||n.lb.en:BL[LG]||BL.en}</b><span>${esc(n[LG]||n.en)}</span>`;b.onclick=()=>{ntRead(n.id);location.href=n.go};const bar=oa&&oa.isConnected?oa:app.querySelector('.hbar');(bar||app.firstChild).insertAdjacentElement(bar?'afterend':'beforebegin',b)}}/*bkb1*/
