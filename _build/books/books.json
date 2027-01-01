@@ -496,6 +496,22 @@
   "c": "alfiyyah"
  },
  {
+  "s": "lg",
+  "p": "m",
+  "new": "2027-01-01",
+  "url": "https://lafif.org",
+  "t": {
+   "ar": "منصة لَفِيف لتعلُّم علوم العربية",
+   "en": "Lafif: a platform for learning the Arabic sciences",
+   "ur": "لَفِیف: عربی علوم سیکھنے کا پلیٹ فارم"
+  },
+  "d": {
+   "ar": "منصة مجانية بإشراف د. فيصل بن علي المنصور: خطة في تسعة علوم، ومتون بشروحها وسماعها، واختبارات وشهادة. تُفتح على موقعها.",
+   "en": "A free platform supervised by Dr. Faisal al-Mansour: a study plan in nine sciences, texts with their commentaries and audio, tests and a certificate. Opens on its own website.",
+   "ur": "ڈاکٹر فیصل المنصور کی نگرانی میں ایک مفت پلیٹ فارم: نو علوم کا منصوبہ، شروح اور آواز کے ساتھ متون، امتحانات اور سند۔ اپنی ویب سائٹ پر کھلتا ہے۔"
+  }
+ },
+ {
   "s": "tm",
   "p": "m",
   "t": {
