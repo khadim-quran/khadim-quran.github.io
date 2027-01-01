@@ -197,7 +197,7 @@ function auDock(){auCss();let d=$('aud');if(!d){d=document.createElement('div');
 function auShow(d){if(d.classList.contains('on'))return;d.classList.add('on');let P={};try{P=JSON.parse(localStorage.getItem(AUK)||'{}')}catch(e){}auSize(d,!!P.b);auPos(d,P.x!=null?P.x:innerWidth-d.offsetWidth-10,P.y!=null?P.y:110)}
 function auStop(){clearInterval(auT);auT=0;auHi(0);try{YTP&&YTP.stopVideo()}catch(e){}const d=$('aud');d&&d.classList.remove('on')}
 function auPlay(A,f,t,rep,TM,seg){const T=A.t,BT=TM?Object.keys(TM.t).map(Number).sort((x,y)=>x-y):[],tb=b=>TM.t[b];let s=T[f],e=t+1<T.length?T[t+1]:Infinity;if(seg){s=Math.max(0,tb(seg[0])-.8);const nx=BT.find(x=>x>seg[1]);e=nx?tb(nx)-.2:(()=>{const k=auBab(bPage(seg[1]));return k+1<T.length?T[k+1]:Infinity})()}let rn=0,last=-1,lb=0;const d=auDock();auShow(d);$('aul').textContent=seg?'الْأَبْيَات '+seg[0]+' – '+seg[1]:D.rub[f][2];
- const fail=()=>{auStop();toast('تَعَذَّرَ تَشْغِيلُ الصَّوْت، تَأَكَّدْ مِنَ الِاتِّصَالِ بِالْإِنْتَرْنِت.')};
+ const fail=()=>{toast('تَعَذَّرَ تَشْغِيلُ الصَّوْت، تَأَكَّدْ مِنَ الِاتِّصَالِ بِالْإِنْتَرْنِت.')};
  const loop=()=>{clearInterval(auT);auT=setInterval(()=>{if(!YTP||!YTP.getCurrentTime)return;const c=YTP.getCurrentTime();if(YTP.getPlayerState&&YTP.getPlayerState()!==1)return;
   if(TM){let b=0;for(const x of BT){if(tb(x)<=c+.6)b=x;else break}if(b&&b!==lb){lb=b;auHi(b);$('aul').textContent='الْبَيْت '+b+' · '+D.rub[auBab(bPage(b))][2];const p=bPage(b);if(p&&p!==cur&&!$('sh').classList.contains('on')){go(p,!document.hidden);paint()}}}
   else{let i=0;for(let k=0;k<T.length;k++)if(T[k]<=c+.3)i=k;if(i!==last&&i>=f&&i<=t){last=i;$('aul').textContent=D.rub[i][2];const p=D.rub[i][3];if(p&&p!==cur&&!$('sh').classList.contains('on')){go(p,!document.hidden);paint()}}}
