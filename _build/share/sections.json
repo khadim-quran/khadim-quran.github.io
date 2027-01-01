@@ -161,17 +161,17 @@
   "ic": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.3 6.5-3.9 9c-2.6-2.5-3.9-5.5-3.9-9S9.4 5.5 12 3z\"/>",
   "ar": [
    "ترجمات المعاني",
-   "القرآن الكريم مع ترجمة معانيه بالإنجليزية والأردية والنيبالية",
+   "القرآن الكريم مع ترجمة معانيه بالإنجليزية والأردية والنيبالية والهوسا والهندية",
    "index.html#lib=tm"
   ],
   "en": [
    "Translations of the meanings",
-   "The Noble Quran with translations of its meanings in English, Urdu and Nepali",
+   "The Noble Quran with translations of its meanings in English, Urdu, Nepali, Hausa and Hindi",
    "en.html#lib=tm"
   ],
   "ur": [
    "تراجمِ معانی",
-   "قرآن کریم انگریزی، اردو اور نیپالی ترجمۂ معانی کے ساتھ",
+   "قرآن کریم انگریزی، اردو، نیپالی، ہاؤسا اور ہندی ترجمۂ معانی کے ساتھ",
    "ur.html#lib=tm"
   ]
  },
