@@ -139,6 +139,9 @@
 ## editions: طبعات المصحف (30 ديسمبر 2026)
 الشرح في أول `_build/editions/ed_patch.py`. المحرك `ed.js` (داخل الصفحة: `ED` و`PL(صفحة)` للرقم المطبوع)، والواجهة `tools/ed.js` و`ed.css` (زر «الطبعة»، وقائمة الطبعات، وشاشة «اختر مصحفك» مرة واحدة بمفتاح `khadim-mushaf-edc`)، والمصغّرات `tools/ed/`. الاختيار في `khadim-mushaf-ed`. قبل نشر أي طبعة: `NODE_PATH=... node _build/editions/check.js http://127.0.0.1:8123/ sh 390 780` على أكثر من مقاس.
 
+## indopak: المصحف الهندي (1 يناير 2027)
+الشرح في أول `_build/indopak/build.py`. صفحة مستقلة `indopak.html` (المصدر `_build/indopak/page.html`) وبياناتها `indopak/q.json`، 610 صفحات في 15 سطرًا بالرسم الهندي الباكستاني، من مشروع DigitalKhatt: الخط `fonts/digitalkhatt-indopak.woff2` بلا تعديل (SIL OFL 1.1)، والنص والتقسيم في `_build/indopak/src/` (منشوران في QUL برخصة CC BY 4.0). يفتحها اختيار «الهندي (قدرت الله)» في قائمة «الطبعة» (`hn` في `tools/ed.js`) على الآية نفسها، وزر الرجوع يعيد إلى المصحف على أول آية في الصفحة. القراءة فقط الآن؛ التسميع والتظليل لم يُربطا (83668 كلمة مقابل 83665 في مصحف المدينة).
+
 ## looks: أشكال الصفحة الأصلية (30 ديسمبر 2026)
 الشرح في أول `_build/looks/looks_patch.py`. المتون تفتح على `kt` (الكتاب الأصلي) محفوظًا في `khadim-mushaf-mpaper`، وصفحتها الأولى يسرى، وأمامها صفحة افتتاح (`matn/page/open.js`). مشاركة أزرار الأكاديمية: `const AC` في `tools/share.js`، وصورها `share/og_ac.js`.
 

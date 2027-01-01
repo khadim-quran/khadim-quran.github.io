@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>الْمُصْحَفُ الْهِنْدِيّ · خَادِمُ الْقُرْآنِ الْكَرِيم</title><meta name="robots" content="noindex"><link rel="icon" href="favicon-64.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#561f29">
+<!-- المصدر: _build/indopak/page.html، ويبنيه _build/indopak/build.py. لا يُعدَّل هنا باليد -->
+<link rel="preload" href="fonts/digitalkhatt-indopak.woff2?v={FV}" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"DKIndoPak";src:url(fonts/digitalkhatt-indopak.woff2?v={FV}) format("woff2");font-display:block}
+@font-face{font-family:"SheikhText";src:local("Traditional Arabic"),local("TraditionalArabic"),url(fonts/scheherazade-400.woff2) format("woff2");font-weight:400;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF;font-display:swap}
+@font-face{font-family:"SheikhText";src:local("Traditional Arabic Bold"),local("TraditionalArabic-Bold"),url(fonts/scheherazade-700.woff2) format("woff2");font-weight:700;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF;font-display:swap}
+:root{--bg:#e9e1d0;--pp:#fffaf0;--ink:#1d1714;--gd:#c9a25a;--mr:#6b1a2c}
+html.nt{--bg:#15110f;--pp:#201a17;--ink:#eee3cf;--gd:#8d7240;--mr:#f3cf7a}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:"SheikhText","Amiri",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+.bt{position:fixed;z-index:60;inset:0 0 auto;display:flex;align-items:center;gap:8px;padding:calc(7px + env(safe-area-inset-top,0px)) 10px 7px;border-bottom:2px solid #d3b272;background:linear-gradient(170deg,#84343f,#4f1c26);color:#fdf1d3}
+.bt button,.bt a{flex:none;display:grid;place-items:center;min-width:44px;height:44px;padding:0;border:1.5px solid #d3b27299;border-radius:14px;background:#ffffff14;color:#fdf1d3;text-decoration:none;cursor:pointer}
+.bt svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bt h1{flex:1;min-width:0;margin:0;font:700 19px/1.3 "SheikhText","Amiri",system-ui,sans-serif;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.bt h1 small{display:block;font-size:14px;line-height:1.25;color:#f3cf7a;overflow:hidden;text-overflow:ellipsis}
+#st{position:fixed;inset:calc(60px + env(safe-area-inset-top,0px)) 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#pg{position:relative;box-sizing:border-box;background:var(--pp);border:calc(var(--u)*110) double var(--gd);border-radius:6px;box-shadow:0 6px 22px -10px #0007;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--u)*150) calc(var(--u)*190);transition:opacity .12s}
+#pg.fd{opacity:.15}
+.ln{height:calc(var(--u)*1800);display:flex;align-items:center;justify-content:center;flex:none}
+.ln>div{direction:rtl;white-space:nowrap;text-align:justify;text-align-last:justify;font-family:"DKIndoPak";line-height:1;color:var(--ink)}
+.ln.cn>div{text-align-last:center}
+.sn>div{box-sizing:border-box;width:100%;height:82%;display:flex;align-items:center;justify-content:center;border:calc(var(--u)*45) solid var(--gd);border-radius:calc(var(--u)*500);background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--gd) 18%,transparent),transparent);font-family:"DKIndoPak";color:var(--mr);text-align:center}
+.bs>div{text-align:center;text-align-last:center}
+#ft{display:flex;align-items:center;gap:14px;margin-top:6px;font:700 15px/1 "SheikhText",system-ui,sans-serif;color:var(--mr)}
+#ft button{border:0;background:none;color:inherit;font:inherit;padding:8px 12px;cursor:pointer;min-width:44px;min-height:36px}
+#ft svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+#ld{position:fixed;inset:0;display:grid;place-items:center;font:700 18px "SheikhText",system-ui;color:var(--mr);pointer-events:none}
+.bk{position:fixed;inset:0;z-index:70;background:#0006;opacity:0;pointer-events:none;transition:opacity .2s}.bk.on{opacity:1;pointer-events:auto}
+.sh{position:fixed;z-index:71;inset:auto 0 0;max-width:620px;margin:auto;max-height:82vh;display:flex;flex-direction:column;background:#fffaf0;color:#2b2320;border-radius:22px 22px 0 0;border-top:2px solid #d3b272;transform:translateY(105%);transition:transform .25s ease-out;padding-bottom:env(safe-area-inset-bottom,0px)}
+html.nt .sh{background:#231c19;color:#eee3cf}
+.sh.on{transform:none}.sh.dr{transition:none}
+.sh header{flex:none;padding:6px 14px 8px;touch-action:none;cursor:grab}
+.sh .hd{width:46px;height:5px;border-radius:3px;background:#c9a25a88;margin:4px auto 8px}
+.sh .hr{display:flex;align-items:center;gap:8px}.sh h2{flex:1;margin:0;font:700 20px "SheikhText",system-ui;color:#6b1a2c}html.nt .sh h2{color:#f3cf7a}
+.sh .x{width:40px;height:40px;border:1.5px solid #c9a25a99;border-radius:12px;background:none;color:inherit;font-size:22px;cursor:pointer}
+.tb{display:flex;gap:6px;margin-top:10px}.tb button{flex:1;padding:9px;border:1.5px solid #c9a25a;border-radius:12px;background:none;color:inherit;font:700 16px "SheikhText",system-ui;cursor:pointer}.tb button[aria-pressed=true]{background:#6b1a2c;color:#fdf1d3;border-color:#6b1a2c}
+.gp{display:flex;gap:6px;margin-top:10px}.gp input{flex:1;min-width:0;padding:9px 12px;border:1.5px solid #c9a25a;border-radius:12px;background:transparent;color:inherit;font:700 16px system-ui;text-align:center}.gp button{padding:9px 16px;border:0;border-radius:12px;background:#6b1a2c;color:#fdf1d3;font:700 16px "SheikhText",system-ui;cursor:pointer}
+.ls{overflow:auto;padding:4px 10px 12px;overscroll-behavior:contain}
+.ls button{display:flex;align-items:center;gap:10px;width:100%;padding:11px 8px;border:0;border-bottom:1px solid #c9a25a44;background:none;color:inherit;font:18px "SheikhText",system-ui;text-align:start;cursor:pointer}
+.ls button b{min-width:32px;font:700 15px system-ui;color:#8a6a2c}.ls button span{flex:1}.ls button small{font:14px system-ui;opacity:.75}.ls button.cur{background:#c9a25a22}
+.cr{padding:10px 14px 14px;font:14px/1.7 system-ui,sans-serif;opacity:.85;border-top:1px solid #c9a25a44}.cr a{color:inherit}
+</style></head><body>
+<div class="bt"><a id="bk" href="mushaf.html" aria-label=""><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a><h1><span id="tt"></span><small id="sb"></small></h1><button type="button" id="nt" aria-label=""><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button><button type="button" id="ix" aria-label=""><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div>
+<div id="st"><div id="pg" aria-live="polite"></div><div id="ft"><button type="button" id="nx" aria-label=""><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><span id="pn"></span><button type="button" id="pv" aria-label=""><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+<div id="ld">…</div>
+<div class="bk" id="bkd"></div>
+<section class="sh" id="sh" role="dialog" aria-modal="true"><header><div class="hd"></div><div class="hr"><h2 id="sht"></h2><button type="button" class="x" id="shx" aria-label="×">×</button></div><div class="gp"><input id="gpi" type="number" inputmode="numeric" min="1" max="610"><button type="button" id="gpb"></button></div><div class="tb"><button type="button" data-t="s" aria-pressed="true"></button><button type="button" data-t="j" aria-pressed="false"></button></div></header><div class="ls" id="ls"></div><div class="cr" id="cr"></div></section>
+<script>
+(()=>{const g=i=>document.getElementById(i),q=new URLSearchParams(location.search),LS={g(k,d){try{const v=localStorage.getItem('khadim-indopak-'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},s(k,v){try{localStorage.setItem('khadim-indopak-'+k,JSON.stringify(v))}catch(e){}}};
+const X={ar:{t:'الْمُصْحَفُ الْهِنْدِيّ',j:'الْجُزْء',p:'صَفْحَة',ix:'الْفِهْرِس',s:'السُّوَر',jz:'الْأَجْزَاء',go:'اذْهَبْ',gp:'رَقْمُ الصَّفْحَة',bk:'رُجُوعٌ إِلَى الْمُصْحَف',nt:'الْوَضْعُ اللَّيْلِيّ',nx:'الصَّفْحَةُ التَّالِيَة',pv:'الصَّفْحَةُ السَّابِقَة',ld:'جَارٍ التَّحْمِيل…',er:'تَعَذَّرَ التَّحْمِيل، تَأَكَّدْ مِنَ الْإِنْتَرْنِت',cr:'النَّصُّ وَالْخَطُّ وَتَقْسِيمُ الصَّفَحَاتِ (15 سَطْرًا) مِنْ مَشْرُوعِ <a href="https://github.com/DigitalKhatt" target="_blank" rel="noopener">DigitalKhatt</a> (أَمِين عَنَان وَالْمُسَاهِمُون، بِرِعَايَةِ Tarteel)، وَمَنْشُورٌ فِي مَكْتَبَةِ <a href="https://qul.tarteel.ai/" target="_blank" rel="noopener">QUL</a>. الْخَطُّ بِرُخْصَةِ <a href="fonts/OFL-DigitalKhattIndoPak.txt" target="_blank">SIL OFL 1.1</a>، وَالنَّصُّ وَالتَّقْسِيمُ بِرُخْصَةِ <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>، وَيُعْرَضَانِ كَمَا هُمَا بِلَا تَعْدِيل.'},
+en:{t:'Indian Mushaf (IndoPak)',j:'Juz',p:'Page',ix:'Index',s:'Surahs',jz:'Juz',go:'Go',gp:'Page number',bk:'Back to the mushaf',nt:'Night mode',nx:'Next page',pv:'Previous page',ld:'Loading…',er:'Could not load. Check your internet connection.',cr:'Text, font and page layout (15 lines) from the <a href="https://github.com/DigitalKhatt" target="_blank" rel="noopener">DigitalKhatt</a> project (Amine Anane and contributors, sponsored by Tarteel), also published on <a href="https://qul.tarteel.ai/" target="_blank" rel="noopener">QUL</a>. Font: <a href="fonts/OFL-DigitalKhattIndoPak.txt" target="_blank">SIL OFL 1.1</a>; text and layout: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Shown unchanged.'},
+ur:{t:'ہندوستانی مصحف',j:'پارہ',p:'صفحہ',ix:'فہرست',s:'سورتیں',jz:'پارے',go:'جائیں',gp:'صفحہ نمبر',bk:'مصحف پر واپس',nt:'رات کا انداز',nx:'اگلا صفحہ',pv:'پچھلا صفحہ',ld:'لوڈ ہو رہا ہے…',er:'لوڈ نہیں ہو سکا، انٹرنیٹ چیک کریں',cr:'متن، خط اور صفحات کی تقسیم (15 سطریں) <a href="https://github.com/DigitalKhatt" target="_blank" rel="noopener">DigitalKhatt</a> منصوبے سے (امین عنان اور معاونین، Tarteel کے تعاون سے)، اور <a href="https://qul.tarteel.ai/" target="_blank" rel="noopener">QUL</a> پر بھی شائع۔ خط: <a href="fonts/OFL-DigitalKhattIndoPak.txt" target="_blank">SIL OFL 1.1</a>؛ متن اور تقسیم: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>۔ بغیر کسی تبدیلی کے۔'}};
+X.fr=Object.assign({},X.en,{t:'Mushaf indien (IndoPak)',p:'Page',ix:'Sommaire',s:'Sourates',go:'Aller',gp:'Numéro de page',bk:'Retour au mushaf',nt:'Mode nuit',nx:'Page suivante',pv:'Page précédente',ld:'Chargement…',er:'Chargement impossible. Vérifiez votre connexion.'});
+X.id=Object.assign({},X.en,{t:'Mushaf India (IndoPak)',p:'Halaman',ix:'Daftar isi',s:'Surah',go:'Buka',gp:'Nomor halaman',bk:'Kembali ke mushaf',nt:'Mode malam',nx:'Halaman berikutnya',pv:'Halaman sebelumnya',ld:'Memuat…',er:'Gagal memuat. Periksa koneksi internet.'});
+const LN=X[q.get('l')]?q.get('l'):'ar',T=X[LN];if(LN!=='ar'&&LN!=='ur'){document.documentElement.lang=LN}
+const R=/^(mushaf(-[a-z]{2})?|riwayat(-[a-z]{2})?)\.html$/.test(q.get('r')||'')?q.get('r'):(LN==='ar'?'mushaf.html':X[LN]&&['en','ur','fr','id'].includes(LN)?'mushaf-'+LN+'.html':'mushaf.html');
+const N=n=>LN==='ar'?String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]):LN==='ur'?String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]):String(n);
+g('tt').textContent=T.t;g('bk').setAttribute('aria-label',T.bk);g('ix').setAttribute('aria-label',T.ix);g('nt').setAttribute('aria-label',T.nt);g('nx').setAttribute('aria-label',T.nx);g('pv').setAttribute('aria-label',T.pv);g('ld').textContent=T.ld;g('sht').textContent=T.ix;g('gpb').textContent=T.go;g('gpi').placeholder=T.gp;g('cr').innerHTML=T.cr;
+document.querySelector('[data-t=s]').textContent=T.s;document.querySelector('[data-t=j]').textContent=T.jz;
+if(LS.g('nt',0))document.documentElement.classList.add('nt');g('nt').onclick=()=>{const o=document.documentElement.classList.toggle('nt');LS.s('nt',o?1:0)};
+// بدايات الأجزاء الثلاثين بالسورة والآية
+const JZ=[[1,1],[2,142],[2,253],[3,93],[4,24],[4,148],[5,82],[6,111],[7,88],[8,41],[9,93],[11,6],[12,53],[15,1],[17,1],[18,75],[21,1],[23,1],[25,21],[27,56],[29,46],[33,31],[36,28],[39,32],[41,47],[46,1],[51,31],[58,1],[67,1],[78,1]];
+const cmp=(a,b)=>a[0]-b[0]||a[1]-b[1];let Q,cur=1,CN=new Set();
+const pageOf=(s,a)=>{let lo=0,hi=Q.pa.length-1,r=0;while(lo<=hi){const m=(lo+hi)>>1;if(cmp(Q.pa[m],[s,a])<=0){r=m;lo=m+1}else hi=m-1}return r+1};
+const juzOf=p=>{const f=Q.pa[p-1];let j=1;JZ.forEach((x,i)=>{if(cmp(x,f)<=0)j=i+1});return j};
+const name=s=>Q.t[s-1].replace(/^سُورَةُ\s*/,'');
+let U=0;function size(){const st=g('st'),ft=g('ft'),w=st.clientWidth-14,h=st.clientHeight-ft.offsetHeight-18,r=17000/27400;const pw=Math.min(w,h*r,900);U=pw/17000;g('pg').style.setProperty('--u',U+'px');g('pg').style.width=pw+'px';g('pg').style.height=pw/r+'px'}
+function fit(){g('pg').querySelectorAll('.ln>div').forEach(d=>{const f=parseFloat(d.dataset.f);d.style.fontSize=f+'px';const o=d.scrollWidth,c=d.clientWidth;if(o>c+1)d.style.fontSize=(f*c/o*0.99)+'px'})}
+function draw(p,keep){p=Math.max(1,Math.min(610,p|0));cur=p;LS.s('p',p);const L=Q.p[p-1],B=1800*U*.46,pg=g('pg');
+ pg.innerHTML=L.map((l,i)=>{if(l[0]==='surah_name')return`<div class="ln sn"><div style="font-size:${B*.9}px" data-f="${B*.9}">${Q.t[l[1]-1]}</div></div>`;
+  if(l[0]==='basmallah')return`<div class="ln bs"><div style="width:${16000*U}px;font-size:${B}px" data-f="${B}">${Q.b[l[1]-1]}</div></div>`;
+  const w=(l[2]||16000)*U,t=Q.w.slice(l[0]-1,l[1]).join(' ');return`<div class="ln${CN.has(p+':'+(i+1))?' cn':''}"><div style="width:${w}px;font-size:${B}px" data-f="${B}">${t}</div></div>`}).join('');
+ fit();const f=Q.pa[p-1];g('sb').textContent=`${name(f[0])} · ${T.j} ${N(juzOf(p))}`;g('pn').textContent=`${T.p} ${N(p)}`;
+ g('bk').href=R+'#'+(f[0]===1?'1:1':f[0]+':'+f[1]);if(!keep)history.replaceState(null,'','#'+f[0]+':'+f[1])}
+const go=d=>{const n=cur+d;if(n<1||n>610)return;const pg=g('pg');pg.classList.add('fd');setTimeout(()=>{draw(n);pg.classList.remove('fd')},90)};
+g('nx').onclick=()=>go(1);g('pv').onclick=()=>go(-1);
+addEventListener('keydown',e=>{if(g('sh').classList.contains('on'))return;if(e.key==='ArrowLeft'||e.key==='PageDown')go(1);else if(e.key==='ArrowRight'||e.key==='PageUp')go(-1)});
+// السحب لليمين يقلب للصفحة التالية كالمصحف الورقي، والضغط على ثلث الصفحة الأيسر كذلك
+{let x0=0,y0=0,t0=0,on=0;const st=g('st');st.addEventListener('pointerdown',e=>{if(e.target.closest('#ft'))return;on=1;x0=e.clientX;y0=e.clientY;t0=Date.now()});
+ st.addEventListener('pointerup',e=>{if(!on)return;on=0;const dx=e.clientX-x0,dy=e.clientY-y0;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3){go(dx>0?1:-1);return}
+  if(Math.abs(dx)<10&&Math.abs(dy)<10&&Date.now()-t0<400){const r=g('pg').getBoundingClientRect(),x=e.clientX-r.left;if(x<r.width/3)go(1);else if(x>r.width*2/3)go(-1)}});st.addEventListener('pointercancel',()=>on=0)}
+// الفهرس: يُغلق بالسحب لأسفل، أو بالضغط خارجه، أو بزر الرجوع
+let tab='s';const sh=g('sh'),bkd=g('bkd');
+function list(){const ls=g('ls');if(tab==='s')ls.innerHTML=Q.sp.map((p,i)=>`<button type="button" data-p="${p}"${pageOf(i+1,1)<=cur&&(i===113||Q.sp[i+1]>cur||pageOf(i+2,1)>cur)&&Q.pa[cur-1][0]===i+1?' class="cur"':''}><b>${N(i+1)}</b><span>${name(i+1)}</span><small>${N(p)}</small></button>`).join('');
+ else ls.innerHTML=JZ.map((x,i)=>{const p=pageOf(x[0],x[1]);return`<button type="button" data-p="${p}"${juzOf(cur)===i+1?' class="cur"':''}><b>${N(i+1)}</b><span>${T.j} ${N(i+1)} · ${name(x[0])}</span><small>${N(p)}</small></button>`}).join('');
+ const c=ls.querySelector('.cur');if(c)c.scrollIntoView({block:'center'})}
+function open(){list();sh.classList.add('on');bkd.classList.add('on');g('gpi').value='';history.pushState({sh:1},'',location.href)}
+function shut(b){if(!sh.classList.contains('on'))return;sh.classList.remove('on');bkd.classList.remove('on');sh.style.transform='';if(!b&&history.state&&history.state.sh)history.back()}
+addEventListener('popstate',()=>shut(1));g('ix').onclick=open;g('shx').onclick=()=>shut();bkd.onclick=()=>shut();
+g('ls').onclick=e=>{const b=e.target.closest('[data-p]');if(b){shut();draw(+b.dataset.p)}};
+document.querySelectorAll('.tb button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;document.querySelectorAll('.tb button').forEach(x=>x.setAttribute('aria-pressed',x===b));list()});
+const gp=()=>{const n=+g('gpi').value;if(n>=1&&n<=610){shut();draw(n)}};g('gpb').onclick=gp;g('gpi').onkeydown=e=>{if(e.key==='Enter')gp()};
+{let y0=null,dy=0;const hd=sh.querySelector('header');hd.addEventListener('pointerdown',e=>{if(e.target.closest('button,input'))return;y0=e.clientY;dy=0;sh.classList.add('dr');hd.setPointerCapture(e.pointerId)});
+ hd.addEventListener('pointermove',e=>{if(y0===null)return;dy=Math.max(0,e.clientY-y0);sh.style.transform=`translateY(${dy}px)`});
+ const up=()=>{if(y0===null)return;y0=null;sh.classList.remove('dr');if(dy>80)shut();else sh.style.transform=''};hd.addEventListener('pointerup',up);hd.addEventListener('pointercancel',up)}
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{size();draw(cur,1)},120)});
+Promise.all([fetch('indopak/q.json?v={QV}').then(r=>{if(!r.ok)throw 0;return r.json()}),document.fonts.load('40px DKIndoPak','بِسْمِ')]).then(([d])=>{Q=d;Q.c.forEach(x=>CN.add(x[0]+':'+x[1]));g('ld').remove();size();
+ const h=location.hash.slice(1).split(':').map(Number),pp=+q.get('p');draw(h.length===2&&h[0]>=1&&h[0]<=114&&h[1]>=1?(h[0]===1?1:pageOf(h[0],h[1])):pp>=1&&pp<=610?pp:LS.g('p',1));
+ document.fonts.ready.then(()=>fit())}).catch(()=>{g('ld').textContent=T.er})})();
+</script>
+</body></html>
