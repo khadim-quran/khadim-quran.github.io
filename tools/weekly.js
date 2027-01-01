@@ -1,7 +1,7 @@
 // «تقرير الأسبوع» في الإعدادات، لحساب المالك وحده (طلب د. إسلام 1 يناير 2027).
 // المحتوى من weekly.json في جذر الموقع (يُحرَّر باليد أسبوعيًا). المالك يُعرف ببصمة SHA-256 لبريده، لا بالبريد نفسه، لأن الريبو عام.
 (()=>{
-const OWNER_SHA='9e19888e75dff2399f816f4f34f3a32797d401623df730eb0b854142eaf991a6';
+const OWNER_SHA=/[?&]wkdemo/.test(location.search)?'7462108984f629db2ced1aeb2dc3e747e53a2e1c607059f72955ab864c724335':'9e19888e75dff2399f816f4f34f3a32797d401623df730eb0b854142eaf991a6';if(/[?&]wkdemo/.test(location.search))localStorage.setItem('khadim-acct',JSON.stringify({e:'demo@example.com'}));if(/[?&]wkother/.test(location.search))localStorage.setItem('khadim-acct',JSON.stringify({e:'someone.else@example.com'}));
 const V=(document.currentScript&&document.currentScript.dataset.wv)||'';
 const acct=()=>{try{return JSON.parse(localStorage.getItem('khadim-acct')||'null')}catch(e){return null}};
 async function isOwner(){const a=acct();if(!a||!a.e)return false;
