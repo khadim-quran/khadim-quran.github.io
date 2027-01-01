@@ -54,7 +54,7 @@ ur:{t:'ہندوستانی مصحف',j:'پارہ',p:'صفحہ',ix:'فہرست',s:
 X.fr=Object.assign({},X.en,{t:'Mushaf indien (IndoPak)',p:'Page',ix:'Sommaire',s:'Sourates',go:'Aller',gp:'Numéro de page',bk:'Retour au mushaf',nt:'Mode nuit',nx:'Page suivante',pv:'Page précédente',ld:'Chargement…',er:'Chargement impossible. Vérifiez votre connexion.'});
 X.id=Object.assign({},X.en,{t:'Mushaf India (IndoPak)',p:'Halaman',ix:'Daftar isi',s:'Surah',go:'Buka',gp:'Nomor halaman',bk:'Kembali ke mushaf',nt:'Mode malam',nx:'Halaman berikutnya',pv:'Halaman sebelumnya',ld:'Memuat…',er:'Gagal memuat. Periksa koneksi internet.'});
 const LN=X[q.get('l')]?q.get('l'):'ar',T=X[LN];if(LN!=='ar'&&LN!=='ur'){document.documentElement.lang=LN}
-const R=/^(mushaf(-[a-z]{2})?|riwayat(-[a-z]{2})?)\.html$/.test(q.get('r')||'')?q.get('r'):(LN==='ar'?'mushaf.html':X[LN]&&['en','ur','fr','id'].includes(LN)?'mushaf-'+LN+'.html':'mushaf.html');
+const R=/^(mushaf(-[a-z]{2})?|riwayat(-[a-z]{2})?)(\.html)?$/.test(q.get('r')||'')?q.get('r').replace(/(\.html)?$/,'.html'):(LN==='ar'?'mushaf.html':X[LN]&&['en','ur','fr','id'].includes(LN)?'mushaf-'+LN+'.html':'mushaf.html');
 const N=n=>LN==='ar'?String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]):LN==='ur'?String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]):String(n);
 g('tt').textContent=T.t;g('bk').setAttribute('aria-label',T.bk);g('ix').setAttribute('aria-label',T.ix);g('nt').setAttribute('aria-label',T.nt);g('nx').setAttribute('aria-label',T.nx);g('pv').setAttribute('aria-label',T.pv);g('ld').textContent=T.ld;g('sht').textContent=T.ix;g('gpb').textContent=T.go;g('gpi').placeholder=T.gp;g('cr').innerHTML=T.cr;
 document.querySelector('[data-t=s]').textContent=T.s;document.querySelector('[data-t=j]').textContent=T.jz;
