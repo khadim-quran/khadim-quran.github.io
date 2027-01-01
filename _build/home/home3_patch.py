@@ -33,7 +33,7 @@ CSS='''<style id="h3css">
 .hdk .hdc{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}.hdk .hdc a{flex:1 1 auto;display:grid;place-items:center;min-height:40px;padding:2px 12px;border:1px solid #d9b56699;border-radius:13px;background:#ffffff17;color:#fdf1d3;font:700 16.5px/1.3 "SheikhText","Amiri",serif;text-decoration:none;white-space:nowrap}
 .hdk .hdc a.on{background:linear-gradient(#f6dc93,#d9ac45);color:#3b1a14;border-color:#fff4d2}.hdk .hdc a:active{background:#ffffff33}
 /* توسيط الرئيسية على الشاشات العريضة (طلب د. إسلام 1 يناير): الموبايل تحت 760px لا يتغير */
-@media(min-width:760px){#app.h2 .hxw>.h3q,#app.h2 .hxw>.h3t{grid-column:1/-1}#app.h2 .hxw>.exb{grid-column:1/-1;justify-self:center;width:min(560px,100%);box-sizing:border-box}.htl .hdk{margin-inline:auto}.hg>.tmc>.tmo{grid-column:1/-1;margin-inline:0!important;padding-inline:82px 20px!important;text-align:center}.hg>.tmc>.tmrs{justify-content:center;padding-inline-start:62px}}
+@media(min-width:760px){#app.h2 .hxw>.h3q,#app.h2 .hxw>.h3t{grid-column:1/-1}#app.h2 .hxw>.exb{grid-column:1/-1;justify-self:center;width:min(560px,100%);box-sizing:border-box}.htl .hdk{margin-inline:auto}.hg>.tmc>.tmo{text-align:center;padding-inline-end:69px!important}}
 </style>'''
 JS=r'''<script id="h3js">(()=>{const T=__T__,app=document.getElementById('app');if(!app)return;
 const $=s=>app.querySelector(s),mk=(t,c,h)=>{const e=document.createElement(t);e.className=c;if(h!=null)e.innerHTML=h;return e};
