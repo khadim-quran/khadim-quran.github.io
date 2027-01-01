@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>تَحْدِيدُ تَوْقِيتِ الْأَبْيَات · خَادِمُ الْقُرْآنِ الْكَرِيم</title><link rel="icon" type="image/png" href="favicon-64.png">
+<!-- أداة داخلية (1 يناير 2027): تشغيل فيديو د. أيمن سويد من قناته الرسمية بالمشغّل الرسمي، والضغط مع بداية كل بيت، ثم نسخ النتيجة وإرسالها. لا تنزيل للصوت. -->
+<style>@font-face{font-family:Sch;src:url(fonts/scheherazade-400.woff2)}@font-face{font-family:Sch;font-weight:700;src:url(fonts/scheherazade-700.woff2)}
+body{margin:0;background:#f4efe4;color:#1f2722;font:19px/1.8 "Traditional Arabic",Sch,serif}main{max-width:760px;margin:auto;padding:12px}
+h1{font-size:24px;margin:6px 0;text-align:center}.sm{font-size:15px;color:#5b5f58}select,button{font:inherit}select{width:100%;padding:6px;border-radius:10px;border:1px solid #b9ae94;background:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.b{border:1px solid #b9ae94;background:#fff;border-radius:12px;padding:8px 14px;cursor:pointer}.p{background:#1d5b43;color:#fff;border-color:#1d5b43}
+#pl{display:flex;justify-content:center;margin:10px 0}#pl iframe{width:320px;height:200px;border:0;border-radius:10px}
+#bt{background:#fff;border-radius:14px;padding:12px;text-align:center;font-size:22px;line-height:1.9;min-height:96px}#bt small{display:block;font-size:15px;color:#5b5f58}
+#go{width:100%;font-size:22px;padding:16px}#st{text-align:center}</style></head><body><main>
+<h1>تَحْدِيدُ تَوْقِيتِ الْأَبْيَات</h1>
+<p class="sm">شَغِّلِ الْبَابَ، وَاضْغَطْ «بَدَأَ الْبَيْت» (أَوْ مِسْطَرَةَ الْمَسَافَة) لَحْظَةَ بِدَايَةِ الشَّيْخِ فِي الْبَيْتِ الْمَكْتُوبِ أَمَامَك. يُحْفَظُ الْعَمَلُ عَلَى جِهَازِك، وَفِي الْآخِرِ اضْغَطْ «انْسَخِ النَّتِيجَة» وَأَرْسِلْهَا.</p>
+<div class="row"><select id="m" aria-label="الْمَتْن"></select></div><div class="row"><select id="bb" aria-label="الْبَاب"></select></div>
+<div class="row"><button class="b" id="pb">▶ شَغِّلْ مِنْ أَوَّلِ الْبَاب</button><button class="b" id="bk">⟲ ٣ ثَوَانٍ لِلْخَلْف</button><button class="b" id="un">↶ تَرَاجُع</button></div>
+<div id="pl"><div id="yt"></div></div>
+<div id="bt"></div><div class="row"><button class="b p" id="go">بَدَأَ الْبَيْت</button></div>
+<p id="st" class="sm"></p><div class="row"><button class="b" id="cp">انْسَخِ النَّتِيجَة</button><button class="b" id="sh">أَرْسِلْهَا</button><button class="b" id="rs">امْسَحْ تَوْقِيتَ هَذَا الْمَتْن</button></div>
+<p class="sm">الصَّوْتُ مِنْ قَنَاةِ الدُّكْتُورِ أَيْمَن سُوَيْد الرَّسْمِيَّةِ عَلَى يُوتْيُوب، بِالْمُشَغِّلِ الرَّسْمِيّ.</p>
+</main><script>
+const $=i=>document.getElementById(i),NM={durrah:'الدُّرَّةُ الْمُضِيَّة',tayyibah:'طَيِّبَةُ النَّشْر',shatibiyyah:'الشَّاطِبِيَّة',jazariyyah:'الْمُقَدِّمَةُ الْجَزَرِيَّة'};
+let Y=null,D=null,B={},M='',N=1,P=null,TM={};const K=m=>'khadim-timing-'+m;
+const save=()=>{try{localStorage.setItem(K(M),JSON.stringify({n:N,t:TM}))}catch(e){}},esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function show(){const w=B[N]||[],h=w.length>1?[w.slice(0,Math.ceil(w.length/2)),w.slice(Math.ceil(w.length/2))]:[w];
+ $('bt').innerHTML=N>D.total?'انْتَهَتِ الْأَبْيَاتُ، جَزَاكُمُ اللهُ خَيْرًا':`<small>الْبَيْتُ رَقْم ${N} مِنْ ${D.total}</small>${esc(h.map(x=>x.join(' ')).join(' ⁂ '))}`;
+ $('st').textContent='تَمَّ تَوْقِيتُ '+Object.keys(TM).length+' بَيْتًا مِنْ '+D.total}
+async function load(m){M=m;const r=await fetch('matn/'+m+'.json');D=await r.json();B={};D.p.forEach(pg=>pg.forEach(b=>b.forEach(w=>{(B[w[1]]=B[w[1]]||[])[w[2]-1]=w[0].replace(/\u00a0[0-9\u0660-\u0669]+$/,'')})));
+ D.total=D.c.reduce((a,b)=>a+b,0);let s={};try{s=JSON.parse(localStorage.getItem(K(m))||'{}')}catch(e){}TM=s.t||{};N=s.n||1;
+ $('bb').innerHTML=D.rub.map((x,i)=>`<option value="${i}">${esc(x[2])} (مِنَ الْبَيْت ${x[1]})</option>`).join('');show()}
+function player(cb){const v=Y[M].v;if(P&&P.vid===v)return cb();$('pl').innerHTML='<div id="yt"></div>';P=new YT.Player('yt',{host:'https://www.youtube-nocookie.com',videoId:v,width:320,height:200,playerVars:{playsinline:1,rel:0},events:{onReady:()=>{P.vid=v;cb()}}})}
+window.onYouTubeIframeAPIReady=()=>{};
+(async()=>{Y=await (await fetch('matn/ays.json')).json();$('m').innerHTML=Object.keys(NM).filter(k=>Y[k]).map(k=>`<option value="${k}">${NM[k]}</option>`).join('');
+ const q=new URLSearchParams(location.search).get('m');if(q&&Y[q])$('m').value=q;await load($('m').value);
+ const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s)})();
+$('m').onchange=e=>{P&&P.stopVideo&&P.stopVideo();load(e.target.value)};
+$('pb').onclick=()=>{const i=+$('bb').value,t=Y[M].t[i];N=D.rub[i][1];show();save();player(()=>{P.seekTo(t,true);P.playVideo()})};
+$('bk').onclick=()=>{if(P&&P.getCurrentTime)P.seekTo(Math.max(0,P.getCurrentTime()-3),true)};
+const mark=()=>{if(!P||!P.getCurrentTime||N>D.total)return;TM[N]=Math.round(P.getCurrentTime()*100)/100;N++;save();show()};
+$('go').onclick=mark;document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target.tagName!=='SELECT'){e.preventDefault();mark()}});
+$('un').onclick=()=>{if(N>1){N--;delete TM[N];save();show()}};
+const res=()=>JSON.stringify({m:M,v:Y[M].v,t:TM});
+$('cp').onclick=()=>navigator.clipboard.writeText(res()).then(()=>alert('نُسِخَت النَّتِيجَة'),()=>prompt('انْسَخِ النَّتِيجَة:',res()));
+$('sh').onclick=()=>navigator.share?navigator.share({title:'تَوْقِيتُ '+NM[M],text:res()}).catch(()=>{}):$('cp').onclick();
+$('rs').onclick=()=>{if(confirm('تَمْسَحُ كُلَّ تَوْقِيتِ '+NM[M]+'؟')){TM={};N=1;save();show()}};
+</script></body></html>

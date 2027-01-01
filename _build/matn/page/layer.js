@@ -10,5 +10,5 @@ function khMC(){const S0=$('sh').scrollTop,hx=a=>`rgb(${a.join(',')})`,row=(k,c,
  S.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const k=b.dataset.c;let c=MCS.c.slice(),r=MCS.r;if(k==='r'){r=r?0:1;if(r)c=c.filter(x=>x!==1)}else{const n=+k;if(c.includes(n))c=c.filter(x=>x!==n);else{c.push(n);if(n===1)r=0}}set({r,c})});
  if($('mc-a'))$('mc-a').onclick=()=>set({r:0,c:MCI.row.map(x=>x[0])});if($('mc-d'))$('mc-d').onclick=()=>set({r:1,c:[]})}
 const mcDots=()=>{const L=(MCS.r?[[196,18,34]]:[]).concat(MCI?MCI.row.filter(x=>MCS.c.includes(x[0])).map(x=>(MCI.to||{})[x[0]]||MCI.ink[x[0]]):[]);document.querySelectorAll('#b-pl .dt i').forEach((e,i)=>e.style.setProperty('--k',L[i]?`rgb(${L[i].join(',')})`:'#2a2424'))};
-// الاستماع: لا تسجيل للمتن بعد
-function listen(){open_('<h2>الِاسْتِمَاع</h2><p class="mtp">التَّسْجِيلُ الصَّوْتِيُّ قَرِيبًا</p>')}
+// الاستماع: بصوت د. أيمن سويد من قناته الرسمية (audio.js)
+function listen(){KMau()}

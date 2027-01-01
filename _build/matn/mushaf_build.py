@@ -13,7 +13,7 @@ t=re.sub(r'<!--og2-->.*?<!--/og2-->','',t,flags=re.S);t=sub(t,'<title>مَصَا
 t=cut(t,"(()=>{try{const K='khadim-lang'",'</script>')
 # ---- البيانات
 t=cut(t,'// مصاحف الروايات: نفس مصحف حفص','</script>',rd(H+'data.js').replace('/*mcol*/\n',rd(H+'colors.js')))
-t=re.sub(r'(<script type="text/plain" class="rwx" id="rw1">).*?</script>',lambda m:m[1]+rd(H+'layer.js')+rd(H+'open.js')+rd(H+'mean.js').replace('/*MNL*/[]',json.dumps(sorted(f[:-10] for f in os.listdir(S+'/matn') if f.endswith('-mean.json'))))+rd(H+'back.js')+'</script>',t,count=1,flags=re.S)
+t=re.sub(r'(<script type="text/plain" class="rwx" id="rw1">).*?</script>',lambda m:m[1]+rd(H+'layer.js')+rd(H+'audio.js')+rd(H+'open.js')+rd(H+'mean.js').replace('/*MNL*/[]',json.dumps(sorted(f[:-10] for f in os.listdir(S+'/matn') if f.endswith('-mean.json'))))+rd(H+'back.js')+'</script>',t,count=1,flags=re.S)
 t=re.sub(r'\n/\* ألوان الخلاف مع حفص \*/.*?(?=</style>)','',t,flags=re.S)
 # ---- الصوت: لا صوت للمصحف هنا ولا خياراته. الزر يفتح listen في layer.js
 t=cut(t,"const url=x=>'https://everyayah.com","function play(","const url=()=>'';\n")
