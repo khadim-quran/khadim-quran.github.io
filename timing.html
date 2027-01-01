@@ -20,8 +20,8 @@ h1{font-size:24px;margin:6px 0;text-align:center}.sm{font-size:15px;color:#5b5f5
 const $=i=>document.getElementById(i),NM={durrah:'الدُّرَّةُ الْمُضِيَّة',tayyibah:'طَيِّبَةُ النَّشْر',shatibiyyah:'الشَّاطِبِيَّة',jazariyyah:'الْمُقَدِّمَةُ الْجَزَرِيَّة'};
 let Y=null,D=null,B={},M='',N=1,P=null,TM={};const K=m=>'khadim-timing-'+m;
 const save=()=>{try{localStorage.setItem(K(M),JSON.stringify({n:N,t:TM}))}catch(e){}},esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function show(){const w=B[N]||[],h=w.length>1?[w.slice(0,Math.ceil(w.length/2)),w.slice(Math.ceil(w.length/2))]:[w];
- $('bt').innerHTML=N>D.total?'انْتَهَتِ الْأَبْيَاتُ، جَزَاكُمُ اللهُ خَيْرًا':`<small>الْبَيْتُ رَقْم ${N} مِنْ ${D.total}</small>${esc(h.map(x=>x.join(' ')).join(' ⁂ '))}`;
+function show(){const w=B[N]||[];
+ $('bt').innerHTML=N>D.total?'انْتَهَتِ الْأَبْيَاتُ، جَزَاكُمُ اللهُ خَيْرًا':`<small>الْبَيْتُ رَقْم ${N} مِنْ ${D.total}</small>${esc(w.join(' '))}`;
  $('st').textContent='تَمَّ تَوْقِيتُ '+Object.keys(TM).length+' بَيْتًا مِنْ '+D.total}
 async function load(m){M=m;const r=await fetch('matn/'+m+'.json');D=await r.json();B={};D.p.forEach(pg=>pg.forEach(b=>b.forEach(w=>{(B[w[1]]=B[w[1]]||[])[w[2]-1]=w[0].replace(/\u00a0[0-9\u0660-\u0669]+$/,'')})));
  D.total=D.c.reduce((a,b)=>a+b,0);let s={};try{s=JSON.parse(localStorage.getItem(K(m))||'{}')}catch(e){}TM=s.t||{};N=s.n||1;
