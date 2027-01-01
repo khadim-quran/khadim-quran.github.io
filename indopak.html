@@ -67,7 +67,7 @@ const juzOf=p=>{const f=Q.pa[p-1];let j=1;JZ.forEach((x,i)=>{if(cmp(x,f)<=0)j=i+
 const name=s=>Q.t[s-1].replace(/^سُورَةُ\s*/,'');
 let U=0;function size(){const st=g('st'),ft=g('ft'),w=st.clientWidth-14,h=st.clientHeight-ft.offsetHeight-18,r=17000/27400;const pw=Math.min(w,h*r,900);U=pw/17000;g('pg').style.setProperty('--u',U+'px');g('pg').style.width=pw+'px';g('pg').style.height=pw/r+'px'}
 function fit(){g('pg').querySelectorAll('.ln>div').forEach(d=>{const f=parseFloat(d.dataset.f);d.style.fontSize=f+'px';const o=d.scrollWidth,c=d.clientWidth;if(o>c+1)d.style.fontSize=(f*c/o*0.99)+'px'})}
-function draw(p,keep){p=Math.max(1,Math.min(610,p|0));cur=p;LS.s('p',p);const L=Q.p[p-1],NW=Math.max(0,...L.map(l=>typeof l[0]==='number'&&l[2]||0)),B=1800*U*(NW?.6:.46),pg=g('pg'),FW=NW?Math.min(16000,NW+1400)*U+'px':'100%';
+function draw(p,keep){p=Math.max(1,Math.min(610,p|0));cur=p;LS.s('p',p);const L=Q.p[p-1],NW=p<=2?Math.max(0,...L.map(l=>typeof l[0]==='number'&&l[2]||0)):0,B=1800*U*(NW?.6:.46),pg=g('pg'),FW=NW?Math.min(16000,NW+1400)*U+'px':'100%';
  pg.innerHTML=L.map((l,i)=>{if(l[0]==='surah_name')return`<div class="ln sn"><div style="width:${FW};font-size:${1800*U*.42}px" data-f="${1800*U*.42}">${Q.t[l[1]-1]}</div></div>`;
   if(l[0]==='basmallah')return`<div class="ln bs"><div style="width:${16000*U}px;font-size:${1800*U*.46}px" data-f="${1800*U*.46}">${Q.b[l[1]-1]}</div></div>`;
   const w=(l[2]||16000)*U,t=Q.w.slice(l[0]-1,l[1]).join(' ');return`<div class="ln${CN.has(p+':'+(i+1))?' cn':''}"><div style="width:${w}px;font-size:${B}px" data-f="${B}">${t}</div></div>`}).join('');
