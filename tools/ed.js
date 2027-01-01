@@ -11,6 +11,8 @@ const pick=k=>{LS.s('edc',1);if(k===now)return false;if(PD[k]){location.href='bo
  if(k==='hn'){location.href='indopak.html?l='+LN+'&r='+encodeURIComponent(location.pathname.split('/').pop()||'mushaf.html')+'#'+firstStart(cur).join(':');return true} // المصحف الهندي في صفحته (_build/indopak)، على الآية نفسها // صفحات المطبوع نفسها في القارئ، على الصفحة نفسها
  if(LK[k]){if(!LKS[paper]||paper==='kt'||paper==='none')LS.s('paper0',paper);LS.s('paper',LK[k])}else if(LKS[paper]&&LKS[paper].h)LS.s('paper',LS.g('paper0','green'));LS.s('edn',k);try{localStorage.setItem('khadim-mushaf-ed',JSON.stringify(EN[k]||k))}catch(e){}const u=new URL(location.href);u.searchParams.delete('ed');u.hash='#'+firstStart(cur).join(':');history.replaceState(null,'',u);location.reload();return true};
 if(/[?&]ed=/.test(location.search)&&LK[id0]&&paper!==LK[id0]){LS.s('paper0',paper);LS.s('edn',id0);paper=LK[id0];LS.s('paper',paper);setP();layout()}
+// فتح طبعة بالرابط (?ed=) من «مكتبة المصاحف» أو «مصحف المدينة» في الرئيسية: تُحفظ اختيارًا، ولا تظهر شاشة «اختر مصحفك»، ويرجع شكل الصفحة العادي إن كان شكل طبعة أخرى (1 يناير 2027)
+if(/[?&]ed=/.test(location.search)){LS.s('edc',1);LS.s('edn',id0);if(!LK[id0]&&LKS[paper]&&LKS[paper].h){paper=LS.g('paper0','green');LS.s('paper',paper);setP();layout()}}
 const b=document.createElement('button');b.type='button';b.id='b-edn';b.className='edb';b.setAttribute('aria-label',T.h+': '+T.n[now]);b.innerHTML=`<span>${T.b}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>`;rw.after(b);
 // قائمة واحدة بقسمين: «الشكل» (إطار ولون فقط)، و«الطبعة» (الصفحات والسطور). يفتحها زر «الطبعة» وزر «شكل المصحف»
 // 1 يناير 2027: الطبعة وحدها والشكل وحده. زر «الطبعة» فوق وفي «المزيد» يفتح الطبعات، و«شكل الصفحة» يفتح الأشكال

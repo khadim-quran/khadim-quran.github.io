@@ -6546,5 +6546,73 @@
 "The five mutun of tajwid and the qira’at": [
 "Les cinq mutun du tajwid et des qira’at",
 "Lima matan tajwid dan qiraat"
+],
+"Madinah Mushaf": [
+"Mushaf de Médine",
+"Mushaf Madinah"
+],
+"The most widely used edition": [
+"L’édition la plus répandue",
+"Edisi yang paling banyak dipakai"
+],
+"Mushaf library": [
+"Bibliothèque des mushafs",
+"Perpustakaan mushaf"
+],
+"Editions and riwayat": [
+"Éditions et riwayat",
+"Edisi dan riwayat"
+],
+"Choose your mushaf here. You can change it from inside the mushaf at any time.": [
+"Choisissez votre mushaf ici. Vous pouvez le changer depuis le mushaf à tout moment.",
+"Pilih mushaf Anda di sini. Anda bisa menggantinya dari dalam mushaf kapan saja."
+],
+"Mushaf editions, in the riwayah of Hafs": [
+"Éditions du mushaf, selon la riwayah de Hafs",
+"Edisi mushaf, riwayat Hafsh"
+],
+"The most widely used edition, in the app’s look": [
+"L’édition la plus répandue, avec l’aspect de l’application",
+"Edisi yang paling banyak dipakai, dengan tampilan aplikasi"
+],
+"Madinah (1421)": [
+"Médine (1421)",
+"Madinah (1421)"
+],
+"Madinah (1440)": [
+"Médine (1440)",
+"Madinah (1440)"
+],
+"Older Madinah (1405)": [
+"Ancienne Médine (1405)",
+"Madinah lama (1405)"
+],
+"The printed pages themselves": [
+"Les pages imprimées elles-mêmes",
+"Halaman cetakan aslinya"
+],
+"Its own script, pages and colours": [
+"Son écriture, ses pages et ses couleurs d’origine",
+"Tulisan, halaman, dan warna aslinya"
+],
+"Al-Shamarly": [
+"Al-Shamarly",
+"Asy-Syamarli"
+],
+"Al-Shamarly pages and lines": [
+"Pages et lignes d’al-Shamarly",
+"Halaman dan baris asy-Syamarli"
+],
+"IndoPak (Qudratullah)": [
+"Indo-pakistanais (Qudratullah)",
+"IndoPak (Qudratullah)"
+],
+"In the IndoPak script": [
+"En écriture indo-pakistanaise",
+"Dengan tulisan IndoPak"
+],
+"The Madinah Mushaf and other editions, and the mushafs of the five riwayat: choose your mushaf and read": [
+"Le Mushaf de Médine et d’autres éditions, et les mushafs des cinq riwayat : choisissez votre mushaf et lisez",
+"Mushaf Madinah dan edisi lainnya, serta mushaf lima riwayat: pilih mushaf Anda dan bacalah"
 ]
 }

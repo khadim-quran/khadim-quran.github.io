@@ -606,5 +606,27 @@
    "من قسم الأذكار: الاستغفار والتوبة، ومع كل ذكر من رواه",
    "adhkar.html#istighfar"
   ]
+ },
+ "ms": {
+  "col": [
+   "#1d7a69",
+   "#0b3a33"
+  ],
+  "ic": "<path d=\"M6 4h11a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2zM6 18a2 2 0 0 1 2-2h11M12.5 7v6M10 9l2.5-2L15 9\"/>",
+  "ar": [
+   "مكتبة المصاحف",
+   "مصحف المدينة وطبعات أخرى، ومصاحف الروايات الخمس: قالون وورش والدوري والسوسي وشعبة",
+   "index.html#ms"
+  ],
+  "en": [
+   "Mushaf library",
+   "The Madinah Mushaf and other editions, and the mushafs of the five riwayat: Qalun, Warsh, al-Duri, al-Susi and Shu‘bah",
+   "en.html#ms"
+  ],
+  "ur": [
+   "مصاحف کا کتب خانہ",
+   "مصحفِ مدینہ اور دوسری طباعتیں، اور پانچوں روایات کے مصاحف: قالون، ورش، دوری، سوسی اور شعبہ",
+   "ur.html#ms"
+  ]
  }
 }
