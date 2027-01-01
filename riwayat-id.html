@@ -1427,7 +1427,7 @@ async function put(id,name,body,mime){const bd='kq'+Math.random().toString(36).s
 const editing=()=>!!(window.khTasmi&&khTasmi.busy&&khTasmi.busy())||/^(TEXTAREA|INPUT)$/.test((document.activeElement||{}).tagName||'')||!!(window.NTW&&NTW.isOpen&&NTW.isOpen());
 let running=null,last='',state='';
 const vids=o=>{const s=new Set();Object.keys(o.ms).filter(k=>/(^|~)voice$/.test(k)).forEach(k=>Object.values(o.ms[k]||{}).forEach(a=>a.forEach(v=>s.add(v.i))));return s};
-async function run(apply){const ac=acct();if(!ac)return;if(window.khTasmi&&khTasmi.busy&&khTasmi.busy())return true;if(window.KP&&!KP.okSync()){state='own';ui();return true}state='busy';ui();
+async function run(apply){const ac=acct();if(!ac)return;if(window.khTasmi&&khTasmi.busy&&khTasmi.busy()){clearTimeout(window.KSQ);window.KSQ=setTimeout(()=>{if(document.hidden&&!running)sync(false)},6000);return true}if(window.KP&&!KP.okSync()){state='own';ui();return true}state='busy';ui();
  const l=read(),F=await files(),ds=F.filter(f=>f.name==='data.json').sort((a,b)=>a.modifiedTime<b.modifiedTime?1:-1),b=known(await base.g(ac.e).catch(()=>null));
  // حُذفت النسخة من جهاز آخر: نخرج هنا ولا نعيد رفعها
  if(b&&!ds[0]){out();return}
@@ -1472,7 +1472,7 @@ async function start(){if(sessionStorage.getItem('khadim-synced')){sessionStorag
  const a=acct();if(!a)return;const b=await base.g(a.e).catch(()=>null);dq=J(b||{})!==J(read());ui();if(tok()){if(a.p===undefined)try{ls.s(A,{...acct(),...await who()});ui()}catch(e){}await sync(true)}}
 const ask=pr=>new Promise(ok=>{const d=document.createElement('div');d.className='setov';d.innerHTML=`<div class="setp" role="alertdialog" aria-modal="true"><p class="kqo">${T.oth}<b dir="ltr"></b></p><div class="setm"><button type="button">${T.fresh}</button><button type="button">${T.mix}</button></div></div>`;d.querySelector('b').textContent=pr;const[f,m]=d.querySelectorAll('button');f.onclick=()=>{d.remove();ok(false)};m.onclick=()=>{d.remove();ok(true)};document.body.appendChild(d);f.focus()});
 // الجديد يُحفظ وحده ما دام الدخول ساريًا
-setInterval(()=>{if(!acct()||document.hidden||window.khTasmi&&khTasmi.busy&&khTasmi.busy())return;const j=J(read());if(tok()){if(j!==last&&!running)sync(false)}else{const d=j!==last&&(dq||last!=='');if(d!==dq){dq=d;ui()}}},30000);
+['pointerdown','keydown','touchstart'].forEach(e=>addEventListener(e,()=>{window.KIA=Date.now()},{passive:true,capture:true}));setInterval(()=>{if(!acct()||document.hidden||window.khTasmi&&khTasmi.busy&&khTasmi.busy()||Date.now()-(window.KIA||0)<120000)return;const j=J(read());if(tok()){if(j!==last&&!running)sync(false)}else{const d=j!==last&&(dq||last!=='');if(d!==dq){dq=d;ui()}}},30000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&acct()&&tok()&&!running&&J(read())!==last)sync(false)});
 // عند العودة إلى البرنامج يُجلب الجديد من الأجهزة الأخرى ما دام الدخول ساريًا
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&acct()&&tok())sync(true)});
