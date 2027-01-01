@@ -32,7 +32,7 @@ CSS='''<style id="h2css">
 html[lang=ar] #app.one .head .cart.khc .sub.khsub small.shj{font-family:"SheikhText","Amiri",serif;font-size:clamp(11px,3.5vw,19px)!important;font-weight:700;line-height:1.75!important;white-space:nowrap;text-wrap:nowrap}#app.one .head .cart.khc .shj .l{display:block;font-size:inherit!important;line-height:inherit!important}#app.one .head .cart.khc .sub.khsub{max-width:100%;overflow-x:clip}
 html[lang=ur] #app.one .head .cart.khc .sub.khsub :is(b,.shf){font-family:"Noto Nastaliq Urdu","NastaliqUrdu","SheikhText",serif!important;line-height:2!important}html:not([lang=ar]):not([lang=ur]) #app.one .head .cart.khc .sub.khsub b{font-size:clamp(17px,4.900vw,24px)!important;padding:5px 20px}
 #app.hx.h2 .how,#app.hx.h2 .hxd,#app.hx.h2 .hxv,#app.hx .about,#app.hx .abp,#app.hx.h2 .setrow .hxm{display:none!important}
-#app.hx.h2 .srch{margin:10px 0 0}#app.hx.h2 #sres:not(:empty){margin-top:8px}
+#app.hx.h2 .srch{margin:10px 0 0}@media(min-width:760px){#app.hx.h2 .srch{margin:10px auto 0}}#app.hx.h2 #sres:not(:empty){margin-top:8px}
 #app.hx.h2 .hbar.khh>.setrow{flex:1 1 100%!important;display:flex!important;justify-content:flex-start;align-items:center;margin-inline-end:52px!important;order:1;min-width:0;width:auto!important}
 #app.hx.h2 .hbar.khh>.setrow{flex:1 1 0!important}
 #app.hx.h2 .hbar.khh>.setrow>.h2m{order:-2;width:auto!important;height:42px!important;padding:0 13px!important;gap:7px!important;border-radius:22px!important;background:linear-gradient(180deg,#84343f,#5f222c)!important;color:#fff3dc!important;border:1.5px solid #d3b272!important;display:flex!important;flex-direction:row!important;align-items:center;min-width:max-content}
