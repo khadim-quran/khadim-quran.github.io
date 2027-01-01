@@ -21,7 +21,7 @@ body.smc .pr .wd.smcc{background:linear-gradient(#0b8a4b40,#0b8a4b40) 50% 50%/10
 /* علامة «تحت المراجعة»: في رأس كل صفحة وفي قائمة الألوان. تُزال من هنا ومن mushaf_build.py وlayer.js وdata.js وbooks_patch.py (bkrv) حين يعتمدها الشيخ */
 .mrv{flex:none!important;text-align:center!important;padding:.05em .75em;border:1px solid #d9b765;border-radius:2em;background:#fbf0d3;color:#7a5310!important;font-size:.86em;line-height:1.7;white-space:nowrap}[data-p=night] .mrv{background:#3a2c12;color:#ecd9b0!important;border-color:#8a6a2c}.mrvp{margin:0 0 6px;font-size:15.5px;text-align:center;color:var(--mut)}
 /* سطر الطبعة تحت اسم المتن: خط الواجهة، لون باهت، أصغر من الاسم بدرجتين، بلا أقواس */
-.rwl small.med{font:13px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--mut);margin-top:2px}
-.mopn em.med{font:normal .8em/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--mut);margin-top:-.4em}
+.rwl small.mted{font:13px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--mut);margin-top:2px}
+.mopn em.mted{font:normal .8em/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--mut);margin-top:-.4em}
 /* زر «شكل الصفحة» يظهر على الشاشة العريضة وحدها */
 body:not(.side) #b-pv1{display:none}

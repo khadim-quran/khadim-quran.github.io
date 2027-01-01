@@ -42,7 +42,7 @@ CSS='''<style id="h3css">
 /* سطر «أكمل القراءة» وسطر الطبعة في بطاقة المصحف: في النص، سطر واحد لا يخرج من البطاقة */
 #app .hg>.a small{display:block;text-align:center;margin-inline:auto;justify-self:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 /* سطر الطبعة تحت اسم كل متن: خط الواجهة، لون باهت، أصغر بدرجتين */
-.h3ms .rwg .hi small.med{font:12.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--mute,#6f6a60);margin-top:1px;opacity:1}
+.h3ms .rwg .hi small.mted{font:12.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--mute,#6f6a60);margin-top:1px;opacity:1}
 </style>'''
 JS=r'''<script id="h3js">(()=>{const T=__T__,app=document.getElementById('app');if(!app)return;
 const $=s=>app.querySelector(s),mk=(t,c,h)=>{const e=document.createElement(t);e.className=c;if(h!=null)e.innerHTML=h;return e};
@@ -55,7 +55,7 @@ const HI='<path d="M7 11V6.500a1.500 1.500 0 0 1 3 0V11M10 10V4.500a1.500 1.500 
 const AN=n=>document.documentElement.lang==='ar'?String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]):String(n);
 // قائمة المتون الخمسة بترتيب الشيخ وأسمائها الكاملة: الضغط على البطاقة يفتحها، ومنها إلى المتن مباشرة (طلب د. إسلام 1 يناير)
 function mtS(){const o=mk('div','hdr rws h3ms'),f=document.activeElement,ic=(app.querySelector('.hg .d2 svg')||{}).outerHTML||'';
- o.innerHTML=`<nav role="dialog" aria-modal="true" aria-label="${T.mh}"><div class="hh">${ic}<b>${T.mh}</b><button type="button" class="hc" aria-label="×">×</button></div><div class="rwg">${T.mu.map(([k,n,a,ed])=>{let p=0;try{p=+localStorage.getItem('khadim-mushaf-'+k+'~page')||0}catch(e){}return`<a class="hi g2" href="matn.html?m=${k}"><i>${ic}</i><span>${n}<small>${a}</small>${ed?`<small class="med">${ed}</small>`:''}${p>1?`<em>${T.pg.replace('{p}',AN(p))}</em>`:''}</span></a>`}).join('')}</div></nav>`;
+ o.innerHTML=`<nav role="dialog" aria-modal="true" aria-label="${T.mh}"><div class="hh">${ic}<b>${T.mh}</b><button type="button" class="hc" aria-label="×">×</button></div><div class="rwg">${T.mu.map(([k,n,a,ed])=>{let p=0;try{p=+localStorage.getItem('khadim-mushaf-'+k+'~page')||0}catch(e){}return`<a class="hi g2" href="matn.html?m=${k}"><i>${ic}</i><span>${n}<small>${a}</small>${ed?`<small class="mted">${ed}</small>`:''}${p>1?`<em>${T.pg.replace('{p}',AN(p))}</em>`:''}</span></a>`}).join('')}</div></nav>`;
  const x=()=>{o.remove();removeEventListener('keydown',kk,true);f&&f.focus&&f.focus({preventScroll:true})},kk=e=>{if(e.key==='Escape'){e.stopPropagation();x()}};addEventListener('keydown',kk,true);o.onclick=e=>{if(e.target===o||e.target.closest('.hc'))x()};document.body.append(o);o.querySelector('.hc').focus()}
 // «مكتبة المصاحف»: الطبعات ومصاحف الروايات في شاشة واحدة، يختار منها القارئ مصحفه، والمصحف نفسه واحد ويتنقل بين الطبعات من داخله (طلب الشيخ ود. إسلام 1 يناير)
 function msS(){const M=T.mb,o=mk('div','hdr rws h3mb'),f=document.activeElement,ic=(app.querySelector('.hg .d svg')||{}).outerHTML||'',rd=(app.querySelector('.hg .a svg')||{}).outerHTML||'',R=(document.querySelector('script[src*="tools/ed.js"]')?'':'')+'tools/ed/';let cur='md';try{cur=JSON.parse(localStorage.getItem('khadim-mushaf-ed')||'"md"')||'md'}catch(e){}
